@@ -14,6 +14,7 @@ What building this vocabulary told us about its tools. The findings about the da
 | T5 | A link to another vocabulary shows as a bare address, unless we keep a copy of that vocabulary. The copy holds its texts, so its license comes along | Bare addresses | Keep only the names of the terms we link to |
 | T6 | The website doesn't show the license of the vocabulary | The README, and `dcterms:license` in both modules | A setting, shown at the downloads |
 | T7 | *Source* is for the definition. There is no place to say that a *name* comes from somewhere | The README | Perhaps nothing |
+| T8 | The first run on GitHub failed: a module with a steward needs `.github/CODEOWNERS`. `add-module` doesn't write it, and `termloom check` on our computer said nothing | Ran `termloom codeowners` | Write it with the module, or let `check` say so |
 
 ## varda
 
