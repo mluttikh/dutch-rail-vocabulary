@@ -1,0 +1,21 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:people-on-the-track
+    a skos:Concept ;
+    skos:prefLabel "People on the track"@en,
+        "Personen op het spoor"@nl ;
+    skos:altLabel "people on the railway track"@en,
+        "person on the railway track"@en,
+        "mensen op het spoor"@nl,
+        "persoon op het spoor"@nl,
+        "spoorloper"@nl ;
+    skos:definition "One or more people are on the track where they aren't allowed to be."@en,
+        "Een of meer personen zijn op het spoor waar ze niet mogen komen."@nl ;
+    skos:broader rail:external-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "mensen op het spoor"^^rail:cause-codes,
+        "persoon op het spoor"^^rail:cause-codes .

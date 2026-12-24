@@ -1,0 +1,18 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:slippery-rails
+    a skos:Concept ;
+    skos:prefLabel "Slippery rails"@en,
+        "Gladde sporen"@nl ;
+    skos:altLabel "slippery railway tracks"@en ;
+    skos:hiddenLabel "leaves on the line"@en,
+        "blaadjes op het spoor"@nl ;
+    skos:definition "The rails are slippery, for example from fallen leaves, so trains brake and pull away more slowly."@en,
+        "De rails zijn glad, bijvoorbeeld door gevallen bladeren, waardoor treinen langzamer remmen en optrekken."@nl ;
+    skos:broader rail:weather-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "gladde sporen"^^rail:cause-codes .

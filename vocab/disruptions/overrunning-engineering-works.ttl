@@ -1,0 +1,18 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:overrunning-engineering-works
+    a skos:Concept ;
+    skos:prefLabel "Overrunning engineering works"@en,
+        "Uitloop van werkzaamheden"@nl ;
+    skos:altLabel "over-running engineering works"@en,
+        "uitgelopen werkzaamheden"@nl ;
+    skos:definition "Planned work on the railway that isn't finished in time."@en,
+        "Gepland werk aan het spoor dat niet op tijd klaar is."@nl ;
+    skos:broader rail:works-cause ;
+    skos:inScheme rail:disruptions ;
+    skos:broadMatch <http://data.europa.eu/949/concepts/delay-code/31> ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "uitloop van werkzaamheden"^^rail:cause-codes .

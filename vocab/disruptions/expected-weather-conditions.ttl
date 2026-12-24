@@ -1,0 +1,15 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:expected-weather-conditions
+    a skos:Concept ;
+    skos:prefLabel "Expected weather conditions"@en,
+        "Verwachte weersomstandigheden"@nl ;
+    skos:definition "Bad weather is expected, and the railways prepare for it."@en,
+        "Er wordt slecht weer verwacht, en de spoorwegen bereiden zich daarop voor."@nl ;
+    skos:broader rail:weather-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "de verwachte weersomstandigheden"^^rail:cause-codes .

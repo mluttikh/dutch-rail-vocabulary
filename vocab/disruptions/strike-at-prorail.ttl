@@ -1,0 +1,15 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:strike-at-prorail
+    a skos:Concept ;
+    skos:prefLabel "Strike at ProRail"@en,
+        "Staking bij ProRail"@nl ;
+    skos:definition "Staff of ProRail, which manages the railway, have stopped working as a protest."@en,
+        "Personeel van ProRail, dat het spoor beheert, heeft uit protest het werk neergelegd."@nl ;
+    skos:broader rail:strike ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "staking bij ProRail"^^rail:cause-codes .

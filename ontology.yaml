@@ -1,0 +1,64 @@
+# termloom project configuration. See README.md for how to work in this repository.
+title: Dutch Rail Vocabulary
+description: "What the words in the open data about Dutch trains mean: stations, trains, delays, disruptions and their causes."
+
+# Every term's identifier is base_iri + id. Choose these once; never change them later.
+base_iri: https://mluttikh.github.io/dutch-rail-vocabulary/def/
+prefix: rail
+
+# The version of the last release (termloom release prepare sets it).
+version: 0.1.0
+
+# The first language is the default. Add more for translations, e.g. [en, nl, de].
+languages: [en, nl]
+
+github:
+  repo: mluttikh/dutch-rail-vocabulary   # owner/name; enables the feedback buttons and "view on GitHub" links
+  branch: main
+  path: ""         # folder of this project inside the repository, if not the root
+  host: github.com # github.com, <company>.ghe.com, or the address of your GitHub Enterprise Server
+
+site:
+  url: "https://mluttikh.github.io/dutch-rail-vocabulary/"   # address of the published site; 'termloom setup-github' fills it in
+  # branch:  the gh-pages branch holds the site and a preview of every pull request (default)
+  # actions: GitHub's own Pages deployment, official site only, for organisations whose rules
+  #          don't allow workflows to update any branch
+  publishing: branch
+  # true: the Network page, every term and class as a dot, coloured for what needs attention
+  network: false
+
+# Feedback without a GitHub account: the address of your feedback bot (see feedback-bot/README.md).
+# When empty, the feedback buttons open GitHub's own issue forms.
+feedback:
+  endpoint: ""
+  turnstile_site_key: ""   # optional, for Cloudflare Turnstile spam protection
+
+# Folders with SHACL rules that every term must satisfy.
+shapes: [shapes]
+
+# Extra prefixes for links to other vocabularies, e.g.  wd: http://www.wikidata.org/entity/
+prefixes: {}
+
+# Ready for data and AI (termloom readiness --ai): the checks that count (all when left out), the lowest
+# score the Ontology checks workflow accepts, and abbreviations names may use.
+# readiness:
+#   ai:
+#     checks: [definition, names, synonyms, datatype, owner, approved, ai-checked, disambiguated, clean-text, guidance, prefixes]
+#     minimum: 80
+#     allow: [SKU, ETA]
+
+# Modules: each has its own folder, steward and maturity stage.
+# Stages: vocabulary, metadata, taxonomy, thesaurus, ontology, knowledge-graph
+modules:
+  - id: trains
+    title: "Trains and stations"
+    path: vocab/trains
+    stage: taxonomy
+    steward: "@mluttikh"
+    description: "Stations, train services, their stops, and how late they are."
+  - id: disruptions
+    title: "Disruptions and causes"
+    path: vocab/disruptions
+    stage: taxonomy
+    steward: "@mluttikh"
+    description: "Disruptions that passengers are told about, and what causes them."

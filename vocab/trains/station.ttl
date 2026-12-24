@@ -1,0 +1,23 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:station
+    a skos:Concept ;
+    skos:prefLabel "Station"@en,
+        "Station"@nl ;
+    skos:altLabel "railway station"@en,
+        "spoorwegstation"@nl,
+        "treinstation"@nl ;
+    skos:definition "A place where trains stop to let passengers get on and off."@en,
+        "Een plaats waar treinen stoppen om reizigers te laten in- en uitstappen."@nl ;
+    skos:example "Utrecht Centraal, with the code UT."@en ;
+    skos:related rail:stop ;
+    skos:topConceptOf rail:trains ;
+    skos:inScheme rail:trains ;
+    skos:narrowMatch <http://data.europa.eu/949/concepts/op-types/10>,
+        <http://data.europa.eu/949/concepts/op-types/20>,
+        <http://data.europa.eu/949/concepts/op-types/30>,
+        <http://data.europa.eu/949/concepts/op-types/70> ;
+    adms:status admsstatus:UnderDevelopment .

@@ -1,0 +1,34 @@
+# Cloudflare Worker that turns feedback from the website into GitHub issues. See README.md.
+name = "dutch-rail-vocabulary-feedback"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+GITHUB_REPO = "mluttikh/dutch-rail-vocabulary"
+GITHUB_API_URL = "https://api.github.com"
+BASE_IRI = "https://mluttikh.github.io/dutch-rail-vocabulary/def/"
+# Classes and properties: only if ontology.iri in ontology.yaml isn't the default, BASE_IRI + "ontology/".
+# ONTOLOGY_IRI = ""
+# Origins (scheme + host, no path) of the website that may send feedback, comma-separated.
+ALLOWED_ORIGINS = "https://mluttikh.github.io"
+
+# Log in as a GitHub App (recommended, see README.md): put the app's ID here ...
+# GITHUB_APP_ID = "123456"
+# Optional "Sign in with GitHub" for the editor on the website (README.md); plus secret GITHUB_CLIENT_SECRET:
+# GITHUB_CLIENT_ID = "Iv1.0123456789abcdef"
+# ... and its private key as a secret. Or use a personal token instead (GITHUB_TOKEN).
+
+# Optional email notifications (README.md, "Email notifications"): uncomment, and add the KV namespace.
+# SITE_TITLE = "dutch-rail-vocabulary"
+# MAIL_FROM = "Vocabulary <vocabulary@example.org>"
+# MAIL_WEBHOOK_URL = ""        # instead of Resend: your own mail service
+# [[kv_namespaces]]
+# binding = "SENDERS"
+# id = ""
+
+# Secrets (never put these in this file):
+#   npx wrangler secret put GITHUB_APP_PRIVATE_KEY < app.private-key.pem
+#   npx wrangler secret put GITHUB_TOKEN        or: fine-grained token, "Issues: read and write" on GITHUB_REPO only
+#   npx wrangler secret put TURNSTILE_SECRET    optional, enables the Turnstile spam check
+#   npx wrangler secret put NOTIFY_SECRET       optional, email notifications (also as TERMLOOM_NOTIFY_SECRET in GitHub)
+#   npx wrangler secret put RESEND_API_KEY      optional, email notifications through Resend

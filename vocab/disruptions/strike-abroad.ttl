@@ -1,0 +1,17 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:strike-abroad
+    a skos:Concept ;
+    skos:prefLabel "Strike abroad"@en,
+        "Acties in het buitenland"@nl ;
+    skos:altLabel "staff strikes abroad"@en,
+        "staking in het buitenland"@nl ;
+    skos:definition "Railway staff in another country strike or protest, which affects the trains to and from it."@en,
+        "Spoorwegpersoneel in een ander land staakt of voert actie, wat de treinen van en naar dat land raakt."@nl ;
+    skos:broader rail:strike ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "acties in het buitenland"^^rail:cause-codes .

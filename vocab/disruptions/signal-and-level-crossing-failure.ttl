@@ -1,0 +1,15 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:signal-and-level-crossing-failure
+    a skos:Concept ;
+    skos:prefLabel "Signal and level crossing failure"@en,
+        "Sein- en overwegstoring"@nl ;
+    skos:definition "Both signals and a level crossing don't work."@en,
+        "Zowel seinen als een overweg werken niet."@nl ;
+    skos:broader rail:infrastructure-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "sein-en overwegstoring"^^rail:cause-codes .

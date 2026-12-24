@@ -1,0 +1,47 @@
+name: Feedback triage
+
+# Links each feedback issue to its term, labels it with the module and assigns the steward.
+# Verdicts in a review campaign are counted in the campaign's tracking issue.
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: read
+  issues: write
+
+env:
+  # Company settings, as repository or organisation variables (Settings > Secrets and variables >
+  # Actions > Variables); see README.md:
+  #   TERMLOOM_SPEC          what to install, e.g. "termloom==0.2.0" from an internal mirror
+  #   PIP_INDEX_URL          internal package index (Artifactory, Nexus, ...)
+  #   TERMLOOM_RUNS_ON       runner as JSON, e.g. ["self-hosted", "linux"]
+  #   TERMLOOM_SETUP_PYTHON  "false" on runners that already have Python 3.11+
+  TERMLOOM_SPEC: ${{ vars.TERMLOOM_SPEC || 'termloom~=0.14.0' }}
+  PIP_INDEX: ${{ vars.PIP_INDEX_URL }}
+
+jobs:
+  triage:
+    if: contains(github.event.issue.labels.*.name, 'feedback')
+    runs-on: ${{ fromJSON(vars.TERMLOOM_RUNS_ON || '"ubuntu-latest"') }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        if: vars.TERMLOOM_SETUP_PYTHON != 'false'
+        with:
+          python-version: "3.12"
+      - name: Install termloom
+        run: |
+          python3 -m venv "$RUNNER_TEMP/termloom"
+          if [ -n "$PIP_INDEX" ]; then export PIP_INDEX_URL="$PIP_INDEX"; fi
+          "$RUNNER_TEMP/termloom/bin/python" -m pip install --quiet "$TERMLOOM_SPEC"
+          echo "$RUNNER_TEMP/termloom/bin" >> "$GITHUB_PATH"
+      - name: Label, assign and acknowledge
+        env:
+          BODY: ${{ github.event.issue.body }}
+          TITLE: ${{ github.event.issue.title }}
+          ISSUE: ${{ github.event.issue.number }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          printf '%s' "$BODY" > issue-body.md
+          termloom triage issue-body.md --title "$TITLE" --apply "$ISSUE"

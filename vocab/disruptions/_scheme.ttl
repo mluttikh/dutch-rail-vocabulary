@@ -1,0 +1,35 @@
+@prefix cmns-av: <https://www.omg.org/spec/Commons/AnnotationVocabulary/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:disruptions
+    a skos:ConceptScheme ;
+    skos:prefLabel "Disruptions and causes"@en,
+        "Verstoringen en oorzaken"@nl ;
+    skos:definition "Disruptions that passengers are told about, and what causes them."@en ;
+    cmns-av:usageNote """## Covers
+Disruptions on the Dutch railways that passengers were told about, and their causes. The delays of single trains are in Trains and stations.
+
+## Defaults
+- The cause is the statistical cause, unless someone asks what passengers were told.
+- Durations are in minutes.
+
+## Common mistakes
+- Looking for the cause of one train's delay. A disruption belongs to a part of the railway, not to a train."""@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> .
+
+rail:cause-codes
+    a rdfs:Datatype ;
+    rdfs:label "Causes of Rijden de Treinen"@en,
+        "Oorzaken van Rijden de Treinen"@nl ;
+    skos:definition "The Dutch text that the disruption files of Rijden de Treinen use for a cause."@en ;
+    rdfs:isDefinedBy rail:disruptions .
+
+rail:cause-group-codes
+    a rdfs:Datatype ;
+    rdfs:label "Cause groups of Rijden de Treinen"@en,
+        "Oorzaakgroepen van Rijden de Treinen"@nl ;
+    skos:definition "The words that the disruption files of Rijden de Treinen use for a group of causes."@en ;
+    rdfs:isDefinedBy rail:disruptions .

@@ -1,0 +1,91 @@
+name: Ontology checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:  # started by the accept-suggestion workflow for the pull requests it opens
+    inputs:
+      pr:
+        description: Pull request number
+        required: false
+      base:
+        description: Its base branch
+        required: false
+
+permissions:
+  contents: read
+  pull-requests: write
+
+env:
+  # Company settings, as repository or organisation variables (Settings > Secrets and variables >
+  # Actions > Variables); see README.md:
+  #   TERMLOOM_SPEC          what to install, e.g. "termloom==0.2.0" from an internal mirror
+  #   PIP_INDEX_URL          internal package index (Artifactory, Nexus, ...)
+  #   TERMLOOM_RUNS_ON       runner as JSON, e.g. ["self-hosted", "linux"]
+  #   TERMLOOM_SETUP_PYTHON  "false" on runners that already have Python 3.11+
+  TERMLOOM_SPEC: ${{ vars.TERMLOOM_SPEC || 'termloom~=0.14.0' }}
+  PIP_INDEX: ${{ vars.PIP_INDEX_URL }}
+
+jobs:
+  check:
+    runs-on: ${{ fromJSON(vars.TERMLOOM_RUNS_ON || '"ubuntu-latest"') }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        if: vars.TERMLOOM_SETUP_PYTHON != 'false'
+        with:
+          python-version: "3.12"
+      - name: Install termloom
+        run: |
+          python3 -m venv "$RUNNER_TEMP/termloom"
+          if [ -n "$PIP_INDEX" ]; then export PIP_INDEX_URL="$PIP_INDEX"; fi
+          "$RUNNER_TEMP/termloom/bin/python" -m pip install --quiet "$TERMLOOM_SPEC"
+          echo "$RUNNER_TEMP/termloom/bin" >> "$GITHUB_PATH"
+
+      - name: Summarise changes for reviewers
+        if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.pr)
+        env:
+          BASE_REF: ${{ github.base_ref || inputs.base }}
+        run: |
+          {
+            echo "<!-- termloom:checks -->"
+            termloom diff --base "origin/$BASE_REF"
+            echo
+            termloom validate --format markdown || true
+          } > "$RUNNER_TEMP/summary.md"  # outside the project, or it would be one of its changes
+          cat "$RUNNER_TEMP/summary.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Post summary on the pull request
+        if: >-
+          (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) ||
+          (github.event_name == 'workflow_dispatch' && inputs.pr)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number || inputs.pr }}
+        run: termloom comment "$PR" --marker checks --body-file "$RUNNER_TEMP/summary.md"
+
+      - name: Formatting
+        if: always()
+        run: termloom fmt --check
+
+      - name: Code owners
+        if: always()
+        run: termloom codeowners --check
+
+      - name: Where AI text came from
+        if: always() && (github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.pr))
+        env:
+          BASE_REF: ${{ github.base_ref || inputs.base }}
+        run: termloom provenance check --base "origin/$BASE_REF"
+
+      - name: Ready for data and AI
+        # Fails only below the minimum score set in ontology.yaml (readiness.ai.minimum).
+        if: always()
+        run: termloom readiness --ai --format markdown | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Validation
+        if: always()
+        run: termloom validate --format github

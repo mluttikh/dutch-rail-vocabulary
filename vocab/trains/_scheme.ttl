@@ -1,0 +1,38 @@
+@prefix cmns-av: <https://www.omg.org/spec/Commons/AnnotationVocabulary/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:trains
+    a skos:ConceptScheme ;
+    skos:prefLabel "Trains and stations"@en,
+        "Treinen en stations"@nl ;
+    skos:definition "Stations, train services, their stops, and how late they are."@en ;
+    cmns-av:usageNote """## Covers
+Passenger trains in the Netherlands and what became of them: stations, train services, stops, delays and cancellations. Disruptions and their causes are in Disruptions and causes.
+
+## Defaults
+- Delays are in minutes.
+- Times are Dutch local time.
+
+## Ask first
+- If someone asks how many trains were late, ask from how many minutes on, and whether they mean arrivals or departures.
+
+## Common mistakes
+- Counting a cancelled stop as on time."""@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> .
+
+rail:station-type-codes
+    a rdfs:Datatype ;
+    rdfs:label "Station type codes"@en,
+        "Stationstypecodes"@nl ;
+    skos:definition "The words that the lists of stations of Rijden de Treinen use for a station type."@en ;
+    rdfs:isDefinedBy rail:trains .
+
+rail:vehicle-codes
+    a rdfs:Datatype ;
+    rdfs:label "Vehicle codes"@en,
+        "Voertuigcodes"@nl ;
+    skos:definition "Codes for the vehicle of a train service. The source has none, so these are our own."@en ;
+    rdfs:isDefinedBy rail:trains .

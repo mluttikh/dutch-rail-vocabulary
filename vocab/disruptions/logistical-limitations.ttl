@@ -1,0 +1,15 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:logistical-limitations
+    a skos:Concept ;
+    skos:prefLabel "Logistical limitations"@en,
+        "Logistieke beperkingen"@nl ;
+    skos:definition "Trains or staff aren't where they are needed."@en,
+        "Treinen of personeel zijn niet waar ze nodig zijn."@nl ;
+    skos:broader rail:logistical-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "logistieke beperkingen"^^rail:cause-codes .

@@ -1,0 +1,16 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:problem-in-a-tunnel
+    a skos:Concept ;
+    skos:prefLabel "Problem in a tunnel"@en,
+        "Storing in een tunnel"@nl ;
+    skos:altLabel "tunnelstoring"@nl ;
+    skos:definition "The equipment of a railway tunnel doesn't work, so trains can't use the tunnel as usual."@en,
+        "De installaties van een spoortunnel werken niet, waardoor treinen er niet als gewoonlijk door kunnen."@nl ;
+    skos:broader rail:infrastructure-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "storing in een tunnel"^^rail:cause-codes .

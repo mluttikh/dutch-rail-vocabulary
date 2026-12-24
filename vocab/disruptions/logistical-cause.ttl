@@ -1,0 +1,15 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:logistical-cause
+    a skos:Concept ;
+    skos:prefLabel "Logistical cause"@en,
+        "Logistieke oorzaak"@nl ;
+    skos:definition "A cause in the planning of trains, or a result of trouble elsewhere."@en,
+        "Een oorzaak in de planning van treinen, of een gevolg van problemen elders."@nl ;
+    skos:broader rail:cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "logistical"^^rail:cause-group-codes .

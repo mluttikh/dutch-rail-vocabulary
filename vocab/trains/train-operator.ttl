@@ -1,0 +1,22 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:train-operator
+    a skos:Concept ;
+    skos:prefLabel "Train operator"@en,
+        "Vervoerder"@nl ;
+    skos:altLabel "railway company"@en,
+        "railway undertaking"@en,
+        "spoorwegonderneming"@nl,
+        "treinmaatschappij"@nl ;
+    skos:definition "The company, or the brand of several companies, that runs a train service."@en,
+        "Het bedrijf, of het merk van meer bedrijven, dat een treinrit uitvoert."@nl ;
+    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/train-archive> ;
+    skos:example "NS, Arriva."@en ;
+    skos:related rail:train-service ;
+    skos:topConceptOf rail:trains ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment .

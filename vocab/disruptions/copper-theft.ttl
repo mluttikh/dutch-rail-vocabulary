@@ -1,0 +1,15 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:copper-theft
+    a skos:Concept ;
+    skos:prefLabel "Copper theft"@en,
+        "Koperdiefstal"@nl ;
+    skos:definition "Someone has stolen copper cable that the railway needs."@en,
+        "Iemand heeft koperen kabels gestolen die het spoor nodig heeft."@nl ;
+    skos:broader rail:external-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "koperdiefstal"^^rail:cause-codes .
