@@ -1,0 +1,15 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:taxi-bus
+    a skos:Concept ;
+    skos:prefLabel "Taxi bus"@en,
+        "Taxibus"@nl ;
+    skos:definition "A small road vehicle for a few passengers that runs in place of a train."@en,
+        "Een klein wegvoertuig voor enkele reizigers dat in plaats van een trein rijdt."@nl ;
+    skos:broader rail:vehicle ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "TAXI"^^rail:vehicle-codes .

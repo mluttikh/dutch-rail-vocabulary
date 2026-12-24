@@ -1,0 +1,17 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:defective-railway-bridge
+    a skos:Concept ;
+    skos:prefLabel "Defective railway bridge"@en,
+        "Defecte spoorbrug"@nl ;
+    skos:altLabel "brugstoring"@nl ;
+    skos:definition "A railway bridge has a fault, for example a movable bridge that doesn't close."@en,
+        "Een spoorbrug heeft een gebrek, bijvoorbeeld een beweegbare brug die niet sluit."@nl ;
+    skos:broader rail:infrastructure-cause ;
+    skos:inScheme rail:disruptions ;
+    skos:broadMatch <http://data.europa.eu/949/concepts/delay-code/25> ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "defecte spoorbrug"^^rail:cause-codes .

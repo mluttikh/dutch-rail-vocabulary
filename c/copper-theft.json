@@ -1,0 +1,75 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/copper-theft",
+ "page": "c/copper-theft.html",
+ "name": "Copper theft",
+ "kind": "term",
+ "id": "copper-theft",
+ "path": "vocab/disruptions/copper-theft.ttl",
+ "module": {
+  "id": "disruptions",
+  "title": "Disruptions and causes"
+ },
+ "labels": {
+  "en": "Copper theft",
+  "nl": "Koperdiefstal"
+ },
+ "definitions": {
+  "en": "Someone has stolen copper cable that the railway needs.",
+  "nl": "Iemand heeft koperen kabels gestolen die het spoor nodig heeft."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [
+  [
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause",
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/external-cause"
+  ]
+ ],
+ "broader": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/external-cause"
+ ],
+ "narrower": [],
+ "related": [],
+ "codes": [
+  {
+   "code": "koperdiefstal",
+   "system": "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause-codes"
+  }
+ ],
+ "mappings": [],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Disruptions and causes",
+  "Cause",
+  "External cause"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Copper theft is a kind of External cause."
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+# Dutch Rail Vocabulary
+
+> What the words in the open data about Dutch trains mean: stations, trains, delays, disruptions and their causes.
+
+Every term, group of terms, class, property and individual has a page (HTML) and the same as data next to it: <page>.md (the page in words, as Markdown), <page>.json (what the page shows, with the summary in words), <page>.ttl (Turtle) and <page>.jsonld (JSON-LD). For example c/<id>.html, c/<id>.md.
+
+## Modules
+
+- [Trains and stations](https://mluttikh.github.io/dutch-rail-vocabulary/m/trains.html): 28 terms. Stations, train services, their stops, and how late they are.
+- [Disruptions and causes](https://mluttikh.github.io/dutch-rail-vocabulary/m/disruptions.html): 87 terms. Disruptions that passengers are told about, and what causes them.
+
+## Data
+
+- [Turtle (RDF)](https://mluttikh.github.io/dutch-rail-vocabulary/downloads/rail.ttl): everything
+- [JSON-LD](https://mluttikh.github.io/dutch-rail-vocabulary/downloads/rail.jsonld): everything
+- [SHACL rules](https://mluttikh.github.io/dutch-rail-vocabulary/downloads/rail-shapes.ttl): everything
+- [Spreadsheet (CSV)](https://mluttikh.github.io/dutch-rail-vocabulary/downloads/rail.csv): everything
+- [API](https://mluttikh.github.io/dutch-rail-vocabulary/api/index.json): every module, with each term's page and data (JSON)
+- [Every term in words](https://mluttikh.github.io/dutch-rail-vocabulary/llms-full.txt): names, definitions and how they connect, as text
+
+## Context packs
+
+Each module's approved vocabulary, compact (at most 8,000 bytes each): read the one for the domain at hand first.
+
+- [Trains and stations](https://mluttikh.github.io/dutch-rail-vocabulary/packs/trains.md) (JSON: https://mluttikh.github.io/dutch-rail-vocabulary/packs/trains.json)
+- [Disruptions and causes](https://mluttikh.github.io/dutch-rail-vocabulary/packs/disruptions.md) (JSON: https://mluttikh.github.io/dutch-rail-vocabulary/packs/disruptions.json)

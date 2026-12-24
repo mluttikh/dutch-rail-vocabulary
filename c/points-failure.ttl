@@ -1,0 +1,16 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:points-failure
+    a skos:Concept ;
+    skos:prefLabel "Points failure"@en,
+        "Wisselstoring"@nl ;
+    skos:altLabel "switch failure"@en ;
+    skos:definition "Points can't be moved, or it isn't certain which way they are set."@en,
+        "Een wissel kan niet worden omgelegd, of het is niet zeker hoe hij ligt."@nl ;
+    skos:broader rail:infrastructure-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "wisselstoring"^^rail:cause-codes .

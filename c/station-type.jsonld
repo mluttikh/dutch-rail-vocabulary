@@ -1,0 +1,60 @@
+{
+ "@context": {
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "dcterms": "http://purl.org/dc/terms/",
+  "rail": "https://mluttikh.github.io/dutch-rail-vocabulary/def/",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "rail:station-type",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Station type",
+     "@language": "en"
+    },
+    {
+     "@value": "Stationstype",
+     "@language": "nl"
+    }
+   ],
+   "skos:altLabel": [
+    {
+     "@value": "station category",
+     "@language": "en"
+    },
+    {
+     "@value": "stationscategorie",
+     "@language": "nl"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "The class of a station, by the kinds of train that stop there and whether passengers are meant to change trains.",
+     "@language": "en"
+    },
+    {
+     "@value": "De klasse van een station, naar het soort treinen dat er stopt en of het als overstapstation bedoeld is.",
+     "@language": "nl"
+    }
+   ],
+   "dcterms:source": {
+    "@id": "https://www.rijdendetreinen.nl/en/open-data/stations"
+   },
+   "skos:related": {
+    "@id": "rail:station"
+   },
+   "skos:topConceptOf": {
+    "@id": "rail:trains"
+   },
+   "skos:inScheme": {
+    "@id": "rail:trains"
+   },
+   "adms:status": {
+    "@id": "admsstatus:UnderDevelopment"
+   }
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/emergency-services-at-work",
+ "page": "c/emergency-services-at-work.html",
+ "name": "Emergency services at work",
+ "kind": "term",
+ "id": "emergency-services-at-work",
+ "path": "vocab/disruptions/emergency-services-at-work.ttl",
+ "module": {
+  "id": "disruptions",
+  "title": "Disruptions and causes"
+ },
+ "labels": {
+  "en": "Emergency services at work",
+  "nl": "Inzet van hulpdiensten"
+ },
+ "definitions": {
+  "en": "The emergency services are working on or near the railway.",
+  "nl": "Hulpdiensten zijn op of bij het spoor aan het werk."
+ },
+ "synonyms": {
+  "en": [
+   "an emergency call"
+  ]
+ },
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [
+  [
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause",
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/external-cause"
+  ]
+ ],
+ "broader": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/external-cause"
+ ],
+ "narrower": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/fire-brigade-at-work",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/police-action"
+ ],
+ "related": [],
+ "codes": [
+  {
+   "code": "inzet van hulpdiensten",
+   "system": "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause-codes"
+  }
+ ],
+ "mappings": [],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Disruptions and causes",
+  "Cause",
+  "External cause"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Emergency services at work is a kind of External cause."
+  },
+  {
+   "aspect": "has",
+   "text": "It has 2 narrower terms: Fire brigade at work and Police action."
+  }
+ ]
+}

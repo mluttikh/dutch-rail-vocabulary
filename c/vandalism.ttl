@@ -1,0 +1,16 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:vandalism
+    a skos:Concept ;
+    skos:prefLabel "Vandalism"@en,
+        "Vandalisme"@nl ;
+    skos:altLabel "vernieling"@nl ;
+    skos:definition "Someone has damaged a train or the railway on purpose."@en,
+        "Iemand heeft een trein of het spoor met opzet vernield."@nl ;
+    skos:broader rail:external-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "vandalisme"^^rail:cause-codes .

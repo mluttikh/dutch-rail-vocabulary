@@ -1,0 +1,1 @@
+TermloomShard("n/ex",[[42,"External cause","Externe oorzaak","external"],[51,"Excessive delay","Te grote vertraging","excessive delays","te grote vertraging"],[102,"Expected weather conditions","Verwachte weersomstandigheden","de verwachte weersomstandigheden"]]);

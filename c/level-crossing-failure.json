@@ -1,0 +1,80 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/level-crossing-failure",
+ "page": "c/level-crossing-failure.html",
+ "name": "Level crossing failure",
+ "kind": "term",
+ "id": "level-crossing-failure",
+ "path": "vocab/disruptions/level-crossing-failure.ttl",
+ "module": {
+  "id": "disruptions",
+  "title": "Disruptions and causes"
+ },
+ "labels": {
+  "en": "Level crossing failure",
+  "nl": "Overwegstoring"
+ },
+ "definitions": {
+  "en": "The barriers, lights or bells of a level crossing don't work as they should.",
+  "nl": "De bomen, lichten of bellen van een overweg werken niet zoals het hoort."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [
+  [
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause",
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/infrastructure-cause"
+  ]
+ ],
+ "broader": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/infrastructure-cause"
+ ],
+ "narrower": [],
+ "related": [],
+ "codes": [
+  {
+   "code": "overwegstoring",
+   "system": "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause-codes"
+  }
+ ],
+ "mappings": [
+  {
+   "kind": "Broader match",
+   "url": "http://data.europa.eu/949/concepts/delay-code/21"
+  }
+ ],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Disruptions and causes",
+  "Cause",
+  "Infrastructure cause"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Level crossing failure is a kind of Infrastructure cause."
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:earlier-disruption
+    a skos:Concept ;
+    skos:prefLabel "Earlier disruption"@en,
+        "Eerdere verstoring"@nl ;
+    skos:altLabel "an earlier disruption"@en ;
+    skos:definition "A disruption is over, but trains and staff aren't back in their places yet."@en,
+        "Een verstoring is voorbij, maar treinen en personeel zijn nog niet terug op hun plaats."@nl ;
+    skos:broader rail:logistical-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "eerdere verstoring"^^rail:cause-codes .

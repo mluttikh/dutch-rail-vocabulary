@@ -1,0 +1,84 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/event-station",
+ "page": "c/event-station.html",
+ "name": "Event station",
+ "kind": "term",
+ "id": "event-station",
+ "path": "vocab/trains/event-station.ttl",
+ "module": {
+  "id": "trains",
+  "title": "Trains and stations"
+ },
+ "labels": {
+  "en": "Event station",
+  "nl": "Evenementenstation"
+ },
+ "definitions": {
+  "en": "A station where trains only stop for special events, such as a football match.",
+  "nl": "Een station waar treinen alleen bij bijzondere gelegenheden stoppen, zoals een voetbalwedstrijd."
+ },
+ "synonyms": {
+  "en": [
+   "station for special events"
+  ],
+  "nl": [
+   "facultatief station"
+  ]
+ },
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [
+  {
+   "url": "https://www.rijdendetreinen.nl/en/open-data/stations"
+  }
+ ],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [
+  [
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/station-type"
+  ]
+ ],
+ "broader": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/station-type"
+ ],
+ "narrower": [],
+ "related": [],
+ "codes": [
+  {
+   "code": "facultatiefStation",
+   "system": "https://mluttikh.github.io/dutch-rail-vocabulary/def/station-type-codes"
+  }
+ ],
+ "mappings": [],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Trains and stations",
+  "Station type"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Event station is a kind of Station type."
+  }
+ ]
+}

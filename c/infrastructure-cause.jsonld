@@ -1,0 +1,70 @@
+{
+ "@context": {
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "rail": "https://mluttikh.github.io/dutch-rail-vocabulary/def/",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "rail:infrastructure-cause",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Infrastructure cause",
+     "@language": "en"
+    },
+    {
+     "@value": "Oorzaak in de infrastructuur",
+     "@language": "nl"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "A cause that is a fault in the track or in the equipment along it.",
+     "@language": "en"
+    },
+    {
+     "@value": "Een oorzaak die bestaat uit een gebrek aan het spoor of aan de installaties erlangs.",
+     "@language": "nl"
+    }
+   ],
+   "skos:broader": {
+    "@id": "rail:cause"
+   },
+   "skos:inScheme": {
+    "@id": "rail:disruptions"
+   },
+   "skos:narrowMatch": [
+    {
+     "@id": "http://data.europa.eu/949/concepts/delay-code/20"
+    },
+    {
+     "@id": "http://data.europa.eu/949/concepts/delay-code/21"
+    },
+    {
+     "@id": "http://data.europa.eu/949/concepts/delay-code/22"
+    },
+    {
+     "@id": "http://data.europa.eu/949/concepts/delay-code/23"
+    },
+    {
+     "@id": "http://data.europa.eu/949/concepts/delay-code/24"
+    },
+    {
+     "@id": "http://data.europa.eu/949/concepts/delay-code/25"
+    },
+    {
+     "@id": "http://data.europa.eu/949/concepts/delay-code/29"
+    }
+   ],
+   "adms:status": {
+    "@id": "admsstatus:UnderDevelopment"
+   },
+   "skos:notation": {
+    "@value": "infrastructure",
+    "@type": "rail:cause-group-codes"
+   }
+  }
+ ]
+}

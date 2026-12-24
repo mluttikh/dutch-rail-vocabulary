@@ -1,0 +1,95 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/stop",
+ "page": "c/stop.html",
+ "name": "Stop",
+ "kind": "term",
+ "id": "stop",
+ "path": "vocab/trains/stop.ttl",
+ "module": {
+  "id": "trains",
+  "title": "Trains and stations"
+ },
+ "labels": {
+  "en": "Stop",
+  "nl": "Stop"
+ },
+ "definitions": {
+  "en": "A station in the timetable of one train service, with the times and the platform there.",
+  "nl": "Een station in de dienstregeling van één treinrit, met de tijden en het spoor daar."
+ },
+ "synonyms": {
+  "en": [
+   "scheduled stop",
+   "train stop"
+  ],
+  "nl": [
+   "halte van een treinrit"
+  ]
+ },
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [
+  {
+   "url": "https://www.rijdendetreinen.nl/en/open-data/train-archive"
+  }
+ ],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [],
+ "broader": [],
+ "narrower": [],
+ "related": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/arrival",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/cancellation",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/departure",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/platform",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/station",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-service"
+ ],
+ "codes": [],
+ "mappings": [],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/cancellation",
+   "name": "Cancellation",
+   "field": "usage"
+  },
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/delay",
+   "name": "Delay",
+   "field": "usage"
+  }
+ ],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Trains and stations"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Stop is a top term of Trains and stations."
+  },
+  {
+   "aspect": "is",
+   "text": "It is related to Arrival, Cancellation, Departure, Platform, Station and Train service."
+  }
+ ]
+}

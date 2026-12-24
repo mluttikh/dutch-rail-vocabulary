@@ -1,0 +1,79 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/security-reasons",
+ "page": "c/security-reasons.html",
+ "name": "Security reasons",
+ "kind": "term",
+ "id": "security-reasons",
+ "path": "vocab/disruptions/security-reasons.ttl",
+ "module": {
+  "id": "disruptions",
+  "title": "Disruptions and causes"
+ },
+ "labels": {
+  "en": "Security reasons",
+  "nl": "Veiligheidsredenen"
+ },
+ "definitions": {
+  "en": "Trains don't run, or run differently, to keep people safe, without saying from what.",
+  "nl": "Treinen rijden niet of anders om mensen te beschermen, zonder te zeggen waartegen."
+ },
+ "synonyms": {
+  "en": [
+   "for security reasons"
+  ]
+ },
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [
+  [
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause",
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/external-cause"
+  ]
+ ],
+ "broader": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/external-cause"
+ ],
+ "narrower": [],
+ "related": [],
+ "codes": [
+  {
+   "code": "om veiligheidsredenen",
+   "system": "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause-codes"
+  }
+ ],
+ "mappings": [],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Disruptions and causes",
+  "Cause",
+  "External cause"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Security reasons is a kind of External cause."
+  }
+ ]
+}

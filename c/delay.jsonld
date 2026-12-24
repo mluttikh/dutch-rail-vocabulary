@@ -1,0 +1,62 @@
+{
+ "@context": {
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "cmns-av": "https://www.omg.org/spec/Commons/AnnotationVocabulary/",
+  "dcterms": "http://purl.org/dc/terms/",
+  "rail": "https://mluttikh.github.io/dutch-rail-vocabulary/def/",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "rail:delay",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Delay",
+     "@language": "en"
+    },
+    {
+     "@value": "Vertraging",
+     "@language": "nl"
+    }
+   ],
+   "skos:altLabel": {
+    "@value": "lateness",
+    "@language": "en"
+   },
+   "skos:definition": [
+    {
+     "@value": "The number of minutes that a train arrives or leaves after the time in the timetable.",
+     "@language": "en"
+    },
+    {
+     "@value": "Het aantal minuten dat een trein later aankomt of vertrekt dan in de dienstregeling staat.",
+     "@language": "nl"
+    }
+   ],
+   "dcterms:source": {
+    "@id": "https://www.rijdendetreinen.nl/en/open-data/train-archive"
+   },
+   "cmns-av:usageNote": [
+    {
+     "@value": "Leave out cancelled stops before you count or take an average, because the source gives them a delay of 0.",
+     "@language": "en"
+    },
+    {
+     "@value": "Say from how many minutes on you call a train late, because no single number is right for every question.",
+     "@language": "en"
+    }
+   ],
+   "skos:topConceptOf": {
+    "@id": "rail:trains"
+   },
+   "skos:inScheme": {
+    "@id": "rail:trains"
+   },
+   "adms:status": {
+    "@id": "admsstatus:UnderDevelopment"
+   }
+  }
+ ]
+}

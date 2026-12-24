@@ -1,0 +1,51 @@
+{
+ "@context": {
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "rail": "https://mluttikh.github.io/dutch-rail-vocabulary/def/",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "rail:defective-points",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Defective points",
+     "@language": "en"
+    },
+    {
+     "@value": "Defect wissel",
+     "@language": "nl"
+    }
+   ],
+   "skos:altLabel": {
+    "@value": "defective point",
+    "@language": "en"
+   },
+   "skos:definition": [
+    {
+     "@value": "Points are broken or worn out, so trains can't pass them safely.",
+     "@language": "en"
+    },
+    {
+     "@value": "Een wissel is kapot of versleten, waardoor treinen er niet veilig over kunnen.",
+     "@language": "nl"
+    }
+   ],
+   "skos:broader": {
+    "@id": "rail:infrastructure-cause"
+   },
+   "skos:inScheme": {
+    "@id": "rail:disruptions"
+   },
+   "adms:status": {
+    "@id": "admsstatus:UnderDevelopment"
+   },
+   "skos:notation": {
+    "@value": "defect wissel",
+    "@type": "rail:cause-codes"
+   }
+  }
+ ]
+}

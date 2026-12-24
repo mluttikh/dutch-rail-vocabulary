@@ -1,0 +1,17 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix cmns-av: <https://www.omg.org/spec/Commons/AnnotationVocabulary/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:vehicle
+    a skos:Concept ;
+    skos:prefLabel "Vehicle"@en,
+        "Voertuig"@nl ;
+    skos:definition "What passengers travel in on a train service."@en,
+        "Waarin reizigers op een treinrit reizen."@nl ;
+    cmns-av:usageNote "Leave out buses and taxis when you ask how well trains run, because they are in the timetable too."@en ;
+    skos:related rail:train-service ;
+    skos:topConceptOf rail:trains ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment .

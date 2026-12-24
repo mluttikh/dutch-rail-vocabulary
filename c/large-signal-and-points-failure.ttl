@@ -1,0 +1,16 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:large-signal-and-points-failure
+    a skos:Concept ;
+    skos:prefLabel "Large signal and points failure"@en,
+        "Grote sein- en wisselstoring"@nl ;
+    skos:altLabel "large signalling and points failure"@en ;
+    skos:definition "Signals and points don't work over a large area."@en,
+        "Seinen en wissels werken in een groot gebied niet."@nl ;
+    skos:broader rail:signal-and-points-failure ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "grote sein- en wisselstoring"^^rail:cause-codes .

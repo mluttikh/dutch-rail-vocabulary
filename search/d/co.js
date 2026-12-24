@@ -1,0 +1,1 @@
+TermloomShard("d/co",{"code":[28],"collision":[41],"comes":[8],"companies":[48],"company":[48],"computer":[47],"control":[113],"copper":[23],"counting":[64],"country":[37,92],"coupled":[6],"covered":[1,96],"cow":[72]});

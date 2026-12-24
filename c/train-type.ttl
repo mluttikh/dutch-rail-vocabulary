@@ -1,0 +1,21 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:train-type
+    a skos:Concept ;
+    skos:prefLabel "Train type"@en,
+        "Treinsoort"@nl ;
+    skos:altLabel "kind of train"@en,
+        "service type"@en,
+        "treintype"@nl ;
+    skos:definition "The kind of service that a train offers, by how often it stops and how far it goes."@en,
+        "Het soort vervoer dat een trein biedt, naar hoe vaak hij stopt en hoe ver hij gaat."@nl ;
+    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/train-archive> ;
+    skos:example "Sprinter, Intercity, Nightjet."@en ;
+    skos:related rail:train-service ;
+    skos:topConceptOf rail:trains ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment .

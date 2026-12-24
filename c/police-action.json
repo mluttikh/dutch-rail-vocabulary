@@ -1,0 +1,81 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/police-action",
+ "page": "c/police-action.html",
+ "name": "Police action",
+ "kind": "term",
+ "id": "police-action",
+ "path": "vocab/disruptions/police-action.ttl",
+ "module": {
+  "id": "disruptions",
+  "title": "Disruptions and causes"
+ },
+ "labels": {
+  "en": "Police action",
+  "nl": "Inzet van de politie"
+ },
+ "definitions": {
+  "en": "The police are working on a train, at a station or near the track.",
+  "nl": "De politie is aan het werk in een trein, op een station of bij het spoor."
+ },
+ "synonyms": {
+  "nl": [
+   "politie-inzet"
+  ]
+ },
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [
+  [
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause",
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/external-cause",
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/emergency-services-at-work"
+  ]
+ ],
+ "broader": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/emergency-services-at-work"
+ ],
+ "narrower": [],
+ "related": [],
+ "codes": [
+  {
+   "code": "inzet van de politie",
+   "system": "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause-codes"
+  }
+ ],
+ "mappings": [],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Disruptions and causes",
+  "Cause",
+  "External cause",
+  "Emergency services at work"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Police action is a kind of Emergency services at work."
+  }
+ ]
+}

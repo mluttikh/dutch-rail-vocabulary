@@ -1,0 +1,72 @@
+{
+ "@context": {
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "dcterms": "http://purl.org/dc/terms/",
+  "rail": "https://mluttikh.github.io/dutch-rail-vocabulary/def/",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "rail:stop",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Stop",
+     "@language": "en"
+    },
+    {
+     "@value": "Stop",
+     "@language": "nl"
+    }
+   ],
+   "skos:altLabel": [
+    {
+     "@value": "scheduled stop",
+     "@language": "en"
+    },
+    {
+     "@value": "train stop",
+     "@language": "en"
+    },
+    {
+     "@value": "halte van een treinrit",
+     "@language": "nl"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "A station in the timetable of one train service, with the times and the platform there.",
+     "@language": "en"
+    },
+    {
+     "@value": "Een station in de dienstregeling van één treinrit, met de tijden en het spoor daar.",
+     "@language": "nl"
+    }
+   ],
+   "dcterms:source": {
+    "@id": "https://www.rijdendetreinen.nl/en/open-data/train-archive"
+   },
+   "skos:related": [
+    {
+     "@id": "rail:platform"
+    },
+    {
+     "@id": "rail:station"
+    },
+    {
+     "@id": "rail:train-service"
+    }
+   ],
+   "skos:topConceptOf": {
+    "@id": "rail:trains"
+   },
+   "skos:inScheme": {
+    "@id": "rail:trains"
+   },
+   "adms:status": {
+    "@id": "admsstatus:UnderDevelopment"
+   }
+  }
+ ]
+}

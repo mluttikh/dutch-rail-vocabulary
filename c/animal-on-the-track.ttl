@@ -1,0 +1,16 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:animal-on-the-track
+    a skos:Concept ;
+    skos:prefLabel "Animal on the track"@en,
+        "Dier op het spoor"@nl ;
+    skos:altLabel "an animal on the railway track"@en ;
+    skos:definition "An animal is on or near the track, such as a cow, a swan or a dog."@en,
+        "Een dier is op of bij het spoor, zoals een koe, zwaan of hond."@nl ;
+    skos:broader rail:external-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "dier op het spoor"^^rail:cause-codes .

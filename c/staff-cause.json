@@ -1,0 +1,81 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/staff-cause",
+ "page": "c/staff-cause.html",
+ "name": "Staff cause",
+ "kind": "term",
+ "id": "staff-cause",
+ "path": "vocab/disruptions/staff-cause.ttl",
+ "module": {
+  "id": "disruptions",
+  "title": "Disruptions and causes"
+ },
+ "labels": {
+  "en": "Staff cause",
+  "nl": "Oorzaak bij het personeel"
+ },
+ "definitions": {
+  "en": "A cause that is a shortage of railway staff or a strike.",
+  "nl": "Een oorzaak die bestaat uit een tekort aan spoorwegpersoneel of een staking."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [
+  [
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause"
+  ]
+ ],
+ "broader": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause"
+ ],
+ "narrower": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/shortage-of-train-traffic-controllers",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/staffing-problems",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/strike"
+ ],
+ "related": [],
+ "codes": [
+  {
+   "code": "staff",
+   "system": "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause-group-codes"
+  }
+ ],
+ "mappings": [],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Disruptions and causes",
+  "Cause"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Staff cause is a kind of Cause."
+  },
+  {
+   "aspect": "has",
+   "text": "It has 3 narrower terms: Shortage of train traffic controllers, Staffing problems and Strike."
+  }
+ ]
+}

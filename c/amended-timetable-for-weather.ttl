@@ -1,0 +1,15 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:amended-timetable-for-weather
+    a skos:Concept ;
+    skos:prefLabel "Amended timetable for bad weather"@en,
+        "Aangepaste dienstregeling"@nl ;
+    skos:definition "Fewer trains run than usual, because of bad weather or because it is expected."@en,
+        "Er rijden minder treinen dan gewoonlijk, door slecht weer of omdat dat wordt verwacht."@nl ;
+    skos:broader rail:weather-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "aangepaste dienstregeling"^^rail:cause-codes .

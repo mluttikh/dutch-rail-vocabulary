@@ -1,0 +1,15 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:emergency-repairs
+    a skos:Concept ;
+    skos:prefLabel "Emergency repairs"@en,
+        "Spoedreparatie aan het spoor"@nl ;
+    skos:definition "Repairs to the track that can't wait until a quiet moment."@en,
+        "Een reparatie aan het spoor die niet kan wachten tot een rustig moment."@nl ;
+    skos:broader rail:repair-works ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "spoedreparatie aan het spoor"^^rail:cause-codes .

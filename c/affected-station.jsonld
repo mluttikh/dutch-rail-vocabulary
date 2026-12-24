@@ -1,0 +1,47 @@
+{
+ "@context": {
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "dcterms": "http://purl.org/dc/terms/",
+  "rail": "https://mluttikh.github.io/dutch-rail-vocabulary/def/",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "rail:affected-station",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Affected station",
+     "@language": "en"
+    },
+    {
+     "@value": "Getroffen station",
+     "@language": "nl"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "A station on the part of the railway where a disruption is.",
+     "@language": "en"
+    },
+    {
+     "@value": "Een station op het deel van het spoor waar een verstoring is.",
+     "@language": "nl"
+    }
+   ],
+   "dcterms:source": {
+    "@id": "https://www.rijdendetreinen.nl/en/open-data/disruptions"
+   },
+   "skos:topConceptOf": {
+    "@id": "rail:disruptions"
+   },
+   "skos:inScheme": {
+    "@id": "rail:disruptions"
+   },
+   "adms:status": {
+    "@id": "admsstatus:UnderDevelopment"
+   }
+  }
+ ]
+}

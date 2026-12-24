@@ -1,0 +1,18 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:departure
+    a skos:Concept ;
+    skos:prefLabel "Departure"@en,
+        "Vertrek"@nl ;
+    skos:definition "The moment a train service leaves a stop. The last stop of a train service has no departure."@en,
+        "Het moment waarop een treinrit een stop verlaat. De laatste stop van een treinrit heeft geen vertrek."@nl ;
+    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/train-archive> ;
+    skos:related rail:departure-delay,
+        rail:stop ;
+    skos:topConceptOf rail:trains ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment .

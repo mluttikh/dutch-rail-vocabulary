@@ -1,0 +1,51 @@
+{
+ "@context": {
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "rail": "https://mluttikh.github.io/dutch-rail-vocabulary/def/",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "rail:security-reasons",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Security reasons",
+     "@language": "en"
+    },
+    {
+     "@value": "Veiligheidsredenen",
+     "@language": "nl"
+    }
+   ],
+   "skos:altLabel": {
+    "@value": "for security reasons",
+    "@language": "en"
+   },
+   "skos:definition": [
+    {
+     "@value": "Trains don't run, or run differently, to keep people safe, without saying from what.",
+     "@language": "en"
+    },
+    {
+     "@value": "Treinen rijden niet of anders om mensen te beschermen, zonder te zeggen waartegen.",
+     "@language": "nl"
+    }
+   ],
+   "skos:broader": {
+    "@id": "rail:external-cause"
+   },
+   "skos:inScheme": {
+    "@id": "rail:disruptions"
+   },
+   "adms:status": {
+    "@id": "admsstatus:UnderDevelopment"
+   },
+   "skos:notation": {
+    "@value": "om veiligheidsredenen",
+    "@type": "rail:cause-codes"
+   }
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:obstruction-on-the-track
+    a skos:Concept ;
+    skos:prefLabel "Obstruction on the track"@en,
+        "Hinder op het spoor"@nl ;
+    skos:altLabel "hindrance on the railway"@en ;
+    skos:definition "Something or someone is in the way on the track, without saying what or who."@en,
+        "Iets of iemand is in de weg op het spoor, zonder te zeggen wat of wie."@nl ;
+    skos:broader rail:external-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "hinder op het spoor"^^rail:cause-codes .

@@ -1,0 +1,51 @@
+{
+ "@context": {
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "rail": "https://mluttikh.github.io/dutch-rail-vocabulary/def/",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "rail:level-crossing-damaged-by-accident",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Level crossing damaged by an accident",
+     "@language": "en"
+    },
+    {
+     "@value": "Beschadigde overweg",
+     "@language": "nl"
+    }
+   ],
+   "skos:altLabel": {
+    "@value": "damaged level crossing",
+    "@language": "en"
+   },
+   "skos:definition": [
+    {
+     "@value": "A level crossing was hit, usually by a road vehicle, and has to be checked or repaired.",
+     "@language": "en"
+    },
+    {
+     "@value": "Een overweg is geraakt, meestal door een wegvoertuig, en moet worden gecontroleerd of hersteld.",
+     "@language": "nl"
+    }
+   ],
+   "skos:broader": {
+    "@id": "rail:accident-cause"
+   },
+   "skos:inScheme": {
+    "@id": "rail:disruptions"
+   },
+   "adms:status": {
+    "@id": "admsstatus:UnderDevelopment"
+   },
+   "skos:notation": {
+    "@value": "beschadigde overweg",
+    "@type": "rail:cause-codes"
+   }
+  }
+ ]
+}

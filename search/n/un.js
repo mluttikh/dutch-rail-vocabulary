@@ -1,0 +1,1 @@
+TermloomShard("n/un",[[39,"Unknown cause","Onbekende oorzaak","unknown"],[48,"Train operator","Vervoerder","railway company","railway undertaking","spoorwegonderneming","treinmaatschappij"],[73,"Cause not yet known","Nog onbekende oorzaak","cause yet unknown","nog onbekende oorzaak"]]);

@@ -1,0 +1,17 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:intercity-station
+    a skos:Concept ;
+    skos:prefLabel "Intercity station"@en,
+        "Intercitystation"@nl ;
+    skos:definition "A station where intercity trains stop, but that isn't meant for changing trains."@en,
+        "Een station waar intercity's stoppen, maar dat niet als overstapstation is bedoeld."@nl ;
+    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/stations> ;
+    skos:broader rail:station-type ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "intercitystation"^^rail:station-type-codes .

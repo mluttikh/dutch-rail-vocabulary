@@ -1,0 +1,22 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix cmns-av: <https://www.omg.org/spec/Commons/AnnotationVocabulary/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:station-code
+    a skos:Concept ;
+    skos:prefLabel "Station code"@en,
+        "Stationscode"@nl ;
+    skos:altLabel "station abbreviation"@en,
+        "stationsafkorting"@nl ;
+    skos:definition "The short code that the Dutch railways use for a station."@en,
+        "De korte code die de Nederlandse spoorwegen voor een station gebruiken."@nl ;
+    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/stations> ;
+    cmns-av:usageNote "Look at the date too when you compare years, because a code can pass to another station."@en ;
+    skos:example "UT for Utrecht Centraal, RTD for Rotterdam Centraal."@en ;
+    skos:related rail:station ;
+    skos:topConceptOf rail:trains ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment .

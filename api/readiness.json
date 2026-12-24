@@ -1,0 +1,520 @@
+{
+ "checks": [
+  {
+   "key": "definition",
+   "text": "Has a definition",
+   "gap": "no definition"
+  },
+  {
+   "key": "names",
+   "text": "Its name spells words out (no abbreviations)",
+   "gap": "abbreviation in the name"
+  },
+  {
+   "key": "synonyms",
+   "text": "Its other names belong to it alone",
+   "gap": "other name used elsewhere"
+  },
+  {
+   "key": "datatype",
+   "text": "A value says what type it is (a datatype)",
+   "gap": "no datatype"
+  },
+  {
+   "key": "owner",
+   "text": "Has an owner (its module's steward)",
+   "gap": "no owner"
+  },
+  {
+   "key": "approved",
+   "text": "Is approved",
+   "gap": "not approved"
+  },
+  {
+   "key": "ai-checked",
+   "text": "AI-drafted text has been checked by a person",
+   "gap": "AI text not checked"
+  },
+  {
+   "key": "disambiguated",
+   "text": "Says when to use it rather than a term with the same or a similar name",
+   "gap": "not set apart"
+  },
+  {
+   "key": "clean-text",
+   "text": "Its texts are written about the business (no placeholders, capitals or text to an AI)",
+   "gap": "text to fix"
+  },
+  {
+   "key": "guidance",
+   "text": "The module has guidance, within its budget",
+   "gap": "no guidance",
+   "module": true
+  }
+ ],
+ "project": [
+  {
+   "key": "prefixes",
+   "text": "One prefix for each namespace",
+   "ok": true,
+   "items": [],
+   "count": 0
+  }
+ ],
+ "minimum": null,
+ "score": 0.874,
+ "passed": 806,
+ "applicable": 922,
+ "ready": 0,
+ "total": 115,
+ "modules": {
+  "trains": {
+   "score": 0.876,
+   "passed": 197,
+   "applicable": 225,
+   "ready": 0,
+   "total": 28,
+   "complete": false,
+   "gaps": {
+    "definition": 0,
+    "names": 0,
+    "synonyms": 0,
+    "datatype": 0,
+    "owner": 0,
+    "approved": 28,
+    "ai-checked": 0,
+    "disambiguated": 0,
+    "clean-text": 0,
+    "guidance": 0
+   },
+   "items": {
+    "definition": [],
+    "names": [],
+    "synonyms": [],
+    "datatype": [],
+    "owner": [],
+    "approved": [
+     "Arrival (rail:arrival)",
+     "Arrival delay (rail:arrival-delay)",
+     "Bus (rail:bus)",
+     "Cancellation (rail:cancellation)",
+     "Delay (rail:delay)"
+    ],
+    "ai-checked": [],
+    "disambiguated": [],
+    "clean-text": [],
+    "guidance": []
+   }
+  },
+  "disruptions": {
+   "score": 0.874,
+   "passed": 609,
+   "applicable": 697,
+   "ready": 0,
+   "total": 87,
+   "complete": false,
+   "gaps": {
+    "definition": 0,
+    "names": 1,
+    "synonyms": 0,
+    "datatype": 0,
+    "owner": 0,
+    "approved": 87,
+    "ai-checked": 0,
+    "disambiguated": 0,
+    "clean-text": 0,
+    "guidance": 0
+   },
+   "items": {
+    "definition": [],
+    "names": [
+     "Strike at NS (rail:strike-at-ns)"
+    ],
+    "synonyms": [],
+    "datatype": [],
+    "owner": [],
+    "approved": [
+     "Accident cause (rail:accident-cause)",
+     "Affected station (rail:affected-station)",
+     "Amended timetable for bad weather (rail:amended-timetable-for-weather)",
+     "Animal on the track (rail:animal-on-the-track)",
+     "Broken down train (rail:broken-down-train)"
+    ],
+    "ai-checked": [],
+    "disambiguated": [],
+    "clean-text": [],
+    "guidance": []
+   }
+  }
+ },
+ "met": null,
+ "entities": {
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/accident-cause": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/affected-station": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/amended-timetable-for-weather": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/animal-on-the-track": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/arrival": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/arrival-delay": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/broken-down-train": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/bus": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/cancellation": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause-not-yet-known": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/collision": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/communicated-cause": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/copper-theft": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/damaged-overhead-wires": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/defective-points": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/defective-railway-bridge": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/defective-track": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/delay": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/departure": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/departure-delay": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/deployment-of-security-staff": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption-duration": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption-elsewhere": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/earlier-disruption": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/emergency-repairs": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/emergency-services-at-work": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/engineering-works": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/engineering-works-elsewhere": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/event": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/event-station": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/excessive-delay": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/expected-weather-conditions": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/external-cause": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/fast-train-junction": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/fast-train-station": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/fire-alarm": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/fire-brigade-at-work": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/flooding": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/frost-on-the-overhead-wires": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ice-on-the-overhead-wires": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/infrastructure-cause": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/intercity-junction": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/intercity-station": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/large-crowds": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/large-signal-and-points-failure": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/level-crossing-damaged-by-accident": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/level-crossing-failure": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/lightning-strike": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/lineside-fire": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/local-train-junction": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/local-train-station": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/logistical-cause": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/logistical-limitations": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/mega-station": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/multiple-disruptions": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/necessary-timetable-change": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/object-in-the-overhead-wires": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/obstruction-on-the-track": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/overrunning-engineering-works": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/people-along-the-track": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/people-on-the-track": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/platform": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/points-failure": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/police-action": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/police-investigation": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/power-failure": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/problem-in-a-tunnel": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/railway-bridge-damaged-by-accident": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/railway-problems-abroad": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/railway-viaduct-damaged-by-accident": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/repair-works": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/rolling-stock-cause": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/rolling-stock-shortage": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/rubbish-on-the-track": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/security-reasons": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/service-date": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/shortage-of-train-traffic-controllers": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/signal-and-level-crossing-failure": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/signal-and-points-failure": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/signal-failure": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/slippery-rails": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/smoke-in-a-train": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/snow": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/staff-cause": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/staffing-problems": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/station": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/station-code": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/station-type": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/statistical-cause": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/stop": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/stranded-train": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/strike": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/strike-abroad": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/strike-at-ns": [
+   "names",
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/strike-at-prorail": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/strong-winds-on-the-high-speed-line": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/system-failure": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/taxi-bus": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/technical-investigation": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/timetable-change": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/train": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-number": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-operator": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-service": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-type": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/tree-on-the-track": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/unknown-cause": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/vandalism": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/vehicle": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/vehicle-on-the-track": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/weather-cause": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/weather-conditions": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/works-cause": [
+   "approved"
+  ]
+ },
+ "branches": {
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/delay": 2,
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/station-type": 8,
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/vehicle": 3,
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/accident-cause": 4,
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause": 81,
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/emergency-services-at-work": 2,
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/engineering-works": 1,
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/external-cause": 20,
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/infrastructure-cause": 13,
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/logistical-cause": 7,
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/repair-works": 1,
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/rolling-stock-cause": 4,
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/signal-and-points-failure": 1,
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/staff-cause": 6,
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/strike": 3,
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/timetable-change": 1,
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/unknown-cause": 3,
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/weather-cause": 10,
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/works-cause": 5
+ }
+}

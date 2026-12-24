@@ -1,0 +1,21 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix cmns-av: <https://www.omg.org/spec/Commons/AnnotationVocabulary/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:train-number
+    a skos:Concept ;
+    skos:prefLabel "Train number"@en,
+        "Treinnummer"@nl ;
+    skos:altLabel "service number"@en,
+        "ritnummer"@nl ;
+    skos:definition "The number that the railways and passengers use for a train on one day."@en,
+        "Het nummer waarmee de spoorwegen en reizigers een trein op één dag aanduiden."@nl ;
+    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/train-archive> ;
+    cmns-av:usageNote "Use the train service to count or follow trains, because its train number can change along the way."@en ;
+    skos:related rail:train-service ;
+    skos:topConceptOf rail:trains ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment .

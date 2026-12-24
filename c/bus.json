@@ -1,0 +1,73 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/bus",
+ "page": "c/bus.html",
+ "name": "Bus",
+ "kind": "term",
+ "id": "bus",
+ "path": "vocab/trains/bus.ttl",
+ "module": {
+  "id": "trains",
+  "title": "Trains and stations"
+ },
+ "labels": {
+  "en": "Bus",
+  "nl": "Bus"
+ },
+ "definitions": {
+  "en": "A road vehicle for many passengers. In the railway timetable it usually runs in place of a train.",
+  "nl": "Een wegvoertuig voor veel reizigers. In de dienstregeling van de spoorwegen rijdt het meestal in plaats van een trein."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [
+  [
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/vehicle"
+  ]
+ ],
+ "broader": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/vehicle"
+ ],
+ "narrower": [],
+ "related": [],
+ "codes": [
+  {
+   "code": "BUS",
+   "system": "https://mluttikh.github.io/dutch-rail-vocabulary/def/vehicle-codes"
+  }
+ ],
+ "mappings": [],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Trains and stations",
+  "Vehicle"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Bus is a kind of Vehicle."
+  }
+ ]
+}

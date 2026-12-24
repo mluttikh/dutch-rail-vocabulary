@@ -1,0 +1,79 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/slippery-rails",
+ "page": "c/slippery-rails.html",
+ "name": "Slippery rails",
+ "kind": "term",
+ "id": "slippery-rails",
+ "path": "vocab/disruptions/slippery-rails.ttl",
+ "module": {
+  "id": "disruptions",
+  "title": "Disruptions and causes"
+ },
+ "labels": {
+  "en": "Slippery rails",
+  "nl": "Gladde sporen"
+ },
+ "definitions": {
+  "en": "The rails are slippery, for example from fallen leaves, so trains brake and pull away more slowly.",
+  "nl": "De rails zijn glad, bijvoorbeeld door gevallen bladeren, waardoor treinen langzamer remmen en optrekken."
+ },
+ "synonyms": {
+  "en": [
+   "slippery railway tracks"
+  ]
+ },
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [
+  [
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause",
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/weather-cause"
+  ]
+ ],
+ "broader": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/weather-cause"
+ ],
+ "narrower": [],
+ "related": [],
+ "codes": [
+  {
+   "code": "gladde sporen",
+   "system": "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause-codes"
+  }
+ ],
+ "mappings": [],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Disruptions and causes",
+  "Cause",
+  "Weather cause"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Slippery rails is a kind of Weather cause."
+  }
+ ]
+}

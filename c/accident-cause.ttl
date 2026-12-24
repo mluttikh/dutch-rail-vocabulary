@@ -1,0 +1,16 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:accident-cause
+    a skos:Concept ;
+    skos:prefLabel "Accident cause"@en,
+        "Oorzaak door een ongeval"@nl ;
+    skos:definition "A cause that is a collision or the damage it did."@en,
+        "Een oorzaak die bestaat uit een aanrijding of de schade daarvan."@nl ;
+    skos:broader rail:cause ;
+    skos:inScheme rail:disruptions ;
+    skos:closeMatch <http://data.europa.eu/949/concepts/delay-code/90> ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "accidents"^^rail:cause-group-codes .

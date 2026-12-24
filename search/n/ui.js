@@ -1,0 +1,1 @@
+TermloomShard("n/ui",[[22,"Cancellation","Uitval","cancelled stop","opgeheven stop"],[106,"Overrunning engineering works","Uitloop van werkzaamheden","over-running engineering works","uitgelopen werkzaamheden","uitloop van werkzaamheden"]]);

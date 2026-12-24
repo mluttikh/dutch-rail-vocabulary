@@ -1,0 +1,96 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-number",
+ "page": "c/train-number.html",
+ "name": "Train number",
+ "kind": "term",
+ "id": "train-number",
+ "path": "vocab/trains/train-number.ttl",
+ "module": {
+  "id": "trains",
+  "title": "Trains and stations"
+ },
+ "labels": {
+  "en": "Train number",
+  "nl": "Treinnummer"
+ },
+ "definitions": {
+  "en": "The number that the railways and passengers use for a train on one day.",
+  "nl": "Het nummer waarmee de spoorwegen en reizigers een trein op één dag aanduiden."
+ },
+ "synonyms": {
+  "en": [
+   "service number"
+  ],
+  "nl": [
+   "ritnummer"
+  ]
+ },
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {
+  "en": [
+   "Use the train service to count or follow trains, because its train number can change along the way."
+  ]
+ },
+ "notes": {},
+ "history": {},
+ "sources": [
+  {
+   "url": "https://www.rijdendetreinen.nl/en/open-data/train-archive"
+  }
+ ],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [],
+ "broader": [],
+ "narrower": [],
+ "related": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-service"
+ ],
+ "codes": [],
+ "mappings": [],
+ "classes": [],
+ "notConfusedWith": [
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-service",
+   "name": "Train service",
+   "from": [
+    "a usage rule of Train service"
+   ]
+  }
+ ],
+ "mentionedIn": [
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-service",
+   "name": "Train service",
+   "field": "usage"
+  }
+ ],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Trains and stations"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Train number is a top term of Trains and stations."
+  },
+  {
+   "aspect": "is",
+   "text": "It is related to Train service."
+  }
+ ]
+}

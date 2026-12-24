@@ -1,0 +1,65 @@
+{
+ "@context": {
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "dcterms": "http://purl.org/dc/terms/",
+  "rail": "https://mluttikh.github.io/dutch-rail-vocabulary/def/",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "rail:cause",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Cause",
+     "@language": "en"
+    },
+    {
+     "@value": "Oorzaak",
+     "@language": "nl"
+    }
+   ],
+   "skos:altLabel": [
+    {
+     "@value": "cause of disruption",
+     "@language": "en"
+    },
+    {
+     "@value": "disruption cause",
+     "@language": "en"
+    },
+    {
+     "@value": "oorzaak van een verstoring",
+     "@language": "nl"
+    },
+    {
+     "@value": "verstoringsoorzaak",
+     "@language": "nl"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "What brought about a disruption.",
+     "@language": "en"
+    },
+    {
+     "@value": "Wat een verstoring heeft veroorzaakt.",
+     "@language": "nl"
+    }
+   ],
+   "dcterms:source": {
+    "@id": "https://www.rijdendetreinen.nl/en/open-data/disruptions"
+   },
+   "skos:topConceptOf": {
+    "@id": "rail:disruptions"
+   },
+   "skos:inScheme": {
+    "@id": "rail:disruptions"
+   },
+   "adms:status": {
+    "@id": "admsstatus:UnderDevelopment"
+   }
+  }
+ ]
+}

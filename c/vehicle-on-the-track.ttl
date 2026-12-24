@@ -1,0 +1,16 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:vehicle-on-the-track
+    a skos:Concept ;
+    skos:prefLabel "Road vehicle on the track"@en,
+        "Voertuig op het spoor"@nl ;
+    skos:altLabel "vehicle on the railway track"@en ;
+    skos:definition "A car, lorry or other road vehicle stands on the track."@en,
+        "Een auto, vrachtwagen of ander wegvoertuig staat op het spoor."@nl ;
+    skos:broader rail:external-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "voertuig op het spoor"^^rail:cause-codes .

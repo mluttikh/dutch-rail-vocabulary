@@ -1,0 +1,119 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/infrastructure-cause",
+ "page": "c/infrastructure-cause.html",
+ "name": "Infrastructure cause",
+ "kind": "term",
+ "id": "infrastructure-cause",
+ "path": "vocab/disruptions/infrastructure-cause.ttl",
+ "module": {
+  "id": "disruptions",
+  "title": "Disruptions and causes"
+ },
+ "labels": {
+  "en": "Infrastructure cause",
+  "nl": "Oorzaak in de infrastructuur"
+ },
+ "definitions": {
+  "en": "A cause that is a fault in the track or in the equipment along it.",
+  "nl": "Een oorzaak die bestaat uit een gebrek aan het spoor of aan de installaties erlangs."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [
+  [
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause"
+  ]
+ ],
+ "broader": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause"
+ ],
+ "narrower": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/damaged-overhead-wires",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/defective-points",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/defective-railway-bridge",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/defective-track",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/level-crossing-failure",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/points-failure",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/power-failure",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/problem-in-a-tunnel",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/signal-and-level-crossing-failure",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/signal-and-points-failure",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/signal-failure",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/system-failure"
+ ],
+ "related": [],
+ "codes": [
+  {
+   "code": "infrastructure",
+   "system": "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause-group-codes"
+  }
+ ],
+ "mappings": [
+  {
+   "kind": "Narrower match",
+   "url": "http://data.europa.eu/949/concepts/delay-code/20"
+  },
+  {
+   "kind": "Narrower match",
+   "url": "http://data.europa.eu/949/concepts/delay-code/21"
+  },
+  {
+   "kind": "Narrower match",
+   "url": "http://data.europa.eu/949/concepts/delay-code/22"
+  },
+  {
+   "kind": "Narrower match",
+   "url": "http://data.europa.eu/949/concepts/delay-code/23"
+  },
+  {
+   "kind": "Narrower match",
+   "url": "http://data.europa.eu/949/concepts/delay-code/24"
+  },
+  {
+   "kind": "Narrower match",
+   "url": "http://data.europa.eu/949/concepts/delay-code/25"
+  },
+  {
+   "kind": "Narrower match",
+   "url": "http://data.europa.eu/949/concepts/delay-code/29"
+  }
+ ],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Disruptions and causes",
+  "Cause"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Infrastructure cause is a kind of Cause."
+  },
+  {
+   "aspect": "has",
+   "text": "It has 12 narrower terms: Damaged overhead wires, Defective points, Defective railway bridge, Defective track, Level crossing failure, Points failure and 6 more."
+  }
+ ]
+}

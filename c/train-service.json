@@ -1,0 +1,110 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-service",
+ "page": "c/train-service.html",
+ "name": "Train service",
+ "kind": "term",
+ "id": "train-service",
+ "path": "vocab/trains/train-service.ttl",
+ "module": {
+  "id": "trains",
+  "title": "Trains and stations"
+ },
+ "labels": {
+  "en": "Train service",
+  "nl": "Treinrit"
+ },
+ "definitions": {
+  "en": "One run of a train along its stops on one service date.",
+  "nl": "Eén rit van een trein langs zijn stops op één dienstdatum."
+ },
+ "synonyms": {
+  "en": [
+   "train run"
+  ],
+  "nl": [
+   "rit"
+  ]
+ },
+ "ai": [],
+ "examples": {
+  "texts": {
+   "en": [
+    "The Sprinter from Den Haag Centraal that leaves at 7:02 on 23 October 2025."
+   ]
+  },
+  "items": []
+ },
+ "scope": {},
+ "usage": {
+  "en": [
+   "Count train services, not train numbers, for the number of trains, because a train can change its number along the way."
+  ]
+ },
+ "notes": {},
+ "history": {},
+ "sources": [
+  {
+   "url": "https://www.rijdendetreinen.nl/en/open-data/train-archive"
+  }
+ ],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [],
+ "broader": [],
+ "narrower": [],
+ "related": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/service-date",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/stop",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-number",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-operator",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-type",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/vehicle"
+ ],
+ "codes": [],
+ "mappings": [],
+ "classes": [],
+ "notConfusedWith": [
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-number",
+   "name": "Train number",
+   "from": [
+    "a usage rule of Train service"
+   ]
+  }
+ ],
+ "mentionedIn": [
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/cancellation",
+   "name": "Cancellation",
+   "field": "usage"
+  },
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-number",
+   "name": "Train number",
+   "field": "usage"
+  }
+ ],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Trains and stations"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Train service is a top term of Trains and stations."
+  },
+  {
+   "aspect": "is",
+   "text": "It is related to Service date, Stop, Train number, Train operator, Train type and Vehicle."
+  }
+ ]
+}

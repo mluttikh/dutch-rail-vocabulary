@@ -1,0 +1,18 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:rolling-stock-cause
+    a skos:Concept ;
+    skos:prefLabel "Rolling stock cause"@en,
+        "Oorzaak in het materieel"@nl ;
+    skos:definition "A cause that is a fault in a train or a shortage of trains."@en,
+        "Een oorzaak die bestaat uit een gebrek aan een trein of een tekort aan treinen."@nl ;
+    skos:broader rail:cause ;
+    skos:inScheme rail:disruptions ;
+    skos:narrowMatch <http://data.europa.eu/949/concepts/delay-code/62>,
+        <http://data.europa.eu/949/concepts/delay-code/64>,
+        <http://data.europa.eu/949/concepts/delay-code/69> ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "rolling stock"^^rail:cause-group-codes .

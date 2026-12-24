@@ -1,0 +1,15 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:deployment-of-security-staff
+    a skos:Concept ;
+    skos:prefLabel "Deployment of security staff"@en,
+        "Inzet van veiligheidsmedewerkers"@nl ;
+    skos:definition "The railways' own security staff are dealing with something on a train or at a station."@en,
+        "De veiligheidsmedewerkers van de spoorwegen treden op in een trein of op een station."@nl ;
+    skos:broader rail:external-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "inzet veiligheidsmedewerkers"^^rail:cause-codes .

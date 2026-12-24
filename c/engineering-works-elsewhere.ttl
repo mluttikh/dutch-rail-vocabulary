@@ -1,0 +1,15 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:engineering-works-elsewhere
+    a skos:Concept ;
+    skos:prefLabel "Engineering works elsewhere"@en,
+        "Werkzaamheden elders"@nl ;
+    skos:definition "Planned work on another part of the railway that also affects the trains here."@en,
+        "Gepland werk op een ander deel van het spoor dat ook de treinen hier raakt."@nl ;
+    skos:broader rail:engineering-works ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "werkzaamheden elders"^^rail:cause-codes .

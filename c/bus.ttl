@@ -1,0 +1,15 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:bus
+    a skos:Concept ;
+    skos:prefLabel "Bus"@en,
+        "Bus"@nl ;
+    skos:definition "A road vehicle for many passengers. In the railway timetable it usually runs in place of a train."@en,
+        "Een wegvoertuig voor veel reizigers. In de dienstregeling van de spoorwegen rijdt het meestal in plaats van een trein."@nl ;
+    skos:broader rail:vehicle ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "BUS"^^rail:vehicle-codes .

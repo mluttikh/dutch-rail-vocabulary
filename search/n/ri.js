@@ -1,0 +1,1 @@
+TermloomShard("n/ri",[[31,"Train number","Treinnummer","service number","ritnummer"],[38,"Train service","Treinrit","train run","rit"],[103,"Frost on the overhead wires","Rijp aan de bovenleiding","overhead wires covered with frost","rijp aan de bovenleiding"]]);

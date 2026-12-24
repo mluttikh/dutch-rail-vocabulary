@@ -1,0 +1,84 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-operator",
+ "page": "c/train-operator.html",
+ "name": "Train operator",
+ "kind": "term",
+ "id": "train-operator",
+ "path": "vocab/trains/train-operator.ttl",
+ "module": {
+  "id": "trains",
+  "title": "Trains and stations"
+ },
+ "labels": {
+  "en": "Train operator",
+  "nl": "Vervoerder"
+ },
+ "definitions": {
+  "en": "The company, or the brand of several companies, that runs a train service.",
+  "nl": "Het bedrijf, of het merk van meer bedrijven, dat een treinrit uitvoert."
+ },
+ "synonyms": {
+  "en": [
+   "railway company",
+   "railway undertaking"
+  ],
+  "nl": [
+   "spoorwegonderneming",
+   "treinmaatschappij"
+  ]
+ },
+ "ai": [],
+ "examples": {
+  "texts": {
+   "en": [
+    "NS, Arriva."
+   ]
+  },
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [
+  {
+   "url": "https://www.rijdendetreinen.nl/en/open-data/train-archive"
+  }
+ ],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [],
+ "broader": [],
+ "narrower": [],
+ "related": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-service"
+ ],
+ "codes": [],
+ "mappings": [],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Trains and stations"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Train operator is a top term of Trains and stations."
+  },
+  {
+   "aspect": "is",
+   "text": "It is related to Train service."
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changes · Dutch Rail Vocabulary</title>
+<link rel="stylesheet" href="assets/tokens.css?v=5a7b40fb6f">
+<link rel="stylesheet" href="assets/style.css?v=5a7b40fb6f">
+<script>(function () {
+  var root = document.documentElement, dark = [], locked = false;
+  root.classList.add("js");
+  for (var i = 0; i < document.styleSheets.length; i++) {
+    var sheet = document.styleSheets[i], rules;
+    try { rules = sheet.cssRules; } catch (e) { locked = locked || /(tokens|style|site|editor)\.css/.test(sheet.href); continue; }
+    for (var j = 0; j < rules.length; j++) {
+      var m = rules[j].media;
+      if (m && /prefers-color-scheme:\s*dark/.test(m.mediaText)) dark.push([m, m.mediaText]);
+    }
+  }
+  function apply() {
+    var t;
+    try { t = localStorage.getItem("termloom-theme"); } catch (e) {}
+    if (locked || (t !== "light" && t !== "dark")) t = "";
+    dark.forEach(function (d) { d[0].mediaText = t ? (t === "dark" ? "all" : "not all") : d[1]; });
+    if (t) root.setAttribute("data-theme", t); else root.removeAttribute("data-theme");
+    root.style.colorScheme = t;
+    return t;
+  }
+  window.termloomTheme = function (theme) {
+    if (theme === undefined) return apply();
+    try { if (theme) localStorage.setItem("termloom-theme", theme); else localStorage.removeItem("termloom-theme"); } catch (e) {}
+    theme = apply();
+    dispatchEvent(new Event("termloom-theme"));
+    return theme;
+  };
+  window.termloomTheme.locked = locked; /* pages opened from a file: the browser keeps their rules from scripts */
+  addEventListener("storage", function (e) {
+    if (e.key === "termloom-theme") { apply(); dispatchEvent(new Event("termloom-theme")); }
+  });
+  apply();
+})();</script><script src="assets/search.js?v=5a7b40fb6f" defer></script>
+<script src="assets/app.js?v=5a7b40fb6f" defer></script>
+<script type="speculationrules">{"prerender": [{"where": {"and": [{"href_matches": {"pathname": "/*.html"}}, {"not": {"href_matches": {"pathname": "/edit/*"}}}, {"not": {"href_matches": {"pathname": "/*/edit/*"}}}, {"not": {"selector_matches": "[target], [download], [rel~=nofollow]"}}]}, "eagerness": "moderate"}]}</script></head>
+<body class="site" data-root="" data-v="5a7b40fb6f">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="index.html">Dutch Rail Vocabulary</a><nav class="site-nav" aria-label="Sections">
+      <ul class="nav-list">
+        <li><a href="terms.html">Terms</a></li>
+        <li class="nav-keep"><details class="nav-menu nav-modules">
+          <summary>Modules</summary>
+          <ul class="nav-menu-list">
+<li><a href="m/trains.html">Trains and stations</a></li><li><a href="m/disruptions.html">Disruptions and causes</a></li>            <li class="nav-all"><a href="index.html#modules">All 2 modules, with their progress</a></li>
+          </ul>
+        </details></li>        <li><a href="recent.html" aria-current="page">Changes</a></li>
+        <li class="nav-keep js-only"><details class="nav-menu nav-explore">
+          <summary>Explore</summary>
+          <ul class="nav-menu-list">
+            <li class="js-only"><a href="map.html">Map</a></li>          </ul>
+        </details></li>      </ul>
+      <details class="nav-menu nav-more js-only" hidden>
+        <summary>More</summary>
+        <ul class="nav-menu-list nav-more-list"></ul>
+      </details>
+    </nav>
+    <div class="search js-only">
+      <input id="q" type="search" placeholder="Search terms (/ or ⌘K)" autocomplete="off" aria-label="Search terms"
+        role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="results"        data-propose="https://github.com/mluttikh/dutch-rail-vocabulary/issues/new?template=new-term.yml">
+      <div class="search-pop" hidden>
+        <div class="search-facets" hidden>
+          <select id="q-module" aria-label="Only in module"></select>
+          <select id="q-status" aria-label="Only with status"></select>
+        </div>
+        <ol id="results" class="results" role="listbox" aria-label="Search results"></ol>
+      </div>
+    </div>
+    <button type="button" class="theme-toggle js-only" data-theme-now="" hidden><span data-for=""><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>System</span><span data-for="light"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>Light</span><span data-for="dark"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>Dark</span></button>
+  </div>
+</header>
+<main class="wrap">
+<nav class="crumbs"><a href="index.html">Home</a> › Changes</nav>
+<h1>Changes</h1>
+<p class="lead">The terms, classes and properties changed most recently, newest first. <a href="https://github.com/mluttikh/dutch-rail-vocabulary/releases">Every release, with its notes</a>.</p>
+<section class="recent-day" aria-labelledby="day-1">
+  <h2 id="day-1">25 December 2026</h2>
+  <ul class="recent-list">
+    <li><span class="recent-message">115 terms for the open data about Dutch trains, in English and Dutch</span>
+      <ul class="recent-entities"><li><a href="c/mega-station.html">Mega station</a> <span class="muted small">term · Trains and stations</span></li><li><a href="c/multiple-disruptions.html">Multiple disruptions</a> <span class="muted small">term · Disruptions and causes</span></li><li><a href="c/necessary-timetable-change.html">Necessary timetable change</a> <span class="muted small">term · Disruptions and causes</span></li><li><a href="c/object-in-the-overhead-wires.html">Object in the overhead wires</a> <span class="muted small">term · Disruptions and causes</span></li><li><a href="c/obstruction-on-the-track.html">Obstruction on the track</a> <span class="muted small">term · Disruptions and causes</span></li><li><a href="c/overrunning-engineering-works.html">Overrunning engineering works</a> <span class="muted small">term · Disruptions and causes</span></li><li><a href="c/people-along-the-track.html">People along the track</a> <span class="muted small">term · Disruptions and causes</span></li><li><a href="c/people-on-the-track.html">People on the track</a> <span class="muted small">term · Disruptions and causes</span></li><li><a href="c/platform.html">Platform</a> <span class="muted small">term · Trains and stations</span></li><li><a href="c/points-failure.html">Points failure</a> <span class="muted small">term · Disruptions and causes</span></li><li><a href="c/police-action.html">Police action</a> <span class="muted small">term · Disruptions and causes</span></li><li><a href="c/police-investigation.html">Police investigation</a> <span class="muted small">term · Disruptions and causes</span></li><li><a href="c/power-failure.html">Power failure</a> <span class="muted small">term · Disruptions and causes</span></li><li><a href="c/problem-in-a-tunnel.html">Problem in a tunnel</a> <span class="muted small">term · Disruptions and causes</span></li><li><a href="c/railway-bridge-damaged-by-accident.html">Railway bridge damaged by an accident</a> <span class="muted small">term · Disruptions and causes</span></li><li><a href="c/railway-problems-abroad.html">Railway problems abroad</a> <span class="muted small">term · Disruptions and causes</span></li><li><a href="c/railway-viaduct-damaged-by-accident.html">Railway viaduct damaged by an accident</a> <span class="muted small">term · Disruptions and causes</span></li><li><a href="c/repair-works.html">Repair works</a> <span class="muted small">term · Disruptions and causes</span></li><li><a href="c/vehicle-on-the-track.html">Road vehicle on the track</a> <span class="muted small">term · Disruptions and causes</span></li><li><a href="c/rolling-stock-cause.html">Rolling stock cause</a> <span class="muted small">term · Disruptions and causes</span></li><li><a href="c/rolling-stock-shortage.html">Rolling stock shortage</a> <span class="muted small">term · Disruptions and causes</span></li><li><a href="c/rubbish-on-the-track.html">Rubbish on the track</a> <span class="muted small">term · Disruptions and causes</span></li><li><a href="c/security-reasons.html">Security reasons</a> <span class="muted small">term · Disruptions and causes</span></li><li><a href="c/service-date.html">Service date</a> <span class="muted small">term · Trains and stations</span></li><li><a href="c/shortage-of-train-traffic-controllers.html">Shortage of train traffic controllers</a> <span class="muted small">term · Disruptions and causes</span></li><li><a href="c/signal-and-level-crossing-failure.html">Signal and level crossing failure</a> <span class="muted small">term · Disruptions and causes</span></li><li><a href="c/signal-and-points-failure.html">Signal and points failure</a> <span class="muted small">term · Disruptions and causes</span></li><li><a href="c/signal-failure.html">Signal failure</a> <span class="muted small">term · Disruptions and causes</span></li><li><a href="c/slippery-rails.html">Slippery rails</a> <span class="muted small">term · Disruptions and causes</span></li><li><a href="c/smoke-in-a-train.html">Smoke in a train</a> <span class="muted small">term · Disruptions and causes</span></li><li><a href="c/snow.html">Snow</a> <span class="muted small">term · Disruptions and causes</span></li><li><a href="c/staff-cause.html">Staff cause</a> <span class="muted small">term · Disruptions and causes</span></li><li><a href="c/staffing-problems.html">Staffing problems</a> <span class="muted small">term · Disruptions and causes</span></li><li><a href="c/station.html">Station</a> <span class="muted small">term · Trains and stations</span></li><li><a href="c/station-code.html">Station code</a> <span class="muted small">term · Trains and stations</span></li><li><a href="c/station-type.html">Station type</a> <span class="muted small">term · Trains and stations</span></li><li><a href="c/statistical-cause.html">Statistical cause</a> <span class="muted small">term · Disruptions and causes</span></li><li><a href="c/stop.html">Stop</a> <span class="muted small">term · Trains and stations</span></li><li><a href="c/stranded-train.html">Stranded train</a> <span class="muted small">term · Disruptions and causes</span></li><li><a href="c/strike.html">Strike</a> <span class="muted small">term · Disruptions and causes</span></li><li><a href="c/strike-abroad.html">Strike abroad</a> <span class="muted small">term · Disruptions and causes</span></li><li><a href="c/strike-at-ns.html">Strike at NS</a> <span class="muted small">term · Disruptions and causes</span></li><li><a href="c/strike-at-prorail.html">Strike at ProRail</a> <span class="muted small">term · Disruptions and causes</span></li><li><a href="c/strong-winds-on-the-high-speed-line.html">Strong winds on the high-speed line</a> <span class="muted small">term · Disruptions and causes</span></li><li><a href="c/system-failure.html">System failure</a> <span class="muted small">term · Disruptions and causes</span></li><li><a href="c/taxi-bus.html">Taxi bus</a> <span class="muted small">term · Trains and stations</span></li><li><a href="c/technical-investigation.html">Technical investigation</a> <span class="muted small">term · Disruptions and causes</span></li><li><a href="c/timetable-change.html">Timetable change</a> <span class="muted small">term · Disruptions and causes</span></li><li><a href="c/train.html">Train</a> <span class="muted small">term · Trains and stations</span></li><li><a href="c/train-number.html">Train number</a> <span class="muted small">term · Trains and stations</span></li><li><a href="c/train-operator.html">Train operator</a> <span class="muted small">term · Trains and stations</span></li><li><a href="c/train-service.html">Train service</a> <span class="muted small">term · Trains and stations</span></li><li><a href="c/train-type.html">Train type</a> <span class="muted small">term · Trains and stations</span></li><li><a href="c/tree-on-the-track.html">Tree on the track</a> <span class="muted small">term · Disruptions and causes</span></li><li><a href="c/unknown-cause.html">Unknown cause</a> <span class="muted small">term · Disruptions and causes</span></li><li><a href="c/vandalism.html">Vandalism</a> <span class="muted small">term · Disruptions and causes</span></li><li><a href="c/vehicle.html">Vehicle</a> <span class="muted small">term · Trains and stations</span></li><li><a href="c/weather-cause.html">Weather cause</a> <span class="muted small">term · Disruptions and causes</span></li><li><a href="c/weather-conditions.html">Weather conditions</a> <span class="muted small">term · Disruptions and causes</span></li><li><a href="c/works-cause.html">Works cause</a> <span class="muted small">term · Disruptions and causes</span></li></ul>
+    </li>
+  </ul>
+</section>
+</main>
+<footer class="wrap foot">
+  <span>Dutch Rail Vocabulary · version 0.1.0 (723862e) · built 2026-12-24</span>
+  <div class="theme-switch js-only" role="group" aria-label="Theme">
+    <button type="button" data-theme-choice="" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>System</button><button type="button" data-theme-choice="light" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>Light</button><button type="button" data-theme-choice="dark" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>Dark</button>
+  </div>
+  <span><a href="feedback.html">How to give feedback</a> · <a href="picker.html">Use these terms in your forms</a> · made with termloom 0.14.0</span>
+</footer>
+</body>
+</html>

@@ -1,0 +1,17 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:signal-failure
+    a skos:Concept ;
+    skos:prefLabel "Signal failure"@en,
+        "Seinstoring"@nl ;
+    skos:altLabel "signalling failure"@en ;
+    skos:definition "Signals don't work, or the system behind them doesn't."@en,
+        "Seinen werken niet, of het systeem erachter werkt niet."@nl ;
+    skos:broader rail:infrastructure-cause ;
+    skos:inScheme rail:disruptions ;
+    skos:broadMatch <http://data.europa.eu/949/concepts/delay-code/20> ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "seinstoring"^^rail:cause-codes .

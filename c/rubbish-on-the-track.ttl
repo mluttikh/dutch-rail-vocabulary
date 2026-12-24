@@ -1,0 +1,16 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:rubbish-on-the-track
+    a skos:Concept ;
+    skos:prefLabel "Rubbish on the track"@en,
+        "Rommel op het spoor"@nl ;
+    skos:altLabel "garbage on the railway track"@en ;
+    skos:definition "Things that don't belong there lie on the track."@en,
+        "Er liggen spullen op het spoor die daar niet horen."@nl ;
+    skos:broader rail:external-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "rommel op het spoor"^^rail:cause-codes .

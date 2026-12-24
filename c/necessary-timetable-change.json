@@ -1,0 +1,81 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/necessary-timetable-change",
+ "page": "c/necessary-timetable-change.html",
+ "name": "Necessary timetable change",
+ "kind": "term",
+ "id": "necessary-timetable-change",
+ "path": "vocab/disruptions/necessary-timetable-change.ttl",
+ "module": {
+  "id": "disruptions",
+  "title": "Disruptions and causes"
+ },
+ "labels": {
+  "en": "Necessary timetable change",
+  "nl": "Noodzakelijke aanpassing in de dienstregeling"
+ },
+ "definitions": {
+  "en": "The timetable had to be changed, without saying why.",
+  "nl": "De dienstregeling moest worden aangepast, zonder te zeggen waarom."
+ },
+ "synonyms": {
+  "en": [
+   "necessary adjustment to the timetable"
+  ]
+ },
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [
+  [
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause",
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/logistical-cause",
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/timetable-change"
+  ]
+ ],
+ "broader": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/timetable-change"
+ ],
+ "narrower": [],
+ "related": [],
+ "codes": [
+  {
+   "code": "noodzakelijke aanpassing in de dienstregeling",
+   "system": "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause-codes"
+  }
+ ],
+ "mappings": [],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Disruptions and causes",
+  "Cause",
+  "Logistical cause",
+  "Timetable change"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Necessary timetable change is a kind of Timetable change."
+  }
+ ]
+}

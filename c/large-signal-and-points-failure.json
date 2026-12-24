@@ -1,0 +1,81 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/large-signal-and-points-failure",
+ "page": "c/large-signal-and-points-failure.html",
+ "name": "Large signal and points failure",
+ "kind": "term",
+ "id": "large-signal-and-points-failure",
+ "path": "vocab/disruptions/large-signal-and-points-failure.ttl",
+ "module": {
+  "id": "disruptions",
+  "title": "Disruptions and causes"
+ },
+ "labels": {
+  "en": "Large signal and points failure",
+  "nl": "Grote sein- en wisselstoring"
+ },
+ "definitions": {
+  "en": "Signals and points don't work over a large area.",
+  "nl": "Seinen en wissels werken in een groot gebied niet."
+ },
+ "synonyms": {
+  "en": [
+   "large signalling and points failure"
+  ]
+ },
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [
+  [
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause",
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/infrastructure-cause",
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/signal-and-points-failure"
+  ]
+ ],
+ "broader": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/signal-and-points-failure"
+ ],
+ "narrower": [],
+ "related": [],
+ "codes": [
+  {
+   "code": "grote sein- en wisselstoring",
+   "system": "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause-codes"
+  }
+ ],
+ "mappings": [],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Disruptions and causes",
+  "Cause",
+  "Infrastructure cause",
+  "Signal and points failure"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Large signal and points failure is a kind of Signal and points failure."
+  }
+ ]
+}

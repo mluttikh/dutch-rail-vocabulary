@@ -1,0 +1,79 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/vehicle",
+ "page": "c/vehicle.html",
+ "name": "Vehicle",
+ "kind": "term",
+ "id": "vehicle",
+ "path": "vocab/trains/vehicle.ttl",
+ "module": {
+  "id": "trains",
+  "title": "Trains and stations"
+ },
+ "labels": {
+  "en": "Vehicle",
+  "nl": "Voertuig"
+ },
+ "definitions": {
+  "en": "What passengers travel in on a train service.",
+  "nl": "Waarin reizigers op een treinrit reizen."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {
+  "en": [
+   "Leave out buses and taxis when you ask how well trains run, because they are in the timetable too."
+  ]
+ },
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [],
+ "broader": [],
+ "narrower": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/bus",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/taxi-bus",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/train"
+ ],
+ "related": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-service"
+ ],
+ "codes": [],
+ "mappings": [],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Trains and stations"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Vehicle is a top term of Trains and stations."
+  },
+  {
+   "aspect": "has",
+   "text": "It has 3 narrower terms: Bus, Taxi bus and Train."
+  },
+  {
+   "aspect": "is",
+   "text": "It is related to Train service."
+  }
+ ]
+}

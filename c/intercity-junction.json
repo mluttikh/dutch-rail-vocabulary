@@ -1,0 +1,85 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/intercity-junction",
+ "page": "c/intercity-junction.html",
+ "name": "Intercity junction",
+ "kind": "term",
+ "id": "intercity-junction",
+ "path": "vocab/trains/intercity-junction.ttl",
+ "module": {
+  "id": "trains",
+  "title": "Trains and stations"
+ },
+ "labels": {
+  "en": "Intercity junction",
+  "nl": "Intercityknooppunt"
+ },
+ "definitions": {
+  "en": "A station where intercity trains stop and passengers are meant to change trains.",
+  "nl": "Een station waar intercity's stoppen en dat als overstapstation is bedoeld."
+ },
+ "synonyms": {
+  "nl": [
+   "knooppunt intercitystation"
+  ]
+ },
+ "ai": [],
+ "examples": {
+  "texts": {
+   "en": [
+    "'s-Hertogenbosch."
+   ]
+  },
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [
+  {
+   "url": "https://www.rijdendetreinen.nl/en/open-data/stations"
+  }
+ ],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [
+  [
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/station-type"
+  ]
+ ],
+ "broader": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/station-type"
+ ],
+ "narrower": [],
+ "related": [],
+ "codes": [
+  {
+   "code": "knooppuntIntercitystation",
+   "system": "https://mluttikh.github.io/dutch-rail-vocabulary/def/station-type-codes"
+  }
+ ],
+ "mappings": [],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Trains and stations",
+  "Station type"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Intercity junction is a kind of Station type."
+  }
+ ]
+}

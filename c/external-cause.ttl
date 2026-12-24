@@ -1,0 +1,16 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:external-cause
+    a skos:Concept ;
+    skos:prefLabel "External cause"@en,
+        "Externe oorzaak"@nl ;
+    skos:definition "A cause from outside the railway, such as people, animals or things on the track."@en,
+        "Een oorzaak van buiten de spoorwegen, zoals mensen, dieren of voorwerpen op het spoor."@nl ;
+    skos:broader rail:cause ;
+    skos:inScheme rail:disruptions ;
+    skos:closeMatch <http://data.europa.eu/949/concepts/delay-code/82> ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "external"^^rail:cause-group-codes .

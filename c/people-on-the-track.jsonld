@@ -1,0 +1,75 @@
+{
+ "@context": {
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "rail": "https://mluttikh.github.io/dutch-rail-vocabulary/def/",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "rail:people-on-the-track",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "People on the track",
+     "@language": "en"
+    },
+    {
+     "@value": "Personen op het spoor",
+     "@language": "nl"
+    }
+   ],
+   "skos:altLabel": [
+    {
+     "@value": "people on the railway track",
+     "@language": "en"
+    },
+    {
+     "@value": "person on the railway track",
+     "@language": "en"
+    },
+    {
+     "@value": "mensen op het spoor",
+     "@language": "nl"
+    },
+    {
+     "@value": "persoon op het spoor",
+     "@language": "nl"
+    },
+    {
+     "@value": "spoorloper",
+     "@language": "nl"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "One or more people are on the track where they aren't allowed to be.",
+     "@language": "en"
+    },
+    {
+     "@value": "Een of meer personen zijn op het spoor waar ze niet mogen komen.",
+     "@language": "nl"
+    }
+   ],
+   "skos:broader": {
+    "@id": "rail:external-cause"
+   },
+   "skos:inScheme": {
+    "@id": "rail:disruptions"
+   },
+   "adms:status": {
+    "@id": "admsstatus:UnderDevelopment"
+   },
+   "skos:notation": [
+    {
+     "@value": "mensen op het spoor",
+     "@type": "rail:cause-codes"
+    },
+    {
+     "@value": "persoon op het spoor",
+     "@type": "rail:cause-codes"
+    }
+   ]
+  }
+ ]
+}

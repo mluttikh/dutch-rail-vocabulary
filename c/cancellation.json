@@ -1,0 +1,83 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/cancellation",
+ "page": "c/cancellation.html",
+ "name": "Cancellation",
+ "kind": "term",
+ "id": "cancellation",
+ "path": "vocab/trains/cancellation.ttl",
+ "module": {
+  "id": "trains",
+  "title": "Trains and stations"
+ },
+ "labels": {
+  "en": "Cancellation",
+  "nl": "Uitval"
+ },
+ "definitions": {
+  "en": "The dropping of an arrival or a departure that was in the timetable.",
+  "nl": "Het vervallen van een aankomst of vertrek dat in de dienstregeling stond."
+ },
+ "synonyms": {
+  "en": [
+   "cancelled stop"
+  ],
+  "nl": [
+   "opgeheven stop"
+  ]
+ },
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {
+  "en": [
+   "Say whether you count stops or whole train services, because a train service can be cancelled for a part of its stops."
+  ]
+ },
+ "notes": {},
+ "history": {},
+ "sources": [
+  {
+   "url": "https://www.rijdendetreinen.nl/en/open-data/train-archive"
+  }
+ ],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [],
+ "broader": [],
+ "narrower": [],
+ "related": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/delay",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/stop"
+ ],
+ "codes": [],
+ "mappings": [],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Trains and stations"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Cancellation is a top term of Trains and stations."
+  },
+  {
+   "aspect": "is",
+   "text": "It is related to Delay and Stop."
+  }
+ ]
+}

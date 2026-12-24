@@ -1,0 +1,19 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:damaged-overhead-wires
+    a skos:Concept ;
+    skos:prefLabel "Damaged overhead wires"@en,
+        "Defecte bovenleiding"@nl ;
+    skos:altLabel "beschadigde bovenleiding"@nl,
+        "kapotte bovenleiding"@nl ;
+    skos:definition "The wires above the track that give trains their power are broken or damaged."@en,
+        "De draden boven het spoor die treinen van stroom voorzien zijn kapot of beschadigd."@nl ;
+    skos:broader rail:infrastructure-cause ;
+    skos:inScheme rail:disruptions ;
+    skos:broadMatch <http://data.europa.eu/949/concepts/delay-code/23> ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "beschadigde bovenleiding"^^rail:cause-codes,
+        "defecte bovenleiding"^^rail:cause-codes .

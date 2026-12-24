@@ -1,0 +1,77 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/strike-at-ns",
+ "page": "c/strike-at-ns.html",
+ "name": "Strike at NS",
+ "kind": "term",
+ "id": "strike-at-ns",
+ "path": "vocab/disruptions/strike-at-ns.ttl",
+ "module": {
+  "id": "disruptions",
+  "title": "Disruptions and causes"
+ },
+ "labels": {
+  "en": "Strike at NS",
+  "nl": "Staking bij NS"
+ },
+ "definitions": {
+  "en": "Staff of NS, the largest train operator, have stopped working as a protest.",
+  "nl": "Personeel van NS, de grootste vervoerder, heeft uit protest het werk neergelegd."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [
+  [
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause",
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/staff-cause",
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/strike"
+  ]
+ ],
+ "broader": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/strike"
+ ],
+ "narrower": [],
+ "related": [],
+ "codes": [
+  {
+   "code": "staking bij NS",
+   "system": "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause-codes"
+  }
+ ],
+ "mappings": [],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Disruptions and causes",
+  "Cause",
+  "Staff cause",
+  "Strike"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Strike at NS is a kind of Strike."
+  }
+ ]
+}

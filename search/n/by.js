@@ -1,0 +1,1 @@
+TermloomShard("n/by",[[111,"Level crossing damaged by an accident","Beschadigde overweg","damaged level crossing","beschadigde overweg"],[112,"Railway bridge damaged by an accident","Beschadigde spoorbrug","beschadigde spoorbrug"],[114,"Railway viaduct damaged by an accident","Beschadigd spoorviaduct","beschadigd spoorviaduct"]]);

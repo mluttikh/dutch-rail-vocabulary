@@ -1,0 +1,15 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:flooding
+    a skos:Concept ;
+    skos:prefLabel "Flooding"@en,
+        "Wateroverlast"@nl ;
+    skos:definition "There is so much water on or under the track that trains can't run as usual."@en,
+        "Er staat zoveel water op of onder het spoor dat treinen niet als gewoonlijk kunnen rijden."@nl ;
+    skos:broader rail:weather-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "wateroverlast"^^rail:cause-codes .

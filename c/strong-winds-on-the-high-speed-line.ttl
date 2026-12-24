@@ -1,0 +1,15 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:strong-winds-on-the-high-speed-line
+    a skos:Concept ;
+    skos:prefLabel "Strong winds on the high-speed line"@en,
+        "Harde wind op de hogesnelheidslijn"@nl ;
+    skos:definition "The wind is too strong for trains to run at full speed on the high-speed line."@en,
+        "Het waait te hard om op de hogesnelheidslijn op volle snelheid te rijden."@nl ;
+    skos:broader rail:weather-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "harde wind op de hogesnelheidslijn"^^rail:cause-codes .

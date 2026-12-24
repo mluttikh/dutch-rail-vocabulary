@@ -1,0 +1,58 @@
+{
+ "@context": {
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "cmns-av": "https://www.omg.org/spec/Commons/AnnotationVocabulary/",
+  "dcterms": "http://purl.org/dc/terms/",
+  "rail": "https://mluttikh.github.io/dutch-rail-vocabulary/def/",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "rail:disruption-duration",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Disruption duration",
+     "@language": "en"
+    },
+    {
+     "@value": "Duur van een verstoring",
+     "@language": "nl"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "The time from the start to the end of a disruption.",
+     "@language": "en"
+    },
+    {
+     "@value": "De tijd van het begin tot het einde van een verstoring.",
+     "@language": "nl"
+    }
+   ],
+   "dcterms:source": {
+    "@id": "https://www.rijdendetreinen.nl/en/open-data/disruptions"
+   },
+   "cmns-av:usageNote": [
+    {
+     "@value": "Don't add up durations to get a length of time, because disruptions overlap.",
+     "@language": "en"
+    },
+    {
+     "@value": "Use the median for a typical duration, because a few disruptions last for weeks.",
+     "@language": "en"
+    }
+   ],
+   "skos:topConceptOf": {
+    "@id": "rail:disruptions"
+   },
+   "skos:inScheme": {
+    "@id": "rail:disruptions"
+   },
+   "adms:status": {
+    "@id": "admsstatus:UnderDevelopment"
+   }
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:lineside-fire
+    a skos:Concept ;
+    skos:prefLabel "Lineside fire"@en,
+        "Bermbrand"@nl ;
+    skos:definition "Grass or bushes along the track are on fire."@en,
+        "Gras of struiken langs het spoor staan in brand."@nl ;
+    skos:broader rail:external-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "bermbrand"^^rail:cause-codes .

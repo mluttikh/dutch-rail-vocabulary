@@ -1,0 +1,84 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/platform",
+ "page": "c/platform.html",
+ "name": "Platform",
+ "kind": "term",
+ "id": "platform",
+ "path": "vocab/trains/platform.ttl",
+ "module": {
+  "id": "trains",
+  "title": "Trains and stations"
+ },
+ "labels": {
+  "en": "Platform",
+  "nl": "Spoor"
+ },
+ "definitions": {
+  "en": "The numbered place at a station where a train service stops.",
+  "nl": "De genummerde plaats op een station waar een treinrit stopt."
+ },
+ "synonyms": {
+  "en": [
+   "platform number",
+   "track"
+  ],
+  "nl": [
+   "perron"
+  ]
+ },
+ "ai": [],
+ "examples": {
+  "texts": {
+   "en": [
+    "Platform 5b."
+   ]
+  },
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [
+  {
+   "url": "https://www.rijdendetreinen.nl/en/open-data/train-archive"
+  }
+ ],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [],
+ "broader": [],
+ "narrower": [],
+ "related": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/station",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/stop"
+ ],
+ "codes": [],
+ "mappings": [],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Trains and stations"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Platform is a top term of Trains and stations."
+  },
+  {
+   "aspect": "is",
+   "text": "It is related to Station and Stop."
+  }
+ ]
+}

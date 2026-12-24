@@ -1,0 +1,16 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:system-failure
+    a skos:Concept ;
+    skos:prefLabel "System failure"@en,
+        "Systeemstoring"@nl ;
+    skos:altLabel "computerstoring"@nl ;
+    skos:definition "A computer system that the railways need to run trains doesn't work."@en,
+        "Een computersysteem dat de spoorwegen nodig hebben om treinen te laten rijden werkt niet."@nl ;
+    skos:broader rail:infrastructure-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "systeemstoring"^^rail:cause-codes .

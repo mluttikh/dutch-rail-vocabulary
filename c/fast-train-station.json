@@ -1,0 +1,77 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/fast-train-station",
+ "page": "c/fast-train-station.html",
+ "name": "Fast train station",
+ "kind": "term",
+ "id": "fast-train-station",
+ "path": "vocab/trains/fast-train-station.ttl",
+ "module": {
+  "id": "trains",
+  "title": "Trains and stations"
+ },
+ "labels": {
+  "en": "Fast train station",
+  "nl": "Sneltreinstation"
+ },
+ "definitions": {
+  "en": "A station where fast trains stop, but no intercity trains, and that isn't meant for changing trains.",
+  "nl": "Een station waar sneltreinen stoppen, maar geen intercity's, en dat niet als overstapstation is bedoeld."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [
+  {
+   "url": "https://www.rijdendetreinen.nl/en/open-data/stations"
+  }
+ ],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [
+  [
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/station-type"
+  ]
+ ],
+ "broader": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/station-type"
+ ],
+ "narrower": [],
+ "related": [],
+ "codes": [
+  {
+   "code": "sneltreinstation",
+   "system": "https://mluttikh.github.io/dutch-rail-vocabulary/def/station-type-codes"
+  }
+ ],
+ "mappings": [],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Trains and stations",
+  "Station type"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Fast train station is a kind of Station type."
+  }
+ ]
+}

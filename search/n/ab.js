@@ -1,0 +1,1 @@
+TermloomShard("n/ab",[[28,"Station code","Stationscode","station abbreviation","stationsafkorting"],[37,"Strike abroad","Acties in het buitenland","staff strikes abroad","staking in het buitenland","acties in het buitenland"],[92,"Railway problems abroad","Problemen op het spoor in het buitenland","problemen op het spoor in het buitenland"]]);

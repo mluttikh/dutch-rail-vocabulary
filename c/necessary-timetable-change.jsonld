@@ -1,0 +1,51 @@
+{
+ "@context": {
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "rail": "https://mluttikh.github.io/dutch-rail-vocabulary/def/",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "rail:necessary-timetable-change",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Necessary timetable change",
+     "@language": "en"
+    },
+    {
+     "@value": "Noodzakelijke aanpassing in de dienstregeling",
+     "@language": "nl"
+    }
+   ],
+   "skos:altLabel": {
+    "@value": "necessary adjustment to the timetable",
+    "@language": "en"
+   },
+   "skos:definition": [
+    {
+     "@value": "The timetable had to be changed, without saying why.",
+     "@language": "en"
+    },
+    {
+     "@value": "De dienstregeling moest worden aangepast, zonder te zeggen waarom.",
+     "@language": "nl"
+    }
+   ],
+   "skos:broader": {
+    "@id": "rail:timetable-change"
+   },
+   "skos:inScheme": {
+    "@id": "rail:disruptions"
+   },
+   "adms:status": {
+    "@id": "admsstatus:UnderDevelopment"
+   },
+   "skos:notation": {
+    "@value": "noodzakelijke aanpassing in de dienstregeling",
+    "@type": "rail:cause-codes"
+   }
+  }
+ ]
+}

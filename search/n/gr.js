@@ -1,0 +1,1 @@
+TermloomShard("n/gr",[[24,"Large crowds","Grote drukte","grote drukte"],[107,"Large signal and points failure","Grote sein- en wisselstoring","large signalling and points failure","grote sein- en wisselstoring"],[51,"Excessive delay","Te grote vertraging","excessive delays","te grote vertraging"]]);

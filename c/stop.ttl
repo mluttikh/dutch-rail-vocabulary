@@ -1,0 +1,22 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:stop
+    a skos:Concept ;
+    skos:prefLabel "Stop"@en,
+        "Stop"@nl ;
+    skos:altLabel "scheduled stop"@en,
+        "train stop"@en,
+        "halte van een treinrit"@nl ;
+    skos:definition "A station in the timetable of one train service, with the times and the platform there."@en,
+        "Een station in de dienstregeling van één treinrit, met de tijden en het spoor daar."@nl ;
+    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/train-archive> ;
+    skos:related rail:platform,
+        rail:station,
+        rail:train-service ;
+    skos:topConceptOf rail:trains ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment .

@@ -1,0 +1,15 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:tree-on-the-track
+    a skos:Concept ;
+    skos:prefLabel "Tree on the track"@en,
+        "Boom op het spoor"@nl ;
+    skos:definition "A tree or a large branch has fallen on the track."@en,
+        "Een boom of grote tak is op het spoor gevallen."@nl ;
+    skos:broader rail:external-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "boom op het spoor"^^rail:cause-codes .

@@ -1,0 +1,26 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix cmns-av: <https://www.omg.org/spec/Commons/AnnotationVocabulary/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:disruption
+    a skos:Concept ;
+    skos:prefLabel "Disruption"@en,
+        "Verstoring"@nl ;
+    skos:altLabel "service disruption"@en,
+        "train disruption"@en,
+        "storing"@nl,
+        "treinstoring"@nl ;
+    skos:definition "A problem on the railway that makes several trains late or cancelled, and that passengers are told about."@en,
+        "Een probleem op het spoor waardoor meer treinen vertraagd zijn of uitvallen, en dat aan reizigers wordt gemeld."@nl ;
+    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/disruptions> ;
+    cmns-av:usageNote "Don't compare the number of disruptions before and after 2017, because NS then began to announce many more short ones."@en,
+        "Don't look for a disruption behind every late train, because NS only announces one when several trains are affected."@en ;
+    skos:related rail:affected-station,
+        rail:cause,
+        rail:disruption-duration ;
+    skos:topConceptOf rail:disruptions ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment .

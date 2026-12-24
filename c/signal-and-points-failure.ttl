@@ -1,0 +1,16 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:signal-and-points-failure
+    a skos:Concept ;
+    skos:prefLabel "Signal and points failure"@en,
+        "Sein- en wisselstoring"@nl ;
+    skos:altLabel "signalling and points failure"@en ;
+    skos:definition "Both signals and points don't work."@en,
+        "Zowel seinen als wissels werken niet."@nl ;
+    skos:broader rail:infrastructure-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "sein- en wisselstoring"^^rail:cause-codes .

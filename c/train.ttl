@@ -1,0 +1,15 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:train
+    a skos:Concept ;
+    skos:prefLabel "Train"@en,
+        "Trein"@nl ;
+    skos:definition "A vehicle, or several coupled together, that runs on rails."@en,
+        "Een voertuig, of meer voertuigen aan elkaar, dat over rails rijdt."@nl ;
+    skos:broader rail:vehicle ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "TRAIN"^^rail:vehicle-codes .

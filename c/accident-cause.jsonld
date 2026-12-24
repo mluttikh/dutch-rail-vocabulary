@@ -1,0 +1,50 @@
+{
+ "@context": {
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "rail": "https://mluttikh.github.io/dutch-rail-vocabulary/def/",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "rail:accident-cause",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Accident cause",
+     "@language": "en"
+    },
+    {
+     "@value": "Oorzaak door een ongeval",
+     "@language": "nl"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "A cause that is a collision or the damage it did.",
+     "@language": "en"
+    },
+    {
+     "@value": "Een oorzaak die bestaat uit een aanrijding of de schade daarvan.",
+     "@language": "nl"
+    }
+   ],
+   "skos:broader": {
+    "@id": "rail:cause"
+   },
+   "skos:inScheme": {
+    "@id": "rail:disruptions"
+   },
+   "skos:closeMatch": {
+    "@id": "http://data.europa.eu/949/concepts/delay-code/90"
+   },
+   "adms:status": {
+    "@id": "admsstatus:UnderDevelopment"
+   },
+   "skos:notation": {
+    "@value": "accidents",
+    "@type": "rail:cause-group-codes"
+   }
+  }
+ ]
+}

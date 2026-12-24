@@ -1,0 +1,61 @@
+{
+ "@context": {
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "dcterms": "http://purl.org/dc/terms/",
+  "rail": "https://mluttikh.github.io/dutch-rail-vocabulary/def/",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "rail:event-station",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Event station",
+     "@language": "en"
+    },
+    {
+     "@value": "Evenementenstation",
+     "@language": "nl"
+    }
+   ],
+   "skos:altLabel": [
+    {
+     "@value": "station for special events",
+     "@language": "en"
+    },
+    {
+     "@value": "facultatief station",
+     "@language": "nl"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "A station where trains only stop for special events, such as a football match.",
+     "@language": "en"
+    },
+    {
+     "@value": "Een station waar treinen alleen bij bijzondere gelegenheden stoppen, zoals een voetbalwedstrijd.",
+     "@language": "nl"
+    }
+   ],
+   "dcterms:source": {
+    "@id": "https://www.rijdendetreinen.nl/en/open-data/stations"
+   },
+   "skos:broader": {
+    "@id": "rail:station-type"
+   },
+   "skos:inScheme": {
+    "@id": "rail:trains"
+   },
+   "adms:status": {
+    "@id": "admsstatus:UnderDevelopment"
+   },
+   "skos:notation": {
+    "@value": "facultatiefStation",
+    "@type": "rail:station-type-codes"
+   }
+  }
+ ]
+}

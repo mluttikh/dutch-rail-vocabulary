@@ -1,0 +1,86 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/station-code",
+ "page": "c/station-code.html",
+ "name": "Station code",
+ "kind": "term",
+ "id": "station-code",
+ "path": "vocab/trains/station-code.ttl",
+ "module": {
+  "id": "trains",
+  "title": "Trains and stations"
+ },
+ "labels": {
+  "en": "Station code",
+  "nl": "Stationscode"
+ },
+ "definitions": {
+  "en": "The short code that the Dutch railways use for a station.",
+  "nl": "De korte code die de Nederlandse spoorwegen voor een station gebruiken."
+ },
+ "synonyms": {
+  "en": [
+   "station abbreviation"
+  ],
+  "nl": [
+   "stationsafkorting"
+  ]
+ },
+ "ai": [],
+ "examples": {
+  "texts": {
+   "en": [
+    "UT for Utrecht Centraal, RTD for Rotterdam Centraal."
+   ]
+  },
+  "items": []
+ },
+ "scope": {},
+ "usage": {
+  "en": [
+   "Look at the date too when you compare years, because a code can pass to another station."
+  ]
+ },
+ "notes": {},
+ "history": {},
+ "sources": [
+  {
+   "url": "https://www.rijdendetreinen.nl/en/open-data/stations"
+  }
+ ],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [],
+ "broader": [],
+ "narrower": [],
+ "related": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/station"
+ ],
+ "codes": [],
+ "mappings": [],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Trains and stations"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Station code is a top term of Trains and stations."
+  },
+  {
+   "aspect": "is",
+   "text": "It is related to Station."
+  }
+ ]
+}

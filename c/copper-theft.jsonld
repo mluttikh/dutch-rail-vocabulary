@@ -1,0 +1,47 @@
+{
+ "@context": {
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "rail": "https://mluttikh.github.io/dutch-rail-vocabulary/def/",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "rail:copper-theft",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Copper theft",
+     "@language": "en"
+    },
+    {
+     "@value": "Koperdiefstal",
+     "@language": "nl"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "Someone has stolen copper cable that the railway needs.",
+     "@language": "en"
+    },
+    {
+     "@value": "Iemand heeft koperen kabels gestolen die het spoor nodig heeft.",
+     "@language": "nl"
+    }
+   ],
+   "skos:broader": {
+    "@id": "rail:external-cause"
+   },
+   "skos:inScheme": {
+    "@id": "rail:disruptions"
+   },
+   "adms:status": {
+    "@id": "admsstatus:UnderDevelopment"
+   },
+   "skos:notation": {
+    "@value": "koperdiefstal",
+    "@type": "rail:cause-codes"
+   }
+  }
+ ]
+}

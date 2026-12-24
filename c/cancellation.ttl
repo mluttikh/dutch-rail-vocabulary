@@ -1,0 +1,22 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix cmns-av: <https://www.omg.org/spec/Commons/AnnotationVocabulary/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:cancellation
+    a skos:Concept ;
+    skos:prefLabel "Cancellation"@en,
+        "Uitval"@nl ;
+    skos:altLabel "cancelled stop"@en,
+        "opgeheven stop"@nl ;
+    skos:definition "The dropping of an arrival or a departure that was in the timetable."@en,
+        "Het vervallen van een aankomst of vertrek dat in de dienstregeling stond."@nl ;
+    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/train-archive> ;
+    cmns-av:usageNote "Say whether you count stops or whole train services, because a train service can be cancelled for a part of its stops."@en ;
+    skos:related rail:delay,
+        rail:stop ;
+    skos:topConceptOf rail:trains ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment .

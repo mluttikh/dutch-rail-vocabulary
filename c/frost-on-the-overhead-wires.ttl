@@ -1,0 +1,16 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:frost-on-the-overhead-wires
+    a skos:Concept ;
+    skos:prefLabel "Frost on the overhead wires"@en,
+        "Rijp aan de bovenleiding"@nl ;
+    skos:altLabel "overhead wires covered with frost"@en ;
+    skos:definition "Frost on the wires above the track keeps trains from getting enough power."@en,
+        "Rijp op de draden boven het spoor zorgt dat treinen niet genoeg stroom krijgen."@nl ;
+    skos:broader rail:weather-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "rijp aan de bovenleiding"^^rail:cause-codes .
