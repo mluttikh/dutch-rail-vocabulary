@@ -1,0 +1,10 @@
+# Station
+
+Term in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/station.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/station>
+
+A place where trains stop to let passengers get on and off.
+
+- Station is a top term of Trains and stations.
+- It is related to Platform, Station code, Station type and Stop.
+- Also called: railway station.
+- Example: Utrecht Centraal, with the code UT.

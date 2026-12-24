@@ -1,0 +1,81 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/local-train-junction",
+ "page": "c/local-train-junction.html",
+ "name": "Local train junction",
+ "kind": "term",
+ "id": "local-train-junction",
+ "path": "vocab/trains/local-train-junction.ttl",
+ "module": {
+  "id": "trains",
+  "title": "Trains and stations"
+ },
+ "labels": {
+  "en": "Local train junction",
+  "nl": "Stoptreinknooppunt"
+ },
+ "definitions": {
+  "en": "A station where only local trains stop and passengers are meant to change trains.",
+  "nl": "Een station waar alleen stoptreinen stoppen en dat als overstapstation is bedoeld."
+ },
+ "synonyms": {
+  "nl": [
+   "knooppunt stoptreinstation"
+  ]
+ },
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [
+  {
+   "url": "https://www.rijdendetreinen.nl/en/open-data/stations"
+  }
+ ],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [
+  [
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/station-type"
+  ]
+ ],
+ "broader": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/station-type"
+ ],
+ "narrower": [],
+ "related": [],
+ "codes": [
+  {
+   "code": "knooppuntStoptreinstation",
+   "system": "https://mluttikh.github.io/dutch-rail-vocabulary/def/station-type-codes"
+  }
+ ],
+ "mappings": [],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Trains and stations",
+  "Station type"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Local train junction is a kind of Station type."
+  }
+ ]
+}

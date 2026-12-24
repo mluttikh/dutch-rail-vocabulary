@@ -1,0 +1,88 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/people-along-the-track",
+ "page": "c/people-along-the-track.html",
+ "name": "People along the track",
+ "kind": "term",
+ "id": "people-along-the-track",
+ "path": "vocab/disruptions/people-along-the-track.ttl",
+ "module": {
+  "id": "disruptions",
+  "title": "Disruptions and causes"
+ },
+ "labels": {
+  "en": "People along the track",
+  "nl": "Personen langs het spoor"
+ },
+ "definitions": {
+  "en": "One or more people are so close to the track that trains have to be careful.",
+  "nl": "Een of meer personen zijn zo dicht bij het spoor dat treinen voorzichtig moeten zijn."
+ },
+ "synonyms": {
+  "en": [
+   "people along the railway",
+   "person along the track"
+  ],
+  "nl": [
+   "mensen langs het spoor",
+   "persoon langs het spoor"
+  ]
+ },
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [
+  [
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause",
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/external-cause"
+  ]
+ ],
+ "broader": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/external-cause"
+ ],
+ "narrower": [],
+ "related": [],
+ "codes": [
+  {
+   "code": "mensen langs het spoor",
+   "system": "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause-codes"
+  },
+  {
+   "code": "persoon langs het spoor",
+   "system": "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause-codes"
+  }
+ ],
+ "mappings": [],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Disruptions and causes",
+  "Cause",
+  "External cause"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "People along the track is a kind of External cause."
+  }
+ ]
+}

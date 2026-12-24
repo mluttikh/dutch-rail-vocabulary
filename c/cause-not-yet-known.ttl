@@ -1,0 +1,16 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:cause-not-yet-known
+    a skos:Concept ;
+    skos:prefLabel "Cause not yet known"@en,
+        "Nog onbekende oorzaak"@nl ;
+    skos:altLabel "cause yet unknown"@en ;
+    skos:definition "Nobody knew yet what was wrong when passengers were told."@en,
+        "Het was nog niet bekend wat er aan de hand was toen de verstoring werd gemeld."@nl ;
+    skos:broader rail:unknown-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "nog onbekende oorzaak"^^rail:cause-codes .

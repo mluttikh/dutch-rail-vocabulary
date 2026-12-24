@@ -1,0 +1,1 @@
+TermloomShard("n/ha",[[2,"Stop","Stop","scheduled stop","train stop","halte van een treinrit"],[110,"Strong winds on the high-speed line","Harde wind op de hogesnelheidslijn","harde wind op de hogesnelheidslijn"]]);

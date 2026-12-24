@@ -1,0 +1,91 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/station-type",
+ "page": "c/station-type.html",
+ "name": "Station type",
+ "kind": "term",
+ "id": "station-type",
+ "path": "vocab/trains/station-type.ttl",
+ "module": {
+  "id": "trains",
+  "title": "Trains and stations"
+ },
+ "labels": {
+  "en": "Station type",
+  "nl": "Stationstype"
+ },
+ "definitions": {
+  "en": "The class of a station, by the kinds of train that stop there and whether passengers are meant to change trains.",
+  "nl": "De klasse van een station, naar het soort treinen dat er stopt en of het als overstapstation bedoeld is."
+ },
+ "synonyms": {
+  "en": [
+   "station category"
+  ],
+  "nl": [
+   "stationscategorie"
+  ]
+ },
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [
+  {
+   "url": "https://www.rijdendetreinen.nl/en/open-data/stations"
+  }
+ ],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [],
+ "broader": [],
+ "narrower": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/event-station",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/fast-train-junction",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/fast-train-station",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/intercity-junction",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/intercity-station",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/local-train-junction",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/local-train-station",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/mega-station"
+ ],
+ "related": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/station"
+ ],
+ "codes": [],
+ "mappings": [],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Trains and stations"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Station type is a top term of Trains and stations."
+  },
+  {
+   "aspect": "has",
+   "text": "It has 8 narrower terms: Event station, Fast train junction, Fast train station, Intercity junction, Intercity station, Local train junction and 2 more."
+  },
+  {
+   "aspect": "is",
+   "text": "It is related to Station."
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/arrival",
+ "page": "c/arrival.html",
+ "name": "Arrival",
+ "kind": "term",
+ "id": "arrival",
+ "path": "vocab/trains/arrival.ttl",
+ "module": {
+  "id": "trains",
+  "title": "Trains and stations"
+ },
+ "labels": {
+  "en": "Arrival",
+  "nl": "Aankomst"
+ },
+ "definitions": {
+  "en": "The moment a train service comes to a stand at a stop. The first stop of a train service has no arrival.",
+  "nl": "Het moment waarop een treinrit bij een stop tot stilstand komt. De eerste stop van een treinrit heeft geen aankomst."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [
+  {
+   "url": "https://www.rijdendetreinen.nl/en/open-data/train-archive"
+  }
+ ],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [],
+ "broader": [],
+ "narrower": [],
+ "related": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/arrival-delay",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/stop"
+ ],
+ "codes": [],
+ "mappings": [],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Trains and stations"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Arrival is a top term of Trains and stations."
+  },
+  {
+   "aspect": "is",
+   "text": "It is related to Arrival delay and Stop."
+  }
+ ]
+}

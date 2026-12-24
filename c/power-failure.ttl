@@ -1,0 +1,17 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:power-failure
+    a skos:Concept ;
+    skos:prefLabel "Power failure"@en,
+        "Stroomstoring"@nl ;
+    skos:altLabel "power cut"@en ;
+    skos:definition "There is no electricity for the trains or for the equipment along the track."@en,
+        "Er is geen stroom voor de treinen of voor de installaties langs het spoor."@nl ;
+    skos:broader rail:infrastructure-cause ;
+    skos:inScheme rail:disruptions ;
+    skos:broadMatch <http://data.europa.eu/949/concepts/delay-code/23> ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "stroomstoring"^^rail:cause-codes .

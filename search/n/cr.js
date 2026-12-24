@@ -1,0 +1,1 @@
+TermloomShard("n/cr",[[24,"Large crowds","Grote drukte","grote drukte"],[88,"Level crossing failure","Overwegstoring","overwegstoring"],[109,"Signal and level crossing failure","Sein- en overwegstoring","sein-en overwegstoring"],[111,"Level crossing damaged by an accident","Beschadigde overweg","damaged level crossing","beschadigde overweg"]]);

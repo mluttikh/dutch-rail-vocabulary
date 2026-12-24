@@ -1,0 +1,70 @@
+{
+ "@context": {
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "cmns-av": "https://www.omg.org/spec/Commons/AnnotationVocabulary/",
+  "dcterms": "http://purl.org/dc/terms/",
+  "rail": "https://mluttikh.github.io/dutch-rail-vocabulary/def/",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "rail:cancellation",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Cancellation",
+     "@language": "en"
+    },
+    {
+     "@value": "Uitval",
+     "@language": "nl"
+    }
+   ],
+   "skos:altLabel": [
+    {
+     "@value": "cancelled stop",
+     "@language": "en"
+    },
+    {
+     "@value": "opgeheven stop",
+     "@language": "nl"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "The dropping of an arrival or a departure that was in the timetable.",
+     "@language": "en"
+    },
+    {
+     "@value": "Het vervallen van een aankomst of vertrek dat in de dienstregeling stond.",
+     "@language": "nl"
+    }
+   ],
+   "dcterms:source": {
+    "@id": "https://www.rijdendetreinen.nl/en/open-data/train-archive"
+   },
+   "cmns-av:usageNote": {
+    "@value": "Say whether you count stops or whole train services, because a train service can be cancelled for a part of its stops.",
+    "@language": "en"
+   },
+   "skos:related": [
+    {
+     "@id": "rail:delay"
+    },
+    {
+     "@id": "rail:stop"
+    }
+   ],
+   "skos:topConceptOf": {
+    "@id": "rail:trains"
+   },
+   "skos:inScheme": {
+    "@id": "rail:trains"
+   },
+   "adms:status": {
+    "@id": "admsstatus:UnderDevelopment"
+   }
+  }
+ ]
+}

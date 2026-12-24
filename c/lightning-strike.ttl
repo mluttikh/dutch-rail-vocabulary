@@ -1,0 +1,15 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:lightning-strike
+    a skos:Concept ;
+    skos:prefLabel "Lightning strike"@en,
+        "Blikseminslag"@nl ;
+    skos:definition "Lightning has hit the railway or its equipment."@en,
+        "De bliksem is ingeslagen in het spoor of de installaties."@nl ;
+    skos:broader rail:weather-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "blikseminslag"^^rail:cause-codes .

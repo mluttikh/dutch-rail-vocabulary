@@ -1,0 +1,47 @@
+{
+ "@context": {
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "rail": "https://mluttikh.github.io/dutch-rail-vocabulary/def/",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "rail:repair-works",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Repair works",
+     "@language": "en"
+    },
+    {
+     "@value": "Herstelwerkzaamheden",
+     "@language": "nl"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "Repairing damage or a fault on the railway.",
+     "@language": "en"
+    },
+    {
+     "@value": "Het herstellen van schade of een gebrek aan het spoor.",
+     "@language": "nl"
+    }
+   ],
+   "skos:broader": {
+    "@id": "rail:works-cause"
+   },
+   "skos:inScheme": {
+    "@id": "rail:disruptions"
+   },
+   "adms:status": {
+    "@id": "admsstatus:UnderDevelopment"
+   },
+   "skos:notation": {
+    "@value": "herstelwerkzaamheden",
+    "@type": "rail:cause-codes"
+   }
+  }
+ ]
+}

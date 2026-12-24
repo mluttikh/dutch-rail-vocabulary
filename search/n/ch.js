@@ -1,0 +1,1 @@
+TermloomShard("n/ch",[[58,"Timetable change","Dienstregelingswijziging","change in the timetable","dienstregelingswijziging"],[100,"Necessary timetable change","Noodzakelijke aanpassing in de dienstregeling","necessary adjustment to the timetable","noodzakelijke aanpassing in de dienstregeling"]]);

@@ -1,0 +1,72 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/departure",
+ "page": "c/departure.html",
+ "name": "Departure",
+ "kind": "term",
+ "id": "departure",
+ "path": "vocab/trains/departure.ttl",
+ "module": {
+  "id": "trains",
+  "title": "Trains and stations"
+ },
+ "labels": {
+  "en": "Departure",
+  "nl": "Vertrek"
+ },
+ "definitions": {
+  "en": "The moment a train service leaves a stop. The last stop of a train service has no departure.",
+  "nl": "Het moment waarop een treinrit een stop verlaat. De laatste stop van een treinrit heeft geen vertrek."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [
+  {
+   "url": "https://www.rijdendetreinen.nl/en/open-data/train-archive"
+  }
+ ],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [],
+ "broader": [],
+ "narrower": [],
+ "related": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/departure-delay",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/stop"
+ ],
+ "codes": [],
+ "mappings": [],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Trains and stations"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Departure is a top term of Trains and stations."
+  },
+  {
+   "aspect": "is",
+   "text": "It is related to Departure delay and Stop."
+  }
+ ]
+}

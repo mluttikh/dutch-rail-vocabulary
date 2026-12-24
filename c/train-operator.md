@@ -1,0 +1,11 @@
+# Train operator
+
+Term in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/train-operator.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/train-operator>
+
+The company, or the brand of several companies, that runs a train service.
+
+- Train operator is a top term of Trains and stations.
+- It is related to Train service.
+- Also called: railway company, railway undertaking.
+- Example: NS, Arriva.
+- Source: https://www.rijdendetreinen.nl/en/open-data/train-archive.

@@ -1,0 +1,1 @@
+TermloomShard("n/fi",[[18,"Fire alarm","Brandmelding","brandmelding"],[81,"Fire brigade at work","Inzet van de brandweer","deployment of the fire department","inzet van de brandweer"],[34,"Lineside fire","Bermbrand","bermbrand"]]);

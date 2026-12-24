@@ -1,0 +1,17 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:weather-conditions
+    a skos:Concept ;
+    skos:prefLabel "Weather conditions"@en,
+        "Weersomstandigheden"@nl ;
+    skos:altLabel "weather circumstances"@en,
+        "het weer"@nl ;
+    skos:definition "The weather makes it hard to run trains, without saying what kind of weather."@en,
+        "Het weer maakt het moeilijk om treinen te laten rijden, zonder te zeggen wat voor weer."@nl ;
+    skos:broader rail:weather-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "de weersomstandigheden"^^rail:cause-codes .

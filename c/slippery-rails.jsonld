@@ -1,0 +1,61 @@
+{
+ "@context": {
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "rail": "https://mluttikh.github.io/dutch-rail-vocabulary/def/",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "rail:slippery-rails",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Slippery rails",
+     "@language": "en"
+    },
+    {
+     "@value": "Gladde sporen",
+     "@language": "nl"
+    }
+   ],
+   "skos:altLabel": {
+    "@value": "slippery railway tracks",
+    "@language": "en"
+   },
+   "skos:hiddenLabel": [
+    {
+     "@value": "leaves on the line",
+     "@language": "en"
+    },
+    {
+     "@value": "blaadjes op het spoor",
+     "@language": "nl"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "The rails are slippery, for example from fallen leaves, so trains brake and pull away more slowly.",
+     "@language": "en"
+    },
+    {
+     "@value": "De rails zijn glad, bijvoorbeeld door gevallen bladeren, waardoor treinen langzamer remmen en optrekken.",
+     "@language": "nl"
+    }
+   ],
+   "skos:broader": {
+    "@id": "rail:weather-cause"
+   },
+   "skos:inScheme": {
+    "@id": "rail:disruptions"
+   },
+   "adms:status": {
+    "@id": "admsstatus:UnderDevelopment"
+   },
+   "skos:notation": {
+    "@value": "gladde sporen",
+    "@type": "rail:cause-codes"
+   }
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+TermloomShard("n/ju",[[70,"Intercity junction","Intercityknooppunt","knooppunt intercitystation","knooppuntIntercitystation"],[75,"Fast train junction","Sneltreinknooppunt","knooppunt sneltreinstation","knooppuntSneltreinstation"],[83,"Local train junction","Stoptreinknooppunt","knooppunt stoptreinstation","knooppuntStoptreinstation"]]);

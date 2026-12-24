@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use these terms in your own forms · Dutch Rail Vocabulary</title>
+<link rel="stylesheet" href="assets/tokens.css?v=5a7b40fb6f">
+<link rel="stylesheet" href="assets/style.css?v=5a7b40fb6f">
+<script>(function () {
+  var root = document.documentElement, dark = [], locked = false;
+  root.classList.add("js");
+  for (var i = 0; i < document.styleSheets.length; i++) {
+    var sheet = document.styleSheets[i], rules;
+    try { rules = sheet.cssRules; } catch (e) { locked = locked || /(tokens|style|site|editor)\.css/.test(sheet.href); continue; }
+    for (var j = 0; j < rules.length; j++) {
+      var m = rules[j].media;
+      if (m && /prefers-color-scheme:\s*dark/.test(m.mediaText)) dark.push([m, m.mediaText]);
+    }
+  }
+  function apply() {
+    var t;
+    try { t = localStorage.getItem("termloom-theme"); } catch (e) {}
+    if (locked || (t !== "light" && t !== "dark")) t = "";
+    dark.forEach(function (d) { d[0].mediaText = t ? (t === "dark" ? "all" : "not all") : d[1]; });
+    if (t) root.setAttribute("data-theme", t); else root.removeAttribute("data-theme");
+    root.style.colorScheme = t;
+    return t;
+  }
+  window.termloomTheme = function (theme) {
+    if (theme === undefined) return apply();
+    try { if (theme) localStorage.setItem("termloom-theme", theme); else localStorage.removeItem("termloom-theme"); } catch (e) {}
+    theme = apply();
+    dispatchEvent(new Event("termloom-theme"));
+    return theme;
+  };
+  window.termloomTheme.locked = locked; /* pages opened from a file: the browser keeps their rules from scripts */
+  addEventListener("storage", function (e) {
+    if (e.key === "termloom-theme") { apply(); dispatchEvent(new Event("termloom-theme")); }
+  });
+  apply();
+})();</script><script src="assets/search.js?v=5a7b40fb6f" defer></script>
+<script src="assets/app.js?v=5a7b40fb6f" defer></script>
+<script type="speculationrules">{"prerender": [{"where": {"and": [{"href_matches": {"pathname": "/*.html"}}, {"not": {"href_matches": {"pathname": "/edit/*"}}}, {"not": {"href_matches": {"pathname": "/*/edit/*"}}}, {"not": {"selector_matches": "[target], [download], [rel~=nofollow]"}}]}, "eagerness": "moderate"}]}</script><script src="assets/picker.js?v=5a7b40fb6f" defer></script></head>
+<body class="site" data-root="" data-v="5a7b40fb6f">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="index.html">Dutch Rail Vocabulary</a><nav class="site-nav" aria-label="Sections">
+      <ul class="nav-list">
+        <li><a href="terms.html">Terms</a></li>
+        <li class="nav-keep"><details class="nav-menu nav-modules">
+          <summary>Modules</summary>
+          <ul class="nav-menu-list">
+<li><a href="m/trains.html">Trains and stations</a></li><li><a href="m/disruptions.html">Disruptions and causes</a></li>            <li class="nav-all"><a href="index.html#modules">All 2 modules, with their progress</a></li>
+          </ul>
+        </details></li>        <li><a href="recent.html">Changes</a></li>
+        <li class="nav-keep js-only"><details class="nav-menu nav-explore">
+          <summary>Explore</summary>
+          <ul class="nav-menu-list">
+            <li class="js-only"><a href="map.html">Map</a></li>          </ul>
+        </details></li>      </ul>
+      <details class="nav-menu nav-more js-only" hidden>
+        <summary>More</summary>
+        <ul class="nav-menu-list nav-more-list"></ul>
+      </details>
+    </nav>
+    <div class="search js-only">
+      <input id="q" type="search" placeholder="Search terms (/ or ⌘K)" autocomplete="off" aria-label="Search terms"
+        role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="results"        data-propose="https://github.com/mluttikh/dutch-rail-vocabulary/issues/new?template=new-term.yml">
+      <div class="search-pop" hidden>
+        <div class="search-facets" hidden>
+          <select id="q-module" aria-label="Only in module"></select>
+          <select id="q-status" aria-label="Only with status"></select>
+        </div>
+        <ol id="results" class="results" role="listbox" aria-label="Search results"></ol>
+      </div>
+    </div>
+    <button type="button" class="theme-toggle js-only" data-theme-now="" hidden><span data-for=""><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>System</span><span data-for="light"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>Light</span><span data-for="dark"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>Dark</span></button>
+  </div>
+</header>
+<main class="wrap">
+<nav class="crumbs"><a href="index.html">Home</a> › Term picker</nav>
+<h1>Use these terms in your own forms</h1>
+<p class="lead">Let people choose a term of Dutch Rail Vocabulary in any web form, such as a data-entry tool or an intranet page: they type a few letters, as in the search here, and the form records the term's identifier, not words that may be spelled differently each time.</p>
+
+<h2>Try it</h2>
+<form class="picker-demo" onsubmit="return false">
+  <label for="picker-try">A term</label>
+  <input id="picker-try" name="term" data-termloom-picker>
+  <p class="small muted">The form sends: <code id="picker-sent">(nothing yet)</code></p>
+</form>
+<script>
+  document.addEventListener("termloom-pick", (e) => {
+    document.getElementById("picker-sent").textContent = e.detail ? `term=${e.detail.iri}` : "(nothing)";
+  });
+</script>
+
+<h2>Add it to a page</h2>
+<p>Put this script on the page, once:</p>
+<pre><code>&lt;script src="https://mluttikh.github.io/dutch-rail-vocabulary/assets/picker.js" defer&gt;&lt;/script&gt;</code></pre>
+<p>and add <code>data-termloom-picker</code> to each field that should be a term:</p>
+<pre><code>&lt;input name="unit" data-termloom-picker="trains"&gt;</code></pre>
+<p>The form then sends the chosen term's address (IRI) as <code>unit</code>. The script loads the terms from this website the first time someone types, so the page stays fast.</p>
+
+<h2>Options</h2>
+<table class="plain">
+  <tr><th>On the field</th><th>What it does</th></tr>
+  <tr><td><code>data-termloom-picker="trains,disruptions"</code></td><td>The modules to choose from, by identifier, separated by commas. Leave it empty for all.
+    <ul class="plain small"><li><code>trains</code> Trains and stations</li><li><code>disruptions</code> Disruptions and causes</li></ul>
+</td></tr>
+  <tr><td><code>data-under="…"</code></td><td>Only terms below this one: its identifier, as in its page's address.</td></tr>
+  <tr><td><code>data-lang="nl"</code></td><td>The language of the names shown (en, nl). Without it, the page's language.</td></tr>
+  <tr><td><code>data-store="id"</code></td><td>Send the identifier (<code>id</code>) or the name (<code>name</code>) instead of the IRI.</td></tr>
+  <tr><td><code>data-retired</code></td><td>Offer deprecated and withdrawn terms too. Without it, typing one offers the term that replaces it.</td></tr>
+  <tr><td><code>value="…"</code></td><td>A term chosen already (its IRI or identifier): shown by its name.</td></tr>
+</table>
+<p>When someone chooses a term, the field fires a <code>termloom-pick</code> event with the term (its <code>iri</code>, <code>id</code>, <code>name</code>, <code>definition</code> and <code>page</code>). From a script, <code>termloom.picker(input, options)</code> makes a field a picker, and <code>termloom.find(text, options)</code> gives the terms for a text.</p>
+<p>The terms are also plain JSON, for other tools: <a href="api/index.json">api/index.json</a> lists each module's file.</p>
+</main>
+<footer class="wrap foot">
+  <span>Dutch Rail Vocabulary · version 0.1.0 (723862e) · built 2026-12-24</span>
+  <div class="theme-switch js-only" role="group" aria-label="Theme">
+    <button type="button" data-theme-choice="" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>System</button><button type="button" data-theme-choice="light" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>Light</button><button type="button" data-theme-choice="dark" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>Dark</button>
+  </div>
+  <span><a href="feedback.html">How to give feedback</a> · <a href="picker.html">Use these terms in your forms</a> · made with termloom 0.14.0</span>
+</footer>
+</body>
+</html>

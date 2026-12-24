@@ -1,0 +1,16 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:security-reasons
+    a skos:Concept ;
+    skos:prefLabel "Security reasons"@en,
+        "Veiligheidsredenen"@nl ;
+    skos:altLabel "for security reasons"@en ;
+    skos:definition "Trains don't run, or run differently, to keep people safe, without saying from what."@en,
+        "Treinen rijden niet of anders om mensen te beschermen, zonder te zeggen waartegen."@nl ;
+    skos:broader rail:external-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "om veiligheidsredenen"^^rail:cause-codes .

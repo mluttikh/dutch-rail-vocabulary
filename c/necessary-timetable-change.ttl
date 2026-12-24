@@ -1,0 +1,16 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:necessary-timetable-change
+    a skos:Concept ;
+    skos:prefLabel "Necessary timetable change"@en,
+        "Noodzakelijke aanpassing in de dienstregeling"@nl ;
+    skos:altLabel "necessary adjustment to the timetable"@en ;
+    skos:definition "The timetable had to be changed, without saying why."@en,
+        "De dienstregeling moest worden aangepast, zonder te zeggen waarom."@nl ;
+    skos:broader rail:timetable-change ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "noodzakelijke aanpassing in de dienstregeling"^^rail:cause-codes .

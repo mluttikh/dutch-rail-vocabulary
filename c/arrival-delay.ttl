@@ -1,0 +1,16 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:arrival-delay
+    a skos:Concept ;
+    skos:prefLabel "Arrival delay"@en,
+        "Aankomstvertraging"@nl ;
+    skos:definition "The delay of an arrival."@en,
+        "De vertraging van een aankomst."@nl ;
+    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/train-archive> ;
+    skos:broader rail:delay ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment .

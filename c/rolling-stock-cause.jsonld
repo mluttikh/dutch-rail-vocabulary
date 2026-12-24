@@ -1,0 +1,58 @@
+{
+ "@context": {
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "rail": "https://mluttikh.github.io/dutch-rail-vocabulary/def/",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "rail:rolling-stock-cause",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Rolling stock cause",
+     "@language": "en"
+    },
+    {
+     "@value": "Oorzaak in het materieel",
+     "@language": "nl"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "A cause that is a fault in a train or a shortage of trains.",
+     "@language": "en"
+    },
+    {
+     "@value": "Een oorzaak die bestaat uit een gebrek aan een trein of een tekort aan treinen.",
+     "@language": "nl"
+    }
+   ],
+   "skos:broader": {
+    "@id": "rail:cause"
+   },
+   "skos:inScheme": {
+    "@id": "rail:disruptions"
+   },
+   "skos:narrowMatch": [
+    {
+     "@id": "http://data.europa.eu/949/concepts/delay-code/62"
+    },
+    {
+     "@id": "http://data.europa.eu/949/concepts/delay-code/64"
+    },
+    {
+     "@id": "http://data.europa.eu/949/concepts/delay-code/69"
+    }
+   ],
+   "adms:status": {
+    "@id": "admsstatus:UnderDevelopment"
+   },
+   "skos:notation": {
+    "@value": "rolling stock",
+    "@type": "rail:cause-group-codes"
+   }
+  }
+ ]
+}

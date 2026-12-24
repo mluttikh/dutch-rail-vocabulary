@@ -1,0 +1,1641 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix cmns-av: <https://www.omg.org/spec/Commons/AnnotationVocabulary/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:disruptions
+    a skos:ConceptScheme ;
+    skos:prefLabel "Disruptions and causes"@en,
+        "Verstoringen en oorzaken"@nl ;
+    skos:definition "Disruptions that passengers are told about, and what causes them."@en ;
+    cmns-av:usageNote """## Covers
+Disruptions on the Dutch railways that passengers were told about, and their causes. The delays of single trains are in Trains and stations.
+
+## Defaults
+- The cause is the statistical cause, unless someone asks what passengers were told.
+- Durations are in minutes.
+
+## Common mistakes
+- Looking for the cause of one train's delay. A disruption belongs to a part of the railway, not to a train."""@en ;
+    skos:hasTopConcept rail:affected-station,
+        rail:cause,
+        rail:communicated-cause,
+        rail:disruption,
+        rail:disruption-duration,
+        rail:statistical-cause ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    owl:versionInfo "0.1.0" .
+
+rail:trains
+    a skos:ConceptScheme ;
+    skos:prefLabel "Trains and stations"@en,
+        "Treinen en stations"@nl ;
+    skos:definition "Stations, train services, their stops, and how late they are."@en ;
+    cmns-av:usageNote """## Covers
+Passenger trains in the Netherlands and what became of them: stations, train services, stops, delays and cancellations. Disruptions and their causes are in Disruptions and causes.
+
+## Defaults
+- Delays are in minutes.
+- Times are Dutch local time.
+
+## Ask first
+- If someone asks how many trains were late, ask from how many minutes on, and whether they mean arrivals or departures.
+
+## Common mistakes
+- Counting a cancelled stop as on time."""@en ;
+    skos:hasTopConcept rail:arrival,
+        rail:cancellation,
+        rail:delay,
+        rail:departure,
+        rail:platform,
+        rail:service-date,
+        rail:station,
+        rail:station-code,
+        rail:station-type,
+        rail:stop,
+        rail:train-number,
+        rail:train-operator,
+        rail:train-service,
+        rail:train-type,
+        rail:vehicle ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    owl:versionInfo "0.1.0" .
+
+rail:accident-cause
+    a skos:Concept ;
+    skos:prefLabel "Accident cause"@en,
+        "Oorzaak door een ongeval"@nl ;
+    skos:definition "A cause that is a collision or the damage it did."@en,
+        "Een oorzaak die bestaat uit een aanrijding of de schade daarvan."@nl ;
+    skos:broader rail:cause ;
+    skos:narrower rail:collision,
+        rail:level-crossing-damaged-by-accident,
+        rail:railway-bridge-damaged-by-accident,
+        rail:railway-viaduct-damaged-by-accident ;
+    skos:inScheme rail:disruptions ;
+    skos:closeMatch <http://data.europa.eu/949/concepts/delay-code/90> ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "accidents"^^rail:cause-group-codes .
+
+rail:affected-station
+    a skos:Concept ;
+    skos:prefLabel "Affected station"@en,
+        "Getroffen station"@nl ;
+    skos:definition "A station on the part of the railway where a disruption is."@en,
+        "Een station op het deel van het spoor waar een verstoring is."@nl ;
+    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/disruptions> ;
+    skos:topConceptOf rail:disruptions ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment .
+
+rail:amended-timetable-for-weather
+    a skos:Concept ;
+    skos:prefLabel "Amended timetable for bad weather"@en,
+        "Aangepaste dienstregeling"@nl ;
+    skos:definition "Fewer trains run than usual, because of bad weather or because it is expected."@en,
+        "Er rijden minder treinen dan gewoonlijk, door slecht weer of omdat dat wordt verwacht."@nl ;
+    skos:broader rail:weather-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "aangepaste dienstregeling"^^rail:cause-codes .
+
+rail:animal-on-the-track
+    a skos:Concept ;
+    skos:prefLabel "Animal on the track"@en,
+        "Dier op het spoor"@nl ;
+    skos:altLabel "an animal on the railway track"@en ;
+    skos:definition "An animal is on or near the track, such as a cow, a swan or a dog."@en,
+        "Een dier is op of bij het spoor, zoals een koe, zwaan of hond."@nl ;
+    skos:broader rail:external-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "dier op het spoor"^^rail:cause-codes .
+
+rail:arrival
+    a skos:Concept ;
+    skos:prefLabel "Arrival"@en,
+        "Aankomst"@nl ;
+    skos:definition "The moment a train service comes to a stand at a stop. The first stop of a train service has no arrival."@en,
+        "Het moment waarop een treinrit bij een stop tot stilstand komt. De eerste stop van een treinrit heeft geen aankomst."@nl ;
+    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/train-archive> ;
+    skos:related rail:arrival-delay,
+        rail:stop ;
+    skos:topConceptOf rail:trains ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment .
+
+rail:arrival-delay
+    a skos:Concept ;
+    skos:prefLabel "Arrival delay"@en,
+        "Aankomstvertraging"@nl ;
+    skos:definition "The delay of an arrival."@en,
+        "De vertraging van een aankomst."@nl ;
+    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/train-archive> ;
+    skos:broader rail:delay ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment .
+
+rail:broken-down-train
+    a skos:Concept ;
+    skos:prefLabel "Broken down train"@en,
+        "Defecte trein"@nl ;
+    skos:altLabel "defective train"@en,
+        "defecte treinen"@nl,
+        "kapotte trein"@nl ;
+    skos:definition "One or more trains have a fault, so they can't run or can't run as usual."@en,
+        "Een of meer treinen hebben een gebrek, waardoor ze niet of niet als gewoonlijk kunnen rijden."@nl ;
+    skos:broader rail:rolling-stock-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "defecte trein"^^rail:cause-codes,
+        "defecte treinen"^^rail:cause-codes .
+
+rail:bus
+    a skos:Concept ;
+    skos:prefLabel "Bus"@en,
+        "Bus"@nl ;
+    skos:definition "A road vehicle for many passengers. In the railway timetable it usually runs in place of a train."@en,
+        "Een wegvoertuig voor veel reizigers. In de dienstregeling van de spoorwegen rijdt het meestal in plaats van een trein."@nl ;
+    skos:broader rail:vehicle ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "BUS"^^rail:vehicle-codes .
+
+rail:cancellation
+    a skos:Concept ;
+    skos:prefLabel "Cancellation"@en,
+        "Uitval"@nl ;
+    skos:altLabel "cancelled stop"@en,
+        "opgeheven stop"@nl ;
+    skos:definition "The dropping of an arrival or a departure that was in the timetable."@en,
+        "Het vervallen van een aankomst of vertrek dat in de dienstregeling stond."@nl ;
+    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/train-archive> ;
+    cmns-av:usageNote "Say whether you count stops or whole train services, because a train service can be cancelled for a part of its stops."@en ;
+    skos:related rail:delay,
+        rail:stop ;
+    skos:topConceptOf rail:trains ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment .
+
+rail:cause
+    a skos:Concept ;
+    skos:prefLabel "Cause"@en,
+        "Oorzaak"@nl ;
+    skos:altLabel "cause of disruption"@en,
+        "disruption cause"@en,
+        "oorzaak van een verstoring"@nl,
+        "verstoringsoorzaak"@nl ;
+    skos:definition "What brought about a disruption."@en,
+        "Wat een verstoring heeft veroorzaakt."@nl ;
+    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/disruptions> ;
+    skos:narrower rail:accident-cause,
+        rail:external-cause,
+        rail:infrastructure-cause,
+        rail:logistical-cause,
+        rail:rolling-stock-cause,
+        rail:staff-cause,
+        rail:unknown-cause,
+        rail:weather-cause,
+        rail:works-cause ;
+    skos:topConceptOf rail:disruptions ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment .
+
+rail:cause-codes
+    a rdfs:Datatype ;
+    rdfs:label "Causes of Rijden de Treinen"@en,
+        "Oorzaken van Rijden de Treinen"@nl ;
+    skos:definition "The Dutch text that the disruption files of Rijden de Treinen use for a cause."@en ;
+    rdfs:isDefinedBy rail:disruptions .
+
+rail:cause-group-codes
+    a rdfs:Datatype ;
+    rdfs:label "Cause groups of Rijden de Treinen"@en,
+        "Oorzaakgroepen van Rijden de Treinen"@nl ;
+    skos:definition "The words that the disruption files of Rijden de Treinen use for a group of causes."@en ;
+    rdfs:isDefinedBy rail:disruptions .
+
+rail:cause-not-yet-known
+    a skos:Concept ;
+    skos:prefLabel "Cause not yet known"@en,
+        "Nog onbekende oorzaak"@nl ;
+    skos:altLabel "cause yet unknown"@en ;
+    skos:definition "Nobody knew yet what was wrong when passengers were told."@en,
+        "Het was nog niet bekend wat er aan de hand was toen de verstoring werd gemeld."@nl ;
+    skos:broader rail:unknown-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "nog onbekende oorzaak"^^rail:cause-codes .
+
+rail:collision
+    a skos:Concept ;
+    skos:prefLabel "Collision"@en,
+        "Aanrijding"@nl ;
+    skos:definition "A train has hit a person, a vehicle, an animal or something else."@en,
+        "Een trein heeft een persoon, voertuig, dier of iets anders geraakt."@nl ;
+    skos:broader rail:accident-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "aanrijding"^^rail:cause-codes .
+
+rail:communicated-cause
+    a skos:Concept ;
+    skos:prefLabel "Communicated cause"@en,
+        "Gemelde oorzaak"@nl ;
+    skos:definition "The last cause of a disruption that passengers were told."@en,
+        "De laatste oorzaak van een verstoring die aan reizigers is gemeld."@nl ;
+    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/disruptions> ;
+    skos:related rail:cause,
+        rail:statistical-cause ;
+    skos:topConceptOf rail:disruptions ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment .
+
+rail:copper-theft
+    a skos:Concept ;
+    skos:prefLabel "Copper theft"@en,
+        "Koperdiefstal"@nl ;
+    skos:definition "Someone has stolen copper cable that the railway needs."@en,
+        "Iemand heeft koperen kabels gestolen die het spoor nodig heeft."@nl ;
+    skos:broader rail:external-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "koperdiefstal"^^rail:cause-codes .
+
+rail:damaged-overhead-wires
+    a skos:Concept ;
+    skos:prefLabel "Damaged overhead wires"@en,
+        "Defecte bovenleiding"@nl ;
+    skos:altLabel "beschadigde bovenleiding"@nl,
+        "kapotte bovenleiding"@nl ;
+    skos:definition "The wires above the track that give trains their power are broken or damaged."@en,
+        "De draden boven het spoor die treinen van stroom voorzien zijn kapot of beschadigd."@nl ;
+    skos:broader rail:infrastructure-cause ;
+    skos:inScheme rail:disruptions ;
+    skos:broadMatch <http://data.europa.eu/949/concepts/delay-code/23> ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "beschadigde bovenleiding"^^rail:cause-codes,
+        "defecte bovenleiding"^^rail:cause-codes .
+
+rail:defective-points
+    a skos:Concept ;
+    skos:prefLabel "Defective points"@en,
+        "Defect wissel"@nl ;
+    skos:altLabel "defective point"@en ;
+    skos:definition "Points are broken or worn out, so trains can't pass them safely."@en,
+        "Een wissel is kapot of versleten, waardoor treinen er niet veilig over kunnen."@nl ;
+    skos:broader rail:infrastructure-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "defect wissel"^^rail:cause-codes .
+
+rail:defective-railway-bridge
+    a skos:Concept ;
+    skos:prefLabel "Defective railway bridge"@en,
+        "Defecte spoorbrug"@nl ;
+    skos:altLabel "brugstoring"@nl ;
+    skos:definition "A railway bridge has a fault, for example a movable bridge that doesn't close."@en,
+        "Een spoorbrug heeft een gebrek, bijvoorbeeld een beweegbare brug die niet sluit."@nl ;
+    skos:broader rail:infrastructure-cause ;
+    skos:inScheme rail:disruptions ;
+    skos:broadMatch <http://data.europa.eu/949/concepts/delay-code/25> ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "defecte spoorbrug"^^rail:cause-codes .
+
+rail:defective-track
+    a skos:Concept ;
+    skos:prefLabel "Defective track"@en,
+        "Defect spoor"@nl ;
+    skos:altLabel "defective railway track"@en,
+        "kapot spoor"@nl ;
+    skos:definition "The rails or what lies under them are damaged or worn out."@en,
+        "De rails of wat eronder ligt zijn beschadigd of versleten."@nl ;
+    skos:broader rail:infrastructure-cause ;
+    skos:inScheme rail:disruptions ;
+    skos:broadMatch <http://data.europa.eu/949/concepts/delay-code/24> ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "defect spoor"^^rail:cause-codes .
+
+rail:delay
+    a skos:Concept ;
+    skos:prefLabel "Delay"@en,
+        "Vertraging"@nl ;
+    skos:altLabel "lateness"@en ;
+    skos:definition "The number of minutes that a train arrives or leaves after the time in the timetable."@en,
+        "Het aantal minuten dat een trein later aankomt of vertrekt dan in de dienstregeling staat."@nl ;
+    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/train-archive> ;
+    cmns-av:usageNote "Leave out cancelled stops before you count or take an average, because the source gives them a delay of 0."@en,
+        "Say from how many minutes on you call a train late, because no single number is right for every question."@en ;
+    skos:narrower rail:arrival-delay,
+        rail:departure-delay ;
+    skos:topConceptOf rail:trains ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment .
+
+rail:departure
+    a skos:Concept ;
+    skos:prefLabel "Departure"@en,
+        "Vertrek"@nl ;
+    skos:definition "The moment a train service leaves a stop. The last stop of a train service has no departure."@en,
+        "Het moment waarop een treinrit een stop verlaat. De laatste stop van een treinrit heeft geen vertrek."@nl ;
+    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/train-archive> ;
+    skos:related rail:departure-delay,
+        rail:stop ;
+    skos:topConceptOf rail:trains ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment .
+
+rail:departure-delay
+    a skos:Concept ;
+    skos:prefLabel "Departure delay"@en,
+        "Vertrekvertraging"@nl ;
+    skos:definition "The delay of a departure."@en,
+        "De vertraging van een vertrek."@nl ;
+    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/train-archive> ;
+    skos:broader rail:delay ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment .
+
+rail:deployment-of-security-staff
+    a skos:Concept ;
+    skos:prefLabel "Deployment of security staff"@en,
+        "Inzet van veiligheidsmedewerkers"@nl ;
+    skos:definition "The railways' own security staff are dealing with something on a train or at a station."@en,
+        "De veiligheidsmedewerkers van de spoorwegen treden op in een trein of op een station."@nl ;
+    skos:broader rail:external-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "inzet veiligheidsmedewerkers"^^rail:cause-codes .
+
+rail:disruption
+    a skos:Concept ;
+    skos:prefLabel "Disruption"@en,
+        "Verstoring"@nl ;
+    skos:altLabel "service disruption"@en,
+        "train disruption"@en,
+        "storing"@nl,
+        "treinstoring"@nl ;
+    skos:definition "A problem on the railway that makes several trains late or cancelled, and that passengers are told about."@en,
+        "Een probleem op het spoor waardoor meer treinen vertraagd zijn of uitvallen, en dat aan reizigers wordt gemeld."@nl ;
+    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/disruptions> ;
+    cmns-av:usageNote "Don't compare the number of disruptions before and after 2017, because NS then began to announce many more short ones."@en,
+        "Don't look for a disruption behind every late train, because NS only announces one when several trains are affected."@en ;
+    skos:related rail:affected-station,
+        rail:cause,
+        rail:disruption-duration ;
+    skos:topConceptOf rail:disruptions ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment .
+
+rail:disruption-duration
+    a skos:Concept ;
+    skos:prefLabel "Disruption duration"@en,
+        "Duur van een verstoring"@nl ;
+    skos:definition "The time from the start to the end of a disruption."@en,
+        "De tijd van het begin tot het einde van een verstoring."@nl ;
+    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/disruptions> ;
+    cmns-av:usageNote "Don't add up durations to get a length of time, because disruptions overlap."@en,
+        "Use the median for a typical duration, because a few disruptions last for weeks."@en ;
+    skos:topConceptOf rail:disruptions ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment .
+
+rail:disruption-elsewhere
+    a skos:Concept ;
+    skos:prefLabel "Disruption elsewhere"@en,
+        "Verstoring elders"@nl ;
+    skos:definition "A disruption on another part of the railway also affects the trains here."@en,
+        "Een verstoring op een ander deel van het spoor raakt ook de treinen hier."@nl ;
+    skos:broader rail:logistical-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "verstoring elders"^^rail:cause-codes .
+
+rail:earlier-disruption
+    a skos:Concept ;
+    skos:prefLabel "Earlier disruption"@en,
+        "Eerdere verstoring"@nl ;
+    skos:altLabel "an earlier disruption"@en ;
+    skos:definition "A disruption is over, but trains and staff aren't back in their places yet."@en,
+        "Een verstoring is voorbij, maar treinen en personeel zijn nog niet terug op hun plaats."@nl ;
+    skos:broader rail:logistical-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "eerdere verstoring"^^rail:cause-codes .
+
+rail:emergency-repairs
+    a skos:Concept ;
+    skos:prefLabel "Emergency repairs"@en,
+        "Spoedreparatie aan het spoor"@nl ;
+    skos:definition "Repairs to the track that can't wait until a quiet moment."@en,
+        "Een reparatie aan het spoor die niet kan wachten tot een rustig moment."@nl ;
+    skos:broader rail:repair-works ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "spoedreparatie aan het spoor"^^rail:cause-codes .
+
+rail:emergency-services-at-work
+    a skos:Concept ;
+    skos:prefLabel "Emergency services at work"@en,
+        "Inzet van hulpdiensten"@nl ;
+    skos:altLabel "an emergency call"@en ;
+    skos:definition "The emergency services are working on or near the railway."@en,
+        "Hulpdiensten zijn op of bij het spoor aan het werk."@nl ;
+    skos:broader rail:external-cause ;
+    skos:narrower rail:fire-brigade-at-work,
+        rail:police-action ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "inzet van hulpdiensten"^^rail:cause-codes .
+
+rail:engineering-works
+    a skos:Concept ;
+    skos:prefLabel "Engineering works"@en,
+        "Werkzaamheden"@nl ;
+    skos:altLabel "werk aan het spoor"@nl ;
+    skos:definition "Planned work on the railway, for which trains can't run as usual."@en,
+        "Gepland werk aan het spoor, waardoor treinen niet als gewoonlijk kunnen rijden."@nl ;
+    skos:broader rail:works-cause ;
+    skos:narrower rail:engineering-works-elsewhere ;
+    skos:inScheme rail:disruptions ;
+    skos:closeMatch <http://data.europa.eu/949/concepts/delay-code/30> ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "werkzaamheden"^^rail:cause-codes .
+
+rail:engineering-works-elsewhere
+    a skos:Concept ;
+    skos:prefLabel "Engineering works elsewhere"@en,
+        "Werkzaamheden elders"@nl ;
+    skos:definition "Planned work on another part of the railway that also affects the trains here."@en,
+        "Gepland werk op een ander deel van het spoor dat ook de treinen hier raakt."@nl ;
+    skos:broader rail:engineering-works ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "werkzaamheden elders"^^rail:cause-codes .
+
+rail:event
+    a skos:Concept ;
+    skos:prefLabel "Event"@en,
+        "Evenement"@nl ;
+    skos:definition "Something is organised that brings many extra passengers or closes a part of the railway."@en,
+        "Er wordt iets georganiseerd dat veel extra reizigers trekt of een deel van het spoor afsluit."@nl ;
+    skos:broader rail:external-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "evenement"^^rail:cause-codes .
+
+rail:event-station
+    a skos:Concept ;
+    skos:prefLabel "Event station"@en,
+        "Evenementenstation"@nl ;
+    skos:altLabel "station for special events"@en,
+        "facultatief station"@nl ;
+    skos:definition "A station where trains only stop for special events, such as a football match."@en,
+        "Een station waar treinen alleen bij bijzondere gelegenheden stoppen, zoals een voetbalwedstrijd."@nl ;
+    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/stations> ;
+    skos:broader rail:station-type ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "facultatiefStation"^^rail:station-type-codes .
+
+rail:excessive-delay
+    a skos:Concept ;
+    skos:prefLabel "Excessive delay"@en,
+        "Te grote vertraging"@nl ;
+    skos:altLabel "excessive delays"@en ;
+    skos:definition "A train is so late that a part of its run is dropped."@en,
+        "Een trein is zo laat dat een deel van de rit vervalt."@nl ;
+    skos:broader rail:logistical-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "te grote vertraging"^^rail:cause-codes .
+
+rail:expected-weather-conditions
+    a skos:Concept ;
+    skos:prefLabel "Expected weather conditions"@en,
+        "Verwachte weersomstandigheden"@nl ;
+    skos:definition "Bad weather is expected, and the railways prepare for it."@en,
+        "Er wordt slecht weer verwacht, en de spoorwegen bereiden zich daarop voor."@nl ;
+    skos:broader rail:weather-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "de verwachte weersomstandigheden"^^rail:cause-codes .
+
+rail:external-cause
+    a skos:Concept ;
+    skos:prefLabel "External cause"@en,
+        "Externe oorzaak"@nl ;
+    skos:definition "A cause from outside the railway, such as people, animals or things on the track."@en,
+        "Een oorzaak van buiten de spoorwegen, zoals mensen, dieren of voorwerpen op het spoor."@nl ;
+    skos:broader rail:cause ;
+    skos:narrower rail:animal-on-the-track,
+        rail:copper-theft,
+        rail:deployment-of-security-staff,
+        rail:emergency-services-at-work,
+        rail:event,
+        rail:fire-alarm,
+        rail:large-crowds,
+        rail:lineside-fire,
+        rail:object-in-the-overhead-wires,
+        rail:obstruction-on-the-track,
+        rail:people-along-the-track,
+        rail:people-on-the-track,
+        rail:police-investigation,
+        rail:rubbish-on-the-track,
+        rail:security-reasons,
+        rail:tree-on-the-track,
+        rail:vandalism,
+        rail:vehicle-on-the-track ;
+    skos:inScheme rail:disruptions ;
+    skos:closeMatch <http://data.europa.eu/949/concepts/delay-code/82> ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "external"^^rail:cause-group-codes .
+
+rail:fast-train-junction
+    a skos:Concept ;
+    skos:prefLabel "Fast train junction"@en,
+        "Sneltreinknooppunt"@nl ;
+    skos:altLabel "knooppunt sneltreinstation"@nl ;
+    skos:definition "A station where fast trains stop, but no intercity trains, and passengers are meant to change trains."@en,
+        "Een station waar sneltreinen stoppen, maar geen intercity's, en dat als overstapstation is bedoeld."@nl ;
+    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/stations> ;
+    skos:broader rail:station-type ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "knooppuntSneltreinstation"^^rail:station-type-codes .
+
+rail:fast-train-station
+    a skos:Concept ;
+    skos:prefLabel "Fast train station"@en,
+        "Sneltreinstation"@nl ;
+    skos:definition "A station where fast trains stop, but no intercity trains, and that isn't meant for changing trains."@en,
+        "Een station waar sneltreinen stoppen, maar geen intercity's, en dat niet als overstapstation is bedoeld."@nl ;
+    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/stations> ;
+    skos:broader rail:station-type ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "sneltreinstation"^^rail:station-type-codes .
+
+rail:fire-alarm
+    a skos:Concept ;
+    skos:prefLabel "Fire alarm"@en,
+        "Brandmelding"@nl ;
+    skos:definition "A fire, or what may be one, has been reported on or near the railway."@en,
+        "Er is brand, of mogelijk brand, gemeld op of bij het spoor."@nl ;
+    skos:broader rail:external-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "brandmelding"^^rail:cause-codes .
+
+rail:fire-brigade-at-work
+    a skos:Concept ;
+    skos:prefLabel "Fire brigade at work"@en,
+        "Inzet van de brandweer"@nl ;
+    skos:altLabel "deployment of the fire department"@en ;
+    skos:definition "The fire brigade is working on a train, at a station or near the track."@en,
+        "De brandweer is aan het werk in een trein, op een station of bij het spoor."@nl ;
+    skos:broader rail:emergency-services-at-work ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "inzet van de brandweer"^^rail:cause-codes .
+
+rail:flooding
+    a skos:Concept ;
+    skos:prefLabel "Flooding"@en,
+        "Wateroverlast"@nl ;
+    skos:definition "There is so much water on or under the track that trains can't run as usual."@en,
+        "Er staat zoveel water op of onder het spoor dat treinen niet als gewoonlijk kunnen rijden."@nl ;
+    skos:broader rail:weather-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "wateroverlast"^^rail:cause-codes .
+
+rail:frost-on-the-overhead-wires
+    a skos:Concept ;
+    skos:prefLabel "Frost on the overhead wires"@en,
+        "Rijp aan de bovenleiding"@nl ;
+    skos:altLabel "overhead wires covered with frost"@en ;
+    skos:definition "Frost on the wires above the track keeps trains from getting enough power."@en,
+        "Rijp op de draden boven het spoor zorgt dat treinen niet genoeg stroom krijgen."@nl ;
+    skos:broader rail:weather-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "rijp aan de bovenleiding"^^rail:cause-codes .
+
+rail:ice-on-the-overhead-wires
+    a skos:Concept ;
+    skos:prefLabel "Ice on the overhead wires"@en,
+        "IJzelvorming aan de bovenleiding"@nl ;
+    skos:altLabel "ice formation on the overhead wires"@en,
+        "ijzel op de bovenleiding"@nl ;
+    skos:definition "Freezing rain has covered the wires above the track with ice."@en,
+        "IJzel heeft de draden boven het spoor met een laag ijs bedekt."@nl ;
+    skos:broader rail:weather-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "ijzelvorming aan de bovenleiding"^^rail:cause-codes .
+
+rail:infrastructure-cause
+    a skos:Concept ;
+    skos:prefLabel "Infrastructure cause"@en,
+        "Oorzaak in de infrastructuur"@nl ;
+    skos:definition "A cause that is a fault in the track or in the equipment along it."@en,
+        "Een oorzaak die bestaat uit een gebrek aan het spoor of aan de installaties erlangs."@nl ;
+    skos:broader rail:cause ;
+    skos:narrower rail:damaged-overhead-wires,
+        rail:defective-points,
+        rail:defective-railway-bridge,
+        rail:defective-track,
+        rail:level-crossing-failure,
+        rail:points-failure,
+        rail:power-failure,
+        rail:problem-in-a-tunnel,
+        rail:signal-and-level-crossing-failure,
+        rail:signal-and-points-failure,
+        rail:signal-failure,
+        rail:system-failure ;
+    skos:inScheme rail:disruptions ;
+    skos:narrowMatch <http://data.europa.eu/949/concepts/delay-code/20>,
+        <http://data.europa.eu/949/concepts/delay-code/21>,
+        <http://data.europa.eu/949/concepts/delay-code/22>,
+        <http://data.europa.eu/949/concepts/delay-code/23>,
+        <http://data.europa.eu/949/concepts/delay-code/24>,
+        <http://data.europa.eu/949/concepts/delay-code/25>,
+        <http://data.europa.eu/949/concepts/delay-code/29> ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "infrastructure"^^rail:cause-group-codes .
+
+rail:intercity-junction
+    a skos:Concept ;
+    skos:prefLabel "Intercity junction"@en,
+        "Intercityknooppunt"@nl ;
+    skos:altLabel "knooppunt intercitystation"@nl ;
+    skos:definition "A station where intercity trains stop and passengers are meant to change trains."@en,
+        "Een station waar intercity's stoppen en dat als overstapstation is bedoeld."@nl ;
+    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/stations> ;
+    skos:example "'s-Hertogenbosch."@en ;
+    skos:broader rail:station-type ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "knooppuntIntercitystation"^^rail:station-type-codes .
+
+rail:intercity-station
+    a skos:Concept ;
+    skos:prefLabel "Intercity station"@en,
+        "Intercitystation"@nl ;
+    skos:definition "A station where intercity trains stop, but that isn't meant for changing trains."@en,
+        "Een station waar intercity's stoppen, maar dat niet als overstapstation is bedoeld."@nl ;
+    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/stations> ;
+    skos:broader rail:station-type ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "intercitystation"^^rail:station-type-codes .
+
+rail:large-crowds
+    a skos:Concept ;
+    skos:prefLabel "Large crowds"@en,
+        "Grote drukte"@nl ;
+    skos:definition "There are more passengers than the trains or the station can handle."@en,
+        "Er zijn meer reizigers dan de treinen of het station aankunnen."@nl ;
+    skos:broader rail:external-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "grote drukte"^^rail:cause-codes .
+
+rail:large-signal-and-points-failure
+    a skos:Concept ;
+    skos:prefLabel "Large signal and points failure"@en,
+        "Grote sein- en wisselstoring"@nl ;
+    skos:altLabel "large signalling and points failure"@en ;
+    skos:definition "Signals and points don't work over a large area."@en,
+        "Seinen en wissels werken in een groot gebied niet."@nl ;
+    skos:broader rail:signal-and-points-failure ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "grote sein- en wisselstoring"^^rail:cause-codes .
+
+rail:level-crossing-damaged-by-accident
+    a skos:Concept ;
+    skos:prefLabel "Level crossing damaged by an accident"@en,
+        "Beschadigde overweg"@nl ;
+    skos:altLabel "damaged level crossing"@en ;
+    skos:definition "A level crossing was hit, usually by a road vehicle, and has to be checked or repaired."@en,
+        "Een overweg is geraakt, meestal door een wegvoertuig, en moet worden gecontroleerd of hersteld."@nl ;
+    skos:broader rail:accident-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "beschadigde overweg"^^rail:cause-codes .
+
+rail:level-crossing-failure
+    a skos:Concept ;
+    skos:prefLabel "Level crossing failure"@en,
+        "Overwegstoring"@nl ;
+    skos:definition "The barriers, lights or bells of a level crossing don't work as they should."@en,
+        "De bomen, lichten of bellen van een overweg werken niet zoals het hoort."@nl ;
+    skos:broader rail:infrastructure-cause ;
+    skos:inScheme rail:disruptions ;
+    skos:broadMatch <http://data.europa.eu/949/concepts/delay-code/21> ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "overwegstoring"^^rail:cause-codes .
+
+rail:lightning-strike
+    a skos:Concept ;
+    skos:prefLabel "Lightning strike"@en,
+        "Blikseminslag"@nl ;
+    skos:definition "Lightning has hit the railway or its equipment."@en,
+        "De bliksem is ingeslagen in het spoor of de installaties."@nl ;
+    skos:broader rail:weather-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "blikseminslag"^^rail:cause-codes .
+
+rail:lineside-fire
+    a skos:Concept ;
+    skos:prefLabel "Lineside fire"@en,
+        "Bermbrand"@nl ;
+    skos:definition "Grass or bushes along the track are on fire."@en,
+        "Gras of struiken langs het spoor staan in brand."@nl ;
+    skos:broader rail:external-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "bermbrand"^^rail:cause-codes .
+
+rail:local-train-junction
+    a skos:Concept ;
+    skos:prefLabel "Local train junction"@en,
+        "Stoptreinknooppunt"@nl ;
+    skos:altLabel "knooppunt stoptreinstation"@nl ;
+    skos:definition "A station where only local trains stop and passengers are meant to change trains."@en,
+        "Een station waar alleen stoptreinen stoppen en dat als overstapstation is bedoeld."@nl ;
+    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/stations> ;
+    skos:broader rail:station-type ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "knooppuntStoptreinstation"^^rail:station-type-codes .
+
+rail:local-train-station
+    a skos:Concept ;
+    skos:prefLabel "Local train station"@en,
+        "Stoptreinstation"@nl ;
+    skos:definition "A station where only local trains stop, and that isn't meant for changing trains."@en,
+        "Een station waar alleen stoptreinen stoppen en dat niet als overstapstation is bedoeld."@nl ;
+    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/stations> ;
+    skos:example "'s-Hertogenbosch Oost."@en ;
+    skos:broader rail:station-type ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "stoptreinstation"^^rail:station-type-codes .
+
+rail:logistical-cause
+    a skos:Concept ;
+    skos:prefLabel "Logistical cause"@en,
+        "Logistieke oorzaak"@nl ;
+    skos:definition "A cause in the planning of trains, or a result of trouble elsewhere."@en,
+        "Een oorzaak in de planning van treinen, of een gevolg van problemen elders."@nl ;
+    skos:broader rail:cause ;
+    skos:narrower rail:disruption-elsewhere,
+        rail:earlier-disruption,
+        rail:excessive-delay,
+        rail:logistical-limitations,
+        rail:railway-problems-abroad,
+        rail:timetable-change ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "logistical"^^rail:cause-group-codes .
+
+rail:logistical-limitations
+    a skos:Concept ;
+    skos:prefLabel "Logistical limitations"@en,
+        "Logistieke beperkingen"@nl ;
+    skos:definition "Trains or staff aren't where they are needed."@en,
+        "Treinen of personeel zijn niet waar ze nodig zijn."@nl ;
+    skos:broader rail:logistical-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "logistieke beperkingen"^^rail:cause-codes .
+
+rail:mega-station
+    a skos:Concept ;
+    skos:prefLabel "Mega station"@en,
+        "Megastation"@nl ;
+    skos:definition "A station of the largest class, where many intercity and local trains meet."@en,
+        "Een station van de grootste klasse, waar veel intercity's en stoptreinen samenkomen."@nl ;
+    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/stations> ;
+    skos:broader rail:station-type ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "megastation"^^rail:station-type-codes .
+
+rail:multiple-disruptions
+    a skos:Concept ;
+    skos:prefLabel "Multiple disruptions"@en,
+        "Meerdere verstoringen"@nl ;
+    skos:definition "Several disruptions at once affect the same trains."@en,
+        "Meer verstoringen tegelijk raken dezelfde treinen."@nl ;
+    skos:broader rail:unknown-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "meerdere verstoringen"^^rail:cause-codes .
+
+rail:necessary-timetable-change
+    a skos:Concept ;
+    skos:prefLabel "Necessary timetable change"@en,
+        "Noodzakelijke aanpassing in de dienstregeling"@nl ;
+    skos:altLabel "necessary adjustment to the timetable"@en ;
+    skos:definition "The timetable had to be changed, without saying why."@en,
+        "De dienstregeling moest worden aangepast, zonder te zeggen waarom."@nl ;
+    skos:broader rail:timetable-change ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "noodzakelijke aanpassing in de dienstregeling"^^rail:cause-codes .
+
+rail:object-in-the-overhead-wires
+    a skos:Concept ;
+    skos:prefLabel "Object in the overhead wires"@en,
+        "Voorwerp in de bovenleiding"@nl ;
+    skos:definition "Something hangs in the overhead wires, such as a balloon or a piece of plastic."@en,
+        "Er hangt iets in de bovenleiding, zoals een ballon of een stuk plastic."@nl ;
+    skos:broader rail:external-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "voorwerp in de bovenleiding"^^rail:cause-codes .
+
+rail:obstruction-on-the-track
+    a skos:Concept ;
+    skos:prefLabel "Obstruction on the track"@en,
+        "Hinder op het spoor"@nl ;
+    skos:altLabel "hindrance on the railway"@en ;
+    skos:definition "Something or someone is in the way on the track, without saying what or who."@en,
+        "Iets of iemand is in de weg op het spoor, zonder te zeggen wat of wie."@nl ;
+    skos:broader rail:external-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "hinder op het spoor"^^rail:cause-codes .
+
+rail:overrunning-engineering-works
+    a skos:Concept ;
+    skos:prefLabel "Overrunning engineering works"@en,
+        "Uitloop van werkzaamheden"@nl ;
+    skos:altLabel "over-running engineering works"@en,
+        "uitgelopen werkzaamheden"@nl ;
+    skos:definition "Planned work on the railway that isn't finished in time."@en,
+        "Gepland werk aan het spoor dat niet op tijd klaar is."@nl ;
+    skos:broader rail:works-cause ;
+    skos:inScheme rail:disruptions ;
+    skos:broadMatch <http://data.europa.eu/949/concepts/delay-code/31> ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "uitloop van werkzaamheden"^^rail:cause-codes .
+
+rail:people-along-the-track
+    a skos:Concept ;
+    skos:prefLabel "People along the track"@en,
+        "Personen langs het spoor"@nl ;
+    skos:altLabel "people along the railway"@en,
+        "person along the track"@en,
+        "mensen langs het spoor"@nl,
+        "persoon langs het spoor"@nl ;
+    skos:definition "One or more people are so close to the track that trains have to be careful."@en,
+        "Een of meer personen zijn zo dicht bij het spoor dat treinen voorzichtig moeten zijn."@nl ;
+    skos:broader rail:external-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "mensen langs het spoor"^^rail:cause-codes,
+        "persoon langs het spoor"^^rail:cause-codes .
+
+rail:people-on-the-track
+    a skos:Concept ;
+    skos:prefLabel "People on the track"@en,
+        "Personen op het spoor"@nl ;
+    skos:altLabel "people on the railway track"@en,
+        "person on the railway track"@en,
+        "mensen op het spoor"@nl,
+        "persoon op het spoor"@nl,
+        "spoorloper"@nl ;
+    skos:definition "One or more people are on the track where they aren't allowed to be."@en,
+        "Een of meer personen zijn op het spoor waar ze niet mogen komen."@nl ;
+    skos:broader rail:external-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "mensen op het spoor"^^rail:cause-codes,
+        "persoon op het spoor"^^rail:cause-codes .
+
+rail:platform
+    a skos:Concept ;
+    skos:prefLabel "Platform"@en,
+        "Spoor"@nl ;
+    skos:altLabel "platform number"@en,
+        "track"@en,
+        "perron"@nl ;
+    skos:definition "The numbered place at a station where a train service stops."@en,
+        "De genummerde plaats op een station waar een treinrit stopt."@nl ;
+    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/train-archive> ;
+    skos:example "Platform 5b."@en ;
+    skos:related rail:station ;
+    skos:topConceptOf rail:trains ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment .
+
+rail:points-failure
+    a skos:Concept ;
+    skos:prefLabel "Points failure"@en,
+        "Wisselstoring"@nl ;
+    skos:altLabel "switch failure"@en ;
+    skos:definition "Points can't be moved, or it isn't certain which way they are set."@en,
+        "Een wissel kan niet worden omgelegd, of het is niet zeker hoe hij ligt."@nl ;
+    skos:broader rail:infrastructure-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "wisselstoring"^^rail:cause-codes .
+
+rail:police-action
+    a skos:Concept ;
+    skos:prefLabel "Police action"@en,
+        "Inzet van de politie"@nl ;
+    skos:altLabel "politie-inzet"@nl ;
+    skos:definition "The police are working on a train, at a station or near the track."@en,
+        "De politie is aan het werk in een trein, op een station of bij het spoor."@nl ;
+    skos:broader rail:emergency-services-at-work ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "inzet van de politie"^^rail:cause-codes .
+
+rail:police-investigation
+    a skos:Concept ;
+    skos:prefLabel "Police investigation"@en,
+        "Politieonderzoek"@nl ;
+    skos:definition "The police are looking for evidence on or near the railway, so trains can't pass."@en,
+        "De politie doet sporenonderzoek op of bij het spoor, waardoor treinen er niet langs kunnen."@nl ;
+    skos:broader rail:external-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "politieonderzoek"^^rail:cause-codes .
+
+rail:power-failure
+    a skos:Concept ;
+    skos:prefLabel "Power failure"@en,
+        "Stroomstoring"@nl ;
+    skos:altLabel "power cut"@en ;
+    skos:definition "There is no electricity for the trains or for the equipment along the track."@en,
+        "Er is geen stroom voor de treinen of voor de installaties langs het spoor."@nl ;
+    skos:broader rail:infrastructure-cause ;
+    skos:inScheme rail:disruptions ;
+    skos:broadMatch <http://data.europa.eu/949/concepts/delay-code/23> ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "stroomstoring"^^rail:cause-codes .
+
+rail:problem-in-a-tunnel
+    a skos:Concept ;
+    skos:prefLabel "Problem in a tunnel"@en,
+        "Storing in een tunnel"@nl ;
+    skos:altLabel "tunnelstoring"@nl ;
+    skos:definition "The equipment of a railway tunnel doesn't work, so trains can't use the tunnel as usual."@en,
+        "De installaties van een spoortunnel werken niet, waardoor treinen er niet als gewoonlijk door kunnen."@nl ;
+    skos:broader rail:infrastructure-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "storing in een tunnel"^^rail:cause-codes .
+
+rail:railway-bridge-damaged-by-accident
+    a skos:Concept ;
+    skos:prefLabel "Railway bridge damaged by an accident"@en,
+        "Beschadigde spoorbrug"@nl ;
+    skos:definition "A railway bridge was hit, for example by a lorry or a ship, and has to be checked or repaired."@en,
+        "Een spoorbrug is geraakt, bijvoorbeeld door een vrachtwagen of schip, en moet worden gecontroleerd of hersteld."@nl ;
+    skos:broader rail:accident-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "beschadigde spoorbrug"^^rail:cause-codes .
+
+rail:railway-problems-abroad
+    a skos:Concept ;
+    skos:prefLabel "Railway problems abroad"@en,
+        "Problemen op het spoor in het buitenland"@nl ;
+    skos:definition "Trouble on the railway of another country affects the trains to and from it."@en,
+        "Problemen op het spoor in een ander land raken de treinen van en naar dat land."@nl ;
+    skos:broader rail:logistical-cause ;
+    skos:inScheme rail:disruptions ;
+    skos:relatedMatch <http://data.europa.eu/949/concepts/delay-code/84> ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "problemen op het spoor in het buitenland"^^rail:cause-codes .
+
+rail:railway-viaduct-damaged-by-accident
+    a skos:Concept ;
+    skos:prefLabel "Railway viaduct damaged by an accident"@en,
+        "Beschadigd spoorviaduct"@nl ;
+    skos:definition "A railway viaduct was hit, for example by a lorry, and has to be checked or repaired."@en,
+        "Een spoorviaduct is geraakt, bijvoorbeeld door een vrachtwagen, en moet worden gecontroleerd of hersteld."@nl ;
+    skos:broader rail:accident-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "beschadigd spoorviaduct"^^rail:cause-codes .
+
+rail:repair-works
+    a skos:Concept ;
+    skos:prefLabel "Repair works"@en,
+        "Herstelwerkzaamheden"@nl ;
+    skos:definition "Repairing damage or a fault on the railway."@en,
+        "Het herstellen van schade of een gebrek aan het spoor."@nl ;
+    skos:broader rail:works-cause ;
+    skos:narrower rail:emergency-repairs ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "herstelwerkzaamheden"^^rail:cause-codes .
+
+rail:rolling-stock-cause
+    a skos:Concept ;
+    skos:prefLabel "Rolling stock cause"@en,
+        "Oorzaak in het materieel"@nl ;
+    skos:definition "A cause that is a fault in a train or a shortage of trains."@en,
+        "Een oorzaak die bestaat uit een gebrek aan een trein of een tekort aan treinen."@nl ;
+    skos:broader rail:cause ;
+    skos:narrower rail:broken-down-train,
+        rail:rolling-stock-shortage,
+        rail:smoke-in-a-train,
+        rail:stranded-train ;
+    skos:inScheme rail:disruptions ;
+    skos:narrowMatch <http://data.europa.eu/949/concepts/delay-code/62>,
+        <http://data.europa.eu/949/concepts/delay-code/64>,
+        <http://data.europa.eu/949/concepts/delay-code/69> ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "rolling stock"^^rail:cause-group-codes .
+
+rail:rolling-stock-shortage
+    a skos:Concept ;
+    skos:prefLabel "Rolling stock shortage"@en,
+        "Beperkingen in de materieelinzet"@nl ;
+    skos:altLabel "problems with the rolling stock"@en,
+        "materieeltekort"@nl ;
+    skos:definition "There aren't enough trains that can be used."@en,
+        "Er zijn niet genoeg treinen die kunnen rijden."@nl ;
+    skos:broader rail:rolling-stock-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "beperkingen in de materieelinzet"^^rail:cause-codes .
+
+rail:rubbish-on-the-track
+    a skos:Concept ;
+    skos:prefLabel "Rubbish on the track"@en,
+        "Rommel op het spoor"@nl ;
+    skos:altLabel "garbage on the railway track"@en ;
+    skos:definition "Things that don't belong there lie on the track."@en,
+        "Er liggen spullen op het spoor die daar niet horen."@nl ;
+    skos:broader rail:external-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "rommel op het spoor"^^rail:cause-codes .
+
+rail:security-reasons
+    a skos:Concept ;
+    skos:prefLabel "Security reasons"@en,
+        "Veiligheidsredenen"@nl ;
+    skos:altLabel "for security reasons"@en ;
+    skos:definition "Trains don't run, or run differently, to keep people safe, without saying from what."@en,
+        "Treinen rijden niet of anders om mensen te beschermen, zonder te zeggen waartegen."@nl ;
+    skos:broader rail:external-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "om veiligheidsredenen"^^rail:cause-codes .
+
+rail:service-date
+    a skos:Concept ;
+    skos:prefLabel "Service date"@en,
+        "Dienstdatum"@nl ;
+    skos:altLabel "schedule date"@en ;
+    skos:definition "The day in the timetable to which a train service belongs. It stays the same when the train runs past midnight."@en,
+        "De dag in de dienstregeling waarbij een treinrit hoort. Die blijft gelijk als de trein na middernacht doorrijdt."@nl ;
+    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/train-archive> ;
+    skos:example "A train that leaves at 23:59 on 31 July and arrives on 1 August has the service date 31 July."@en ;
+    skos:related rail:train-service ;
+    skos:topConceptOf rail:trains ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment .
+
+rail:shortage-of-train-traffic-controllers
+    a skos:Concept ;
+    skos:prefLabel "Shortage of train traffic controllers"@en,
+        "Tekort aan verkeersleiders"@nl ;
+    skos:definition "There aren't enough people to control the trains on a part of the railway."@en,
+        "Er zijn niet genoeg mensen om het treinverkeer op een deel van het spoor te leiden."@nl ;
+    skos:broader rail:staff-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "tekort aan verkeersleiders"^^rail:cause-codes .
+
+rail:signal-and-level-crossing-failure
+    a skos:Concept ;
+    skos:prefLabel "Signal and level crossing failure"@en,
+        "Sein- en overwegstoring"@nl ;
+    skos:definition "Both signals and a level crossing don't work."@en,
+        "Zowel seinen als een overweg werken niet."@nl ;
+    skos:broader rail:infrastructure-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "sein-en overwegstoring"^^rail:cause-codes .
+
+rail:signal-and-points-failure
+    a skos:Concept ;
+    skos:prefLabel "Signal and points failure"@en,
+        "Sein- en wisselstoring"@nl ;
+    skos:altLabel "signalling and points failure"@en ;
+    skos:definition "Both signals and points don't work."@en,
+        "Zowel seinen als wissels werken niet."@nl ;
+    skos:broader rail:infrastructure-cause ;
+    skos:narrower rail:large-signal-and-points-failure ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "sein- en wisselstoring"^^rail:cause-codes .
+
+rail:signal-failure
+    a skos:Concept ;
+    skos:prefLabel "Signal failure"@en,
+        "Seinstoring"@nl ;
+    skos:altLabel "signalling failure"@en ;
+    skos:definition "Signals don't work, or the system behind them doesn't."@en,
+        "Seinen werken niet, of het systeem erachter werkt niet."@nl ;
+    skos:broader rail:infrastructure-cause ;
+    skos:inScheme rail:disruptions ;
+    skos:broadMatch <http://data.europa.eu/949/concepts/delay-code/20> ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "seinstoring"^^rail:cause-codes .
+
+rail:slippery-rails
+    a skos:Concept ;
+    skos:prefLabel "Slippery rails"@en,
+        "Gladde sporen"@nl ;
+    skos:altLabel "slippery railway tracks"@en ;
+    skos:hiddenLabel "leaves on the line"@en,
+        "blaadjes op het spoor"@nl ;
+    skos:definition "The rails are slippery, for example from fallen leaves, so trains brake and pull away more slowly."@en,
+        "De rails zijn glad, bijvoorbeeld door gevallen bladeren, waardoor treinen langzamer remmen en optrekken."@nl ;
+    skos:broader rail:weather-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "gladde sporen"^^rail:cause-codes .
+
+rail:smoke-in-a-train
+    a skos:Concept ;
+    skos:prefLabel "Smoke in a train"@en,
+        "Rook in een trein"@nl ;
+    skos:definition "Smoke has been seen in a train."@en,
+        "Er is rook gezien in een trein."@nl ;
+    skos:broader rail:rolling-stock-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "rook in een trein"^^rail:cause-codes .
+
+rail:snow
+    a skos:Concept ;
+    skos:prefLabel "Snow"@en,
+        "Sneeuw"@nl ;
+    skos:definition "So much has fallen that the track or the trains are covered, which makes it hard to run them."@en,
+        "Er is zoveel gevallen dat het spoor of de treinen bedekt zijn, wat het rijden moeilijk maakt."@nl ;
+    skos:broader rail:weather-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "de sneeuw"^^rail:cause-codes .
+
+rail:staff-cause
+    a skos:Concept ;
+    skos:prefLabel "Staff cause"@en,
+        "Oorzaak bij het personeel"@nl ;
+    skos:definition "A cause that is a shortage of railway staff or a strike."@en,
+        "Een oorzaak die bestaat uit een tekort aan spoorwegpersoneel of een staking."@nl ;
+    skos:broader rail:cause ;
+    skos:narrower rail:shortage-of-train-traffic-controllers,
+        rail:staffing-problems,
+        rail:strike ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "staff"^^rail:cause-group-codes .
+
+rail:staffing-problems
+    a skos:Concept ;
+    skos:prefLabel "Staffing problems"@en,
+        "Problemen met de personeelsinzet"@nl ;
+    skos:altLabel "personeelstekort"@nl ;
+    skos:definition "There aren't enough train staff, or they aren't where they are needed."@en,
+        "Er is niet genoeg treinpersoneel, of het is niet waar het nodig is."@nl ;
+    skos:broader rail:staff-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "problemen met de personeelsinzet"^^rail:cause-codes .
+
+rail:station
+    a skos:Concept ;
+    skos:prefLabel "Station"@en,
+        "Station"@nl ;
+    skos:altLabel "railway station"@en,
+        "spoorwegstation"@nl,
+        "treinstation"@nl ;
+    skos:definition "A place where trains stop to let passengers get on and off."@en,
+        "Een plaats waar treinen stoppen om reizigers te laten in- en uitstappen."@nl ;
+    skos:example "Utrecht Centraal, with the code UT."@en ;
+    skos:related rail:stop ;
+    skos:topConceptOf rail:trains ;
+    skos:inScheme rail:trains ;
+    skos:narrowMatch <http://data.europa.eu/949/concepts/op-types/10>,
+        <http://data.europa.eu/949/concepts/op-types/20>,
+        <http://data.europa.eu/949/concepts/op-types/30>,
+        <http://data.europa.eu/949/concepts/op-types/70> ;
+    adms:status admsstatus:UnderDevelopment .
+
+rail:station-code
+    a skos:Concept ;
+    skos:prefLabel "Station code"@en,
+        "Stationscode"@nl ;
+    skos:altLabel "station abbreviation"@en,
+        "stationsafkorting"@nl ;
+    skos:definition "The short code that the Dutch railways use for a station."@en,
+        "De korte code die de Nederlandse spoorwegen voor een station gebruiken."@nl ;
+    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/stations> ;
+    cmns-av:usageNote "Look at the date too when you compare years, because a code can pass to another station."@en ;
+    skos:example "UT for Utrecht Centraal, RTD for Rotterdam Centraal."@en ;
+    skos:related rail:station ;
+    skos:topConceptOf rail:trains ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment .
+
+rail:station-type
+    a skos:Concept ;
+    skos:prefLabel "Station type"@en,
+        "Stationstype"@nl ;
+    skos:altLabel "station category"@en,
+        "stationscategorie"@nl ;
+    skos:definition "The class of a station, by the kinds of train that stop there and whether passengers are meant to change trains."@en,
+        "De klasse van een station, naar het soort treinen dat er stopt en of het als overstapstation bedoeld is."@nl ;
+    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/stations> ;
+    skos:narrower rail:event-station,
+        rail:fast-train-junction,
+        rail:fast-train-station,
+        rail:intercity-junction,
+        rail:intercity-station,
+        rail:local-train-junction,
+        rail:local-train-station,
+        rail:mega-station ;
+    skos:related rail:station ;
+    skos:topConceptOf rail:trains ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment .
+
+rail:station-type-codes
+    a rdfs:Datatype ;
+    rdfs:label "Station type codes"@en,
+        "Stationstypecodes"@nl ;
+    skos:definition "The words that the lists of stations of Rijden de Treinen use for a station type."@en ;
+    rdfs:isDefinedBy rail:trains .
+
+rail:statistical-cause
+    a skos:Concept ;
+    skos:prefLabel "Statistical cause"@en,
+        "Statistische oorzaak"@nl ;
+    skos:definition "The most precise cause that was given during a disruption, kept for counting."@en,
+        "De meest precieze oorzaak die tijdens een verstoring is gegeven, bewaard om mee te tellen."@nl ;
+    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/disruptions> ;
+    cmns-av:usageNote "Count by this cause, because the communicated cause sometimes ends as something general, such as an earlier disruption."@en ;
+    skos:related rail:cause ;
+    skos:topConceptOf rail:disruptions ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment .
+
+rail:stop
+    a skos:Concept ;
+    skos:prefLabel "Stop"@en,
+        "Stop"@nl ;
+    skos:altLabel "scheduled stop"@en,
+        "train stop"@en,
+        "halte van een treinrit"@nl ;
+    skos:definition "A station in the timetable of one train service, with the times and the platform there."@en,
+        "Een station in de dienstregeling van één treinrit, met de tijden en het spoor daar."@nl ;
+    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/train-archive> ;
+    skos:related rail:platform,
+        rail:station,
+        rail:train-service ;
+    skos:topConceptOf rail:trains ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment .
+
+rail:stranded-train
+    a skos:Concept ;
+    skos:prefLabel "Stranded train"@en,
+        "Gestrande trein"@nl ;
+    skos:definition "A train has stopped between stations and can't go on."@en,
+        "Een trein staat stil tussen stations en kan niet verder."@nl ;
+    skos:broader rail:rolling-stock-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "gestrande trein"^^rail:cause-codes .
+
+rail:strike
+    a skos:Concept ;
+    skos:prefLabel "Strike"@en,
+        "Staking"@nl ;
+    skos:definition "Railway staff have stopped working as a protest."@en,
+        "Spoorwegpersoneel heeft uit protest het werk neergelegd."@nl ;
+    skos:broader rail:staff-cause ;
+    skos:narrower rail:strike-abroad,
+        rail:strike-at-ns,
+        rail:strike-at-prorail ;
+    skos:inScheme rail:disruptions ;
+    skos:closeMatch <http://data.europa.eu/949/concepts/delay-code/80> ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "staking"^^rail:cause-codes .
+
+rail:strike-abroad
+    a skos:Concept ;
+    skos:prefLabel "Strike abroad"@en,
+        "Acties in het buitenland"@nl ;
+    skos:altLabel "staff strikes abroad"@en,
+        "staking in het buitenland"@nl ;
+    skos:definition "Railway staff in another country strike or protest, which affects the trains to and from it."@en,
+        "Spoorwegpersoneel in een ander land staakt of voert actie, wat de treinen van en naar dat land raakt."@nl ;
+    skos:broader rail:strike ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "acties in het buitenland"^^rail:cause-codes .
+
+rail:strike-at-ns
+    a skos:Concept ;
+    skos:prefLabel "Strike at NS"@en,
+        "Staking bij NS"@nl ;
+    skos:definition "Staff of NS, the largest train operator, have stopped working as a protest."@en,
+        "Personeel van NS, de grootste vervoerder, heeft uit protest het werk neergelegd."@nl ;
+    skos:broader rail:strike ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "staking bij NS"^^rail:cause-codes .
+
+rail:strike-at-prorail
+    a skos:Concept ;
+    skos:prefLabel "Strike at ProRail"@en,
+        "Staking bij ProRail"@nl ;
+    skos:definition "Staff of ProRail, which manages the railway, have stopped working as a protest."@en,
+        "Personeel van ProRail, dat het spoor beheert, heeft uit protest het werk neergelegd."@nl ;
+    skos:broader rail:strike ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "staking bij ProRail"^^rail:cause-codes .
+
+rail:strong-winds-on-the-high-speed-line
+    a skos:Concept ;
+    skos:prefLabel "Strong winds on the high-speed line"@en,
+        "Harde wind op de hogesnelheidslijn"@nl ;
+    skos:definition "The wind is too strong for trains to run at full speed on the high-speed line."@en,
+        "Het waait te hard om op de hogesnelheidslijn op volle snelheid te rijden."@nl ;
+    skos:broader rail:weather-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "harde wind op de hogesnelheidslijn"^^rail:cause-codes .
+
+rail:system-failure
+    a skos:Concept ;
+    skos:prefLabel "System failure"@en,
+        "Systeemstoring"@nl ;
+    skos:altLabel "computerstoring"@nl ;
+    skos:definition "A computer system that the railways need to run trains doesn't work."@en,
+        "Een computersysteem dat de spoorwegen nodig hebben om treinen te laten rijden werkt niet."@nl ;
+    skos:broader rail:infrastructure-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "systeemstoring"^^rail:cause-codes .
+
+rail:taxi-bus
+    a skos:Concept ;
+    skos:prefLabel "Taxi bus"@en,
+        "Taxibus"@nl ;
+    skos:definition "A small road vehicle for a few passengers that runs in place of a train."@en,
+        "Een klein wegvoertuig voor enkele reizigers dat in plaats van een trein rijdt."@nl ;
+    skos:broader rail:vehicle ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "TAXI"^^rail:vehicle-codes .
+
+rail:technical-investigation
+    a skos:Concept ;
+    skos:prefLabel "Technical investigation"@en,
+        "Technisch onderzoek"@nl ;
+    skos:definition "Something may be wrong with the track or a train, and it is being checked."@en,
+        "Er is mogelijk iets mis met het spoor of een trein, en dat wordt onderzocht."@nl ;
+    skos:broader rail:unknown-cause ;
+    skos:inScheme rail:disruptions ;
+    skos:closeMatch <http://data.europa.eu/949/concepts/delay-code/95> ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "technisch onderzoek"^^rail:cause-codes .
+
+rail:timetable-change
+    a skos:Concept ;
+    skos:prefLabel "Timetable change"@en,
+        "Dienstregelingswijziging"@nl ;
+    skos:altLabel "change in the timetable"@en ;
+    skos:definition "The timetable was changed."@en,
+        "De dienstregeling is gewijzigd."@nl ;
+    skos:broader rail:logistical-cause ;
+    skos:narrower rail:necessary-timetable-change ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "dienstregelingswijziging"^^rail:cause-codes .
+
+rail:train
+    a skos:Concept ;
+    skos:prefLabel "Train"@en,
+        "Trein"@nl ;
+    skos:definition "A vehicle, or several coupled together, that runs on rails."@en,
+        "Een voertuig, of meer voertuigen aan elkaar, dat over rails rijdt."@nl ;
+    skos:broader rail:vehicle ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "TRAIN"^^rail:vehicle-codes .
+
+rail:train-number
+    a skos:Concept ;
+    skos:prefLabel "Train number"@en,
+        "Treinnummer"@nl ;
+    skos:altLabel "service number"@en,
+        "ritnummer"@nl ;
+    skos:definition "The number that the railways and passengers use for a train on one day."@en,
+        "Het nummer waarmee de spoorwegen en reizigers een trein op één dag aanduiden."@nl ;
+    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/train-archive> ;
+    cmns-av:usageNote "Use the train service to count or follow trains, because its train number can change along the way."@en ;
+    skos:related rail:train-service ;
+    skos:topConceptOf rail:trains ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment .
+
+rail:train-operator
+    a skos:Concept ;
+    skos:prefLabel "Train operator"@en,
+        "Vervoerder"@nl ;
+    skos:altLabel "railway company"@en,
+        "railway undertaking"@en,
+        "spoorwegonderneming"@nl,
+        "treinmaatschappij"@nl ;
+    skos:definition "The company, or the brand of several companies, that runs a train service."@en,
+        "Het bedrijf, of het merk van meer bedrijven, dat een treinrit uitvoert."@nl ;
+    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/train-archive> ;
+    skos:example "NS, Arriva."@en ;
+    skos:related rail:train-service ;
+    skos:topConceptOf rail:trains ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment .
+
+rail:train-service
+    a skos:Concept ;
+    skos:prefLabel "Train service"@en,
+        "Treinrit"@nl ;
+    skos:altLabel "train run"@en,
+        "rit"@nl ;
+    skos:definition "One run of a train along its stops on one service date."@en,
+        "Eén rit van een trein langs zijn stops op één dienstdatum."@nl ;
+    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/train-archive> ;
+    cmns-av:usageNote "Count train services, not train numbers, for the number of trains, because a train can change its number along the way."@en ;
+    skos:example "The Sprinter from Den Haag Centraal that leaves at 7:02 on 23 October 2025."@en ;
+    skos:related rail:stop,
+        rail:train-number ;
+    skos:topConceptOf rail:trains ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment .
+
+rail:train-type
+    a skos:Concept ;
+    skos:prefLabel "Train type"@en,
+        "Treinsoort"@nl ;
+    skos:altLabel "kind of train"@en,
+        "service type"@en,
+        "treintype"@nl ;
+    skos:definition "The kind of service that a train offers, by how often it stops and how far it goes."@en,
+        "Het soort vervoer dat een trein biedt, naar hoe vaak hij stopt en hoe ver hij gaat."@nl ;
+    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/train-archive> ;
+    skos:example "Sprinter, Intercity, Nightjet."@en ;
+    skos:related rail:train-service ;
+    skos:topConceptOf rail:trains ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment .
+
+rail:tree-on-the-track
+    a skos:Concept ;
+    skos:prefLabel "Tree on the track"@en,
+        "Boom op het spoor"@nl ;
+    skos:definition "A tree or a large branch has fallen on the track."@en,
+        "Een boom of grote tak is op het spoor gevallen."@nl ;
+    skos:broader rail:external-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "boom op het spoor"^^rail:cause-codes .
+
+rail:unknown-cause
+    a skos:Concept ;
+    skos:prefLabel "Unknown cause"@en,
+        "Onbekende oorzaak"@nl ;
+    skos:definition "A cause that wasn't known, or not given, when passengers were told about the disruption."@en,
+        "Een oorzaak die niet bekend was, of niet werd genoemd, toen de verstoring werd gemeld."@nl ;
+    skos:broader rail:cause ;
+    skos:narrower rail:cause-not-yet-known,
+        rail:multiple-disruptions,
+        rail:technical-investigation ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "unknown"^^rail:cause-group-codes .
+
+rail:vandalism
+    a skos:Concept ;
+    skos:prefLabel "Vandalism"@en,
+        "Vandalisme"@nl ;
+    skos:altLabel "vernieling"@nl ;
+    skos:definition "Someone has damaged a train or the railway on purpose."@en,
+        "Iemand heeft een trein of het spoor met opzet vernield."@nl ;
+    skos:broader rail:external-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "vandalisme"^^rail:cause-codes .
+
+rail:vehicle
+    a skos:Concept ;
+    skos:prefLabel "Vehicle"@en,
+        "Voertuig"@nl ;
+    skos:definition "What passengers travel in on a train service."@en,
+        "Waarin reizigers op een treinrit reizen."@nl ;
+    cmns-av:usageNote "Leave out buses and taxis when you ask how well trains run, because they are in the timetable too."@en ;
+    skos:narrower rail:bus,
+        rail:taxi-bus,
+        rail:train ;
+    skos:related rail:train-service ;
+    skos:topConceptOf rail:trains ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment .
+
+rail:vehicle-codes
+    a rdfs:Datatype ;
+    rdfs:label "Vehicle codes"@en,
+        "Voertuigcodes"@nl ;
+    skos:definition "Codes for the vehicle of a train service. The source has none, so these are our own."@en ;
+    rdfs:isDefinedBy rail:trains .
+
+rail:vehicle-on-the-track
+    a skos:Concept ;
+    skos:prefLabel "Road vehicle on the track"@en,
+        "Voertuig op het spoor"@nl ;
+    skos:altLabel "vehicle on the railway track"@en ;
+    skos:definition "A car, lorry or other road vehicle stands on the track."@en,
+        "Een auto, vrachtwagen of ander wegvoertuig staat op het spoor."@nl ;
+    skos:broader rail:external-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "voertuig op het spoor"^^rail:cause-codes .
+
+rail:weather-cause
+    a skos:Concept ;
+    skos:prefLabel "Weather cause"@en,
+        "Oorzaak door het weer"@nl ;
+    skos:definition "A cause that is the weather, or a measure taken because of it."@en,
+        "Een oorzaak die bestaat uit het weer, of uit een maatregel daartegen."@nl ;
+    skos:broader rail:cause ;
+    skos:narrower rail:amended-timetable-for-weather,
+        rail:expected-weather-conditions,
+        rail:flooding,
+        rail:frost-on-the-overhead-wires,
+        rail:ice-on-the-overhead-wires,
+        rail:lightning-strike,
+        rail:slippery-rails,
+        rail:snow,
+        rail:strong-winds-on-the-high-speed-line,
+        rail:weather-conditions ;
+    skos:inScheme rail:disruptions ;
+    skos:closeMatch <http://data.europa.eu/949/concepts/delay-code/83> ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "weather"^^rail:cause-group-codes .
+
+rail:weather-conditions
+    a skos:Concept ;
+    skos:prefLabel "Weather conditions"@en,
+        "Weersomstandigheden"@nl ;
+    skos:altLabel "weather circumstances"@en,
+        "het weer"@nl ;
+    skos:definition "The weather makes it hard to run trains, without saying what kind of weather."@en,
+        "Het weer maakt het moeilijk om treinen te laten rijden, zonder te zeggen wat voor weer."@nl ;
+    skos:broader rail:weather-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "de weersomstandigheden"^^rail:cause-codes .
+
+rail:works-cause
+    a skos:Concept ;
+    skos:prefLabel "Works cause"@en,
+        "Oorzaak door werkzaamheden"@nl ;
+    skos:definition "A cause that is work on the railway."@en,
+        "Een oorzaak die bestaat uit werk aan het spoor."@nl ;
+    skos:broader rail:cause ;
+    skos:narrower rail:engineering-works,
+        rail:overrunning-engineering-works,
+        rail:repair-works ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "engineering work"^^rail:cause-group-codes .
+
+cmns-av:usageNote
+    a owl:AnnotationProperty ;
+    rdfs:label "usage note"@en ;
+    skos:definition "note that provides information about how a given resource is used or may be extended"@en ;
+    rdfs:subPropertyOf skos:note .

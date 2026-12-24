@@ -1,0 +1,51 @@
+{
+ "@context": {
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "rail": "https://mluttikh.github.io/dutch-rail-vocabulary/def/",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "rail:fire-brigade-at-work",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Fire brigade at work",
+     "@language": "en"
+    },
+    {
+     "@value": "Inzet van de brandweer",
+     "@language": "nl"
+    }
+   ],
+   "skos:altLabel": {
+    "@value": "deployment of the fire department",
+    "@language": "en"
+   },
+   "skos:definition": [
+    {
+     "@value": "The fire brigade is working on a train, at a station or near the track.",
+     "@language": "en"
+    },
+    {
+     "@value": "De brandweer is aan het werk in een trein, op een station of bij het spoor.",
+     "@language": "nl"
+    }
+   ],
+   "skos:broader": {
+    "@id": "rail:emergency-services-at-work"
+   },
+   "skos:inScheme": {
+    "@id": "rail:disruptions"
+   },
+   "adms:status": {
+    "@id": "admsstatus:UnderDevelopment"
+   },
+   "skos:notation": {
+    "@value": "inzet van de brandweer",
+    "@type": "rail:cause-codes"
+   }
+  }
+ ]
+}

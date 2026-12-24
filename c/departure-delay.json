@@ -1,0 +1,78 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/departure-delay",
+ "page": "c/departure-delay.html",
+ "name": "Departure delay",
+ "kind": "term",
+ "id": "departure-delay",
+ "path": "vocab/trains/departure-delay.ttl",
+ "module": {
+  "id": "trains",
+  "title": "Trains and stations"
+ },
+ "labels": {
+  "en": "Departure delay",
+  "nl": "Vertrekvertraging"
+ },
+ "definitions": {
+  "en": "The delay of a departure.",
+  "nl": "De vertraging van een vertrek."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [
+  {
+   "url": "https://www.rijdendetreinen.nl/en/open-data/train-archive"
+  }
+ ],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [
+  [
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/delay"
+  ]
+ ],
+ "broader": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/delay"
+ ],
+ "narrower": [],
+ "related": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/departure"
+ ],
+ "codes": [],
+ "mappings": [],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Trains and stations",
+  "Delay"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Departure delay is a kind of Delay."
+  },
+  {
+   "aspect": "is",
+   "text": "It is related to Departure."
+  }
+ ]
+}

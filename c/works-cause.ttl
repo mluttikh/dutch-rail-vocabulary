@@ -1,0 +1,15 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:works-cause
+    a skos:Concept ;
+    skos:prefLabel "Works cause"@en,
+        "Oorzaak door werkzaamheden"@nl ;
+    skos:definition "A cause that is work on the railway."@en,
+        "Een oorzaak die bestaat uit werk aan het spoor."@nl ;
+    skos:broader rail:cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "engineering work"^^rail:cause-group-codes .

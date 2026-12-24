@@ -1,0 +1,75 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/flooding",
+ "page": "c/flooding.html",
+ "name": "Flooding",
+ "kind": "term",
+ "id": "flooding",
+ "path": "vocab/disruptions/flooding.ttl",
+ "module": {
+  "id": "disruptions",
+  "title": "Disruptions and causes"
+ },
+ "labels": {
+  "en": "Flooding",
+  "nl": "Wateroverlast"
+ },
+ "definitions": {
+  "en": "There is so much water on or under the track that trains can't run as usual.",
+  "nl": "Er staat zoveel water op of onder het spoor dat treinen niet als gewoonlijk kunnen rijden."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [
+  [
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause",
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/weather-cause"
+  ]
+ ],
+ "broader": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/weather-cause"
+ ],
+ "narrower": [],
+ "related": [],
+ "codes": [
+  {
+   "code": "wateroverlast",
+   "system": "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause-codes"
+  }
+ ],
+ "mappings": [],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Disruptions and causes",
+  "Cause",
+  "Weather cause"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Flooding is a kind of Weather cause."
+  }
+ ]
+}

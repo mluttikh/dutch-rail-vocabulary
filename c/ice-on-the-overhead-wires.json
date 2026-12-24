@@ -1,0 +1,82 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ice-on-the-overhead-wires",
+ "page": "c/ice-on-the-overhead-wires.html",
+ "name": "Ice on the overhead wires",
+ "kind": "term",
+ "id": "ice-on-the-overhead-wires",
+ "path": "vocab/disruptions/ice-on-the-overhead-wires.ttl",
+ "module": {
+  "id": "disruptions",
+  "title": "Disruptions and causes"
+ },
+ "labels": {
+  "en": "Ice on the overhead wires",
+  "nl": "IJzelvorming aan de bovenleiding"
+ },
+ "definitions": {
+  "en": "Freezing rain has covered the wires above the track with ice.",
+  "nl": "IJzel heeft de draden boven het spoor met een laag ijs bedekt."
+ },
+ "synonyms": {
+  "en": [
+   "ice formation on the overhead wires"
+  ],
+  "nl": [
+   "ijzel op de bovenleiding"
+  ]
+ },
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [
+  [
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause",
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/weather-cause"
+  ]
+ ],
+ "broader": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/weather-cause"
+ ],
+ "narrower": [],
+ "related": [],
+ "codes": [
+  {
+   "code": "ijzelvorming aan de bovenleiding",
+   "system": "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause-codes"
+  }
+ ],
+ "mappings": [],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Disruptions and causes",
+  "Cause",
+  "Weather cause"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Ice on the overhead wires is a kind of Weather cause."
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "@context": {
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "dcterms": "http://purl.org/dc/terms/",
+  "rail": "https://mluttikh.github.io/dutch-rail-vocabulary/def/",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "rail:local-train-junction",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Local train junction",
+     "@language": "en"
+    },
+    {
+     "@value": "Stoptreinknooppunt",
+     "@language": "nl"
+    }
+   ],
+   "skos:altLabel": {
+    "@value": "knooppunt stoptreinstation",
+    "@language": "nl"
+   },
+   "skos:definition": [
+    {
+     "@value": "A station where only local trains stop and passengers are meant to change trains.",
+     "@language": "en"
+    },
+    {
+     "@value": "Een station waar alleen stoptreinen stoppen en dat als overstapstation is bedoeld.",
+     "@language": "nl"
+    }
+   ],
+   "dcterms:source": {
+    "@id": "https://www.rijdendetreinen.nl/en/open-data/stations"
+   },
+   "skos:broader": {
+    "@id": "rail:station-type"
+   },
+   "skos:inScheme": {
+    "@id": "rail:trains"
+   },
+   "adms:status": {
+    "@id": "admsstatus:UnderDevelopment"
+   },
+   "skos:notation": {
+    "@value": "knooppuntStoptreinstation",
+    "@type": "rail:station-type-codes"
+   }
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:people-along-the-track
+    a skos:Concept ;
+    skos:prefLabel "People along the track"@en,
+        "Personen langs het spoor"@nl ;
+    skos:altLabel "people along the railway"@en,
+        "person along the track"@en,
+        "mensen langs het spoor"@nl,
+        "persoon langs het spoor"@nl ;
+    skos:definition "One or more people are so close to the track that trains have to be careful."@en,
+        "Een of meer personen zijn zo dicht bij het spoor dat treinen voorzichtig moeten zijn."@nl ;
+    skos:broader rail:external-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "mensen langs het spoor"^^rail:cause-codes,
+        "persoon langs het spoor"^^rail:cause-codes .

@@ -1,0 +1,77 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/engineering-works-elsewhere",
+ "page": "c/engineering-works-elsewhere.html",
+ "name": "Engineering works elsewhere",
+ "kind": "term",
+ "id": "engineering-works-elsewhere",
+ "path": "vocab/disruptions/engineering-works-elsewhere.ttl",
+ "module": {
+  "id": "disruptions",
+  "title": "Disruptions and causes"
+ },
+ "labels": {
+  "en": "Engineering works elsewhere",
+  "nl": "Werkzaamheden elders"
+ },
+ "definitions": {
+  "en": "Planned work on another part of the railway that also affects the trains here.",
+  "nl": "Gepland werk op een ander deel van het spoor dat ook de treinen hier raakt."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [
+  [
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause",
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/works-cause",
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/engineering-works"
+  ]
+ ],
+ "broader": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/engineering-works"
+ ],
+ "narrower": [],
+ "related": [],
+ "codes": [
+  {
+   "code": "werkzaamheden elders",
+   "system": "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause-codes"
+  }
+ ],
+ "mappings": [],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Disruptions and causes",
+  "Cause",
+  "Works cause",
+  "Engineering works"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Engineering works elsewhere is a kind of Engineering works."
+  }
+ ]
+}

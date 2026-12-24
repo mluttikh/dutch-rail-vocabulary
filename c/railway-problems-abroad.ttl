@@ -1,0 +1,16 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:railway-problems-abroad
+    a skos:Concept ;
+    skos:prefLabel "Railway problems abroad"@en,
+        "Problemen op het spoor in het buitenland"@nl ;
+    skos:definition "Trouble on the railway of another country affects the trains to and from it."@en,
+        "Problemen op het spoor in een ander land raken de treinen van en naar dat land."@nl ;
+    skos:broader rail:logistical-cause ;
+    skos:inScheme rail:disruptions ;
+    skos:relatedMatch <http://data.europa.eu/949/concepts/delay-code/84> ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "problemen op het spoor in het buitenland"^^rail:cause-codes .

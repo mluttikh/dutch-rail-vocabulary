@@ -1,0 +1,1 @@
+TermloomShard("n/bu",[[0,"Bus","Bus","BUS"],[13,"Taxi bus","Taxibus","TAXI"],[37,"Strike abroad","Acties in het buitenland","staff strikes abroad","staking in het buitenland","acties in het buitenland"],[92,"Railway problems abroad","Problemen op het spoor in het buitenland","problemen op het spoor in het buitenland"]]);

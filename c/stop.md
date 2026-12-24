@@ -1,0 +1,10 @@
+# Stop
+
+Term in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/stop.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/stop>
+
+A station in the timetable of one train service, with the times and the platform there.
+
+- Stop is a top term of Trains and stations.
+- It is related to Arrival, Cancellation, Departure, Platform, Station and Train service.
+- Also called: scheduled stop, train stop.
+- Source: https://www.rijdendetreinen.nl/en/open-data/train-archive.

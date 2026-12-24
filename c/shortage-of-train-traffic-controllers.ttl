@@ -1,0 +1,15 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:shortage-of-train-traffic-controllers
+    a skos:Concept ;
+    skos:prefLabel "Shortage of train traffic controllers"@en,
+        "Tekort aan verkeersleiders"@nl ;
+    skos:definition "There aren't enough people to control the trains on a part of the railway."@en,
+        "Er zijn niet genoeg mensen om het treinverkeer op een deel van het spoor te leiden."@nl ;
+    skos:broader rail:staff-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "tekort aan verkeersleiders"^^rail:cause-codes .

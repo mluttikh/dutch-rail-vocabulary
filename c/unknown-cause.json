@@ -1,0 +1,81 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/unknown-cause",
+ "page": "c/unknown-cause.html",
+ "name": "Unknown cause",
+ "kind": "term",
+ "id": "unknown-cause",
+ "path": "vocab/disruptions/unknown-cause.ttl",
+ "module": {
+  "id": "disruptions",
+  "title": "Disruptions and causes"
+ },
+ "labels": {
+  "en": "Unknown cause",
+  "nl": "Onbekende oorzaak"
+ },
+ "definitions": {
+  "en": "A cause that wasn't known, or not given, when passengers were told about the disruption.",
+  "nl": "Een oorzaak die niet bekend was, of niet werd genoemd, toen de verstoring werd gemeld."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [
+  [
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause"
+  ]
+ ],
+ "broader": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause"
+ ],
+ "narrower": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause-not-yet-known",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/multiple-disruptions",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/technical-investigation"
+ ],
+ "related": [],
+ "codes": [
+  {
+   "code": "unknown",
+   "system": "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause-group-codes"
+  }
+ ],
+ "mappings": [],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Disruptions and causes",
+  "Cause"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Unknown cause is a kind of Cause."
+  },
+  {
+   "aspect": "has",
+   "text": "It has 3 narrower terms: Cause not yet known, Multiple disruptions and Technical investigation."
+  }
+ ]
+}

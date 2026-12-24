@@ -1,0 +1,77 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/emergency-repairs",
+ "page": "c/emergency-repairs.html",
+ "name": "Emergency repairs",
+ "kind": "term",
+ "id": "emergency-repairs",
+ "path": "vocab/disruptions/emergency-repairs.ttl",
+ "module": {
+  "id": "disruptions",
+  "title": "Disruptions and causes"
+ },
+ "labels": {
+  "en": "Emergency repairs",
+  "nl": "Spoedreparatie aan het spoor"
+ },
+ "definitions": {
+  "en": "Repairs to the track that can't wait until a quiet moment.",
+  "nl": "Een reparatie aan het spoor die niet kan wachten tot een rustig moment."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [
+  [
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause",
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/works-cause",
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/repair-works"
+  ]
+ ],
+ "broader": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/repair-works"
+ ],
+ "narrower": [],
+ "related": [],
+ "codes": [
+  {
+   "code": "spoedreparatie aan het spoor",
+   "system": "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause-codes"
+  }
+ ],
+ "mappings": [],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Disruptions and causes",
+  "Cause",
+  "Works cause",
+  "Repair works"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Emergency repairs is a kind of Repair works."
+  }
+ ]
+}

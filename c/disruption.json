@@ -1,0 +1,93 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption",
+ "page": "c/disruption.html",
+ "name": "Disruption",
+ "kind": "term",
+ "id": "disruption",
+ "path": "vocab/disruptions/disruption.ttl",
+ "module": {
+  "id": "disruptions",
+  "title": "Disruptions and causes"
+ },
+ "labels": {
+  "en": "Disruption",
+  "nl": "Verstoring"
+ },
+ "definitions": {
+  "en": "A problem on the railway that makes several trains late or cancelled, and that passengers are told about.",
+  "nl": "Een probleem op het spoor waardoor meer treinen vertraagd zijn of uitvallen, en dat aan reizigers wordt gemeld."
+ },
+ "synonyms": {
+  "en": [
+   "service disruption",
+   "train disruption"
+  ],
+  "nl": [
+   "storing",
+   "treinstoring"
+  ]
+ },
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {
+  "en": [
+   "Don't compare the number of disruptions before and after 2017, because NS then began to announce many more short ones.",
+   "Don't look for a disruption behind every late train, because NS only announces one when several trains are affected."
+  ]
+ },
+ "notes": {},
+ "history": {},
+ "sources": [
+  {
+   "url": "https://www.rijdendetreinen.nl/en/open-data/disruptions"
+  }
+ ],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [],
+ "broader": [],
+ "narrower": [],
+ "related": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/affected-station",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption-duration"
+ ],
+ "codes": [],
+ "mappings": [],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption-duration",
+   "name": "Disruption duration",
+   "field": "usage"
+  }
+ ],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Disruptions and causes"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Disruption is a top term of Disruptions and causes."
+  },
+  {
+   "aspect": "is",
+   "text": "It is related to Affected station, Cause and Disruption duration."
+  }
+ ]
+}

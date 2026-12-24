@@ -1,0 +1,50 @@
+{
+ "@context": {
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "rail": "https://mluttikh.github.io/dutch-rail-vocabulary/def/",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "rail:weather-cause",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Weather cause",
+     "@language": "en"
+    },
+    {
+     "@value": "Oorzaak door het weer",
+     "@language": "nl"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "A cause that is the weather, or a measure taken because of it.",
+     "@language": "en"
+    },
+    {
+     "@value": "Een oorzaak die bestaat uit het weer, of uit een maatregel daartegen.",
+     "@language": "nl"
+    }
+   ],
+   "skos:broader": {
+    "@id": "rail:cause"
+   },
+   "skos:inScheme": {
+    "@id": "rail:disruptions"
+   },
+   "skos:closeMatch": {
+    "@id": "http://data.europa.eu/949/concepts/delay-code/83"
+   },
+   "adms:status": {
+    "@id": "admsstatus:UnderDevelopment"
+   },
+   "skos:notation": {
+    "@value": "weather",
+    "@type": "rail:cause-group-codes"
+   }
+  }
+ ]
+}

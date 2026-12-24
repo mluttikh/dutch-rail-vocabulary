@@ -1,0 +1,15 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:object-in-the-overhead-wires
+    a skos:Concept ;
+    skos:prefLabel "Object in the overhead wires"@en,
+        "Voorwerp in de bovenleiding"@nl ;
+    skos:definition "Something hangs in the overhead wires, such as a balloon or a piece of plastic."@en,
+        "Er hangt iets in de bovenleiding, zoals een ballon of een stuk plastic."@nl ;
+    skos:broader rail:external-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "voorwerp in de bovenleiding"^^rail:cause-codes .

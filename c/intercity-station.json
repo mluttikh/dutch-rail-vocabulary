@@ -1,0 +1,77 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/intercity-station",
+ "page": "c/intercity-station.html",
+ "name": "Intercity station",
+ "kind": "term",
+ "id": "intercity-station",
+ "path": "vocab/trains/intercity-station.ttl",
+ "module": {
+  "id": "trains",
+  "title": "Trains and stations"
+ },
+ "labels": {
+  "en": "Intercity station",
+  "nl": "Intercitystation"
+ },
+ "definitions": {
+  "en": "A station where intercity trains stop, but that isn't meant for changing trains.",
+  "nl": "Een station waar intercity's stoppen, maar dat niet als overstapstation is bedoeld."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [
+  {
+   "url": "https://www.rijdendetreinen.nl/en/open-data/stations"
+  }
+ ],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [
+  [
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/station-type"
+  ]
+ ],
+ "broader": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/station-type"
+ ],
+ "narrower": [],
+ "related": [],
+ "codes": [
+  {
+   "code": "intercitystation",
+   "system": "https://mluttikh.github.io/dutch-rail-vocabulary/def/station-type-codes"
+  }
+ ],
+ "mappings": [],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Trains and stations",
+  "Station type"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Intercity station is a kind of Station type."
+  }
+ ]
+}

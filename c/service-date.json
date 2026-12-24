@@ -1,0 +1,79 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/service-date",
+ "page": "c/service-date.html",
+ "name": "Service date",
+ "kind": "term",
+ "id": "service-date",
+ "path": "vocab/trains/service-date.ttl",
+ "module": {
+  "id": "trains",
+  "title": "Trains and stations"
+ },
+ "labels": {
+  "en": "Service date",
+  "nl": "Dienstdatum"
+ },
+ "definitions": {
+  "en": "The day in the timetable to which a train service belongs. It stays the same when the train runs past midnight.",
+  "nl": "De dag in de dienstregeling waarbij een treinrit hoort. Die blijft gelijk als de trein na middernacht doorrijdt."
+ },
+ "synonyms": {
+  "en": [
+   "schedule date"
+  ]
+ },
+ "ai": [],
+ "examples": {
+  "texts": {
+   "en": [
+    "A train that leaves at 23:59 on 31 July and arrives on 1 August has the service date 31 July."
+   ]
+  },
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [
+  {
+   "url": "https://www.rijdendetreinen.nl/en/open-data/train-archive"
+  }
+ ],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [],
+ "broader": [],
+ "narrower": [],
+ "related": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-service"
+ ],
+ "codes": [],
+ "mappings": [],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Trains and stations"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Service date is a top term of Trains and stations."
+  },
+  {
+   "aspect": "is",
+   "text": "It is related to Train service."
+  }
+ ]
+}

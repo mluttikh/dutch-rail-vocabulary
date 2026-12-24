@@ -1,0 +1,15 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:collision
+    a skos:Concept ;
+    skos:prefLabel "Collision"@en,
+        "Aanrijding"@nl ;
+    skos:definition "A train has hit a person, a vehicle, an animal or something else."@en,
+        "Een trein heeft een persoon, voertuig, dier of iets anders geraakt."@nl ;
+    skos:broader rail:accident-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "aanrijding"^^rail:cause-codes .

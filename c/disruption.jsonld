@@ -1,0 +1,87 @@
+{
+ "@context": {
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "cmns-av": "https://www.omg.org/spec/Commons/AnnotationVocabulary/",
+  "dcterms": "http://purl.org/dc/terms/",
+  "rail": "https://mluttikh.github.io/dutch-rail-vocabulary/def/",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "rail:disruption",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Disruption",
+     "@language": "en"
+    },
+    {
+     "@value": "Verstoring",
+     "@language": "nl"
+    }
+   ],
+   "skos:altLabel": [
+    {
+     "@value": "service disruption",
+     "@language": "en"
+    },
+    {
+     "@value": "train disruption",
+     "@language": "en"
+    },
+    {
+     "@value": "storing",
+     "@language": "nl"
+    },
+    {
+     "@value": "treinstoring",
+     "@language": "nl"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "A problem on the railway that makes several trains late or cancelled, and that passengers are told about.",
+     "@language": "en"
+    },
+    {
+     "@value": "Een probleem op het spoor waardoor meer treinen vertraagd zijn of uitvallen, en dat aan reizigers wordt gemeld.",
+     "@language": "nl"
+    }
+   ],
+   "dcterms:source": {
+    "@id": "https://www.rijdendetreinen.nl/en/open-data/disruptions"
+   },
+   "cmns-av:usageNote": [
+    {
+     "@value": "Don't compare the number of disruptions before and after 2017, because NS then began to announce many more short ones.",
+     "@language": "en"
+    },
+    {
+     "@value": "Don't look for a disruption behind every late train, because NS only announces one when several trains are affected.",
+     "@language": "en"
+    }
+   ],
+   "skos:related": [
+    {
+     "@id": "rail:affected-station"
+    },
+    {
+     "@id": "rail:cause"
+    },
+    {
+     "@id": "rail:disruption-duration"
+    }
+   ],
+   "skos:topConceptOf": {
+    "@id": "rail:disruptions"
+   },
+   "skos:inScheme": {
+    "@id": "rail:disruptions"
+   },
+   "adms:status": {
+    "@id": "admsstatus:UnderDevelopment"
+   }
+  }
+ ]
+}

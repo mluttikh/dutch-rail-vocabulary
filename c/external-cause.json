@@ -1,0 +1,101 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/external-cause",
+ "page": "c/external-cause.html",
+ "name": "External cause",
+ "kind": "term",
+ "id": "external-cause",
+ "path": "vocab/disruptions/external-cause.ttl",
+ "module": {
+  "id": "disruptions",
+  "title": "Disruptions and causes"
+ },
+ "labels": {
+  "en": "External cause",
+  "nl": "Externe oorzaak"
+ },
+ "definitions": {
+  "en": "A cause from outside the railway, such as people, animals or things on the track.",
+  "nl": "Een oorzaak van buiten de spoorwegen, zoals mensen, dieren of voorwerpen op het spoor."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [
+  [
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause"
+  ]
+ ],
+ "broader": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause"
+ ],
+ "narrower": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/animal-on-the-track",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/copper-theft",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/deployment-of-security-staff",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/emergency-services-at-work",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/event",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/fire-alarm",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/large-crowds",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/lineside-fire",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/object-in-the-overhead-wires",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/obstruction-on-the-track",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/people-along-the-track",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/people-on-the-track",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/police-investigation",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/vehicle-on-the-track",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/rubbish-on-the-track",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/security-reasons",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/tree-on-the-track",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/vandalism"
+ ],
+ "related": [],
+ "codes": [
+  {
+   "code": "external",
+   "system": "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause-group-codes"
+  }
+ ],
+ "mappings": [
+  {
+   "kind": "Close match",
+   "url": "http://data.europa.eu/949/concepts/delay-code/82"
+  }
+ ],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Disruptions and causes",
+  "Cause"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "External cause is a kind of Cause."
+  },
+  {
+   "aspect": "has",
+   "text": "It has 18 narrower terms: Animal on the track, Copper theft, Deployment of security staff, Emergency services at work, Event, Fire alarm and 12 more."
+  }
+ ]
+}

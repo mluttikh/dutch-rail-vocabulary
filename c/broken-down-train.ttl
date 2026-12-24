@@ -1,0 +1,19 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:broken-down-train
+    a skos:Concept ;
+    skos:prefLabel "Broken down train"@en,
+        "Defecte trein"@nl ;
+    skos:altLabel "defective train"@en,
+        "defecte treinen"@nl,
+        "kapotte trein"@nl ;
+    skos:definition "One or more trains have a fault, so they can't run or can't run as usual."@en,
+        "Een of meer treinen hebben een gebrek, waardoor ze niet of niet als gewoonlijk kunnen rijden."@nl ;
+    skos:broader rail:rolling-stock-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "defecte trein"^^rail:cause-codes,
+        "defecte treinen"^^rail:cause-codes .

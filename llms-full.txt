@@ -1,0 +1,1193 @@
+# Dutch Rail Vocabulary
+
+> Every term, class, property and individual, in words.
+
+## Guidance for Trains and stations
+
+A term's usage rule comes before this guidance where the two differ.
+
+### Covers
+
+Passenger trains in the Netherlands and what became of them: stations, train services, stops, delays and cancellations. Disruptions and their causes are in Disruptions and causes.
+
+### Defaults
+
+- Delays are in minutes.
+- Times are Dutch local time.
+
+### Ask first
+
+- If someone asks how many trains were late, ask from how many minutes on, and whether they mean arrivals or departures.
+
+### Common mistakes
+
+- Counting a cancelled stop as on time.
+
+## Guidance for Disruptions and causes
+
+A term's usage rule comes before this guidance where the two differ.
+
+### Covers
+
+Disruptions on the Dutch railways that passengers were told about, and their causes. The delays of single trains are in Trains and stations.
+
+### Defaults
+
+- The cause is the statistical cause, unless someone asks what passengers were told.
+- Durations are in minutes.
+
+### Common mistakes
+
+- Looking for the cause of one train's delay. A disruption belongs to a part of the railway, not to a train.
+
+## Accident cause
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/accident-cause.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/accident-cause>
+
+A cause that is a collision or the damage it did.
+
+- Accident cause is a kind of Cause.
+- It has 4 narrower terms: Collision, Level crossing damaged by an accident, Railway bridge damaged by an accident and Railway viaduct damaged by an accident.
+- Code: accidents (Cause groups of Rijden de Treinen).
+
+## Affected station
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/affected-station.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/affected-station>
+
+A station on the part of the railway where a disruption is.
+
+- Affected station is a top term of Disruptions and causes.
+- It is related to Disruption.
+- Source: https://www.rijdendetreinen.nl/en/open-data/disruptions.
+
+## Amended timetable for bad weather
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/amended-timetable-for-weather.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/amended-timetable-for-weather>
+
+Fewer trains run than usual, because of bad weather or because it is expected.
+
+- Amended timetable for bad weather is a kind of Weather cause.
+- Code: aangepaste dienstregeling (Causes of Rijden de Treinen).
+
+## Animal on the track
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/animal-on-the-track.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/animal-on-the-track>
+
+An animal is on or near the track, such as a cow, a swan or a dog.
+
+- Animal on the track is a kind of External cause.
+- Also called: an animal on the railway track.
+- Code: dier op het spoor (Causes of Rijden de Treinen).
+
+## Arrival
+
+Term in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/arrival.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/arrival>
+
+The moment a train service comes to a stand at a stop. The first stop of a train service has no arrival.
+
+- Arrival is a top term of Trains and stations.
+- It is related to Arrival delay and Stop.
+- Source: https://www.rijdendetreinen.nl/en/open-data/train-archive.
+
+## Arrival delay
+
+Term in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/arrival-delay.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/arrival-delay>
+
+The delay of an arrival.
+
+- Arrival delay is a kind of Delay.
+- It is related to Arrival.
+- Source: https://www.rijdendetreinen.nl/en/open-data/train-archive.
+
+## Broken down train
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/broken-down-train.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/broken-down-train>
+
+One or more trains have a fault, so they can't run or can't run as usual.
+
+- Broken down train is a kind of Rolling stock cause.
+- Also called: defective train.
+- Codes: defecte trein (Causes of Rijden de Treinen); defecte treinen (Causes of Rijden de Treinen).
+
+## Bus
+
+Term in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/bus.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/bus>
+
+A road vehicle for many passengers. In the railway timetable it usually runs in place of a train.
+
+- Bus is a kind of Vehicle.
+- Code: BUS (Vehicle codes).
+
+## Cancellation
+
+Term in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/cancellation.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/cancellation>
+
+The dropping of an arrival or a departure that was in the timetable.
+
+- Cancellation is a top term of Trains and stations.
+- It is related to Delay and Stop.
+- Also called: cancelled stop.
+- Usage: Say whether you count stops or whole train services, because a train service can be cancelled for a part of its stops.
+- Source: https://www.rijdendetreinen.nl/en/open-data/train-archive.
+
+## Cause
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/cause.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/cause>
+
+What brought about a disruption.
+
+- Cause is a top term of Disruptions and causes.
+- It has 9 narrower terms: Accident cause, External cause, Infrastructure cause, Logistical cause, Rolling stock cause, Staff cause and 3 more.
+- It is related to Communicated cause, Disruption and Statistical cause.
+- Also called: cause of disruption, disruption cause.
+- Source: https://www.rijdendetreinen.nl/en/open-data/disruptions.
+
+## Cause not yet known
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/cause-not-yet-known.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/cause-not-yet-known>
+
+Nobody knew yet what was wrong when passengers were told.
+
+- Cause not yet known is a kind of Unknown cause.
+- Also called: cause yet unknown.
+- Code: nog onbekende oorzaak (Causes of Rijden de Treinen).
+
+## Collision
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/collision.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/collision>
+
+A train has hit a person, a vehicle, an animal or something else.
+
+- Collision is a kind of Accident cause.
+- Code: aanrijding (Causes of Rijden de Treinen).
+
+## Communicated cause
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/communicated-cause.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/communicated-cause>
+
+The last cause of a disruption that passengers were told.
+
+- Communicated cause is a top term of Disruptions and causes.
+- It is related to Cause and Statistical cause.
+- Source: https://www.rijdendetreinen.nl/en/open-data/disruptions.
+
+## Copper theft
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/copper-theft.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/copper-theft>
+
+Someone has stolen copper cable that the railway needs.
+
+- Copper theft is a kind of External cause.
+- Code: koperdiefstal (Causes of Rijden de Treinen).
+
+## Damaged overhead wires
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/damaged-overhead-wires.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/damaged-overhead-wires>
+
+The wires above the track that give trains their power are broken or damaged.
+
+- Damaged overhead wires is a kind of Infrastructure cause.
+- Codes: beschadigde bovenleiding (Causes of Rijden de Treinen); defecte bovenleiding (Causes of Rijden de Treinen).
+
+## Defective points
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/defective-points.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/defective-points>
+
+Points are broken or worn out, so trains can't pass them safely.
+
+- Defective points is a kind of Infrastructure cause.
+- Also called: defective point.
+- Code: defect wissel (Causes of Rijden de Treinen).
+
+## Defective railway bridge
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/defective-railway-bridge.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/defective-railway-bridge>
+
+A railway bridge has a fault, for example a movable bridge that doesn't close.
+
+- Defective railway bridge is a kind of Infrastructure cause.
+- Code: defecte spoorbrug (Causes of Rijden de Treinen).
+
+## Defective track
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/defective-track.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/defective-track>
+
+The rails or what lies under them are damaged or worn out.
+
+- Defective track is a kind of Infrastructure cause.
+- Also called: defective railway track.
+- Code: defect spoor (Causes of Rijden de Treinen).
+
+## Delay
+
+Term in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/delay.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/delay>
+
+The number of minutes that a train arrives or leaves after the time in the timetable.
+
+- Delay is a top term of Trains and stations.
+- It has 2 narrower terms: Arrival delay and Departure delay.
+- It is related to Cancellation.
+- Also called: lateness.
+- Usage: Leave out cancelled stops before you count or take an average, because the source gives them a delay of 0.
+- Usage: Say from how many minutes on you call a train late, because no single number is right for every question.
+- Source: https://www.rijdendetreinen.nl/en/open-data/train-archive.
+
+## Departure
+
+Term in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/departure.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/departure>
+
+The moment a train service leaves a stop. The last stop of a train service has no departure.
+
+- Departure is a top term of Trains and stations.
+- It is related to Departure delay and Stop.
+- Source: https://www.rijdendetreinen.nl/en/open-data/train-archive.
+
+## Departure delay
+
+Term in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/departure-delay.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/departure-delay>
+
+The delay of a departure.
+
+- Departure delay is a kind of Delay.
+- It is related to Departure.
+- Source: https://www.rijdendetreinen.nl/en/open-data/train-archive.
+
+## Deployment of security staff
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/deployment-of-security-staff.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/deployment-of-security-staff>
+
+The railways' own security staff are dealing with something on a train or at a station.
+
+- Deployment of security staff is a kind of External cause.
+- Code: inzet veiligheidsmedewerkers (Causes of Rijden de Treinen).
+
+## Disruption
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/disruption.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption>
+
+A problem on the railway that makes several trains late or cancelled, and that passengers are told about.
+
+- Disruption is a top term of Disruptions and causes.
+- It is related to Affected station, Cause and Disruption duration.
+- Also called: service disruption, train disruption.
+- Usage: Don't compare the number of disruptions before and after 2017, because NS then began to announce many more short ones.
+- Usage: Don't look for a disruption behind every late train, because NS only announces one when several trains are affected.
+- Source: https://www.rijdendetreinen.nl/en/open-data/disruptions.
+
+## Disruption duration
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/disruption-duration.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption-duration>
+
+The time from the start to the end of a disruption.
+
+- Disruption duration is a top term of Disruptions and causes.
+- It is related to Disruption.
+- Usage: Don't add up durations to get a length of time, because disruptions overlap.
+- Usage: Use the median for a typical duration, because a few disruptions last for weeks.
+- Source: https://www.rijdendetreinen.nl/en/open-data/disruptions.
+
+## Disruption elsewhere
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/disruption-elsewhere.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption-elsewhere>
+
+A disruption on another part of the railway also affects the trains here.
+
+- Disruption elsewhere is a kind of Logistical cause.
+- Code: verstoring elders (Causes of Rijden de Treinen).
+
+## Earlier disruption
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/earlier-disruption.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/earlier-disruption>
+
+A disruption is over, but trains and staff aren't back in their places yet.
+
+- Earlier disruption is a kind of Logistical cause.
+- Also called: an earlier disruption.
+- Code: eerdere verstoring (Causes of Rijden de Treinen).
+
+## Emergency repairs
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/emergency-repairs.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/emergency-repairs>
+
+Repairs to the track that can't wait until a quiet moment.
+
+- Emergency repairs is a kind of Repair works.
+- Code: spoedreparatie aan het spoor (Causes of Rijden de Treinen).
+
+## Emergency services at work
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/emergency-services-at-work.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/emergency-services-at-work>
+
+The emergency services are working on or near the railway.
+
+- Emergency services at work is a kind of External cause.
+- It has 2 narrower terms: Fire brigade at work and Police action.
+- Also called: an emergency call.
+- Code: inzet van hulpdiensten (Causes of Rijden de Treinen).
+
+## Engineering works
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/engineering-works.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/engineering-works>
+
+Planned work on the railway, for which trains can't run as usual.
+
+- Engineering works is a kind of Works cause.
+- It has 1 narrower term: Engineering works elsewhere.
+- Code: werkzaamheden (Causes of Rijden de Treinen).
+
+## Engineering works elsewhere
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/engineering-works-elsewhere.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/engineering-works-elsewhere>
+
+Planned work on another part of the railway that also affects the trains here.
+
+- Engineering works elsewhere is a kind of Engineering works.
+- Code: werkzaamheden elders (Causes of Rijden de Treinen).
+
+## Event
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/event.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/event>
+
+Something is organised that brings many extra passengers or closes a part of the railway.
+
+- Event is a kind of External cause.
+- Code: evenement (Causes of Rijden de Treinen).
+
+## Event station
+
+Term in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/event-station.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/event-station>
+
+A station where trains only stop for special events, such as a football match.
+
+- Event station is a kind of Station type.
+- Also called: station for special events.
+- Code: facultatiefStation (Station type codes).
+- Source: https://www.rijdendetreinen.nl/en/open-data/stations.
+
+## Excessive delay
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/excessive-delay.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/excessive-delay>
+
+A train is so late that a part of its run is dropped.
+
+- Excessive delay is a kind of Logistical cause.
+- Also called: excessive delays.
+- Code: te grote vertraging (Causes of Rijden de Treinen).
+
+## Expected weather conditions
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/expected-weather-conditions.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/expected-weather-conditions>
+
+Bad weather is expected, and the railways prepare for it.
+
+- Expected weather conditions is a kind of Weather cause.
+- Code: de verwachte weersomstandigheden (Causes of Rijden de Treinen).
+
+## External cause
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/external-cause.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/external-cause>
+
+A cause from outside the railway, such as people, animals or things on the track.
+
+- External cause is a kind of Cause.
+- It has 18 narrower terms: Animal on the track, Copper theft, Deployment of security staff, Emergency services at work, Event, Fire alarm and 12 more.
+- Code: external (Cause groups of Rijden de Treinen).
+
+## Fast train junction
+
+Term in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/fast-train-junction.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/fast-train-junction>
+
+A station where fast trains stop, but no intercity trains, and passengers are meant to change trains.
+
+- Fast train junction is a kind of Station type.
+- Code: knooppuntSneltreinstation (Station type codes).
+- Source: https://www.rijdendetreinen.nl/en/open-data/stations.
+
+## Fast train station
+
+Term in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/fast-train-station.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/fast-train-station>
+
+A station where fast trains stop, but no intercity trains, and that isn't meant for changing trains.
+
+- Fast train station is a kind of Station type.
+- Code: sneltreinstation (Station type codes).
+- Source: https://www.rijdendetreinen.nl/en/open-data/stations.
+
+## Fire alarm
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/fire-alarm.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/fire-alarm>
+
+A fire, or what may be one, has been reported on or near the railway.
+
+- Fire alarm is a kind of External cause.
+- Code: brandmelding (Causes of Rijden de Treinen).
+
+## Fire brigade at work
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/fire-brigade-at-work.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/fire-brigade-at-work>
+
+The fire brigade is working on a train, at a station or near the track.
+
+- Fire brigade at work is a kind of Emergency services at work.
+- Also called: deployment of the fire department.
+- Code: inzet van de brandweer (Causes of Rijden de Treinen).
+
+## Flooding
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/flooding.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/flooding>
+
+There is so much water on or under the track that trains can't run as usual.
+
+- Flooding is a kind of Weather cause.
+- Code: wateroverlast (Causes of Rijden de Treinen).
+
+## Frost on the overhead wires
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/frost-on-the-overhead-wires.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/frost-on-the-overhead-wires>
+
+Frost on the wires above the track keeps trains from getting enough power.
+
+- Frost on the overhead wires is a kind of Weather cause.
+- Also called: overhead wires covered with frost.
+- Code: rijp aan de bovenleiding (Causes of Rijden de Treinen).
+
+## Ice on the overhead wires
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/ice-on-the-overhead-wires.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/ice-on-the-overhead-wires>
+
+Freezing rain has covered the wires above the track with ice.
+
+- Ice on the overhead wires is a kind of Weather cause.
+- Also called: ice formation on the overhead wires.
+- Code: ijzelvorming aan de bovenleiding (Causes of Rijden de Treinen).
+
+## Infrastructure cause
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/infrastructure-cause.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/infrastructure-cause>
+
+A cause that is a fault in the track or in the equipment along it.
+
+- Infrastructure cause is a kind of Cause.
+- It has 12 narrower terms: Damaged overhead wires, Defective points, Defective railway bridge, Defective track, Level crossing failure, Points failure and 6 more.
+- Code: infrastructure (Cause groups of Rijden de Treinen).
+
+## Intercity junction
+
+Term in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/intercity-junction.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/intercity-junction>
+
+A station where intercity trains stop and passengers are meant to change trains.
+
+- Intercity junction is a kind of Station type.
+- Code: knooppuntIntercitystation (Station type codes).
+- Example: 's-Hertogenbosch.
+- Source: https://www.rijdendetreinen.nl/en/open-data/stations.
+
+## Intercity station
+
+Term in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/intercity-station.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/intercity-station>
+
+A station where intercity trains stop, but that isn't meant for changing trains.
+
+- Intercity station is a kind of Station type.
+- Code: intercitystation (Station type codes).
+- Source: https://www.rijdendetreinen.nl/en/open-data/stations.
+
+## Large crowds
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/large-crowds.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/large-crowds>
+
+There are more passengers than the trains or the station can handle.
+
+- Large crowds is a kind of External cause.
+- Code: grote drukte (Causes of Rijden de Treinen).
+
+## Large signal and points failure
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/large-signal-and-points-failure.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/large-signal-and-points-failure>
+
+Signals and points don't work over a large area.
+
+- Large signal and points failure is a kind of Signal and points failure.
+- Also called: large signalling and points failure.
+- Code: grote sein- en wisselstoring (Causes of Rijden de Treinen).
+
+## Level crossing damaged by an accident
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/level-crossing-damaged-by-accident.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/level-crossing-damaged-by-accident>
+
+A level crossing was hit, usually by a road vehicle, and has to be checked or repaired.
+
+- Level crossing damaged by an accident is a kind of Accident cause.
+- Also called: damaged level crossing.
+- Code: beschadigde overweg (Causes of Rijden de Treinen).
+
+## Level crossing failure
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/level-crossing-failure.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/level-crossing-failure>
+
+The barriers, lights or bells of a level crossing don't work as they should.
+
+- Level crossing failure is a kind of Infrastructure cause.
+- Code: overwegstoring (Causes of Rijden de Treinen).
+
+## Lightning strike
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/lightning-strike.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/lightning-strike>
+
+Lightning has hit the railway or its equipment.
+
+- Lightning strike is a kind of Weather cause.
+- Code: blikseminslag (Causes of Rijden de Treinen).
+
+## Lineside fire
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/lineside-fire.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/lineside-fire>
+
+Grass or bushes along the track are on fire.
+
+- Lineside fire is a kind of External cause.
+- Code: bermbrand (Causes of Rijden de Treinen).
+
+## Local train junction
+
+Term in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/local-train-junction.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/local-train-junction>
+
+A station where only local trains stop and passengers are meant to change trains.
+
+- Local train junction is a kind of Station type.
+- Code: knooppuntStoptreinstation (Station type codes).
+- Source: https://www.rijdendetreinen.nl/en/open-data/stations.
+
+## Local train station
+
+Term in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/local-train-station.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/local-train-station>
+
+A station where only local trains stop, and that isn't meant for changing trains.
+
+- Local train station is a kind of Station type.
+- Code: stoptreinstation (Station type codes).
+- Example: 's-Hertogenbosch Oost.
+- Source: https://www.rijdendetreinen.nl/en/open-data/stations.
+
+## Logistical cause
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/logistical-cause.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/logistical-cause>
+
+A cause in the planning of trains, or a result of trouble elsewhere.
+
+- Logistical cause is a kind of Cause.
+- It has 6 narrower terms: Disruption elsewhere, Earlier disruption, Excessive delay, Logistical limitations, Railway problems abroad and Timetable change.
+- Code: logistical (Cause groups of Rijden de Treinen).
+
+## Logistical limitations
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/logistical-limitations.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/logistical-limitations>
+
+Trains or staff aren't where they are needed.
+
+- Logistical limitations is a kind of Logistical cause.
+- Code: logistieke beperkingen (Causes of Rijden de Treinen).
+
+## Mega station
+
+Term in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/mega-station.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/mega-station>
+
+A station of the largest class, where many intercity and local trains meet.
+
+- Mega station is a kind of Station type.
+- Code: megastation (Station type codes).
+- Source: https://www.rijdendetreinen.nl/en/open-data/stations.
+
+## Multiple disruptions
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/multiple-disruptions.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/multiple-disruptions>
+
+Several disruptions at once affect the same trains.
+
+- Multiple disruptions is a kind of Unknown cause.
+- Code: meerdere verstoringen (Causes of Rijden de Treinen).
+
+## Necessary timetable change
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/necessary-timetable-change.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/necessary-timetable-change>
+
+The timetable had to be changed, without saying why.
+
+- Necessary timetable change is a kind of Timetable change.
+- Also called: necessary adjustment to the timetable.
+- Code: noodzakelijke aanpassing in de dienstregeling (Causes of Rijden de Treinen).
+
+## Object in the overhead wires
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/object-in-the-overhead-wires.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/object-in-the-overhead-wires>
+
+Something hangs in the overhead wires, such as a balloon or a piece of plastic.
+
+- Object in the overhead wires is a kind of External cause.
+- Code: voorwerp in de bovenleiding (Causes of Rijden de Treinen).
+
+## Obstruction on the track
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/obstruction-on-the-track.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/obstruction-on-the-track>
+
+Something or someone is in the way on the track, without saying what or who.
+
+- Obstruction on the track is a kind of External cause.
+- Also called: hindrance on the railway.
+- Code: hinder op het spoor (Causes of Rijden de Treinen).
+
+## Overrunning engineering works
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/overrunning-engineering-works.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/overrunning-engineering-works>
+
+Planned work on the railway that isn't finished in time.
+
+- Overrunning engineering works is a kind of Works cause.
+- Also called: over-running engineering works.
+- Code: uitloop van werkzaamheden (Causes of Rijden de Treinen).
+
+## People along the track
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/people-along-the-track.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/people-along-the-track>
+
+One or more people are so close to the track that trains have to be careful.
+
+- People along the track is a kind of External cause.
+- Also called: people along the railway, person along the track.
+- Codes: mensen langs het spoor (Causes of Rijden de Treinen); persoon langs het spoor (Causes of Rijden de Treinen).
+
+## People on the track
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/people-on-the-track.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/people-on-the-track>
+
+One or more people are on the track where they aren't allowed to be.
+
+- People on the track is a kind of External cause.
+- Also called: people on the railway track, person on the railway track.
+- Codes: mensen op het spoor (Causes of Rijden de Treinen); persoon op het spoor (Causes of Rijden de Treinen).
+
+## Platform
+
+Term in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/platform.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/platform>
+
+The numbered place at a station where a train service stops.
+
+- Platform is a top term of Trains and stations.
+- It is related to Station and Stop.
+- Also called: platform number, track.
+- Example: Platform 5b.
+- Source: https://www.rijdendetreinen.nl/en/open-data/train-archive.
+
+## Points failure
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/points-failure.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/points-failure>
+
+Points can't be moved, or it isn't certain which way they are set.
+
+- Points failure is a kind of Infrastructure cause.
+- Also called: switch failure.
+- Code: wisselstoring (Causes of Rijden de Treinen).
+
+## Police action
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/police-action.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/police-action>
+
+The police are working on a train, at a station or near the track.
+
+- Police action is a kind of Emergency services at work.
+- Code: inzet van de politie (Causes of Rijden de Treinen).
+
+## Police investigation
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/police-investigation.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/police-investigation>
+
+The police are looking for evidence on or near the railway, so trains can't pass.
+
+- Police investigation is a kind of External cause.
+- Code: politieonderzoek (Causes of Rijden de Treinen).
+
+## Power failure
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/power-failure.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/power-failure>
+
+There is no electricity for the trains or for the equipment along the track.
+
+- Power failure is a kind of Infrastructure cause.
+- Also called: power cut.
+- Code: stroomstoring (Causes of Rijden de Treinen).
+
+## Problem in a tunnel
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/problem-in-a-tunnel.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/problem-in-a-tunnel>
+
+The equipment of a railway tunnel doesn't work, so trains can't use the tunnel as usual.
+
+- Problem in a tunnel is a kind of Infrastructure cause.
+- Code: storing in een tunnel (Causes of Rijden de Treinen).
+
+## Railway bridge damaged by an accident
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/railway-bridge-damaged-by-accident.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/railway-bridge-damaged-by-accident>
+
+A railway bridge was hit, for example by a lorry or a ship, and has to be checked or repaired.
+
+- Railway bridge damaged by an accident is a kind of Accident cause.
+- Code: beschadigde spoorbrug (Causes of Rijden de Treinen).
+
+## Railway problems abroad
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/railway-problems-abroad.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/railway-problems-abroad>
+
+Trouble on the railway of another country affects the trains to and from it.
+
+- Railway problems abroad is a kind of Logistical cause.
+- Code: problemen op het spoor in het buitenland (Causes of Rijden de Treinen).
+
+## Railway viaduct damaged by an accident
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/railway-viaduct-damaged-by-accident.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/railway-viaduct-damaged-by-accident>
+
+A railway viaduct was hit, for example by a lorry, and has to be checked or repaired.
+
+- Railway viaduct damaged by an accident is a kind of Accident cause.
+- Code: beschadigd spoorviaduct (Causes of Rijden de Treinen).
+
+## Repair works
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/repair-works.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/repair-works>
+
+Repairing damage or a fault on the railway.
+
+- Repair works is a kind of Works cause.
+- It has 1 narrower term: Emergency repairs.
+- Code: herstelwerkzaamheden (Causes of Rijden de Treinen).
+
+## Rolling stock cause
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/rolling-stock-cause.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/rolling-stock-cause>
+
+A cause that is a fault in a train or a shortage of trains.
+
+- Rolling stock cause is a kind of Cause.
+- It has 4 narrower terms: Broken down train, Rolling stock shortage, Smoke in a train and Stranded train.
+- Code: rolling stock (Cause groups of Rijden de Treinen).
+
+## Rolling stock shortage
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/rolling-stock-shortage.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/rolling-stock-shortage>
+
+There aren't enough trains that can be used.
+
+- Rolling stock shortage is a kind of Rolling stock cause.
+- Also called: problems with the rolling stock.
+- Code: beperkingen in de materieelinzet (Causes of Rijden de Treinen).
+
+## Rubbish on the track
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/rubbish-on-the-track.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/rubbish-on-the-track>
+
+Things that don't belong there lie on the track.
+
+- Rubbish on the track is a kind of External cause.
+- Also called: garbage on the railway track.
+- Code: rommel op het spoor (Causes of Rijden de Treinen).
+
+## Security reasons
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/security-reasons.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/security-reasons>
+
+Trains don't run, or run differently, to keep people safe, without saying from what.
+
+- Security reasons is a kind of External cause.
+- Also called: for security reasons.
+- Code: om veiligheidsredenen (Causes of Rijden de Treinen).
+
+## Service date
+
+Term in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/service-date.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/service-date>
+
+The day in the timetable to which a train service belongs. It stays the same when the train runs past midnight.
+
+- Service date is a top term of Trains and stations.
+- It is related to Train service.
+- Also called: schedule date.
+- Example: A train that leaves at 23:59 on 31 July and arrives on 1 August has the service date 31 July.
+- Source: https://www.rijdendetreinen.nl/en/open-data/train-archive.
+
+## Shortage of train traffic controllers
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/shortage-of-train-traffic-controllers.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/shortage-of-train-traffic-controllers>
+
+There aren't enough people to control the trains on a part of the railway.
+
+- Shortage of train traffic controllers is a kind of Staff cause.
+- Code: tekort aan verkeersleiders (Causes of Rijden de Treinen).
+
+## Signal and level crossing failure
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/signal-and-level-crossing-failure.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/signal-and-level-crossing-failure>
+
+Both signals and a level crossing don't work.
+
+- Signal and level crossing failure is a kind of Infrastructure cause.
+- Code: sein-en overwegstoring (Causes of Rijden de Treinen).
+
+## Signal and points failure
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/signal-and-points-failure.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/signal-and-points-failure>
+
+Both signals and points don't work.
+
+- Signal and points failure is a kind of Infrastructure cause.
+- It has 1 narrower term: Large signal and points failure.
+- Also called: signalling and points failure.
+- Code: sein- en wisselstoring (Causes of Rijden de Treinen).
+
+## Signal failure
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/signal-failure.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/signal-failure>
+
+Signals don't work, or the system behind them doesn't.
+
+- Signal failure is a kind of Infrastructure cause.
+- Also called: signalling failure.
+- Code: seinstoring (Causes of Rijden de Treinen).
+
+## Slippery rails
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/slippery-rails.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/slippery-rails>
+
+The rails are slippery, for example from fallen leaves, so trains brake and pull away more slowly.
+
+- Slippery rails is a kind of Weather cause.
+- Also called: slippery railway tracks.
+- Code: gladde sporen (Causes of Rijden de Treinen).
+
+## Smoke in a train
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/smoke-in-a-train.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/smoke-in-a-train>
+
+Smoke has been seen in a train.
+
+- Smoke in a train is a kind of Rolling stock cause.
+- Code: rook in een trein (Causes of Rijden de Treinen).
+
+## Snow
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/snow.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/snow>
+
+So much has fallen that the track or the trains are covered, which makes it hard to run them.
+
+- Snow is a kind of Weather cause.
+- Code: de sneeuw (Causes of Rijden de Treinen).
+
+## Staff cause
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/staff-cause.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/staff-cause>
+
+A cause that is a shortage of railway staff or a strike.
+
+- Staff cause is a kind of Cause.
+- It has 3 narrower terms: Shortage of train traffic controllers, Staffing problems and Strike.
+- Code: staff (Cause groups of Rijden de Treinen).
+
+## Staffing problems
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/staffing-problems.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/staffing-problems>
+
+There aren't enough train staff, or they aren't where they are needed.
+
+- Staffing problems is a kind of Staff cause.
+- Code: problemen met de personeelsinzet (Causes of Rijden de Treinen).
+
+## Station
+
+Term in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/station.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/station>
+
+A place where trains stop to let passengers get on and off.
+
+- Station is a top term of Trains and stations.
+- It is related to Platform, Station code, Station type and Stop.
+- Also called: railway station.
+- Example: Utrecht Centraal, with the code UT.
+
+## Station code
+
+Term in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/station-code.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/station-code>
+
+The short code that the Dutch railways use for a station.
+
+- Station code is a top term of Trains and stations.
+- It is related to Station.
+- Also called: station abbreviation.
+- Usage: Look at the date too when you compare years, because a code can pass to another station.
+- Example: UT for Utrecht Centraal, RTD for Rotterdam Centraal.
+- Source: https://www.rijdendetreinen.nl/en/open-data/stations.
+
+## Station type
+
+Term in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/station-type.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/station-type>
+
+The class of a station, by the kinds of train that stop there and whether passengers are meant to change trains.
+
+- Station type is a top term of Trains and stations.
+- It has 8 narrower terms: Event station, Fast train junction, Fast train station, Intercity junction, Intercity station, Local train junction and 2 more.
+- It is related to Station.
+- Also called: station category.
+- Source: https://www.rijdendetreinen.nl/en/open-data/stations.
+
+## Statistical cause
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/statistical-cause.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/statistical-cause>
+
+The most precise cause that was given during a disruption, kept for counting.
+
+- Statistical cause is a top term of Disruptions and causes.
+- It is related to Cause and Communicated cause.
+- Usage: Count by this cause, because the communicated cause sometimes ends as something general, such as an earlier disruption.
+- Source: https://www.rijdendetreinen.nl/en/open-data/disruptions.
+
+## Stop
+
+Term in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/stop.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/stop>
+
+A station in the timetable of one train service, with the times and the platform there.
+
+- Stop is a top term of Trains and stations.
+- It is related to Arrival, Cancellation, Departure, Platform, Station and Train service.
+- Also called: scheduled stop, train stop.
+- Source: https://www.rijdendetreinen.nl/en/open-data/train-archive.
+
+## Stranded train
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/stranded-train.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/stranded-train>
+
+A train has stopped between stations and can't go on.
+
+- Stranded train is a kind of Rolling stock cause.
+- Code: gestrande trein (Causes of Rijden de Treinen).
+
+## Strike
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/strike.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/strike>
+
+Railway staff have stopped working as a protest.
+
+- Strike is a kind of Staff cause.
+- It has 3 narrower terms: Strike abroad, Strike at NS and Strike at ProRail.
+- Code: staking (Causes of Rijden de Treinen).
+
+## Strike abroad
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/strike-abroad.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/strike-abroad>
+
+Railway staff in another country strike or protest, which affects the trains to and from it.
+
+- Strike abroad is a kind of Strike.
+- Also called: staff strikes abroad.
+- Code: acties in het buitenland (Causes of Rijden de Treinen).
+
+## Strike at NS
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/strike-at-ns.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/strike-at-ns>
+
+Staff of NS, the largest train operator, have stopped working as a protest.
+
+- Strike at NS is a kind of Strike.
+- Code: staking bij NS (Causes of Rijden de Treinen).
+
+## Strike at ProRail
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/strike-at-prorail.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/strike-at-prorail>
+
+Staff of ProRail, which manages the railway, have stopped working as a protest.
+
+- Strike at ProRail is a kind of Strike.
+- Code: staking bij ProRail (Causes of Rijden de Treinen).
+
+## Strong winds on the high-speed line
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/strong-winds-on-the-high-speed-line.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/strong-winds-on-the-high-speed-line>
+
+The wind is too strong for trains to run at full speed on the high-speed line.
+
+- Strong winds on the high-speed line is a kind of Weather cause.
+- Code: harde wind op de hogesnelheidslijn (Causes of Rijden de Treinen).
+
+## System failure
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/system-failure.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/system-failure>
+
+A computer system that the railways need to run trains doesn't work.
+
+- System failure is a kind of Infrastructure cause.
+- Code: systeemstoring (Causes of Rijden de Treinen).
+
+## Taxi bus
+
+Term in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/taxi-bus.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/taxi-bus>
+
+A small road vehicle for a few passengers that runs in place of a train.
+
+- Taxi bus is a kind of Vehicle.
+- Code: TAXI (Vehicle codes).
+
+## Technical investigation
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/technical-investigation.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/technical-investigation>
+
+Something may be wrong with the track or a train, and it is being checked.
+
+- Technical investigation is a kind of Unknown cause.
+- Code: technisch onderzoek (Causes of Rijden de Treinen).
+
+## Timetable change
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/timetable-change.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/timetable-change>
+
+The timetable was changed.
+
+- Timetable change is a kind of Logistical cause.
+- It has 1 narrower term: Necessary timetable change.
+- Also called: change in the timetable.
+- Code: dienstregelingswijziging (Causes of Rijden de Treinen).
+
+## Train
+
+Term in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/train.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/train>
+
+A vehicle, or several coupled together, that runs on rails.
+
+- Train is a kind of Vehicle.
+- Code: TRAIN (Vehicle codes).
+
+## Train number
+
+Term in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/train-number.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/train-number>
+
+The number that the railways and passengers use for a train on one day.
+
+- Train number is a top term of Trains and stations.
+- It is related to Train service.
+- Also called: service number.
+- Usage: Use the train service to count or follow trains, because its train number can change along the way.
+- Source: https://www.rijdendetreinen.nl/en/open-data/train-archive.
+- Not to be confused with: Train service.
+
+## Train operator
+
+Term in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/train-operator.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/train-operator>
+
+The company, or the brand of several companies, that runs a train service.
+
+- Train operator is a top term of Trains and stations.
+- It is related to Train service.
+- Also called: railway company, railway undertaking.
+- Example: NS, Arriva.
+- Source: https://www.rijdendetreinen.nl/en/open-data/train-archive.
+
+## Train service
+
+Term in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/train-service.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/train-service>
+
+One run of a train along its stops on one service date.
+
+- Train service is a top term of Trains and stations.
+- It is related to Service date, Stop, Train number, Train operator, Train type and Vehicle.
+- Also called: train run.
+- Usage: Count train services, not train numbers, for the number of trains, because a train can change its number along the way.
+- Example: The Sprinter from Den Haag Centraal that leaves at 7:02 on 23 October 2025.
+- Source: https://www.rijdendetreinen.nl/en/open-data/train-archive.
+- Not to be confused with: Train number.
+
+## Train type
+
+Term in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/train-type.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/train-type>
+
+The kind of service that a train offers, by how often it stops and how far it goes.
+
+- Train type is a top term of Trains and stations.
+- It is related to Train service.
+- Also called: kind of train, service type.
+- Example: Sprinter, Intercity, Nightjet.
+- Source: https://www.rijdendetreinen.nl/en/open-data/train-archive.
+
+## Tree on the track
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/tree-on-the-track.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/tree-on-the-track>
+
+A tree or a large branch has fallen on the track.
+
+- Tree on the track is a kind of External cause.
+- Code: boom op het spoor (Causes of Rijden de Treinen).
+
+## Unknown cause
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/unknown-cause.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/unknown-cause>
+
+A cause that wasn't known, or not given, when passengers were told about the disruption.
+
+- Unknown cause is a kind of Cause.
+- It has 3 narrower terms: Cause not yet known, Multiple disruptions and Technical investigation.
+- Code: unknown (Cause groups of Rijden de Treinen).
+
+## Vandalism
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/vandalism.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/vandalism>
+
+Someone has damaged a train or the railway on purpose.
+
+- Vandalism is a kind of External cause.
+- Code: vandalisme (Causes of Rijden de Treinen).
+
+## Vehicle
+
+Term in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/vehicle.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/vehicle>
+
+What passengers travel in on a train service.
+
+- Vehicle is a top term of Trains and stations.
+- It has 3 narrower terms: Bus, Taxi bus and Train.
+- It is related to Train service.
+- Usage: Leave out buses and taxis when you ask how well trains run, because they are in the timetable too.
+
+## Road vehicle on the track
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/vehicle-on-the-track.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/vehicle-on-the-track>
+
+A car, lorry or other road vehicle stands on the track.
+
+- Road vehicle on the track is a kind of External cause.
+- Also called: vehicle on the railway track.
+- Code: voertuig op het spoor (Causes of Rijden de Treinen).
+
+## Weather cause
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/weather-cause.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/weather-cause>
+
+A cause that is the weather, or a measure taken because of it.
+
+- Weather cause is a kind of Cause.
+- It has 10 narrower terms: Amended timetable for bad weather, Expected weather conditions, Flooding, Frost on the overhead wires, Ice on the overhead wires, Lightning strike and 4 more.
+- Code: weather (Cause groups of Rijden de Treinen).
+
+## Weather conditions
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/weather-conditions.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/weather-conditions>
+
+The weather makes it hard to run trains, without saying what kind of weather.
+
+- Weather conditions is a kind of Weather cause.
+- Also called: weather circumstances.
+- Code: de weersomstandigheden (Causes of Rijden de Treinen).
+
+## Works cause
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/works-cause.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/works-cause>
+
+A cause that is work on the railway.
+
+- Works cause is a kind of Cause.
+- It has 3 narrower terms: Engineering works, Overrunning engineering works and Repair works.
+- Code: engineering work (Cause groups of Rijden de Treinen).
+

@@ -1,0 +1,16 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:strike
+    a skos:Concept ;
+    skos:prefLabel "Strike"@en,
+        "Staking"@nl ;
+    skos:definition "Railway staff have stopped working as a protest."@en,
+        "Spoorwegpersoneel heeft uit protest het werk neergelegd."@nl ;
+    skos:broader rail:staff-cause ;
+    skos:inScheme rail:disruptions ;
+    skos:closeMatch <http://data.europa.eu/949/concepts/delay-code/80> ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "staking"^^rail:cause-codes .

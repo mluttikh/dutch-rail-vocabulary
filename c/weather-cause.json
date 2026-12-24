@@ -1,0 +1,93 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/weather-cause",
+ "page": "c/weather-cause.html",
+ "name": "Weather cause",
+ "kind": "term",
+ "id": "weather-cause",
+ "path": "vocab/disruptions/weather-cause.ttl",
+ "module": {
+  "id": "disruptions",
+  "title": "Disruptions and causes"
+ },
+ "labels": {
+  "en": "Weather cause",
+  "nl": "Oorzaak door het weer"
+ },
+ "definitions": {
+  "en": "A cause that is the weather, or a measure taken because of it.",
+  "nl": "Een oorzaak die bestaat uit het weer, of uit een maatregel daartegen."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [
+  [
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause"
+  ]
+ ],
+ "broader": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause"
+ ],
+ "narrower": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/amended-timetable-for-weather",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/expected-weather-conditions",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/flooding",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/frost-on-the-overhead-wires",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ice-on-the-overhead-wires",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/lightning-strike",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/slippery-rails",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/snow",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/strong-winds-on-the-high-speed-line",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/weather-conditions"
+ ],
+ "related": [],
+ "codes": [
+  {
+   "code": "weather",
+   "system": "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause-group-codes"
+  }
+ ],
+ "mappings": [
+  {
+   "kind": "Close match",
+   "url": "http://data.europa.eu/949/concepts/delay-code/83"
+  }
+ ],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Disruptions and causes",
+  "Cause"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Weather cause is a kind of Cause."
+  },
+  {
+   "aspect": "has",
+   "text": "It has 10 narrower terms: Amended timetable for bad weather, Expected weather conditions, Flooding, Frost on the overhead wires, Ice on the overhead wires, Lightning strike and 4 more."
+  }
+ ]
+}

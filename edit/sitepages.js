@@ -1,0 +1,412 @@
+// The website's entity pages, made with the editor's own page (page.js) when the site is built: termloom
+// build calls load() once with the project, then render() for the pages, a few hundred at a time (engine.py).
+
+import { neighbours as agentNeighbours, search as agentSearch } from "./agent.js?v=5a7b40fb6f";
+import { articlesFor, curieOf, moduleOfArticle } from "./articleindex.js?v=5a7b40fb6f";
+import { articleText, indexArticles, renderArticle } from "./articles.js?v=5a7b40fb6f";
+import { beforeModel, changesBetween } from "./compare.js?v=5a7b40fb6f";
+import { similarNames } from "./duplicates.js?v=5a7b40fb6f";
+import { rank } from "./find.js?v=5a7b40fb6f";
+import { BAND, edgesOf, lensFigure, lensLayout, lensMermaid, lensModel, lensSvgFile } from "./lens.js?v=5a7b40fb6f";
+import { mapData, mapTree } from "./map.js?v=5a7b40fb6f";
+import { Vocabulary } from "./model.js?v=5a7b40fb6f";
+import { networkData, networkGraph, networkLayout } from "./network.js?v=5a7b40fb6f";
+import { Ontology } from "./ontology.js?v=5a7b40fb6f";
+import { entity, entityJson, entityText, nameOf, pageHtml } from "./page.js?v=5a7b40fb6f";
+import { toJsonLd } from "./turtle.js?v=5a7b40fb6f";
+import { injection, withhold } from "./usage.js?v=5a7b40fb6f";
+
+let V = null, O = null, urls = {}, site = "", diff = null, provenance = [], chats = [];
+// The articles (articles.js): {index, texts: {path: text}, url: {id: "a/x.html"}, assets: {path: "a/x.png"},
+// info: {id: {updated, stale}}}, or null when the project has none.
+let A = null;
+
+/** Load the project: the editor's settings, its files {path: text}, the external ontologies (external.json)
+ * each entity's page {key: "c/pallet.html"} and the site's address (site_url), if known. Returns the files the editor's parser can't read. */
+export function load({ settings, files, external, urls: pageUrls, site: siteUrl = "", before = {}, provenance: records = [], articles = null, chats: aiChats = [] }) {
+  V = new Vocabulary(settings, files);
+  provenance = records; // what AI drafted (provenance.py): marked on the pages while it holds
+  O = new Ontology(V);
+  O.setExternal(external);
+  urls = pageUrls;
+  site = siteUrl;
+  chats = aiChats; // site.ai_chats: the AI chats a page offers to ask about it (needs the site's address)
+  // A website for a proposal: its files as they were (`before`), so Lens and the Map show what it does.
+  diff = null;
+  if (Object.keys(before || {}).length) {
+    const was = beforeModel(V, O, before);
+    diff = { before: was, changes: changesBetween(was, { V, O }, Object.keys(before)) };
+  }
+  A = articles ? loadArticles(articles) : null;
+  return { unreadable: [...V.files].filter(([, f]) => f.error).map(([path]) => path) };
+}
+
+/** The Map's data: {"map/terms.js": script, "map/classes.js": script (when there are classes)}. Each script
+ * calls TermloomMap(tree) (map.js mapData). dates: {key: "2026-12-01"}, when each last changed. */
+export function mapFiles({ dates = {} }) {
+  const out = {};
+  for (const what of ["terms", "classes"]) {
+    if (what === "classes" && !O.classes().length) continue;
+    const data = mapData(mapTree(V, O, { what, dates, ...(diff ? { changes: diff.changes, removed: removedOf(diff) } : {}) }), urls);
+    out[`map/${what}.js`] = `TermloomMap(${JSON.stringify(data)});\n`;
+  }
+  return out;
+}
+
+/** The Network's data (site.network): network/data.js, a script that hands it to the page. */
+export function networkFiles({ dates = {} }) {
+  const graph = networkGraph(V, O, { edgesOf, dates });
+  const data = networkData(graph, networkLayout(graph), urls);
+  return { "network/data.js": `TermloomNetwork(${JSON.stringify(data)});\n` };
+}
+
+/** The website's saved pictures (views/<name>.json with connections): for each {name, title, connections},
+ * {figure (as on the pages), svg (a file of its own, linked to the website when its address is known),
+ * mermaid, focus (the entity's name)}, or null when the entity isn't in the project. */
+export function pictureFiles({ views }) {
+  const out = {};
+  const href = (k) => (urls[k] ? `../${urls[k]}` : null);
+  const absolute = (k) => (site && urls[k] ? site + urls[k] : null);
+  for (const { name, title, connections: c } of views) {
+    const opts = { open: c.open || [], hidden: c.hidden || [], ...(diff || {}) };
+    const model = lensModel(V, O, c.focus, opts);
+    if (!model) { out[name] = null; continue; }
+    out[name] = {
+      figure: lensFigure(V, O, c.focus, { href, id: `view-${name}`, ...opts }),
+      svg: lensSvgFile(model, lensLayout(model), { href: absolute, title }),
+      mermaid: lensMermaid(model),
+      focus: model.nodes[0].name,
+    };
+  }
+  return out;
+}
+
+/** What a proposal removes: [{key, name, kind}]. */
+function removedOf({ before, changes }) {
+  return [...changes].filter(([, d]) => d === "removed").map(([key]) => ({ key, name: before.O.name(key), kind: before.V.terms.has(key) ? "term" : before.O.items.get(key)?.kind }));
+}
+
+// -- for termloom mcp (agent.js): the same entities and pages, asked for one at a time ---------------
+
+/** The entities matching `text` (agent.js search), each with its name and its definition in the main language. */
+export function search({ text, kinds, statuses, module, limit }) {
+  return agentSearch(V, O, text, { kinds, statuses, module, limit }).map((hit) => {
+    const d = entity(V, O, hit.key);
+    const lang = V.s.defaultLanguage;
+    return { ...hit, name: nameOfKey(hit.key), page: urls[hit.key] || "", definition: d ? (d.definitions[lang] || Object.values(d.definitions)[0] || "") : "" };
+  });
+}
+
+/** Each entity's page data, as <page>.json has it (page.js entityJson), with its text (entityText) and the
+ * entities it names, with the relation: [{json, text, neighbours}] or null for a key that isn't one. */
+export function describe({ keys }) {
+  return keys.map((key) => {
+    const d = entity(V, O, key, { provenance });
+    if (!d) return null;
+    const page = urls[key] || "";
+    // What agents read: never a text that reads like an instruction to them (validate reports it as an error).
+    const withheld = withhold(d);
+    const json = entityJson(d, { V, O, page });
+    if (withheld.length) json.withheld = withheld;
+    return { json, text: entityText(d, { V, O, page: page && site + page }), neighbours: agentNeighbours(d) };
+  });
+}
+
+/** The terms whose names or other names are nearly these (duplicates.js, the editor's near-duplicate guard),
+ * in any module, the same name too: [{iri, name, module, matched, why, status, definition}], closest first. */
+export function similar({ names, limit = 5 }) {
+  const lang = V.s.defaultLanguage;
+  return similarNames(V, O, names, { kind: "term", limit }).map((x) => {
+    const d = entity(V, O, x.iri);
+    return { ...x, status: V.terms.get(x.iri)?.status || "", definition: d ? (d.definitions[lang] || Object.values(d.definitions)[0] || "") : "" };
+  });
+}
+
+/** The names of entities, as the pages show them: {key: name}; an entity the project doesn't have is left out. */
+export function names({ keys }) {
+  const out = {};
+  for (const k of keys) { const n = nameOfKey(k); if (n) out[k] = n; }
+  return out;
+}
+
+/** An entity by its identifier, its IRI or its exact name (any language), or null. */
+export function resolve({ text }) {
+  const t = String(text || "").trim();
+  if (!t) return null;
+  if (V.terms.has(t) || O.items.has(t)) return t;
+  if (V.terms.has(V.s.baseIri + t)) return V.s.baseIri + t;
+  for (const i of O.items.values()) if (i.id === t) return i.iri;
+  const low = t.toLowerCase();
+  for (const x of V.terms.values()) if (x.id === t || Object.values(x.labels).some((l) => l.toLowerCase() === low)) return x.iri;
+  for (const i of O.items.values()) if (Object.values(i.labels).some((l) => l.toLowerCase() === low)) return i.iri;
+  return null;
+}
+
+function nameOfKey(k) {
+  if (V.terms.has(k)) return V.label(k);
+  if (V.groups.has(k)) return nameOf(V, O, k);
+  if (O.items.has(k) || (O.external && O.external.has(k))) return O.name(k);
+  return "";
+}
+
+/** Forget the project (after the last render), so its memory can be given back. */
+export function unload() {
+  V = O = diff = A = null;
+  provenance = [];
+  urls = {};
+}
+
+/**
+ * The entities a page shows (other than itself), and the broader classes of the classes among them: if one
+ * of them changes, the page may change too (an incremental build renders it again).
+ */
+function dependencies(d, seen = new Set()) {
+  const out = new Set([...seen].filter((k) => k !== d.key && urls[k]));
+  const walk = (x) => {
+    if (typeof x === "string") { if (x !== d.key && urls[x]) out.add(x); }
+    else if (Array.isArray(x)) for (const y of x) walk(y);
+    else if (x && typeof x === "object") for (const y of Object.values(x)) walk(y);
+  };
+  walk(d);
+  for (const k of [...out]) if (O.items.get(k)?.kind === "class") for (const a of O.ancestors(k)) if (urls[a] && a !== d.key) out.add(a);
+  return [...out].sort();
+}
+
+/** Where a page's other forms are, beside it, and the AI chats that may be asked about it (by their address). */
+const CHATS = {
+  claude: ["Claude", "https://claude.ai/new?q="],
+  chatgpt: ["ChatGPT", "https://chatgpt.com/?q="],
+};
+function formatsOf(d, url) {
+  const stem = url.split("/").pop().replace(/\.html$/, "");
+  const out = { md: `${stem}.md`, ttl: `${stem}.ttl`, jsonld: `${stem}.jsonld`, json: `${stem}.json` };
+  if (site && chats.length) {
+    const ask = `Read ${site}${url.replace(/\.html$/, ".md")}, the page about \u201c${nameOfKey(d.key)}\u201d in our vocabulary, and answer my questions about it.`;
+    out.chats = chats.filter((c) => CHATS[c]).map((c) => ({ name: CHATS[c][0], href: CHATS[c][1] + encodeURIComponent(ask) }));
+  }
+  return out;
+}
+
+/**
+ * Each page, or null for a key that isn't a term, class, property or individual: {html: its <article>, deps: the entities it shows (keys), ttl: its file, json:
+ * its data (page.js entityJson), jsonld: its file (the page's Turtle) as JSON-LD, text: it in words (for llms-full.txt)}.
+ * pages: [{key, history, repo, file, slots}], as pageHtml takes them. Pages are one folder deep (c/, o/, i/).
+ */
+export function render({ pages }) {
+  const href = (k) => (urls[k] ? `../${urls[k]}` : null);
+  return pages.map((p) => {
+    const d = entity(V, O, p.key, { provenance });
+    if (!d) return null;
+    const file = V.files.get(d.path);
+    const section = articleSection(p.key);
+    const seen = new Set(); // what its picture shows: its siblings too (deps)
+    const html = pageHtml(d, {
+      V, O, href,
+      home: { href: "../index.html", label: "Home" },
+      moduleHref: (m) => `../m/${m.id}.html${d.kind === "term" || d.kind === "group" ? "" : "#classes"}`,
+      history: p.history || [], historyMore: p.repo ? p.repo.history : "",
+      repo: p.repo || null, file: p.file || "", source: file?.text || "",
+      formats: urls[p.key] ? formatsOf(d, urls[p.key]) : null,
+      slots: { connections: lensFigure(V, O, p.key, { href, context: true, band: BAND, seen, ...(diff || {}) }), ...(p.slots || {}) },
+      articles: section,
+    });
+    const page = urls[p.key] || "";
+    const about = subjectOf(p.key); // the articles about it, as schema:subjectOf (only with the site's address)
+    return {
+      html,
+      math: section ? section.math : 0,
+      mermaid: section ? section.mermaid : 0,
+      ttl: (file?.text || "") + (about.length ? `\n# Built: articles about it (not in the vocabulary's files)\n${about.map(([s, pr, o]) => `<${s.v}> <${pr.v}> <${o.v}> .`).join("\n")}\n` : ""),
+      json: JSON.stringify(entityJson(d, { V, O, page }), null, 1) + "\n",
+      jsonld: JSON.stringify(toJsonLd([...(file ? file.triples : []), ...about], { ...V.s.prefixes, ...(file?.prefixes || {}), schema: SCHEMA() }), null, 1) + "\n",
+      text: entityText(d, { V, O, page: page && site + page }),
+      deps: dependencies(d, seen),
+    };
+  });
+}
+
+// -- articles (articles.js) ----------------------------------------------------------------------------------------
+
+const MENTIONS_SHOWN = 5; // on a term's page: the articles that mention it, most recently changed first
+const SCHEMA = () => (V.s.prefixes && V.s.prefixes.schema) || "https://schema.org/";
+
+/** The articles from articles.py: {folder, articles: {path: {text, data|yamlError}}, assets: {path: {size}},
+ * urls: {id: "a/x.html"}, assetUrls: {path: "a/x.png"}, info: {id: {updated, stale}}}. */
+function loadArticles({ folder, articles, assets = {}, urls: pages = {}, assetUrls = {}, info = {} }) {
+  const index = indexArticles(V, O, articles, { folder, assets });
+  const texts = Object.fromEntries(Object.entries(articles).map(([path, f]) => [path, f.text]));
+  return { index, texts, url: pages, assets: assetUrls, info, byId: new Map(index.articles.map((a) => [a.id, a])) };
+}
+
+/** The links of article HTML on a page `root` (such as "../") below the site's root. */
+function articleLinks(root) {
+  return {
+    href: (k) => (urls[k] ? root + urls[k] : null),
+    articleHref: (id) => (A.url[id] ? root + A.url[id] : null),
+    assetHref: (path) => (A.assets[path] ? root + A.assets[path].split("/").map(encodeURIComponent).join("/") : null),
+  };
+}
+
+const updated = (id) => (A.info[id] && A.info[id].updated) || "";
+const staleOf = (id) => (A.info[id] && A.info[id].stale) || "";
+
+/** The article section of an entity's page (page.js articlesHtml), or null when no article is about it or mentions it. */
+function articleSection(key) {
+  if (!A) return null;
+  const f = articlesFor(A.index, key);
+  if (!f.main && !f.about.length && !f.mentions.length) return null;
+  const links = articleLinks("../");
+  const entry = (id) => { const a = A.byId.get(id); return { title: a.title, href: links.articleHref(id), summary: a.summary, stale: staleOf(id) }; };
+  const out = { main: null, about: f.about.map(entry), mentions: [], more: 0, math: 0, mermaid: 0 };
+  if (f.main) {
+    const a = A.byId.get(f.main);
+    const r = renderArticle(V, O, A.index, a.id, A.texts[a.path], { ...links, self: key, dropTitle: true, shift: 1, idPrefix: "article-" });
+    out.main = { title: a.title, href: links.articleHref(a.id), lead: r.lead, rest: r.rest, stale: staleOf(a.id), lang: a.lang !== V.s.defaultLanguage ? a.lang : "" };
+    out.math = r.math;
+    out.mermaid = r.mermaid;
+  }
+  const mentions = [...f.mentions].sort((x, y) => (updated(y) < updated(x) ? -1 : updated(y) > updated(x) ? 1 : 0) || (A.byId.get(x).title < A.byId.get(y).title ? -1 : 1));
+  out.mentions = mentions.slice(0, MENTIONS_SHOWN).map((id) => ({ title: A.byId.get(id).title, href: links.articleHref(id) }));
+  out.more = Math.max(0, mentions.length - MENTIONS_SHOWN);
+  return out;
+}
+
+/** schema:subjectOf triples for the articles about `key`, with their addresses on the site (none without it). */
+function subjectOf(key) {
+  if (!A || !site) return [];
+  const iri = (v) => ({ t: "iri", v });
+  return A.index.articles.filter((a) => a.about.includes(key) && A.url[a.id])
+    .map((a) => [iri(key), iri(SCHEMA() + "subjectOf"), iri(site + A.url[a.id].replace(/\.html$/, ""))]);
+}
+
+function nameOfAny(k) {
+  const mod = (V.s.modules || []).find((x) => V.s.baseIri + x.id === k);
+  return mod ? mod.title || mod.id : nameOfKey(k) || k;
+}
+
+/** The article pages, for ids: [{id, html, toc, math, mermaid, about: [{key, name, href, kind}], backlinks: [{title,
+ * href}], json, text}] (null for an id that isn't one). Links are relative to the page (a/<slug>.html). */
+export function articlePages({ ids }) {
+  return ids.map((id) => {
+    const a = A && A.byId.get(id);
+    if (!a || !A.url[id]) return null;
+    const root = "../".repeat(A.url[id].split("/").length - 1);
+    const links = articleLinks(root);
+    const r = renderArticle(V, O, A.index, id, A.texts[a.path], { ...links, dropTitle: true });
+    const about = a.about.map((k) => ({ key: k, name: nameOfAny(k), href: links.href(k) || ((V.s.modules || []).some((m) => V.s.baseIri + m.id === k) ? `${root}m/${k.slice(V.s.baseIri.length)}.html` : null),
+      deprecated: ["deprecated", "withdrawn"].includes((V.terms.get(k) || O.items.get(k) || {}).status) }));
+    const backlinks = A.index.articles.filter((b) => b.articleLinks.includes(id)).map((b) => ({ title: b.title, href: links.articleHref(b.id) }));
+    const absolute = site ? site + A.url[id].replace(/\.html$/, "") : "";
+    const json = { title: a.title, url: A.url[id], lang: a.lang, summary: a.summary, about: a.about, main: a.main, links: a.links,
+      mentions: a.mentions, articles: a.articleLinks, updated: updated(id), stale: staleOf(id), markdown: A.url[id].replace(/\.html$/, ".md") };
+    const t = articleText(V, O, A.index, id, A.texts[a.path]);
+    return { id, html: r.html, toc: r.toc, math: r.math, mermaid: r.mermaid, about, backlinks, json: JSON.stringify(json, null, 1) + "\n",
+      text: t.text, iri: absolute, mainCurie: a.main ? curieOf(V, a.main) : "" };
+  });
+}
+
+// -- articles for agents (termloom mcp, context packs) -----------------------------------------------------------------
+//
+// An agent gets an article's text only when it asks for that article (get_article); otherwise its title, summary and
+// what it is about. Served are the articles whose main subject is served (approved, or without a status; drafts when
+// asked for; retired ones with a notice) and topic articles (about a module, or about nothing). An article whose text
+// reads like instructions to an assistant (validate: article-instructions) is never served.
+
+const RETIRED = ["deprecated", "withdrawn"];
+const SEARCHED_TEXT = 20000; // characters of an article's text that search_articles looks in
+
+/** The status of an entity ("" when none is set), or null for what isn't one (a module, an external term). */
+function statusOfKey(k) {
+  const t = V.terms.get(k);
+  if (t) return t.status || "";
+  const i = O.items.get(k);
+  if (i) return i.status || (i.deprecated ? "deprecated" : "");
+  return null;
+}
+
+const agentText = (a) => articleText(V, O, A.index, a.id, A.texts[a.path]).text;
+
+/** Whether agents may read the article, with these statuses of its main subject served (retired ones always). */
+function servedArticle(a, statuses) {
+  if (!a.main) return true;
+  const s = statusOfKey(a.main);
+  if (s !== null && !statuses.includes(s) && !RETIRED.includes(s)) return false;
+  if (!("withheld" in a)) a.withheld = injection([a.title, a.summary, ...a.aliases, agentText(a)].join("\n")); // kept: the index is loaded once
+  return !a.withheld;
+}
+
+/** What an agent is told about an article whose main subject isn't approved, or "". */
+function articleNotice(a) {
+  const s = a.main ? statusOfKey(a.main) : null;
+  if (s === "draft") return `Its main subject, ${nameOfAny(a.main)}, is a draft: not yet approved, so it may still change.`;
+  if (RETIRED.includes(s)) return `Its main subject, ${nameOfAny(a.main)}, is ${s}: what it explains is no longer to be used.`;
+  return "";
+}
+
+function articleBrief(a) {
+  const out = { id: a.id, title: a.title, summary: a.summary, about: a.about.map((k) => ({ iri: k, name: nameOfAny(k) })),
+    lang: a.lang, module: moduleOfArticle(V, O, a) };
+  if (staleOf(a.id)) out.stale = staleOf(a.id);
+  const note = articleNotice(a);
+  if (note) out.notice = note;
+  return out;
+}
+
+/** The articles about an entity, for get_term: {main: {id, title, summary, stale?}, more: [{id, title}], mentioned_in:
+ * how many others link to it or mention it}, or null when none does. */
+export function articlesAbout({ key, statuses }) {
+  if (!A) return null;
+  const f = articlesFor(A.index, key);
+  const served = (id) => servedArticle(A.byId.get(id), statuses);
+  const main = f.main && served(f.main) ? A.byId.get(f.main) : null;
+  const more = f.about.filter(served).map((id) => ({ id, title: A.byId.get(id).title }));
+  const mentioned = f.mentions.filter(served).length;
+  if (!main && !more.length && !mentioned) return null;
+  return { ...(main ? { main: { id: main.id, title: main.title, summary: main.summary, ...(staleOf(main.id) ? { stale: staleOf(main.id) } : {}) } } : {}),
+    more, mentioned_in: mentioned };
+}
+
+/** Articles that match `text` (titles, other names, headings, then summaries and text), best first. about: an entity's
+ * key (only articles about it); module: a module's id. [article brief + matched]. */
+export function searchArticles({ text, about = "", module = "", statuses, limit = 10 }) {
+  if (!A) return [];
+  const keep = A.index.articles.filter((a) => servedArticle(a, statuses) && (!about || a.about.includes(about))
+    && (!module || moduleOfArticle(V, O, a) === module));
+  const byId = new Map(keep.map((a) => [a.id, a]));
+  const candidates = keep.map((a) => [a.id, [a.title, ...a.aliases, ...a.headings.filter((h) => h !== a.title)], a.id,
+    [a.summary, agentText(a).slice(0, SEARCHED_TEXT)].join("\n")]);
+  const hits = String(text || "").trim() ? rank(text, candidates, (id) => byId.get(id).title, limit)
+    : keep.slice(0, limit).map((a) => ({ key: a.id, tier: 0, via: "" })); // no words: the articles about it, by path
+  return hits.map((h) => ({ ...articleBrief(byId.get(h.key)),
+    ...(h.via ? { matched: h.tier === 6 ? "in the text" : h.tier === 4 ? "its path" : `heading or other name: ${h.via}` } : {}) }));
+}
+
+/** One article for an agent: {id, title, about: [{iri, name, curie}], lang, updated, stale?, notice?, text: Markdown
+ * (articles.js articleText)}, or {error} when there is none or it isn't served. */
+export function articleForAgent({ id, statuses }) {
+  if (!A) return { error: "This vocabulary has no articles." };
+  const want = String(id || "").trim().replace(/\.md$/i, "").replace(/^\/+/, "");
+  const a = A.byId.get(want) || A.index.articles.find((x) => x.path === id || x.path.endsWith("/" + want + ".md")
+    || A.url[x.id] === want || A.url[x.id] === want + ".html");
+  if (!a) return { error: `There is no article '${id}'.` };
+  if (!servedArticle(a, statuses)) {
+    return { error: a.withheld ? `The article '${a.id}' is withheld: ${a.withheld}.` : `The article '${a.id}' is about a draft. Ask with include_drafts to read it.` };
+  }
+  const out = { ...articleBrief(a), about: a.about.map((k) => ({ iri: k, name: nameOfAny(k), curie: curieOf(V, k) })) };
+  if (updated(a.id)) out.updated = updated(a.id).slice(0, 10);
+  if (A.url[a.id]) out.page = site ? site + A.url[a.id] : A.url[a.id];
+  out.text = agentText(a);
+  return out;
+}
+
+/** For the context packs: {key: {id, title}} of the served main articles. */
+export function mainArticles({ statuses }) {
+  const out = {};
+  const seen = new Set(); // a term's main article is the first about it (articlesFor), served or not
+  if (A) for (const a of A.index.articles) {
+    if (!a.main || seen.has(a.main)) continue;
+    seen.add(a.main);
+    if (servedArticle(a, statuses)) out[a.main] = { id: a.id, title: a.title };
+  }
+  return out;
+}

@@ -1,0 +1,20 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:cause
+    a skos:Concept ;
+    skos:prefLabel "Cause"@en,
+        "Oorzaak"@nl ;
+    skos:altLabel "cause of disruption"@en,
+        "disruption cause"@en,
+        "oorzaak van een verstoring"@nl,
+        "verstoringsoorzaak"@nl ;
+    skos:definition "What brought about a disruption."@en,
+        "Wat een verstoring heeft veroorzaakt."@nl ;
+    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/disruptions> ;
+    skos:topConceptOf rail:disruptions ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment .

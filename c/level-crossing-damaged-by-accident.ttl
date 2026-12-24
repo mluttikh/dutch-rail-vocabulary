@@ -1,0 +1,16 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:level-crossing-damaged-by-accident
+    a skos:Concept ;
+    skos:prefLabel "Level crossing damaged by an accident"@en,
+        "Beschadigde overweg"@nl ;
+    skos:altLabel "damaged level crossing"@en ;
+    skos:definition "A level crossing was hit, usually by a road vehicle, and has to be checked or repaired."@en,
+        "Een overweg is geraakt, meestal door een wegvoertuig, en moet worden gecontroleerd of hersteld."@nl ;
+    skos:broader rail:accident-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "beschadigde overweg"^^rail:cause-codes .

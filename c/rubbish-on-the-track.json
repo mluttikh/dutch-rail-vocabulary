@@ -1,0 +1,79 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/rubbish-on-the-track",
+ "page": "c/rubbish-on-the-track.html",
+ "name": "Rubbish on the track",
+ "kind": "term",
+ "id": "rubbish-on-the-track",
+ "path": "vocab/disruptions/rubbish-on-the-track.ttl",
+ "module": {
+  "id": "disruptions",
+  "title": "Disruptions and causes"
+ },
+ "labels": {
+  "en": "Rubbish on the track",
+  "nl": "Rommel op het spoor"
+ },
+ "definitions": {
+  "en": "Things that don't belong there lie on the track.",
+  "nl": "Er liggen spullen op het spoor die daar niet horen."
+ },
+ "synonyms": {
+  "en": [
+   "garbage on the railway track"
+  ]
+ },
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [
+  [
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause",
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/external-cause"
+  ]
+ ],
+ "broader": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/external-cause"
+ ],
+ "narrower": [],
+ "related": [],
+ "codes": [
+  {
+   "code": "rommel op het spoor",
+   "system": "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause-codes"
+  }
+ ],
+ "mappings": [],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Disruptions and causes",
+  "Cause",
+  "External cause"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Rubbish on the track is a kind of External cause."
+  }
+ ]
+}

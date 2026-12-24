@@ -1,0 +1,19 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix cmns-av: <https://www.omg.org/spec/Commons/AnnotationVocabulary/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:statistical-cause
+    a skos:Concept ;
+    skos:prefLabel "Statistical cause"@en,
+        "Statistische oorzaak"@nl ;
+    skos:definition "The most precise cause that was given during a disruption, kept for counting."@en,
+        "De meest precieze oorzaak die tijdens een verstoring is gegeven, bewaard om mee te tellen."@nl ;
+    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/disruptions> ;
+    cmns-av:usageNote "Count by this cause, because the communicated cause sometimes ends as something general, such as an earlier disruption."@en ;
+    skos:related rail:cause ;
+    skos:topConceptOf rail:disruptions ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment .

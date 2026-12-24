@@ -1,0 +1,465 @@
+// The termloom editor: browse a module's terms, edit one in a form or many in a table, and save; the same
+// for the classes and properties of the module's ontology.
+// Locally (`termloom edit`) saves go to the project's files; on the website they become commits on a
+// personal branch, and "Submit for review" opens a pull request.
+// This file starts the editor, signs in, and draws the screen for an address (drawPage). Nothing imports it: it is the
+// page's script, and importing it would start a second editor.
+
+import { isAnswersPath } from "./answers.js?v=5a7b40fb6f";
+import { articlesOn, isArticleFile, loadStale, overlayArticle, setupArticles } from "./articleparts.js?v=5a7b40fb6f";
+import { checkToken, GitHubBackend, LocalBackend, refusal, tokenUrl } from "./backends.js?v=5a7b40fb6f";
+import { showChanges } from "./changesview.js?v=5a7b40fb6f";
+import { statusChecks } from "./checking.js?v=5a7b40fb6f";
+import { readView } from "./facets.js?v=5a7b40fb6f";
+import { renderFacets } from "./facetsview.js?v=5a7b40fb6f";
+import { renderGroupForm } from "./groupview.js?v=5a7b40fb6f";
+import { changedFields, renderInspector } from "./inspectorview.js?v=5a7b40fb6f";
+import { load, loaded, loadRest } from "./loading.js?v=5a7b40fb6f";
+import { Vocabulary } from "./model.js?v=5a7b40fb6f";
+import { renderModule } from "./moduleview.js?v=5a7b40fb6f";
+import { go, mayChange, pageHash, renderTree, route, setDrawing } from "./nav.js?v=5a7b40fb6f";
+import { Ontology } from "./ontology.js?v=5a7b40fb6f";
+import { renderPage } from "./pageview.js?v=5a7b40fb6f";
+import { openPalette, shortcut } from "./paletteview.js?v=5a7b40fb6f";
+import { closeButton, dialog, renderMessage, sectionIndex } from "./parts.js?v=5a7b40fb6f";
+import { readPattern } from "./patterns.js?v=5a7b40fb6f";
+import { renderPattern } from "./patternsview.js?v=5a7b40fb6f";
+import { applyDensity, slowWay } from "./prefs.js?v=5a7b40fb6f";
+import { quickAdd } from "./quickaddview.js?v=5a7b40fb6f";
+import { editorSubject, refreshChanges, renderState, saveOpen, saveStatus } from "./saving.js?v=5a7b40fb6f";
+import { Shapes } from "./shapes.js?v=5a7b40fb6f";
+import { setupSidebar } from "./sidebar.js?v=5a7b40fb6f";
+import { B, canWrite, editor, feedback, groupSeed, isDirty, isViewPath, lastHash, module, moduleOf, moduleTitle, O, S,
+  setAnswers, setState, side, V, views } from "./state.js?v=5a7b40fb6f";
+import { moduleSwitcher } from "./switcher.js?v=5a7b40fb6f";
+import { drawTree, fitSidebar, setModule, setSide, setSwitcher, showCurrent } from "./treeview.js?v=5a7b40fb6f";
+import { $, day, failed, h, MOD, notice, placeIcons } from "./ui.js?v=5a7b40fb6f";
+import { drawInbox, drawWaiting, refreshInbox, renderInbox } from "./workspaceview.js?v=5a7b40fb6f";
+
+const TOKEN_KEY = "termloom-editor-token";
+const BACK_KEY = "termloom-editor-back"; // the page to go back to, while somebody signs in at GitHub
+let pageBefore = ""; // the page that was open before the sign-in page
+let suppressHash = false;
+let signInProblem = ""; // why the last sign-in didn't hold (refusal), for the sign-in page
+let baseNotice = { text: "", error: false }; // what to show when no message is pending (e.g. "viewing only")
+
+// The formats of settings.json and snapshot.json that these scripts read (project_data.py).
+const FORMATS = { settings: "project-settings/1", snapshot: "project-snapshot/1" };
+
+// -- start ----------------------------------------------------------------------------------------
+
+/** The website was built again with another version of termloom, and the browser still has the scripts of before: it keeps
+ * them for a few minutes. */
+function outOfDate() {
+  renderMessage("The editor has been updated", "Reload this page to use the new version. If you still see this, try again in ten minutes.");
+}
+
+async function main() {
+  setState({ S: await (await fetch("settings.json", { cache: "no-store" })).json() });
+  if (S.format !== FORMATS.settings) return outOfDate();
+  const [snapshot, external] = await Promise.all([
+    fetch("snapshot.json", { cache: "no-store" }).then((r) => r.json()),
+    (S.external || []).length ? fetch("external.json").then((r) => (r.ok ? r.json() : null)).catch(() => null) : null,
+  ]);
+  if (snapshot.format !== FORMATS.snapshot) return outOfDate();
+  setState({
+    V: new Vocabulary(S, snapshot.files),
+    snapshotFiles: new Map(Object.entries(snapshot.files)),
+    views: new Map(Object.entries(snapshot.views || {})),
+    externalTexts: snapshot.external || {},
+    testCards: snapshot.tests || [],
+    dataUse: snapshot.data || [],
+    provenance: snapshot.provenance || [], // what AI drafted (provenance.py): marked on pages while it holds
+    patterns: new Map(Object.entries(snapshot.patterns || {}).map(([path, raw]) => [path, readPattern(raw, path, S)])),
+    module: S.modules[0] ? S.modules[0].id : "",
+  });
+  setState({ O: new Ontology(V), SHP: new Shapes(V) });
+  O.setExternal(external);
+  setDrawing({ page: drawPage, tree: drawTree, changes: showChanges, addTerm: quickAdd });
+  await setupArticles(snapshot);
+  $("#ed-tab-articles").hidden = !articlesOn();
+  placeIcons();
+  applyDensity();
+  document.title = `Editor · ${S.title}`;
+  $("#ed-title").replaceChildren(S.title, h("span", { class: "ed-title-what" }, " · Editor"));
+  $("#ed-title").title = `${S.title} · Editor`; // the name is cut short on a narrow screen
+  if (S.mode === "local") $("#ed-title").removeAttribute("href");
+
+  // A new page in the content area: list a long form's sections under its title.
+  new MutationObserver(sectionIndex).observe($("#ed-content"), { childList: true });
+
+  const sel = $("#ed-module");
+  sel.replaceChildren(...S.modules.map((m) => h("option", { value: m.id }, m.title)));
+  sel.addEventListener("change", () => go(`${side === "articles" ? "articles" : "module"}=${sel.value}`));
+  const switcher = moduleSwitcher(sel, { describe: (id) => { const n = [...V.terms.values()].filter((t) => t.module === id).length; return `${n.toLocaleString("en")} term${n === 1 ? "" : "s"}`; } });
+  $("#ed-browse-module").textContent = moduleTitle(module) || "Browse";
+  setSwitcher(switcher);
+  $(".ed-module").after(switcher.el); // shown instead of the select, which keeps the value
+  $("#ed-search").addEventListener("input", renderTree);
+  $("#ed-new").addEventListener("click", (e) => { slowWay(e, "new"); quickAdd({ module }); }); // quickAdd asks mayChange
+
+  $("#ed-palette-btn").addEventListener("click", openPalette);
+  $("#ed-palette-btn kbd").textContent = `${MOD}K`;
+  document.addEventListener("keydown", shortcut);
+  $("#ed-new-class").addEventListener("click", () => mayChange() && go(`newclass=${module}`));
+  $("#ed-new-property").addEventListener("click", () => mayChange() && go(`newproperty=${module}`));
+  $("#ed-tab-terms").addEventListener("click", () => go(`module=${module}`));
+  $("#ed-tab-onto").addEventListener("click", () => go(`onto=${module}`));
+  $("#ed-tab-articles").addEventListener("click", () => go(`articles=${module}`));
+  $("#ed-new-article").addEventListener("click", async () => { if (mayChange()) (await load("article")).newArticleDialog(module); });
+  $("#ed-changes").addEventListener("click", () => showChanges());
+  window.addEventListener("hashchange", route);
+  fitSidebar();
+  setupSidebar(showCurrent);
+  window.addEventListener("beforeunload", (e) => { if (isDirty()) { e.preventDefault(); e.returnValue = ""; } });
+
+  await connect();
+  route();
+  loadRest(["term", "ontology", "table", "review", "board", "settings", "mapping", "rules", "sheet", "workbook",
+    ...(articlesOn() ? /** @type {["article"]} */ (["article"]) : [])]);
+}
+
+async function connect() {
+  if (S.mode === "local") {
+    setState({ B: new LocalBackend(S) });
+  } else {
+    const m = location.hash.match(/(?:^#|&)token=([^&]+)/);
+    if (m) {
+      // Only when this tab went to sign in: a link from elsewhere could hold somebody else's token.
+      const back = sessionStorage.getItem(BACK_KEY);
+      sessionStorage.removeItem(BACK_KEY);
+      if (back === null) signInProblem = "It was not started in this tab. Please sign in here.";
+      else sessionStorage.setItem(TOKEN_KEY, decodeURIComponent(m[1]));
+      history.replaceState(null, "", location.pathname + location.search + (back === null ? "#signin" : back && `#${back}`));
+    }
+    const token = sessionStorage.getItem(TOKEN_KEY);
+    setState({ B: token ? new GitHubBackend(S, token) : null });
+    if (B) B.step = saveStatus; // slow steps, said in the status bar
+  }
+  if (!B) {
+    setState({ canWrite: false });
+    $("#ed-user").replaceChildren(h("button", { class: "ed-btn", type: "button", onclick: () => go("signin") }, "Sign in to edit"));
+    baseNotice = { text: "You are viewing the published vocabulary. Sign in with GitHub to make changes.", error: false };
+    notice(baseNotice.text);
+    return;
+  }
+  try {
+    const info = await B.start();
+    signInProblem = "";
+    setState({ canWrite: info.canWrite });
+    const overlay = await B.overlay();
+    for (const [path, text] of Object.entries(overlay)) {
+      if (isViewPath(path)) text === null ? views.delete(path) : views.set(path, text);
+      else if (isAnswersPath(path)) setAnswers(path, text);
+      else if (isArticleFile(path)) await overlayArticle(path, text);
+      else V.setFile(path, text);
+    }
+    await refreshChanges();
+    loadStale();
+    renderState();
+    if (B.kind === "github") {
+      $("#ed-user").replaceChildren(`@${info.user} `, h("button", { class: "ed-btn link", type: "button", onclick: signOut }, "Sign out"));
+    }
+    baseNotice = { text: info.note || "", error: !canWrite };
+    if (!baseNotice.text && B.published) {
+      const p = B.published;
+      baseNotice = { text: [`Your changes “${p.title}” were accepted ${day(p.mergedAt)} and are in the published vocabulary. `,
+        h("a", { href: p.url, target: "_blank", rel: "noopener" }, "See them"), "."], error: false };
+    }
+    notice(baseNotice.text, baseNotice.error);
+    loadFeedback();
+    renderReviewsButton();
+    refreshInbox();
+  } catch (e) {
+    if (B.kind === "github" && (e.status === 401 || e.status === 403)) {
+      // Signed out again, and why: kept in view (and on the sign-in page) rather than replaced by "viewing".
+      sessionStorage.removeItem(TOKEN_KEY);
+      setState({ B: null });
+      signInProblem = refusal(e, S.github);
+      await connect();
+      baseNotice = { text: `You are not signed in. ${signInProblem}`, error: true };
+      notice(baseNotice.text, true);
+      return;
+    }
+    failed("Could not connect", e);
+    setState({ canWrite: false });
+  }
+}
+
+function signOut() {
+  sessionStorage.removeItem(TOKEN_KEY);
+  location.hash = "";
+  location.reload();
+}
+
+/** The top bar's Reviews: how many proposals wait for a review (on GitHub), a way into the Review room. */
+async function renderReviewsButton() {
+  const btn = $("#ed-reviews");
+  if (!B || !B.proposalCount) { btn.hidden = true; return; }
+  try {
+    const n = await B.proposalCount();
+    btn.querySelector(".ed-count").textContent = String(n);
+    btn.title = n ? `${n} proposed change${n === 1 ? "" : "s"} waiting for a review` : "No proposed changes are waiting";
+    btn.hidden = false;
+  } catch (e) {
+    btn.hidden = true; // not important enough to bother anyone
+  }
+}
+
+async function loadFeedback() {
+  if (!B || !B.feedback) return;
+  try {
+    const list = await B.feedback();
+    if (!list) return;
+    setState({ feedback: new Map(), feedbackAll: list });
+    refreshInbox();
+    if ($(".ed-inbox")) { drawInbox($(".ed-inbox"), lastHash); drawWaiting($(".ed-also-waiting")); } // it came after the Inbox was drawn
+    for (const f of list) if (f.iri) (feedback.get(f.iri) || feedback.set(f.iri, []).get(f.iri)).push(f);
+    renderTree();
+    if (editor && editor.form && editor.form.iri && feedback.has(editor.form.iri)) route();
+  } catch (e) {
+    setState({ feedback: null }); // not important enough to bother anyone
+  }
+}
+
+/** Someone wants to go elsewhere (`hash`) with unsaved changes: ask, where they are, whether to save them
+ * first, discard them, or stay. */
+function askLeave(hash) {
+  const table = !editor.saveBtn; // changed rows in the table view
+  const canSave = !table && !editor.readOnly;
+  const fields = editor.onto && editor.original ? changedFields(editor.original, editor.form) : [];
+  if (editor.article || editor.group) { // an article or a group: its own words
+    const saveAndGo = h("button", { class: "ed-btn primary", type: "button", onclick: async () => { $("#ed-dialog").close(); await saveOpen(); if (!isDirty()) go(hash); } }, "Save and go on");
+    dialog(h("h2", {}, "Unsaved changes"), h("p", {}, `You changed ${editorSubject()} and haven't saved it yet.`),
+      h("div", { class: "ed-actions" }, editor.readOnly ? null : saveAndGo,
+        h("button", { class: "ed-btn", type: "button", onclick: () => { $("#ed-dialog").close(); editor.dirty = false; go(hash); } }, "Discard changes"),
+        closeButton("Keep editing")));
+    return (editor.readOnly ? $("#ed-dialog").querySelector("button") : saveAndGo).focus();
+  }
+  const saveAndGo = h("button", { class: "ed-btn primary", type: "button", onclick: async () => {
+    $("#ed-dialog").close();
+    await saveOpen();
+    if (!isDirty()) go(hash); // not saved (a problem to fix first): the form shows why
+  } }, "Save and go on");
+  dialog(h("h2", {}, "Unsaved changes"),
+    h("p", {}, table ? `You changed ${editor.form.labels[S.defaultLanguage]} and haven't saved them.`
+      : `You changed ${editorSubject()}${fields.length ? ` (${fields.join(", ")})` : ""} and haven't saved it yet.`),
+    h("p", { class: "muted" }, canSave ? "Save your changes before you go on, or discard them." : "Discard your changes to go on, or stay to save them."),
+    h("div", { class: "ed-actions" }, canSave ? saveAndGo : null,
+      h("button", { class: "ed-btn", type: "button", onclick: () => { $("#ed-dialog").close(); editor.dirty = false; go(hash); } }, "Discard changes"),
+      closeButton("Keep editing")));
+  (canSave ? saveAndGo : $("#ed-dialog").querySelector("button")).focus();
+}
+
+let drawing = 0; // a number for each time a page is drawn: a screen that loads late doesn't replace a newer page
+
+/** Draw a page with a screen that loads when it is first opened (loading.js).
+ * @template {Parameters<typeof load>[0]} K
+ * @param {K} name
+ * @param {(screen: Awaited<ReturnType<typeof load<K>>>) => void} draw */
+function show(name, draw) {
+  const screen = loaded(name);
+  if (screen) return draw(screen);
+  const mine = drawing;
+  $("#ed-content").replaceChildren(h("p", { class: "muted", "aria-busy": "true" }, "Loading…"));
+  load(name).then((x) => { if (mine === drawing) draw(x); }, (e) => {
+    if (mine === drawing) renderMessage("This page couldn't be opened", `${e.message[0].toUpperCase()}${e.message.slice(1)}.`);
+  });
+}
+
+/** Draw the screen for the address; with unsaved changes, ask first. */
+function drawPage() {
+  if (suppressHash) { suppressHash = false; return; }
+  if (/(?:^#|&)token=/.test(location.hash) && S.mode !== "local") {
+    connect().then(() => route()); // connect() takes the token out of the address
+    return;
+  }
+  const hash = location.hash.slice(1);
+  if (isDirty() && hash !== lastHash) {
+    suppressHash = true;
+    location.hash = lastHash;
+    askLeave(hash);
+    return;
+  }
+  if (hash !== lastHash) {
+    notice(baseNotice.text, baseNotice.error);
+    window.scrollTo(0, 0); // a new page starts at the top
+    $("#ed-content").scrollTop = 0;
+  }
+  setState({ lastHash: hash });
+  if (hash !== "signin") pageBefore = hash;
+  drawing++;
+  $("#ed-sb-save").textContent = "";
+  queueMicrotask(statusChecks); // once the page has set the module
+  if (!/(?:^|&)(?:term|group|class|individual)=/.test(hash)) renderInspector(null);
+  // key=value pairs; a bare key ("&edit") has the value "".
+  const params = Object.fromEntries(hash.split("&").filter(Boolean).map((kv) => { const [k, v = ""] = kv.split("=").map(decodeURIComponent); return [k, v]; }));
+  setState({ editor: null });
+  if (params.graph) { params.map = params.graph; params.classes = ""; } // the old whole-module graph's address
+  if (params.iri) { // any entity by its IRI, as another tool knows it (beside.py)
+    const to = pageHash(params.iri);
+    if (to) return location.replace(`#${to}`);
+    return renderMessage("Not found", `Nothing here has the identifier ${params.iri}.`);
+  }
+  const onto = ["class", "newclass", "newproperty", "individual", "newindividual", "onto", "classes"].some((k) => params[k] !== undefined);
+  if (articlesOn() && ["article", "newarticle", "articles", "articletodo"].some((k) => params[k] !== undefined)) {
+    setSide("articles");
+    if (params.articletodo !== undefined) return show("article", (x) => x.renderArticleTodo());
+    if (params.articles !== undefined) { setModule(params.articles || module); return show("article", (x) => x.renderArticles(params.articles || module)); }
+    if (params.newarticle !== undefined) {
+      setModule(params.newarticle || module);
+      if (!canWrite) return renderMessage("New article", B ? "You can't change this vocabulary." : "Sign in to write an article.");
+      renderTree();
+      return show("article", (x) => x.openNewArticle(params.newarticle || module, { about: params.about || "", title: params.title || "" }));
+    }
+    renderTree();
+    return show("article", (x) => x.openArticle(params.article));
+  }
+  if (onto || params.term || params.group || params.newgroup || params.new !== undefined || params.table || params.board || params.mapping || params.module || params.map) setSide(onto ? "ontology" : "terms");
+  if (params.module) setModule(params.module);
+  if (params.onto) { setModule(params.onto); return show("ontology", (x) => x.renderOntoWelcome(params.onto)); }
+  if (params.map !== undefined) { if (params.map) setModule(params.map); return show("ontology", (x) => x.renderMap(params.map, params.classes !== undefined ? "classes" : "terms")); }
+  if (params.class) {
+    const item = O.items.get(S.ontologyNs + params.class) || O.items.get(params.class);
+    if (item && item.module) setModule(item.module);
+    if (!item) return renderMessage("Not found", `There is no class or property "${params.class}".`);
+    return modeOf(params) === "read" ? renderPage(item.iri) : show("ontology", (x) => x.openItem(item.iri));
+  }
+  if (params.newclass) {
+    setModule(params.newclass);
+    return show("ontology", (x) => x.openNewItem(params.newclass, "class", { parent: params.under ? S.ontologyNs + params.under : "", term: params.term ? S.baseIri + params.term : "" }));
+  }
+  if (params.newproperty) { setModule(params.newproperty); return show("ontology", (x) => x.openNewItem(params.newproperty, "object", { domain: params.domain ? S.ontologyNs + params.domain : "" })); }
+  if (params.individual) {
+    const item = O.items.get(S.individualsNs + params.individual) || O.items.get(params.individual);
+    if (item && item.module) setModule(item.module);
+    if (!item || item.kind !== "individual") return renderMessage("Not found", `There is no individual "${params.individual}".`);
+    return modeOf(params) === "read" ? renderPage(item.iri) : show("ontology", (x) => x.openItem(item.iri));
+  }
+  if (params.newindividual) {
+    setModule(params.newindividual);
+    return show("ontology", (x) => x.openNewItem(params.newindividual, "individual", { type: params.type ? S.ontologyNs + params.type : "" }));
+  }
+  if (params.group) { // a group of terms (skos:Collection): its page
+    const x = V.groups.get(S.baseIri + params.group) || V.groups.get(params.group);
+    if (x && x.module) setModule(x.module);
+    if (!x) return renderMessage("Group not found", `There is no group "${params.group}".`);
+    return modeOf(params) === "read" || !x.editable ? renderPage(x.iri) : renderGroupForm(x.iri);
+  }
+  if (params.newgroup) {
+    setModule(params.newgroup);
+    if (!canWrite) return renderMessage("New group", B ? "You can't change this vocabulary." : "Sign in to make a group.");
+    const seed = groupSeed; // the table view's terms, handed over without putting them in the address
+    setState({ groupSeed: [] });
+    return renderGroupForm(null, params.newgroup, seed);
+  }
+  if (params.term) {
+    const t = V.terms.get(S.baseIri + params.term) || V.terms.get(params.term);
+    if (t && t.module) setModule(t.module);
+    if (!t) return renderMessage("Term not found", `There is no term "${params.term}".`);
+    return modeOf(params) === "read" ? renderPage(t.iri) : show("term", (x) => x.openTerm(t.iri));
+  }
+  if (params.new !== undefined) { // without a module: that of the entity it is near, or the one that is open
+    const at = params.new || (V.terms.get(params.near) || O.items.get(params.near) || {}).module || module;
+    setModule(at);
+    return show("term", (x) => x.openNew(at, params.under ? [S.baseIri + params.under] : [], { name: params.name, definition: params.definition, answers: params.answers }));
+  }
+  if (params.table) { setModule(params.table); return show("table", (x) => x.renderTable(params.table)); }
+  if (params.board) { setModule(params.board); return show("board", (x) => x.renderBoard(params.board)); }
+  if (params.mapping) { setModule(params.mapping); return show("mapping", (x) => x.renderMapping(params.mapping, params.with || "")); }
+  if (params.facets !== undefined) return renderFacets(readState(params.facets));
+  if (params.view) {
+    const v = views.has(params.view) ? readView(views.get(params.view)) : null;
+    if (!v) return renderMessage("View not found", `There is no saved view "${params.view}".`);
+    if (v.connections) return show("ontology", (x) => x.renderConnectionsView(params.view, v));
+    if (v.map) return show("ontology", (x) => x.renderMap(V.s.modules?.some((m) => m.id === v.map.at) ? v.map.at : "", v.map.of, { at: v.map.at, colour: v.map.colour, view: params.view }));
+    return renderFacets({ ...v, view: params.view });
+  }
+  if (params.pattern !== undefined) return renderPattern(params.pattern, params.in || "");
+  if (params.review !== undefined) return show("review", (x) => (params.review ? x.renderReviewRoom(Number(params.review)) : x.renderProposals()));
+  if (params.signin !== undefined || hash === "signin") return renderSignIn();
+  if (params.rules !== undefined) return show("rules", (x) => x.renderTermRules());
+  if (params.settings !== undefined) return show("settings", (x) => x.renderSettings(params.settings));
+  if (moduleOf(params.module).id) return renderModule(params.module);
+  renderInbox();
+}
+
+// -- Read mode: the entity page, as on the website ---------------------------------------------------
+
+const MODE_KEY = "termloom.editor.mode";
+/** Read or Edit: as the address says (&read, &edit), else as the person last chose (Read at first). Viewers
+ * who can't change anything always read. */
+function modeOf(params) {
+  if (!canWrite) return "read";
+  const mode = params.edit !== undefined ? "edit" : params.read !== undefined ? "read" : (localStorage.getItem(MODE_KEY) || "read");
+  localStorage.setItem(MODE_KEY, mode);
+  return mode;
+}
+
+function readState(text) {
+  try { const s = JSON.parse(text); return s && typeof s === "object" ? s : {}; } catch { return {}; }
+}
+
+// -- signing in ------------------------------------------------------------------------------------------
+
+function renderSignIn() {
+  const gh = S.github;
+  if (signInProblem) notice(""); // said on this page, next to what to do about it
+  const content = h("div", { class: "ed-signin" },
+    h("h1", {}, "Sign in to edit"),
+    h("p", {}, "What you change is saved as your own draft, on GitHub. When you're done, you submit it for review; a maintainer then accepts it into the published vocabulary."),
+    signInProblem ? h("p", { class: "ed-token-result ed-bad", role: "alert" }, `The last sign-in didn't work. ${signInProblem}`) : null);
+  const loginBox = h("p", {}, h("span", { class: "muted" }, "Checking sign-in options…"));
+  content.append(loginBox);
+  // Without the sign-in service: a token, in three steps. GitHub's form opens with everything filled
+  // in; the pasted token is checked before it is kept, and a problem is said in plain words.
+  const tokenInput = h("input", { id: "ed-token", class: "ed-input", type: "password", autocomplete: "off", placeholder: "github_pat_…" });
+  const result = h("p", { class: "ed-token-result", role: "status" });
+  const signIn = h("button", { class: "ed-btn primary", type: "button", onclick: async () => {
+    signIn.disabled = true;
+    result.className = "ed-token-result muted";
+    result.textContent = "Checking the token with GitHub…";
+    const check = await checkToken(gh, tokenInput.value);
+    signIn.disabled = false;
+    if (!check.ok) {
+      result.className = "ed-token-result ed-bad";
+      result.textContent = check.problem;
+      tokenInput.focus();
+      return;
+    }
+    result.className = "ed-token-result";
+    result.textContent = `Signed in as ${check.login}.`;
+    sessionStorage.setItem(TOKEN_KEY, tokenInput.value.trim());
+    await connect();
+    go(pageBefore);
+  } }, "Check and sign in");
+  tokenInput.addEventListener("keydown", (ev) => { if (ev.key === "Enter") signIn.click(); });
+  content.append(h("details", { open: !S.feedbackEndpoint },
+    h("summary", {}, S.feedbackEndpoint ? "Or sign in with an access token" : "Sign in with an access token"),
+    h("ol", { class: "ed-steps" },
+      h("li", {}, h("strong", {}, "Open GitHub's form. "),
+        h("a", { href: tokenUrl(gh, S.title), target: "_blank", rel: "noopener" }, "Create a token on GitHub"),
+        ". It opens with the name and permissions filled in. Under ", h("em", {}, "Repository access"), ", choose ",
+        h("em", {}, "Only select repositories"), " and pick ", h("strong", {}, gh.repo), "."),
+      h("li", {}, h("strong", {}, "Check what it allows, and create it. "), "It lets the editor:",
+        h("ul", {},
+          h("li", {}, h("em", {}, "Contents: read and write"), ": read the vocabulary and save your changes as a draft"),
+          h("li", {}, h("em", {}, "Pull requests: read and write"), ": submit your draft for review"),
+          h("li", {}, h("em", {}, "Issues: read"), ": show the feedback people left")),
+        "Nothing else, and only in this repository. It stops working after 90 days. Click ", h("em", {}, "Generate token"), " and copy it."),
+      h("li", {}, h("label", { for: "ed-token" }, h("strong", {}, "Paste it here. ")), "It is kept only in this browser tab.",
+        h("p", {}, tokenInput), signIn, result))));
+  $("#ed-content").replaceChildren(content);
+  if (S.feedbackEndpoint) {
+    fetch(S.feedbackEndpoint.replace(/\/+$/, "") + "/auth/config").then((r) => r.json()).then((c) => {
+      if (!c.enabled) throw new Error("off");
+      const back = location.href.split("#")[0];
+      loginBox.replaceChildren(h("a", { class: "ed-btn primary", onclick: () => sessionStorage.setItem(BACK_KEY, pageBefore), href: `${S.feedbackEndpoint.replace(/\/+$/, "")}/auth/login?return=${encodeURIComponent(back)}` }, "Sign in with GitHub"));
+    }).catch(() => loginBox.replaceChildren());
+  } else loginBox.replaceChildren();
+}
+
+main().catch((e) => {
+  console.error(e);
+  failed("The editor could not start", e);
+});

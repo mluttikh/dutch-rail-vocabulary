@@ -1,0 +1,16 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:weather-cause
+    a skos:Concept ;
+    skos:prefLabel "Weather cause"@en,
+        "Oorzaak door het weer"@nl ;
+    skos:definition "A cause that is the weather, or a measure taken because of it."@en,
+        "Een oorzaak die bestaat uit het weer, of uit een maatregel daartegen."@nl ;
+    skos:broader rail:cause ;
+    skos:inScheme rail:disruptions ;
+    skos:closeMatch <http://data.europa.eu/949/concepts/delay-code/83> ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "weather"^^rail:cause-group-codes .

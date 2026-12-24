@@ -1,0 +1,69 @@
+{
+ "@context": {
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "cmns-av": "https://www.omg.org/spec/Commons/AnnotationVocabulary/",
+  "dcterms": "http://purl.org/dc/terms/",
+  "rail": "https://mluttikh.github.io/dutch-rail-vocabulary/def/",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "rail:station-code",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Station code",
+     "@language": "en"
+    },
+    {
+     "@value": "Stationscode",
+     "@language": "nl"
+    }
+   ],
+   "skos:altLabel": [
+    {
+     "@value": "station abbreviation",
+     "@language": "en"
+    },
+    {
+     "@value": "stationsafkorting",
+     "@language": "nl"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "The short code that the Dutch railways use for a station.",
+     "@language": "en"
+    },
+    {
+     "@value": "De korte code die de Nederlandse spoorwegen voor een station gebruiken.",
+     "@language": "nl"
+    }
+   ],
+   "dcterms:source": {
+    "@id": "https://www.rijdendetreinen.nl/en/open-data/stations"
+   },
+   "cmns-av:usageNote": {
+    "@value": "Look at the date too when you compare years, because a code can pass to another station.",
+    "@language": "en"
+   },
+   "skos:example": {
+    "@value": "UT for Utrecht Centraal, RTD for Rotterdam Centraal.",
+    "@language": "en"
+   },
+   "skos:related": {
+    "@id": "rail:station"
+   },
+   "skos:topConceptOf": {
+    "@id": "rail:trains"
+   },
+   "skos:inScheme": {
+    "@id": "rail:trains"
+   },
+   "adms:status": {
+    "@id": "admsstatus:UnderDevelopment"
+   }
+  }
+ ]
+}

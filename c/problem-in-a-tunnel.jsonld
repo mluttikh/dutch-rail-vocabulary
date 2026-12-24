@@ -1,0 +1,51 @@
+{
+ "@context": {
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "rail": "https://mluttikh.github.io/dutch-rail-vocabulary/def/",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "rail:problem-in-a-tunnel",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Problem in a tunnel",
+     "@language": "en"
+    },
+    {
+     "@value": "Storing in een tunnel",
+     "@language": "nl"
+    }
+   ],
+   "skos:altLabel": {
+    "@value": "tunnelstoring",
+    "@language": "nl"
+   },
+   "skos:definition": [
+    {
+     "@value": "The equipment of a railway tunnel doesn't work, so trains can't use the tunnel as usual.",
+     "@language": "en"
+    },
+    {
+     "@value": "De installaties van een spoortunnel werken niet, waardoor treinen er niet als gewoonlijk door kunnen.",
+     "@language": "nl"
+    }
+   ],
+   "skos:broader": {
+    "@id": "rail:infrastructure-cause"
+   },
+   "skos:inScheme": {
+    "@id": "rail:disruptions"
+   },
+   "adms:status": {
+    "@id": "admsstatus:UnderDevelopment"
+   },
+   "skos:notation": {
+    "@value": "storing in een tunnel",
+    "@type": "rail:cause-codes"
+   }
+  }
+ ]
+}

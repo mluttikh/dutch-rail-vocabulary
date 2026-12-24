@@ -1,0 +1,87 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/broken-down-train",
+ "page": "c/broken-down-train.html",
+ "name": "Broken down train",
+ "kind": "term",
+ "id": "broken-down-train",
+ "path": "vocab/disruptions/broken-down-train.ttl",
+ "module": {
+  "id": "disruptions",
+  "title": "Disruptions and causes"
+ },
+ "labels": {
+  "en": "Broken down train",
+  "nl": "Defecte trein"
+ },
+ "definitions": {
+  "en": "One or more trains have a fault, so they can't run or can't run as usual.",
+  "nl": "Een of meer treinen hebben een gebrek, waardoor ze niet of niet als gewoonlijk kunnen rijden."
+ },
+ "synonyms": {
+  "en": [
+   "defective train"
+  ],
+  "nl": [
+   "defecte treinen",
+   "kapotte trein"
+  ]
+ },
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [
+  [
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause",
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/rolling-stock-cause"
+  ]
+ ],
+ "broader": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/rolling-stock-cause"
+ ],
+ "narrower": [],
+ "related": [],
+ "codes": [
+  {
+   "code": "defecte trein",
+   "system": "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause-codes"
+  },
+  {
+   "code": "defecte treinen",
+   "system": "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause-codes"
+  }
+ ],
+ "mappings": [],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Disruptions and causes",
+  "Cause",
+  "Rolling stock cause"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Broken down train is a kind of Rolling stock cause."
+  }
+ ]
+}

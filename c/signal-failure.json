@@ -1,0 +1,84 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/signal-failure",
+ "page": "c/signal-failure.html",
+ "name": "Signal failure",
+ "kind": "term",
+ "id": "signal-failure",
+ "path": "vocab/disruptions/signal-failure.ttl",
+ "module": {
+  "id": "disruptions",
+  "title": "Disruptions and causes"
+ },
+ "labels": {
+  "en": "Signal failure",
+  "nl": "Seinstoring"
+ },
+ "definitions": {
+  "en": "Signals don't work, or the system behind them doesn't.",
+  "nl": "Seinen werken niet, of het systeem erachter werkt niet."
+ },
+ "synonyms": {
+  "en": [
+   "signalling failure"
+  ]
+ },
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [
+  [
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause",
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/infrastructure-cause"
+  ]
+ ],
+ "broader": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/infrastructure-cause"
+ ],
+ "narrower": [],
+ "related": [],
+ "codes": [
+  {
+   "code": "seinstoring",
+   "system": "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause-codes"
+  }
+ ],
+ "mappings": [
+  {
+   "kind": "Broader match",
+   "url": "http://data.europa.eu/949/concepts/delay-code/20"
+  }
+ ],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Disruptions and causes",
+  "Cause",
+  "Infrastructure cause"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Signal failure is a kind of Infrastructure cause."
+  }
+ ]
+}

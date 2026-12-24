@@ -1,0 +1,21 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:platform
+    a skos:Concept ;
+    skos:prefLabel "Platform"@en,
+        "Spoor"@nl ;
+    skos:altLabel "platform number"@en,
+        "track"@en,
+        "perron"@nl ;
+    skos:definition "The numbered place at a station where a train service stops."@en,
+        "De genummerde plaats op een station waar een treinrit stopt."@nl ;
+    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/train-archive> ;
+    skos:example "Platform 5b."@en ;
+    skos:related rail:station ;
+    skos:topConceptOf rail:trains ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment .

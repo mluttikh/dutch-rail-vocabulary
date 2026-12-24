@@ -1,0 +1,1 @@
+TermloomShard("n/ob",[[95,"Obstruction on the track","Hinder op het spoor","hindrance on the railway","hinder op het spoor"],[105,"Object in the overhead wires","Voorwerp in de bovenleiding","voorwerp in de bovenleiding"]]);

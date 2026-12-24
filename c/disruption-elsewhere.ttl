@@ -1,0 +1,15 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:disruption-elsewhere
+    a skos:Concept ;
+    skos:prefLabel "Disruption elsewhere"@en,
+        "Verstoring elders"@nl ;
+    skos:definition "A disruption on another part of the railway also affects the trains here."@en,
+        "Een verstoring op een ander deel van het spoor raakt ook de treinen hier."@nl ;
+    skos:broader rail:logistical-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "verstoring elders"^^rail:cause-codes .

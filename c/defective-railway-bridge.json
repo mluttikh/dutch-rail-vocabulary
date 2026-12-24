@@ -1,0 +1,84 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/defective-railway-bridge",
+ "page": "c/defective-railway-bridge.html",
+ "name": "Defective railway bridge",
+ "kind": "term",
+ "id": "defective-railway-bridge",
+ "path": "vocab/disruptions/defective-railway-bridge.ttl",
+ "module": {
+  "id": "disruptions",
+  "title": "Disruptions and causes"
+ },
+ "labels": {
+  "en": "Defective railway bridge",
+  "nl": "Defecte spoorbrug"
+ },
+ "definitions": {
+  "en": "A railway bridge has a fault, for example a movable bridge that doesn't close.",
+  "nl": "Een spoorbrug heeft een gebrek, bijvoorbeeld een beweegbare brug die niet sluit."
+ },
+ "synonyms": {
+  "nl": [
+   "brugstoring"
+  ]
+ },
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [
+  [
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause",
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/infrastructure-cause"
+  ]
+ ],
+ "broader": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/infrastructure-cause"
+ ],
+ "narrower": [],
+ "related": [],
+ "codes": [
+  {
+   "code": "defecte spoorbrug",
+   "system": "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause-codes"
+  }
+ ],
+ "mappings": [
+  {
+   "kind": "Broader match",
+   "url": "http://data.europa.eu/949/concepts/delay-code/25"
+  }
+ ],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Disruptions and causes",
+  "Cause",
+  "Infrastructure cause"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Defective railway bridge is a kind of Infrastructure cause."
+  }
+ ]
+}

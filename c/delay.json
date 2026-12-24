@@ -1,0 +1,87 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/delay",
+ "page": "c/delay.html",
+ "name": "Delay",
+ "kind": "term",
+ "id": "delay",
+ "path": "vocab/trains/delay.ttl",
+ "module": {
+  "id": "trains",
+  "title": "Trains and stations"
+ },
+ "labels": {
+  "en": "Delay",
+  "nl": "Vertraging"
+ },
+ "definitions": {
+  "en": "The number of minutes that a train arrives or leaves after the time in the timetable.",
+  "nl": "Het aantal minuten dat een trein later aankomt of vertrekt dan in de dienstregeling staat."
+ },
+ "synonyms": {
+  "en": [
+   "lateness"
+  ]
+ },
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {
+  "en": [
+   "Leave out cancelled stops before you count or take an average, because the source gives them a delay of 0.",
+   "Say from how many minutes on you call a train late, because no single number is right for every question."
+  ]
+ },
+ "notes": {},
+ "history": {},
+ "sources": [
+  {
+   "url": "https://www.rijdendetreinen.nl/en/open-data/train-archive"
+  }
+ ],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [],
+ "broader": [],
+ "narrower": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/arrival-delay",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/departure-delay"
+ ],
+ "related": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/cancellation"
+ ],
+ "codes": [],
+ "mappings": [],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Trains and stations"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Delay is a top term of Trains and stations."
+  },
+  {
+   "aspect": "has",
+   "text": "It has 2 narrower terms: Arrival delay and Departure delay."
+  },
+  {
+   "aspect": "is",
+   "text": "It is related to Cancellation."
+  }
+ ]
+}

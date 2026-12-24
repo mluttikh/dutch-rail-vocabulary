@@ -1,0 +1,66 @@
+{
+ "@context": {
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "rail": "https://mluttikh.github.io/dutch-rail-vocabulary/def/",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "rail:damaged-overhead-wires",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Damaged overhead wires",
+     "@language": "en"
+    },
+    {
+     "@value": "Defecte bovenleiding",
+     "@language": "nl"
+    }
+   ],
+   "skos:altLabel": [
+    {
+     "@value": "beschadigde bovenleiding",
+     "@language": "nl"
+    },
+    {
+     "@value": "kapotte bovenleiding",
+     "@language": "nl"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "The wires above the track that give trains their power are broken or damaged.",
+     "@language": "en"
+    },
+    {
+     "@value": "De draden boven het spoor die treinen van stroom voorzien zijn kapot of beschadigd.",
+     "@language": "nl"
+    }
+   ],
+   "skos:broader": {
+    "@id": "rail:infrastructure-cause"
+   },
+   "skos:inScheme": {
+    "@id": "rail:disruptions"
+   },
+   "skos:broadMatch": {
+    "@id": "http://data.europa.eu/949/concepts/delay-code/23"
+   },
+   "adms:status": {
+    "@id": "admsstatus:UnderDevelopment"
+   },
+   "skos:notation": [
+    {
+     "@value": "beschadigde bovenleiding",
+     "@type": "rail:cause-codes"
+    },
+    {
+     "@value": "defecte bovenleiding",
+     "@type": "rail:cause-codes"
+    }
+   ]
+  }
+ ]
+}

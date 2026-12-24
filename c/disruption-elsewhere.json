@@ -1,0 +1,75 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption-elsewhere",
+ "page": "c/disruption-elsewhere.html",
+ "name": "Disruption elsewhere",
+ "kind": "term",
+ "id": "disruption-elsewhere",
+ "path": "vocab/disruptions/disruption-elsewhere.ttl",
+ "module": {
+  "id": "disruptions",
+  "title": "Disruptions and causes"
+ },
+ "labels": {
+  "en": "Disruption elsewhere",
+  "nl": "Verstoring elders"
+ },
+ "definitions": {
+  "en": "A disruption on another part of the railway also affects the trains here.",
+  "nl": "Een verstoring op een ander deel van het spoor raakt ook de treinen hier."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [
+  [
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause",
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/logistical-cause"
+  ]
+ ],
+ "broader": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/logistical-cause"
+ ],
+ "narrower": [],
+ "related": [],
+ "codes": [
+  {
+   "code": "verstoring elders",
+   "system": "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause-codes"
+  }
+ ],
+ "mappings": [],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Disruptions and causes",
+  "Cause",
+  "Logistical cause"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Disruption elsewhere is a kind of Logistical cause."
+  }
+ ]
+}

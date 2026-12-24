@@ -1,0 +1,51 @@
+{
+ "@context": {
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "rail": "https://mluttikh.github.io/dutch-rail-vocabulary/def/",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "rail:vehicle-on-the-track",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Road vehicle on the track",
+     "@language": "en"
+    },
+    {
+     "@value": "Voertuig op het spoor",
+     "@language": "nl"
+    }
+   ],
+   "skos:altLabel": {
+    "@value": "vehicle on the railway track",
+    "@language": "en"
+   },
+   "skos:definition": [
+    {
+     "@value": "A car, lorry or other road vehicle stands on the track.",
+     "@language": "en"
+    },
+    {
+     "@value": "Een auto, vrachtwagen of ander wegvoertuig staat op het spoor.",
+     "@language": "nl"
+    }
+   ],
+   "skos:broader": {
+    "@id": "rail:external-cause"
+   },
+   "skos:inScheme": {
+    "@id": "rail:disruptions"
+   },
+   "adms:status": {
+    "@id": "admsstatus:UnderDevelopment"
+   },
+   "skos:notation": {
+    "@value": "voertuig op het spoor",
+    "@type": "rail:cause-codes"
+   }
+  }
+ ]
+}

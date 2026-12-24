@@ -1,0 +1,16 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:emergency-services-at-work
+    a skos:Concept ;
+    skos:prefLabel "Emergency services at work"@en,
+        "Inzet van hulpdiensten"@nl ;
+    skos:altLabel "an emergency call"@en ;
+    skos:definition "The emergency services are working on or near the railway."@en,
+        "Hulpdiensten zijn op of bij het spoor aan het werk."@nl ;
+    skos:broader rail:external-cause ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "inzet van hulpdiensten"^^rail:cause-codes .

@@ -1,0 +1,79 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/defective-points",
+ "page": "c/defective-points.html",
+ "name": "Defective points",
+ "kind": "term",
+ "id": "defective-points",
+ "path": "vocab/disruptions/defective-points.ttl",
+ "module": {
+  "id": "disruptions",
+  "title": "Disruptions and causes"
+ },
+ "labels": {
+  "en": "Defective points",
+  "nl": "Defect wissel"
+ },
+ "definitions": {
+  "en": "Points are broken or worn out, so trains can't pass them safely.",
+  "nl": "Een wissel is kapot of versleten, waardoor treinen er niet veilig over kunnen."
+ },
+ "synonyms": {
+  "en": [
+   "defective point"
+  ]
+ },
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [
+  [
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause",
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/infrastructure-cause"
+  ]
+ ],
+ "broader": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/infrastructure-cause"
+ ],
+ "narrower": [],
+ "related": [],
+ "codes": [
+  {
+   "code": "defect wissel",
+   "system": "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause-codes"
+  }
+ ],
+ "mappings": [],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Disruptions and causes",
+  "Cause",
+  "Infrastructure cause"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Defective points is a kind of Infrastructure cause."
+  }
+ ]
+}

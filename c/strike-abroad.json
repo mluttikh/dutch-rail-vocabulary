@@ -1,0 +1,84 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/strike-abroad",
+ "page": "c/strike-abroad.html",
+ "name": "Strike abroad",
+ "kind": "term",
+ "id": "strike-abroad",
+ "path": "vocab/disruptions/strike-abroad.ttl",
+ "module": {
+  "id": "disruptions",
+  "title": "Disruptions and causes"
+ },
+ "labels": {
+  "en": "Strike abroad",
+  "nl": "Acties in het buitenland"
+ },
+ "definitions": {
+  "en": "Railway staff in another country strike or protest, which affects the trains to and from it.",
+  "nl": "Spoorwegpersoneel in een ander land staakt of voert actie, wat de treinen van en naar dat land raakt."
+ },
+ "synonyms": {
+  "en": [
+   "staff strikes abroad"
+  ],
+  "nl": [
+   "staking in het buitenland"
+  ]
+ },
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [
+  [
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause",
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/staff-cause",
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/strike"
+  ]
+ ],
+ "broader": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/strike"
+ ],
+ "narrower": [],
+ "related": [],
+ "codes": [
+  {
+   "code": "acties in het buitenland",
+   "system": "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause-codes"
+  }
+ ],
+ "mappings": [],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Disruptions and causes",
+  "Cause",
+  "Staff cause",
+  "Strike"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Strike abroad is a kind of Strike."
+  }
+ ]
+}

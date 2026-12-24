@@ -1,0 +1,89 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/damaged-overhead-wires",
+ "page": "c/damaged-overhead-wires.html",
+ "name": "Damaged overhead wires",
+ "kind": "term",
+ "id": "damaged-overhead-wires",
+ "path": "vocab/disruptions/damaged-overhead-wires.ttl",
+ "module": {
+  "id": "disruptions",
+  "title": "Disruptions and causes"
+ },
+ "labels": {
+  "en": "Damaged overhead wires",
+  "nl": "Defecte bovenleiding"
+ },
+ "definitions": {
+  "en": "The wires above the track that give trains their power are broken or damaged.",
+  "nl": "De draden boven het spoor die treinen van stroom voorzien zijn kapot of beschadigd."
+ },
+ "synonyms": {
+  "nl": [
+   "beschadigde bovenleiding",
+   "kapotte bovenleiding"
+  ]
+ },
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [
+  [
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause",
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/infrastructure-cause"
+  ]
+ ],
+ "broader": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/infrastructure-cause"
+ ],
+ "narrower": [],
+ "related": [],
+ "codes": [
+  {
+   "code": "beschadigde bovenleiding",
+   "system": "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause-codes"
+  },
+  {
+   "code": "defecte bovenleiding",
+   "system": "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause-codes"
+  }
+ ],
+ "mappings": [
+  {
+   "kind": "Broader match",
+   "url": "http://data.europa.eu/949/concepts/delay-code/23"
+  }
+ ],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Disruptions and causes",
+  "Cause",
+  "Infrastructure cause"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Damaged overhead wires is a kind of Infrastructure cause."
+  }
+ ]
+}

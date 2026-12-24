@@ -1,0 +1,16 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:technical-investigation
+    a skos:Concept ;
+    skos:prefLabel "Technical investigation"@en,
+        "Technisch onderzoek"@nl ;
+    skos:definition "Something may be wrong with the track or a train, and it is being checked."@en,
+        "Er is mogelijk iets mis met het spoor of een trein, en dat wordt onderzocht."@nl ;
+    skos:broader rail:unknown-cause ;
+    skos:inScheme rail:disruptions ;
+    skos:closeMatch <http://data.europa.eu/949/concepts/delay-code/95> ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "technisch onderzoek"^^rail:cause-codes .

@@ -1,0 +1,99 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/train",
+ "page": "c/train.html",
+ "name": "Train",
+ "kind": "term",
+ "id": "train",
+ "path": "vocab/trains/train.ttl",
+ "module": {
+  "id": "trains",
+  "title": "Trains and stations"
+ },
+ "labels": {
+  "en": "Train",
+  "nl": "Trein"
+ },
+ "definitions": {
+  "en": "A vehicle, or several coupled together, that runs on rails.",
+  "nl": "Een voertuig, of meer voertuigen aan elkaar, dat over rails rijdt."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [
+  [
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/vehicle"
+  ]
+ ],
+ "broader": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/vehicle"
+ ],
+ "narrower": [],
+ "related": [],
+ "codes": [
+  {
+   "code": "TRAIN",
+   "system": "https://mluttikh.github.io/dutch-rail-vocabulary/def/vehicle-codes"
+  }
+ ],
+ "mappings": [],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/delay",
+   "name": "Delay",
+   "field": "usage"
+  },
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption",
+   "name": "Disruption",
+   "field": "usage"
+  },
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-number",
+   "name": "Train number",
+   "field": "usage"
+  },
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-service",
+   "name": "Train service",
+   "field": "usage"
+  },
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/vehicle",
+   "name": "Vehicle",
+   "field": "usage"
+  }
+ ],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Trains and stations",
+  "Vehicle"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Train is a kind of Vehicle."
+  }
+ ]
+}

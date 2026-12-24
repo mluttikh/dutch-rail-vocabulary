@@ -1,0 +1,1 @@
+TermloomShard("n/lo",[[55,"Logistical cause","Logistieke oorzaak","logistical"],[76,"Local train station","Stoptreinstation","stoptreinstation"],[83,"Local train junction","Stoptreinknooppunt","knooppunt stoptreinstation","knooppuntStoptreinstation"],[89,"Logistical limitations","Logistieke beperkingen","logistieke beperkingen"]]);

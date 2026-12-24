@@ -1,0 +1,1 @@
+TermloomShard("n/ru",[[38,"Train service","Treinrit","train run","rit"],[86,"Rubbish on the track","Rommel op het spoor","garbage on the railway track","rommel op het spoor"],[106,"Overrunning engineering works","Uitloop van werkzaamheden","over-running engineering works","uitgelopen werkzaamheden","uitloop van werkzaamheden"]]);

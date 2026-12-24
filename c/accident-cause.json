@@ -1,0 +1,87 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/accident-cause",
+ "page": "c/accident-cause.html",
+ "name": "Accident cause",
+ "kind": "term",
+ "id": "accident-cause",
+ "path": "vocab/disruptions/accident-cause.ttl",
+ "module": {
+  "id": "disruptions",
+  "title": "Disruptions and causes"
+ },
+ "labels": {
+  "en": "Accident cause",
+  "nl": "Oorzaak door een ongeval"
+ },
+ "definitions": {
+  "en": "A cause that is a collision or the damage it did.",
+  "nl": "Een oorzaak die bestaat uit een aanrijding of de schade daarvan."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [
+  [
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause"
+  ]
+ ],
+ "broader": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause"
+ ],
+ "narrower": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/collision",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/level-crossing-damaged-by-accident",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/railway-bridge-damaged-by-accident",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/railway-viaduct-damaged-by-accident"
+ ],
+ "related": [],
+ "codes": [
+  {
+   "code": "accidents",
+   "system": "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause-group-codes"
+  }
+ ],
+ "mappings": [
+  {
+   "kind": "Close match",
+   "url": "http://data.europa.eu/949/concepts/delay-code/90"
+  }
+ ],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Disruptions and causes",
+  "Cause"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Accident cause is a kind of Cause."
+  },
+  {
+   "aspect": "has",
+   "text": "It has 4 narrower terms: Collision, Level crossing damaged by an accident, Railway bridge damaged by an accident and Railway viaduct damaged by an accident."
+  }
+ ]
+}
