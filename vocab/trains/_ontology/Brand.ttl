@@ -1,0 +1,17 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix railo: <https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+railo:Brand
+    a owl:Class ;
+    rdfs:label "Brand"@en,
+        "Merk"@nl ;
+    skos:definition "A name under which one or more companies run trains, such as Blauwnet."@en,
+        "Een naam waaronder een of meer bedrijven treinen rijden, zoals Blauwnet."@nl ;
+    rdfs:subClassOf railo:Operator ;
+    adms:status admsstatus:UnderDevelopment ;
+    rdfs:isDefinedBy rail:trains .

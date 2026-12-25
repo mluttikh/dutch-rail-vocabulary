@@ -1,0 +1,20 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix railid: <https://mluttikh.github.io/dutch-rail-vocabulary/id/> .
+@prefix railo: <https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+railid:nmbs
+    a owl:NamedIndividual,
+        railo:Company ;
+    rdfs:label "NMBS"@en,
+        "NMBS"@nl ;
+    skos:definition "The national railway company of Belgium."@en,
+        "Het nationale spoorwegbedrijf van België."@nl ;
+    adms:status admsstatus:UnderDevelopment ;
+    dcterms:subject rail:nmbs ;
+    rdfs:isDefinedBy rail:trains .

@@ -61,13 +61,13 @@ modules:
   - id: trains
     title: "Trains and stations"
     path: vocab/trains
-    stage: taxonomy
+    stage: ontology
     steward: "@mluttikh"
     description: "Stations, train services, their stops, and how late they are."
   - id: disruptions
     title: "Disruptions and causes"
     path: vocab/disruptions
-    stage: taxonomy
+    stage: ontology
     steward: "@mluttikh"
     description: "Disruptions that passengers are told about, and what causes them."
 

@@ -1,0 +1,37 @@
+@prefix railo: <https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shapes: <https://mluttikh.github.io/dutch-rail-vocabulary/def/shapes/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shapes:Disruption
+    a sh:NodeShape ;
+    sh:targetClass railo:Disruption ;
+    sh:property [
+        sh:path railo:affectsStation ;
+        sh:class railo:Station ;
+        sh:minCount 1
+    ],
+        [
+            sh:path railo:endedAt ;
+            sh:datatype xsd:dateTime ;
+            sh:maxCount 1
+        ],
+        [
+            sh:path railo:hasCause ;
+            sh:class railo:Cause
+        ],
+        [
+            sh:path railo:hasCommunicatedCause ;
+            sh:class railo:Cause ;
+            sh:maxCount 1
+        ],
+        [
+            sh:path railo:hasStatisticalCause ;
+            sh:class railo:Cause ;
+            sh:maxCount 1
+        ],
+        [
+            sh:path railo:startedAt ;
+            sh:datatype xsd:dateTime ;
+            sh:maxCount 1
+        ] .

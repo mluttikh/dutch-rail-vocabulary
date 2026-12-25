@@ -1,0 +1,15 @@
+# What the ontology of Trains and stations must be able to answer, and what it must say itself.
+- question: Which Companies run under brand Blauwnet?
+  onboarding: true
+- question: Which Brands are there?
+- question: Which Companies are there?
+
+- test: Every Company is a Train operator
+- test: No Company is a Brand
+- test: Every Stop at station exactly 1 Station
+- test: Every Stop part of service exactly 1 Train service
+- test: Every Train service run by exactly 1 Train operator
+- test: Every Replacement service is a Train service
+- test: No Stop is a Train service
+- test: Arriva is a Company
+- test: Blauwnet is a Brand

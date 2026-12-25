@@ -1,0 +1,19 @@
+@prefix railo: <https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shapes: <https://mluttikh.github.io/dutch-rail-vocabulary/def/shapes/> .
+
+shapes:TrainService
+    a sh:NodeShape ;
+    sh:targetClass railo:TrainService ;
+    sh:property [
+        sh:path railo:hasTrainType ;
+        sh:class railo:TrainType ;
+        sh:maxCount 1 ;
+        sh:minCount 1
+    ],
+        [
+            sh:path railo:runBy ;
+            sh:class railo:Operator ;
+            sh:maxCount 1 ;
+            sh:minCount 1
+        ] .
