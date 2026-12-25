@@ -47,7 +47,7 @@ A **review** asks you to check a set of terms: open it from *Reviews* on the web
 ## For maintainers
 
 ```bash
-pip install "termloom~=0.15.0"
+pip install "termloom~=0.16.0"
 termloom add-module <id> --title "Title" --steward @github-user
 termloom add --module <id> --label "Term" --definition "..."
 termloom import-csv glossary.csv --module <id>

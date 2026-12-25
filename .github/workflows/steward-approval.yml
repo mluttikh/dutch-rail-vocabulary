@@ -21,7 +21,7 @@ permissions:
   pull-requests: write
 
 env:
-  TERMLOOM_SPEC: ${{ vars.TERMLOOM_SPEC || 'termloom~=0.15.0' }}
+  TERMLOOM_SPEC: ${{ vars.TERMLOOM_SPEC || 'termloom~=0.16.0' }}
   PIP_INDEX: ${{ vars.PIP_INDEX_URL }}
 
 jobs:
