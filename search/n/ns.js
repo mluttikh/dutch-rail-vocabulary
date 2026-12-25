@@ -1,1 +1,1 @@
-TermloomShard("n/ns",[[30,"Strike at NS","Staking bij NS","staking bij NS"]]);
+TermloomShard("n/ns",[[38,"Strike at NS","Staking bij NS","staking bij NS"]]);

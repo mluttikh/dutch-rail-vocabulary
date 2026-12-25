@@ -1,1 +1,1 @@
-TermloomShard("n/bl",[[45,"Slippery rails","Gladde sporen","slippery railway tracks","gladde sporen",null,"leaves on the line","blaadjes op het spoor"],[54,"Lightning strike","Blikseminslag","blikseminslag"]]);
+TermloomShard("n/bl",[[53,"Slippery rails","Gladde sporen","slippery railway tracks","gladde sporen",null,"leaves on the line","blaadjes op het spoor"],[62,"Lightning strike","Blikseminslag","blikseminslag"]]);

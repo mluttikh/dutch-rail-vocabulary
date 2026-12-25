@@ -1,0 +1,1251 @@
+{
+ "sources": [
+  {
+   "name": "dutch-rail-mart",
+   "title": "Dutch rail mart",
+   "version": "0.1.0",
+   "publish": "full",
+   "page": "data/dutch-rail-mart.html",
+   "site": "https://mluttikh.github.io/dutch-rail-mart/",
+   "tables": 8,
+   "columns": 51
+  }
+ ],
+ "entities": {
+  "http://purl.org/dc/terms/identifier": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.fct_disruption",
+    "column": "disruption_number",
+    "how": "is",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/disruption.html#disruption_number"
+   },
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.fct_train_stop",
+    "column": "stop_number",
+    "how": "is",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/train-stop.html#stop_number"
+   }
+  ],
+  "http://www.opengis.net/ont/geosparql#lat": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_station",
+    "column": "latitude",
+    "how": "is",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/station.html#latitude"
+   }
+  ],
+  "http://www.opengis.net/ont/geosparql#long": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_station",
+    "column": "longitude",
+    "how": "is",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/station.html#longitude"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name",
+    "how": "is",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name"
+   },
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_operator",
+    "column": "operator_name",
+    "how": "is",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/operator.html#operator_name"
+   },
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_station",
+    "column": "station_name",
+    "how": "is",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/station.html#station_name"
+   },
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_train_type",
+    "column": "train_type_name",
+    "how": "is",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/train-type.html#train_type_name"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/accident-cause": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_group",
+    "how": "code",
+    "code": "accidents",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_group"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/affected-station": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.fct_disruption_station",
+    "how": "about",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/disruption-station.html"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/amended-timetable-for-weather": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "aangepaste dienstregeling",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/animal-on-the-track": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "dier op het spoor",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/arrival": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.fct_train_stop",
+    "column": "planned_arrival",
+    "how": "about",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/train-stop.html#planned_arrival"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/arrival-delay": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.fct_train_stop",
+    "column": "arrival_delay",
+    "how": "about",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/train-stop.html#arrival_delay"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/broken-down-train": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "defecte trein",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   },
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "defecte treinen",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/bus": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_train_type",
+    "column": "vehicle",
+    "how": "code",
+    "code": "BUS",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/train-type.html#vehicle"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/cancellation": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.fct_train_stop",
+    "column": "arrival_cancelled",
+    "how": "about",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/train-stop.html#arrival_cancelled"
+   },
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.fct_train_stop",
+    "column": "departure_cancelled",
+    "how": "about",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/train-stop.html#departure_cancelled"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "how": "about",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html"
+   },
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "codes",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause-not-yet-known": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "nog onbekende oorzaak",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/collision": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "aanrijding",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/communicated-cause": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.fct_disruption",
+    "column": "cause_key",
+    "how": "about",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/disruption.html#cause_key"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/copper-theft": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "koperdiefstal",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/damaged-overhead-wires": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "beschadigde bovenleiding",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   },
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "defecte bovenleiding",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/defective-points": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "defect wissel",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/defective-railway-bridge": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "defecte spoorbrug",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/defective-track": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "defect spoor",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/departure": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.fct_train_stop",
+    "column": "planned_departure",
+    "how": "about",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/train-stop.html#planned_departure"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/departure-delay": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.fct_train_stop",
+    "column": "departure_delay",
+    "how": "about",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/train-stop.html#departure_delay"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/deployment-of-security-staff": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "inzet veiligheidsmedewerkers",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.fct_disruption",
+    "how": "about",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/disruption.html"
+   },
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.fct_disruption_station",
+    "column": "disruption_number",
+    "how": "about",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/disruption-station.html#disruption_number"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption-duration": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.fct_disruption",
+    "column": "duration",
+    "how": "about",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/disruption.html#duration"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption-elsewhere": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "verstoring elders",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/earlier-disruption": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "eerdere verstoring",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/emergency-repairs": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "spoedreparatie aan het spoor",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/emergency-services-at-work": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "inzet van hulpdiensten",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/engineering-works": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "werkzaamheden",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/engineering-works-elsewhere": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "werkzaamheden elders",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/event": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "evenement",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/event-station": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_station",
+    "column": "station_type",
+    "how": "code",
+    "code": "facultatiefStation",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/station.html#station_type"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/excessive-delay": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "te grote vertraging",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/expected-weather-conditions": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "de verwachte weersomstandigheden",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/external-cause": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_group",
+    "how": "code",
+    "code": "external",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_group"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/fast-train-junction": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_station",
+    "column": "station_type",
+    "how": "code",
+    "code": "knooppuntSneltreinstation",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/station.html#station_type"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/fast-train-station": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_station",
+    "column": "station_type",
+    "how": "code",
+    "code": "sneltreinstation",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/station.html#station_type"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/fire-alarm": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "brandmelding",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/fire-brigade-at-work": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "inzet van de brandweer",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/flooding": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "wateroverlast",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/frost-on-the-overhead-wires": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "rijp aan de bovenleiding",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ice-on-the-overhead-wires": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "ijzelvorming aan de bovenleiding",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/infrastructure-cause": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_group",
+    "how": "code",
+    "code": "infrastructure",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_group"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/intercity-junction": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_station",
+    "column": "station_type",
+    "how": "code",
+    "code": "knooppuntIntercitystation",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/station.html#station_type"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/intercity-station": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_station",
+    "column": "station_type",
+    "how": "code",
+    "code": "intercitystation",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/station.html#station_type"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/large-crowds": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "grote drukte",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/large-signal-and-points-failure": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "grote sein- en wisselstoring",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/level-crossing-damaged-by-accident": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "beschadigde overweg",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/level-crossing-failure": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "overwegstoring",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/lightning-strike": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "blikseminslag",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/lineside-fire": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "bermbrand",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/local-train-junction": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_station",
+    "column": "station_type",
+    "how": "code",
+    "code": "knooppuntStoptreinstation",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/station.html#station_type"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/local-train-station": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_station",
+    "column": "station_type",
+    "how": "code",
+    "code": "stoptreinstation",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/station.html#station_type"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/logistical-cause": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_group",
+    "how": "code",
+    "code": "logistical",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_group"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/logistical-limitations": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "logistieke beperkingen",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/mega-station": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_station",
+    "column": "station_type",
+    "how": "code",
+    "code": "megastation",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/station.html#station_type"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/multiple-disruptions": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "meerdere verstoringen",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/necessary-timetable-change": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "noodzakelijke aanpassing in de dienstregeling",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/object-in-the-overhead-wires": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "voorwerp in de bovenleiding",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/obstruction-on-the-track": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "hinder op het spoor",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/overrunning-engineering-works": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "uitloop van werkzaamheden",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/people-along-the-track": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "mensen langs het spoor",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   },
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "persoon langs het spoor",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/people-on-the-track": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "mensen op het spoor",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   },
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "persoon op het spoor",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/platform": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.fct_train_stop",
+    "column": "planned_platform",
+    "how": "about",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/train-stop.html#planned_platform"
+   },
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.fct_train_stop",
+    "column": "actual_platform",
+    "how": "about",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/train-stop.html#actual_platform"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/points-failure": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "wisselstoring",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/police-action": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "inzet van de politie",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/police-investigation": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "politieonderzoek",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/power-failure": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "stroomstoring",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/problem-in-a-tunnel": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "storing in een tunnel",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/railway-bridge-damaged-by-accident": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "beschadigde spoorbrug",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/railway-problems-abroad": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "problemen op het spoor in het buitenland",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/railway-viaduct-damaged-by-accident": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "beschadigd spoorviaduct",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/repair-works": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "herstelwerkzaamheden",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/rolling-stock-cause": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_group",
+    "how": "code",
+    "code": "rolling stock",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_group"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/rolling-stock-shortage": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "beperkingen in de materieelinzet",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/rubbish-on-the-track": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "rommel op het spoor",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/security-reasons": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "om veiligheidsredenen",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/service-date": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.fct_train_stop",
+    "column": "service_date_key",
+    "how": "about",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/train-stop.html#service_date_key"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/shortage-of-train-traffic-controllers": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "tekort aan verkeersleiders",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/signal-and-level-crossing-failure": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "sein-en overwegstoring",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/signal-and-points-failure": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "sein- en wisselstoring",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/signal-failure": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "seinstoring",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/slippery-rails": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "gladde sporen",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/smoke-in-a-train": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "rook in een trein",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/snow": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "de sneeuw",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/staff-cause": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_group",
+    "how": "code",
+    "code": "staff",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_group"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/staffing-problems": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "problemen met de personeelsinzet",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/station": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_station",
+    "how": "about",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/station.html"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/station-code": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_station",
+    "column": "station_code",
+    "how": "about",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/station.html#station_code"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/station-type": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_station",
+    "column": "station_type",
+    "how": "codes",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/station.html#station_type"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/statistical-cause": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.fct_disruption",
+    "column": "statistical_cause_key",
+    "how": "about",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/disruption.html#statistical_cause_key"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/stop": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.fct_train_stop",
+    "how": "about",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/train-stop.html"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/stranded-train": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "gestrande trein",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/strike": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "staking",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/strike-abroad": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "acties in het buitenland",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/strike-at-ns": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "staking bij NS",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/strike-at-prorail": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "staking bij ProRail",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/strong-winds-on-the-high-speed-line": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "harde wind op de hogesnelheidslijn",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/system-failure": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "systeemstoring",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/taxi-bus": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_train_type",
+    "column": "vehicle",
+    "how": "code",
+    "code": "TAXI",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/train-type.html#vehicle"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/technical-investigation": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "technisch onderzoek",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/timetable-change": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "dienstregelingswijziging",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/train": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_train_type",
+    "column": "vehicle",
+    "how": "code",
+    "code": "TRAIN",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/train-type.html#vehicle"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-number": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.fct_train_stop",
+    "column": "train_number",
+    "how": "about",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/train-stop.html#train_number"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-operator": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_operator",
+    "how": "about",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/operator.html"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-service": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.fct_train_stop",
+    "column": "service_number",
+    "how": "about",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/train-stop.html#service_number"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-type": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_train_type",
+    "how": "about",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/train-type.html"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/tree-on-the-track": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "boom op het spoor",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/unknown-cause": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_group",
+    "how": "code",
+    "code": "unknown",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_group"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/vandalism": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "vandalisme",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/vehicle": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_train_type",
+    "column": "vehicle",
+    "how": "codes",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/train-type.html#vehicle"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/vehicle-on-the-track": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "voertuig op het spoor",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/weather-cause": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_group",
+    "how": "code",
+    "code": "weather",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_group"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/weather-conditions": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "code",
+    "code": "de weersomstandigheden",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/works-cause": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_group",
+    "how": "code",
+    "code": "engineering work",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_group"
+   }
+  ]
+ }
+}

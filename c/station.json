@@ -52,7 +52,8 @@
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/platform",
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/station-code",
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/station-type",
-  "https://mluttikh.github.io/dutch-rail-vocabulary/def/stop"
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/stop",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-line"
  ],
  "codes": [],
  "mappings": [
@@ -99,7 +100,7 @@
   },
   {
    "aspect": "is",
-   "text": "It is related to Platform, Station code, Station type and Stop."
+   "text": "It is related to Platform, Station code, Station type, Stop and Train line."
   }
  ]
 }

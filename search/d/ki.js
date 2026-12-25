@@ -1,1 +1,1 @@
-TermloomShard("d/ki",{"kind":[19,71],"kinds":[29]});
+TermloomShard("d/ki",{"kind":[26,27,80],"kinds":[37]});

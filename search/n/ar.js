@@ -1,1 +1,1 @@
-TermloomShard("n/ar",[[8,"Arrival","Aankomst"],[32,"Arrival delay","Aankomstvertraging"]]);
+TermloomShard("n/ar",[[10,"Arrival","Aankomst"],[40,"Arrival delay","Aankomstvertraging"],[151,"mart.fct_train_stop.arrival_delay","arrival_delay","Arrival delay"],[161,"mart.fct_train_stop.planned_arrival","planned_arrival","Arrival"],[167,"mart.fct_train_stop.arrival_cancelled","arrival_cancelled","Cancellation","cancelled stop","opgeheven stop"]]);

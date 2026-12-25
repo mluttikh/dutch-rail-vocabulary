@@ -57,7 +57,9 @@
  "related": [
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/affected-station",
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause",
-  "https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption-duration"
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption-duration",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption-end",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption-start"
  ],
  "codes": [],
  "mappings": [],
@@ -87,7 +89,7 @@
   },
   {
    "aspect": "is",
-   "text": "It is related to Affected station, Cause and Disruption duration."
+   "text": "It is related to Affected station, Cause, Disruption duration, End of a disruption and Start of a disruption."
   }
  ]
 }

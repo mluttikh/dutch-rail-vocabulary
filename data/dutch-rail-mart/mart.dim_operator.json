@@ -1,0 +1,1 @@
+{"columns": {"operator_key": {"type": "integer"}, "operator_name": {"description": "As the source writes it, as in NS or Arriva.", "type": "string"}}, "description": "The company, or the brand of several companies, that runs a train.", "kind": "Dimension", "name": "mart.dim_operator", "source": "Dutch rail mart", "title": "Operator"}

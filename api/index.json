@@ -1,7 +1,7 @@
 {
  "title": "Dutch Rail Vocabulary",
  "description": "What the words in the open data about Dutch trains mean: stations, trains, delays, disruptions and their causes.",
- "version": "0.1.0",
+ "version": "0.2.0",
  "site": "https://mluttikh.github.io/dutch-rail-vocabulary/",
  "modules": [
   {
@@ -9,7 +9,7 @@
    "title": "Trains and stations",
    "page": "m/trains.html",
    "json": "api/m/trains.json",
-   "terms": 28,
+   "terms": 29,
    "classes": 0,
    "properties": 0,
    "individuals": 0,
@@ -20,7 +20,7 @@
    "title": "Disruptions and causes",
    "page": "m/disruptions.html",
    "json": "api/m/disruptions.json",
-   "terms": 87,
+   "terms": 89,
    "classes": 0,
    "properties": 0,
    "individuals": 0,
@@ -48,5 +48,6 @@
    "trains": "api/picker/trains.json",
    "disruptions": "api/picker/disruptions.json"
   }
- }
+ },
+ "data": "api/data.json"
 }

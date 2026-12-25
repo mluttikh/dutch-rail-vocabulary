@@ -1,1 +1,1 @@
-TermloomShard("d/su",{"such":[33,42,72,105]});
+TermloomShard("d/su",{"such":[41,50,81,135,174],"sum":[133],"sunday":[108]});

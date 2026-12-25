@@ -1,1 +1,1 @@
-TermloomShard("n/ha",[[2,"Stop","Stop","scheduled stop","train stop","halte van een treinrit"],[110,"Strong winds on the high-speed line","Harde wind op de hogesnelheidslijn","harde wind op de hogesnelheidslijn"]]);
+TermloomShard("n/ha",[[3,"Stop","Stop","scheduled stop","train stop","halte van een treinrit"],[25,"Train stop","mart.fct_train_stop","Stop","halte van een treinrit","scheduled stop","train stop"],[162,"Strong winds on the high-speed line","Harde wind op de hogesnelheidslijn","harde wind op de hogesnelheidslijn"]]);

@@ -1,1 +1,1 @@
-TermloomShard("n/ko",[[23,"Copper theft","Koperdiefstal","koperdiefstal"]]);
+TermloomShard("n/ko",[[31,"Copper theft","Koperdiefstal","koperdiefstal"]]);

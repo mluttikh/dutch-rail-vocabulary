@@ -1,0 +1,1 @@
+{"columns": {"train_type_key": {"type": "integer"}, "train_type_name": {"description": "As the source writes it, as in Sprinter.", "type": "string"}, "vehicle": {"type": "string"}}, "description": "The kind of train, including the buses that run in place of one.", "kind": "Dimension", "name": "mart.dim_train_type", "source": "Dutch rail mart", "title": "Train type"}

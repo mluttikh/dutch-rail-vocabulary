@@ -1,1 +1,1 @@
-TermloomShard("d/al",{"allowed":[77],"along":[34,36,38,82],"also":[80,101]});
+TermloomShard("d/al",{"allowed":[87],"along":[24,42,44,46,92,149],"also":[90,121,166]});

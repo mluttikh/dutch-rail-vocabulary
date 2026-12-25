@@ -1,1 +1,1 @@
-TermloomShard("d/kn",{"knew":[73],"known":[39]});
+TermloomShard("d/kn",{"knew":[82],"known":[47,127]});

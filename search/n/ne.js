@@ -1,1 +1,1 @@
-TermloomShard("n/ne",[[100,"Necessary timetable change","Noodzakelijke aanpassing in de dienstregeling","necessary adjustment to the timetable","noodzakelijke aanpassing in de dienstregeling"]]);
+TermloomShard("n/ne",[[113,"mart.dim_station.latitude","latitude","http://www.opengis.net/ont/geosparql#lat"],[119,"mart.dim_station.longitude","longitude","http://www.opengis.net/ont/geosparql#long"],[120,"Necessary timetable change","Noodzakelijke aanpassing in de dienstregeling","necessary adjustment to the timetable","noodzakelijke aanpassing in de dienstregeling"]]);
