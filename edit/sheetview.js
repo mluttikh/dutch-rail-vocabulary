@@ -1,11 +1,11 @@
 // The round trip of a module's terms through a spreadsheet: download, change, import. The sheet (sheet.js) and its files
 // (workbook.js) load when they are used.
 
-import { load } from "./loading.js?v=5a7b40fb6f";
-import { busy, download } from "./parts.js?v=5a7b40fb6f";
-import { commitAll, saveFirst } from "./saving.js?v=5a7b40fb6f";
-import { B, canWrite, isDirty, S, V } from "./state.js?v=5a7b40fb6f";
-import { $, failed, h, icon, notice } from "./ui.js?v=5a7b40fb6f";
+import { load } from "./loading.js?v=4b888439ab";
+import { busy, download } from "./parts.js?v=4b888439ab";
+import { commitAll, saveFirst } from "./saving.js?v=4b888439ab";
+import { B, canWrite, isDirty, S, V } from "./state.js?v=4b888439ab";
+import { $, failed, h, icon, notice } from "./ui.js?v=4b888439ab";
 
 
 /** Download a module's terms as a sheet.

@@ -340,6 +340,31 @@
     "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
    }
   ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption-end": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.fct_disruption",
+    "column": "ended_at",
+    "how": "about",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/disruption.html#ended_at"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption-start": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.fct_disruption",
+    "column": "start_date_key",
+    "how": "about",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/disruption.html#start_date_key"
+   },
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.fct_disruption",
+    "column": "started_at",
+    "how": "about",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/disruption.html#started_at"
+   }
+  ],
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/earlier-disruption": [
    {
     "source": "dutch-rail-mart",
@@ -1132,6 +1157,15 @@
     "how": "code",
     "code": "TRAIN",
     "page": "https://mluttikh.github.io/dutch-rail-mart/tables/train-type.html#vehicle"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-line": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.fct_disruption",
+    "column": "affected_lines",
+    "how": "about",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/disruption.html#affected_lines"
    }
   ],
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-number": [

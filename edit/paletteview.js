@@ -1,22 +1,22 @@
 // The command palette (find or do), the keyboard shortcuts and the tips that teach them.
 
-import { articleHits } from "./articleparts.js?v=5a7b40fb6f";
-import { askDelete, askDeprecate, askMerge, askMoveBranch, askRename, askReplace } from "./bulkview.js?v=5a7b40fb6f";
-import { currentRows } from "./checking.js?v=5a7b40fb6f";
-import { filterRows, queryOrder, readView } from "./facets.js?v=5a7b40fb6f";
-import { rank, reason } from "./find.js?v=5a7b40fb6f";
-import { openTab } from "./inspectorview.js?v=5a7b40fb6f";
-import { newModuleDialog } from "./moduleview.js?v=5a7b40fb6f";
-import { facetHash, go, inForm, itemHref, pageHash, readingKey, showChanges, termUrl } from "./nav.js?v=5a7b40fb6f";
-import { closeButton, dialog } from "./parts.js?v=5a7b40fb6f";
-import { compact, essentials, recentlyOpened, recentName, setDensity, setView, whatsHidden } from "./prefs.js?v=5a7b40fb6f";
-import { quickAdd } from "./quickaddview.js?v=5a7b40fb6f";
-import { saveOpen } from "./saving.js?v=5a7b40fb6f";
-import { downloadSheet } from "./sheetview.js?v=5a7b40fb6f";
-import { openSidebar } from "./sidebar.js?v=5a7b40fb6f";
+import { articleHits } from "./articleparts.js?v=4b888439ab";
+import { askDelete, askDeprecate, askMerge, askMoveBranch, askRename, askReplace } from "./bulkview.js?v=4b888439ab";
+import { currentRows } from "./checking.js?v=4b888439ab";
+import { filterRows, queryOrder, readView } from "./facets.js?v=4b888439ab";
+import { rank, reason } from "./find.js?v=4b888439ab";
+import { openTab } from "./inspectorview.js?v=4b888439ab";
+import { newModuleDialog } from "./moduleview.js?v=4b888439ab";
+import { facetHash, go, inForm, itemHref, pageHash, readingKey, showChanges, termUrl } from "./nav.js?v=4b888439ab";
+import { closeButton, dialog } from "./parts.js?v=4b888439ab";
+import { compact, essentials, recentlyOpened, recentName, setDensity, setView, whatsHidden } from "./prefs.js?v=4b888439ab";
+import { quickAdd } from "./quickaddview.js?v=4b888439ab";
+import { saveOpen } from "./saving.js?v=4b888439ab";
+import { downloadSheet } from "./sheetview.js?v=4b888439ab";
+import { openSidebar } from "./sidebar.js?v=4b888439ab";
 import { B, canAddModule, canWrite, editor, hasOntology, module, moduleTitle, O, patterns, S, side, V, views,
-  what } from "./state.js?v=5a7b40fb6f";
-import { $, h, MAC, markActive, MOD } from "./ui.js?v=5a7b40fb6f";
+  what } from "./state.js?v=4b888439ab";
+import { $, h, MAC, markActive, MOD } from "./ui.js?v=4b888439ab";
 
 // -- command palette and keyboard shortcuts --------------------------------------------------------------
 

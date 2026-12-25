@@ -2,7 +2,7 @@
 // reason it is there. Only the asks of people count for the badge in the top bar; the checks' findings are
 // Suggestions, counted per kind (the Workspace's To do cards). Done and Snooze are kept in this browser.
 
-import { workingDays } from "./waiting.js?v=5a7b40fb6f";
+import { workingDays } from "./waiting.js?v=4b888439ab";
 
 const handle = (s) => String(s || "").trim().replace(/^@/, "").toLowerCase();
 
