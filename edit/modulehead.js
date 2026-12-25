@@ -1,11 +1,11 @@
 // The head of a module's page and its views: its name, the row of views, and More actions.
 
-import { askReplace } from "./bulkview.js?v=bd75c8dbd1";
-import { addTerm, go } from "./nav.js?v=bd75c8dbd1";
-import { moreMenu } from "./parts.js?v=bd75c8dbd1";
-import { downloadSheet } from "./sheetview.js?v=bd75c8dbd1";
-import { canWrite, hasOntology, lastHash, moduleOf, patterns, side } from "./state.js?v=bd75c8dbd1";
-import { $, h } from "./ui.js?v=bd75c8dbd1";
+import { askReplace } from "./bulkview.js?v=7d17956178";
+import { addTerm, go } from "./nav.js?v=7d17956178";
+import { moreMenu } from "./parts.js?v=7d17956178";
+import { downloadSheet } from "./sheetview.js?v=7d17956178";
+import { canWrite, hasOntology, lastHash, moduleOf, patterns, side } from "./state.js?v=7d17956178";
+import { $, h } from "./ui.js?v=7d17956178";
 
 const MODULE_VIEWS = [["module", "Overview"], ["table", "Table"], ["board", "Board"], ["map", "Map"]];
 

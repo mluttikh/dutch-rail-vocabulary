@@ -33,14 +33,44 @@
  "replacedBy": null,
  "replacements": [],
  "why": "",
- "paths": [],
+ "paths": [
+  [
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/TrainService"
+  ]
+ ],
  "terms": [],
- "superclasses": [],
+ "superclasses": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/TrainService"
+ ],
  "subclasses": [],
  "disjoint": [],
  "disjointSiblings": [],
  "rules": [],
- "inheritedRules": [],
+ "inheritedRules": [
+  {
+   "from": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/TrainService",
+   "rules": [
+    [
+     {
+      "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/hasTrainType"
+     },
+     ": exactly 1 ",
+     {
+      "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/TrainType"
+     }
+    ],
+    [
+     {
+      "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/runBy"
+     },
+     ": exactly 1 ",
+     {
+      "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Operator"
+     }
+    ]
+   ]
+  }
+ ],
  "equivalent": [
   [
    {
@@ -80,7 +110,33 @@
  "divisions": [],
  "keys": [],
  "properties": [],
- "inheritedProperties": [],
+ "inheritedProperties": [
+  {
+   "from": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/TrainService",
+   "properties": [
+    {
+     "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/hasTrainType",
+     "range": [
+      [
+       {
+        "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/TrainType"
+       }
+      ]
+     ]
+    },
+    {
+     "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/runBy",
+     "range": [
+      [
+       {
+        "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Operator"
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ ],
  "members": [],
  "usedBy": [],
  "nonExamples": [],
@@ -88,16 +144,25 @@
   "@mluttikh"
  ],
  "where": [
-  "Trains and stations"
+  "Trains and stations",
+  "Train service"
  ],
  "summary": [
   {
    "aspect": "is",
-   "text": "Replacement service is a top class: it is not a kind of another class."
+   "text": "Every Replacement service is a Train service."
   },
   {
    "aspect": "is",
    "text": "Anything that is Train service and (has train type: at least one ((uses vehicle: Bus) or (uses vehicle: Taxi bus) or (uses vehicle: Metro))) is a Replacement service, and the other way round."
+  },
+  {
+   "aspect": "has",
+   "text": "Every Replacement service has train type: exactly 1 Train type (as every Train service)."
+  },
+  {
+   "aspect": "has",
+   "text": "Every Replacement service run by: exactly 1 Train operator (as every Train service)."
   }
  ]
 }
