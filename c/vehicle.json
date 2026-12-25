@@ -41,6 +41,7 @@
  "broader": [],
  "narrower": [
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/bus",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/metro",
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/taxi-bus",
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/train"
  ],
@@ -69,7 +70,7 @@
   },
   {
    "aspect": "has",
-   "text": "It has 3 narrower terms: Bus, Taxi bus and Train."
+   "text": "It has 4 narrower terms: Bus, Metro, Taxi bus and Train."
   },
   {
    "aspect": "is",

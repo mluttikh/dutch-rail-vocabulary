@@ -1,1 +1,1 @@
-TermloomShard("n/te",[[59,"Excessive delay","Te grote vertraging","excessive delays","te grote vertraging"],[105,"Technical investigation","Technisch onderzoek","technisch onderzoek"],[170,"Shortage of train traffic controllers","Tekort aan verkeersleiders","tekort aan verkeersleiders"]]);
+TermloomShard("n/te",[[60,"Excessive delay","Te grote vertraging","excessive delays","te grote vertraging"],[106,"Technical investigation","Technisch onderzoek","technisch onderzoek"],[171,"Shortage of train traffic controllers","Tekort aan verkeersleiders","tekort aan verkeersleiders"]]);
