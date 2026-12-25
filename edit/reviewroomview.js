@@ -1,22 +1,22 @@
 // The Review room: the open proposals, and one proposal's changes to accept or leave out one by one (its logic is in
 // reviewroom.js).
 
-import { articlesLeftOut, articlesReviewLines } from "./articleedit.js?v=4b888439ab";
-import { articleChanges } from "./articleview.js?v=4b888439ab";
-import { ConflictError } from "./backends.js?v=4b888439ab";
-import { proposalEffects } from "./consequences.js?v=4b888439ab";
-import { Vocabulary } from "./model.js?v=4b888439ab";
-import { pageCtx, pageHash, renderTree } from "./nav.js?v=4b888439ab";
-import { Ontology } from "./ontology.js?v=4b888439ab";
-import { entity, pageHtml } from "./page.js?v=4b888439ab";
-import { busy, plural, renderMessage } from "./parts.js?v=4b888439ab";
-import { answeredIn, dataRequests } from "./requestsview.js?v=4b888439ab";
+import { articlesLeftOut, articlesReviewLines } from "./articleedit.js?v=0367f33e79";
+import { articleChanges } from "./articleview.js?v=0367f33e79";
+import { ConflictError } from "./backends.js?v=0367f33e79";
+import { proposalEffects } from "./consequences.js?v=0367f33e79";
+import { Vocabulary } from "./model.js?v=0367f33e79";
+import { pageCtx, pageHash, renderTree } from "./nav.js?v=0367f33e79";
+import { Ontology } from "./ontology.js?v=0367f33e79";
+import { entity, pageHtml } from "./page.js?v=0367f33e79";
+import { busy, plural, renderMessage } from "./parts.js?v=0367f33e79";
+import { answeredIn, dataRequests } from "./requestsview.js?v=0367f33e79";
 import { aboutComment, changesKey, leaveOut, overlaps, proposalChanges, proposalSummary, reviewBody, threads,
-  unreadable, wordDiff } from "./reviewroom.js?v=4b888439ab";
-import { B, canWrite, lastHash, O, S, snapshotFiles, testCards, V } from "./state.js?v=4b888439ab";
-import { parse } from "./turtle.js?v=4b888439ab";
-import { $, day, failed, h, plainError, toast } from "./ui.js?v=4b888439ab";
-import { inboxChanged } from "./workspaceview.js?v=4b888439ab";
+  unreadable, wordDiff } from "./reviewroom.js?v=0367f33e79";
+import { B, canWrite, lastHash, O, S, snapshotFiles, testCards, V } from "./state.js?v=0367f33e79";
+import { parse } from "./turtle.js?v=0367f33e79";
+import { $, day, failed, h, plainError, toast } from "./ui.js?v=0367f33e79";
+import { inboxChanged } from "./workspaceview.js?v=0367f33e79";
 
 // -- the Review room: a proposal's changes, accepted or left out one by one --------------------------
 

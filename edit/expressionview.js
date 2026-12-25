@@ -1,13 +1,13 @@
 // The class-expression builder: a rule or full definition in words or as text (expressions.js), and the checks on
 // data (shapes.js) and inherited rules beside it.
 
-import { ExpressionError, expressionWords, facetDatatype } from "./expressions.js?v=4b888439ab";
-import { markDirty } from "./formview.js?v=4b888439ab";
-import { SEVERITIES } from "./shapes.js?v=4b888439ab";
-import { editor, O, S, SHP } from "./state.js?v=4b888439ab";
-import { NS } from "./turtle.js?v=4b888439ab";
-import { h, markActive, toast } from "./ui.js?v=4b888439ab";
-import { picker, SOURCES } from "./widgets.js?v=4b888439ab";
+import { ExpressionError, expressionWords, facetDatatype } from "./expressions.js?v=0367f33e79";
+import { markDirty } from "./formview.js?v=0367f33e79";
+import { SEVERITIES } from "./shapes.js?v=0367f33e79";
+import { editor, O, S, SHP } from "./state.js?v=0367f33e79";
+import { NS } from "./turtle.js?v=0367f33e79";
+import { h, markActive, toast } from "./ui.js?v=0367f33e79";
+import { picker, SOURCES } from "./widgets.js?v=0367f33e79";
 
 const HOW = { some: "at least one", only: "only", exactly: "exactly", min: "at least", max: "at most" };
 
