@@ -14,7 +14,7 @@
   {
    "name": "rail",
    "title": "Dutch Rail Vocabulary",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "site": "https://mluttikh.github.io/dutch-rail-vocabulary/"
   }
  ],
@@ -324,7 +324,12 @@
      "page": "tables/disruption.html#start_date_key",
      "joins": "mart.dim_date",
      "on": "date_key",
-     "unbound": "pending"
+     "about": [
+      {
+       "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption-start",
+       "match": "exact"
+      }
+     ]
     },
     {
      "name": "cause_key",
@@ -374,7 +379,12 @@
      "role": "degenerate_dimension",
      "description": "The lines as the railways wrote them.",
      "page": "tables/disruption.html#affected_lines",
-     "unbound": "pending"
+     "about": [
+      {
+       "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-line",
+       "match": "exact"
+      }
+     ]
     },
     {
      "name": "started_at",
@@ -383,7 +393,12 @@
      "role": "degenerate_dimension",
      "description": "In Dutch local time.",
      "page": "tables/disruption.html#started_at",
-     "unbound": "pending"
+     "about": [
+      {
+       "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption-start",
+       "match": "exact"
+      }
+     ]
     },
     {
      "name": "ended_at",
@@ -392,7 +407,12 @@
      "role": "degenerate_dimension",
      "description": "In Dutch local time.",
      "page": "tables/disruption.html#ended_at",
-     "unbound": "pending"
+     "about": [
+      {
+       "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption-end",
+       "match": "exact"
+      }
+     ]
     },
     {
      "name": "duration",
@@ -1188,28 +1208,6 @@
      "title": "Train"
     }
    ]
-  }
- ],
- "wanted": [
-  {
-   "id": "Disruption.start_date_key",
-   "column": "mart.fct_disruption.start_date_key",
-   "description": "The moment from which passengers are told about a disruption"
-  },
-  {
-   "id": "Disruption.affected_lines",
-   "column": "mart.fct_disruption.affected_lines",
-   "description": "A route between two or more stations that trains run along under one name"
-  },
-  {
-   "id": "Disruption.started_at",
-   "column": "mart.fct_disruption.started_at",
-   "description": "The moment from which passengers are told about a disruption"
-  },
-  {
-   "id": "Disruption.ended_at",
-   "column": "mart.fct_disruption.ended_at",
-   "description": "The moment at which a disruption is over"
   }
  ]
 }
