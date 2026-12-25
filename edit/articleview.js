@@ -5,18 +5,18 @@
 // What other screens show of articles is in articleparts.js.
 
 import { applyTool, articlePathFor, completeLink, composeArticle, fieldsOf, linkChoices, linkQuery, newArticleText,
-  pictureExtension, pictureTarget, relinkText, textDiff, TOOLS } from "./articleedit.js?v=c4cf761c84";
-import { curieOf, indexFrom, namesToDefine, pageOf, PICTURE_LIMIT, PICTURE_WARN, resolveLink } from "./articleindex.js?v=c4cf761c84";
+  pictureExtension, pictureTarget, relinkText, textDiff, TOOLS } from "./articleedit.js?v=bd75c8dbd1";
+import { curieOf, indexFrom, namesToDefine, pageOf, PICTURE_LIMIT, PICTURE_WARN, resolveLink } from "./articleindex.js?v=bd75c8dbd1";
 import { articleHash, byId, drawDiagrams, hashOf, linkCtx, moduleOf, needKatex, sorted, staleKnown, textOf,
-  X } from "./articleparts.js?v=c4cf761c84";
-import { draftArticle, renderArticle, svgProblem, updateArticle } from "./articles.js?v=c4cf761c84";
-import { blobSha, ConflictError } from "./backends.js?v=c4cf761c84";
-import { caretPoint } from "./caret.js?v=c4cf761c84";
-import { go, renderTree } from "./nav.js?v=c4cf761c84";
-import { closeButton, dialog, moreMenu } from "./parts.js?v=c4cf761c84";
-import { refreshChanges } from "./saving.js?v=c4cf761c84";
-import { B, canWrite, changed, langName, moduleTitle, O, S, setState, V } from "./state.js?v=c4cf761c84";
-import { $, failed, h, MOD, notice, toast } from "./ui.js?v=c4cf761c84";
+  X } from "./articleparts.js?v=bd75c8dbd1";
+import { draftArticle, renderArticle, svgProblem, updateArticle } from "./articles.js?v=bd75c8dbd1";
+import { blobSha, ConflictError } from "./backends.js?v=bd75c8dbd1";
+import { caretPoint } from "./caret.js?v=bd75c8dbd1";
+import { go, renderTree } from "./nav.js?v=bd75c8dbd1";
+import { closeButton, dialog, moreMenu } from "./parts.js?v=bd75c8dbd1";
+import { refreshChanges } from "./saving.js?v=bd75c8dbd1";
+import { B, canWrite, changed, langName, moduleTitle, O, S, setState, V } from "./state.js?v=bd75c8dbd1";
+import { $, failed, h, MOD, notice, toast } from "./ui.js?v=bd75c8dbd1";
 
 const VIEW_KEY = "termloom.editor.articleView";
 const GUIDE = "https://mluttikh.github.io/termloom/guides/stewards/articles/";

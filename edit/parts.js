@@ -1,8 +1,8 @@
 // Small parts that several screens use: the dialog, menus, the help links and sections of a form.
 
-import { PAGE_KINDS } from "./page.js?v=c4cf761c84";
-import { pathsTo } from "./tree.js?v=c4cf761c84";
-import { $, h, toast } from "./ui.js?v=c4cf761c84";
+import { PAGE_KINDS } from "./page.js?v=bd75c8dbd1";
+import { pathsTo } from "./tree.js?v=bd75c8dbd1";
+import { $, h, toast } from "./ui.js?v=bd75c8dbd1";
 
 /** A note that something couldn't be worked out in the browser: what to try, and the command that gives the
  * same answer folded away for maintainers. */

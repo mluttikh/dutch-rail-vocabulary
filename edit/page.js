@@ -9,18 +9,18 @@
 // `entity(V, O, key, {lang})` collects what the page shows, as plain data; `pageHtml(data, ctx)` makes the
 // HTML. Both are pure: no document, no fetch, so they run in the browser, in V8 and in Node.js alike.
 
-import { mentionsIn, linkMentions } from "./mentions.js?v=c4cf761c84";
-import { contrastIndex, notConfusedWith, whereWords } from "./contrasts.js?v=c4cf761c84";
-import { NS, compareStrings } from "./turtle.js?v=c4cf761c84";
-import { handle as expertHandle, stewardHref } from "./experts.js?v=c4cf761c84";
-import { LINK_KINDS } from "./model.js?v=c4cf761c84";
-import { CHARACTERISTICS, KIND_NAMES, classIndex } from "./ontology.js?v=c4cf761c84";
-import { TITLES } from "./fields.js?v=c4cf761c84";
-import { pathsTo } from "./tree.js?v=c4cf761c84";
-import { codesOf } from "./codes.js?v=c4cf761c84";
-import { iconSvg } from "./icons.js?v=c4cf761c84";
-import { countWords, relationship, relationshipShort, relationshipText } from "./relationships.js?v=c4cf761c84";
-import { groupIndex, groupsOf as groupsHolding, membersInOrder } from "./groups.js?v=c4cf761c84";
+import { mentionsIn, linkMentions } from "./mentions.js?v=bd75c8dbd1";
+import { contrastIndex, notConfusedWith, whereWords } from "./contrasts.js?v=bd75c8dbd1";
+import { NS, compareStrings } from "./turtle.js?v=bd75c8dbd1";
+import { handle as expertHandle, stewardHref } from "./experts.js?v=bd75c8dbd1";
+import { LINK_KINDS } from "./model.js?v=bd75c8dbd1";
+import { CHARACTERISTICS, KIND_NAMES, classIndex } from "./ontology.js?v=bd75c8dbd1";
+import { TITLES } from "./fields.js?v=bd75c8dbd1";
+import { pathsTo } from "./tree.js?v=bd75c8dbd1";
+import { codesOf } from "./codes.js?v=bd75c8dbd1";
+import { iconSvg } from "./icons.js?v=bd75c8dbd1";
+import { countWords, relationship, relationshipShort, relationshipText } from "./relationships.js?v=bd75c8dbd1";
+import { groupIndex, groupsOf as groupsHolding, membersInOrder } from "./groups.js?v=bd75c8dbd1";
 
 const RDF_TYPE = NS.rdf + "type";
 const SKOS = (x) => NS.skos + x;
@@ -249,6 +249,13 @@ export function termTexts(V, O) {
     }
     return out;
   });
+}
+
+/** Make what a page needs of every term, before a form tries its changes (Vocabulary.asIf): it then stays for each
+ * pause in the typing, until something is saved. */
+export function readyToTry(V, O) {
+  for (const kind of ["term", "class"]) mentionsIn(V, O, "-", { kind });
+  termTexts(V, O);
 }
 
 function classFacts(V, O, key, order) {

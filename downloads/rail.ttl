@@ -12,6 +12,7 @@ rail:disruptions
     skos:prefLabel "Disruptions and causes"@en,
         "Verstoringen en oorzaken"@nl ;
     skos:definition "Disruptions that passengers are told about, and what causes them."@en ;
+    dcterms:source <https://www.rijdendetreinen.nl/en/open-data> ;
     cmns-av:usageNote """## Covers
 Disruptions on the Dutch railways that passengers were told about, and their causes. The delays of single trains are in Trains and stations.
 
@@ -37,6 +38,7 @@ rail:trains
     skos:prefLabel "Trains and stations"@en,
         "Treinen en stations"@nl ;
     skos:definition "Stations, train services, their stops, and how late they are."@en ;
+    dcterms:source <https://www.rijdendetreinen.nl/en/open-data> ;
     cmns-av:usageNote """## Covers
 Passenger trains in the Netherlands and what became of them: stations, train services, stops, delays and cancellations. Disruptions and their causes are in Disruptions and causes.
 

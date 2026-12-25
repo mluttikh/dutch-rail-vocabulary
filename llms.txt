@@ -2,6 +2,10 @@
 
 > What the words in the open data about Dutch trains mean: stations, trains, delays, disruptions and their causes.
 
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+Made from: [Rijden de Treinen](https://www.rijdendetreinen.nl/en/open-data)
+
 Every term, group of terms, class, property and individual has a page (HTML) and the same as data next to it: <page>.md (the page in words, as Markdown), <page>.json (what the page shows, with the summary in words), <page>.ttl (Turtle) and <page>.jsonld (JSON-LD). For example c/<id>.html, c/<id>.md.
 
 ## Modules

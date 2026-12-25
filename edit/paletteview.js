@@ -1,22 +1,21 @@
 // The command palette (find or do), the keyboard shortcuts and the tips that teach them.
 
-import { articleHits } from "./articleparts.js?v=c4cf761c84";
-import { askDelete, askDeprecate, askMerge, askMoveBranch, askRename, askReplace } from "./bulkview.js?v=c4cf761c84";
-import { currentRows } from "./checking.js?v=c4cf761c84";
-import { filterRows, queryOrder, readView } from "./facets.js?v=c4cf761c84";
-import { rank, reason } from "./find.js?v=c4cf761c84";
-import { openTab } from "./inspectorview.js?v=c4cf761c84";
-import { newModuleDialog } from "./moduleview.js?v=c4cf761c84";
-import { facetHash, go, inForm, itemHref, pageHash, readingKey, showChanges, termUrl } from "./nav.js?v=c4cf761c84";
-import { closeButton, dialog } from "./parts.js?v=c4cf761c84";
-import { compact, essentials, recentlyOpened, recentName, setDensity, setView, whatsHidden } from "./prefs.js?v=c4cf761c84";
-import { quickAdd } from "./quickaddview.js?v=c4cf761c84";
-import { saveOpen } from "./saving.js?v=c4cf761c84";
-import { downloadSheet } from "./sheetview.js?v=c4cf761c84";
-import { openSidebar } from "./sidebar.js?v=c4cf761c84";
+import { articleHits } from "./articleparts.js?v=bd75c8dbd1";
+import { askDelete, askDeprecate, askMerge, askMoveBranch, askRename, askReplace } from "./bulkview.js?v=bd75c8dbd1";
+import { currentRows } from "./checking.js?v=bd75c8dbd1";
+import { filterRows, queryOrder, readView } from "./facets.js?v=bd75c8dbd1";
+import { rank, reason } from "./find.js?v=bd75c8dbd1";
+import { openTab } from "./inspectorview.js?v=bd75c8dbd1";
+import { newModuleDialog } from "./moduleview.js?v=bd75c8dbd1";
+import { addTerm, facetHash, go, inForm, itemHref, pageHash, readingKey, showChanges, termUrl } from "./nav.js?v=bd75c8dbd1";
+import { closeButton, dialog } from "./parts.js?v=bd75c8dbd1";
+import { compact, essentials, recentlyOpened, recentName, setDensity, setView, whatsHidden } from "./prefs.js?v=bd75c8dbd1";
+import { saveOpen } from "./saving.js?v=bd75c8dbd1";
+import { downloadSheet } from "./sheetview.js?v=bd75c8dbd1";
+import { openSidebar } from "./sidebar.js?v=bd75c8dbd1";
 import { B, canAddModule, canWrite, editor, hasOntology, module, moduleTitle, O, patterns, S, side, V, views,
-  what } from "./state.js?v=c4cf761c84";
-import { $, h, MAC, markActive, MOD } from "./ui.js?v=c4cf761c84";
+  what } from "./state.js?v=bd75c8dbd1";
+import { $, h, MAC, markActive, MOD } from "./ui.js?v=bd75c8dbd1";
 
 // -- command palette and keyboard shortcuts --------------------------------------------------------------
 
@@ -65,7 +64,7 @@ function actions() {
   if (term) { // in its form, or read: then the form opens first (as More actions does)
     const inIt = form ? (run) => run : (run) => inForm(term.iri, run);
     if (form) add("Show the file of this term, in Turtle", () => openTab("file"), "", true, { also: "source rdf ttl code technical", rare: true });
-    add("Add a narrower term", () => quickAdd({ module: term.module, broader: [term.iri] }), "", canWrite, { also: "child sub-term below under" });
+    add("Add a narrower term", () => addTerm({ module: term.module, broader: [term.iri] }), "", canWrite, { also: "child sub-term below under" });
     add("Merge this term into another…", inIt(askMerge), "", canWrite, { also: "duplicate combine same", rare: true });
     add("Deprecate this term…", inIt(askDeprecate), "", canWrite && !["deprecated", "withdrawn"].includes(V.terms.get(term.iri)?.status), { also: "retire obsolete outdated replace replaced", rare: true });
     add("Move this term with its narrower terms…", inIt(askMoveBranch), "", canWrite && S.modules.length > 1, { also: "branch relocate another module", rare: true });
@@ -82,7 +81,7 @@ function actions() {
   if (item) add(`Show the file of this ${what(item.kind)}, in Turtle`, () => openTab("file"), "", true, { also: "source rdf ttl code technical", rare: true });
   if (form || item) add("Show the page beside the form", () => openTab("page"), "", true, { also: "preview website look live", rare: true });
   const title = moduleTitle(module);
-  add(`New term in ${title}`, () => quickAdd({ module }), "N", canWrite, { also: "add create concept" });
+  add(`New term in ${title}`, () => addTerm({ module }), "N", canWrite, { also: "add create concept" });
   add(`New term in ${title}, with every field`, () => go(`new=${module}`), "", canWrite, { also: "add create concept full form", rare: true });
   add(`New group of terms in ${title}`, () => go(`newgroup=${module}`), "", canWrite, { also: "add create collection skos:Collection list", rare: true });
   for (const [, { pattern: pt }] of patterns) if (pt) add(`New from a pattern: ${pt.title}`, () => go(`pattern=${encodeURIComponent(pt.id)}&in=${module}`), "", canWrite, { also: "add create template", rare: true });
@@ -170,7 +169,7 @@ export function shortcut(e) {
   if (mod || e.altKey || typing(document.activeElement) || document.querySelector("dialog[open]")) return;
   if (e.key === "/") { e.preventDefault(); openPalette(); } // as on the website: / finds
   else if (e.key === "?") { e.preventDefault(); showShortcuts(); }
-  else if (e.key === "n" && canWrite && side === "terms") { e.preventDefault(); quickAdd({ module }); }
+  else if (e.key === "n" && canWrite && side === "terms") { e.preventDefault(); addTerm({ module }); }
   else if (e.key === "e" && !editor && $(".ed-page-bar .ed-btn.primary")) { e.preventDefault(); $(".ed-page-bar .ed-btn.primary").click(); }
   else if ((e.key === "j" || e.key === "k") && $(".ed-inbox")) {
     const links = [...document.querySelectorAll(".ed-inbox details[open] .ed-inbox-open")];

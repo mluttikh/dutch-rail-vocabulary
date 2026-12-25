@@ -1,28 +1,27 @@
 // The form of a term: its fields, what is hidden while empty, and saving.
 
-import { aiBox, lookupBox } from "./aidraftview.js?v=c4cf761c84";
-import { blobSha, ConflictError } from "./backends.js?v=c4cf761c84";
-import { termActions } from "./bulkview.js?v=c4cf761c84";
-import { reportChecks } from "./checking.js?v=c4cf761c84";
-import { chipList, chips } from "./chips.js?v=c4cf761c84";
-import { handle as expertHandle, iriOf as expertIri, MAX_EXPERTS } from "./experts.js?v=c4cf761c84";
-import { TITLES } from "./fields.js?v=c4cf761c84";
+import { aiBox, lookupBox } from "./aidraftview.js?v=bd75c8dbd1";
+import { blobSha, ConflictError } from "./backends.js?v=bd75c8dbd1";
+import { termActions } from "./bulkview.js?v=bd75c8dbd1";
+import { reportChecks } from "./checking.js?v=bd75c8dbd1";
+import { chipList, chips } from "./chips.js?v=bd75c8dbd1";
+import { handle as expertHandle, iriOf as expertIri, MAX_EXPERTS } from "./experts.js?v=bd75c8dbd1";
+import { TITLES } from "./fields.js?v=bd75c8dbd1";
 import { assistBox, discard, effectsBox, liveSummary, markDirty, oldNameBox, savedForm, trackVisits, updateFormState,
-  usedBySection } from "./formview.js?v=c4cf761c84";
-import { renderInspector, termHead } from "./inspectorview.js?v=c4cf761c84";
-import { LINK_KINDS, slugify, TEXT_FIELDS, Vocabulary } from "./model.js?v=c4cf761c84";
-import { go, itemHref, pageCtx, pageHash, renderTree, termUrl } from "./nav.js?v=c4cf761c84";
-import { entity, moreHtml } from "./page.js?v=c4cf761c84";
-import { addHelp, breadcrumbs, foldSections, moreMenu, plural, renderMessage } from "./parts.js?v=c4cf761c84";
-import { essentials, ESSENTIALS_HIDES, remember, setView, slowWay, whatsHidden } from "./prefs.js?v=c4cf761c84";
-import { quickAdd } from "./quickaddview.js?v=c4cf761c84";
-import { answerChange, answersNote, requestNamed } from "./requestsview.js?v=c4cf761c84";
-import { nothingToSave, refreshChanges, saveButtons, savedAt, savedNote, saveStatus, saveThen } from "./saving.js?v=c4cf761c84";
+  usedBySection } from "./formview.js?v=bd75c8dbd1";
+import { renderInspector, termHead } from "./inspectorview.js?v=bd75c8dbd1";
+import { LINK_KINDS, slugify, TEXT_FIELDS, Vocabulary } from "./model.js?v=bd75c8dbd1";
+import { addTerm, go, itemHref, pageCtx, pageHash, renderTree, termUrl } from "./nav.js?v=bd75c8dbd1";
+import { entity, moreHtml } from "./page.js?v=bd75c8dbd1";
+import { addHelp, breadcrumbs, foldSections, moreMenu, plural, renderMessage } from "./parts.js?v=bd75c8dbd1";
+import { essentials, ESSENTIALS_HIDES, remember, setView, slowWay, whatsHidden } from "./prefs.js?v=bd75c8dbd1";
+import { answerChange, answersNote, requestNamed } from "./requestsview.js?v=bd75c8dbd1";
+import { nothingToSave, refreshChanges, saveButtons, savedAt, savedNote, saveStatus, saveThen } from "./saving.js?v=bd75c8dbd1";
 import { atStage, B, canWrite, editor, hasOntology, justAdded, langName, moduleOf, moduleTitle, O, pendingAction, S,
-  setAnswers, setState, V } from "./state.js?v=c4cf761c84";
-import { $, clone, failed, h, notice, plainError, toast } from "./ui.js?v=c4cf761c84";
+  setAnswers, setState, V } from "./state.js?v=bd75c8dbd1";
+import { $, clone, failed, h, notice, plainError, toast } from "./ui.js?v=bd75c8dbd1";
 import { exampleList, extraTexts, keptSection, matchingNotes, notesSection, otherNotes, picker, sourceList, SOURCES,
-  usageRules } from "./widgets.js?v=c4cf761c84";
+  usageRules } from "./widgets.js?v=bd75c8dbd1";
 
 // -- the term form ----------------------------------------------------------------------------------
 
@@ -258,7 +257,7 @@ export function renderForm() {
     ro ? h("p", { class: "muted" }, B ? "You can't change this term here." : ["Viewing only. ", h("a", { href: "#signin" }, "Sign in"), " to make changes."])
       : h("div", { class: "ed-actions" }, ...saveButtons(saveBtn, save),
         h("button", { class: "ed-btn", type: "button", onclick: discard }, form.isNew ? "Cancel" : "Undo changes"),
-        form.isNew || !atStage(form.module, "taxonomy") ? null : h("button", { class: "ed-btn", type: "button", onclick: () => quickAdd({ module: form.module, broader: [form.iri] }) }, "+ Narrower term"),
+        form.isNew || !atStage(form.module, "taxonomy") ? null : h("button", { class: "ed-btn", type: "button", onclick: () => addTerm({ module: form.module, broader: [form.iri] }) }, "+ Narrower term"),
         status,
         form.isNew ? null : moreMenu(termActions(form.iri, (run) => run)))));
   foldSections($(".ed-form"), termSummaries(form, lang, others));

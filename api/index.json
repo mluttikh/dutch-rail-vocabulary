@@ -2,6 +2,16 @@
  "title": "Dutch Rail Vocabulary",
  "description": "What the words in the open data about Dutch trains mean: stations, trains, delays, disruptions and their causes.",
  "version": "0.4.0",
+ "license": {
+  "title": "CC BY 4.0",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "sources": [
+  {
+   "title": "Rijden de Treinen",
+   "url": "https://www.rijdendetreinen.nl/en/open-data"
+  }
+ ],
  "site": "https://mluttikh.github.io/dutch-rail-vocabulary/",
  "modules": [
   {
