@@ -1,0 +1,31 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix railo: <https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+railo:TrainService
+    a owl:Class ;
+    rdfs:label "Train service"@en,
+        "Treinrit"@nl ;
+    skos:definition "One run of a train along its stops on one service date."@en,
+        "Eén rit van een trein langs zijn stops op één dienstdatum."@nl ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onClass railo:Operator ;
+        owl:onProperty railo:runBy ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger
+    ],
+        [
+            a owl:Restriction ;
+            owl:onClass railo:TrainType ;
+            owl:onProperty railo:hasTrainType ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger
+        ] ;
+    adms:status admsstatus:UnderDevelopment ;
+    dcterms:subject rail:train-service ;
+    rdfs:isDefinedBy rail:trains .

@@ -1,1 +1,1 @@
-TermloomShard("d/fu",{"full":[180]});
+TermloomShard("d/fu",{"full":[220]});

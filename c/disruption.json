@@ -63,7 +63,9 @@
  ],
  "codes": [],
  "mappings": [],
- "classes": [],
+ "classes": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Disruption"
+ ],
  "notConfusedWith": [],
  "mentionedIn": [
   {
@@ -90,6 +92,10 @@
   {
    "aspect": "is",
    "text": "It is related to Affected station, Cause, Disruption duration, End of a disruption and Start of a disruption."
+  },
+  {
+   "aspect": "is",
+   "text": "In the ontology it is the class Disruption."
   }
  ]
 }

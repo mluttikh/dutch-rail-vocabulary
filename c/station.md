@@ -6,5 +6,6 @@ A place where trains stop to let passengers get on and off.
 
 - Station is a top term of Trains and stations.
 - It is related to Platform, Station code, Station type, Stop and Train line.
+- In the ontology it is the class Station.
 - Also called: railway station.
 - Example: Utrecht Centraal, with the code UT.

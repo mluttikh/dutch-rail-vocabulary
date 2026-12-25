@@ -4,8 +4,20 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix railid: <https://mluttikh.github.io/dutch-rail-vocabulary/id/> .
+@prefix railo: <https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+rail:ontology
+    a owl:Ontology ;
+    dcterms:title "Dutch Rail Vocabulary ontology"@en ;
+    dcterms:source <https://www.rijdendetreinen.nl/en/open-data> ;
+    dcterms:description "What the words in the open data about Dutch trains mean: stations, trains, delays, disruptions and their causes."@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    owl:versionIRI railo:0.4.0 ;
+    owl:versionInfo "0.4.0" .
 
 rail:disruptions
     a skos:ConceptScheme ;
@@ -1035,6 +1047,350 @@ rail:obstruction-on-the-track
     adms:status admsstatus:UnderDevelopment ;
     skos:notation "hinder op het spoor"^^rail:cause-codes .
 
+railo:Brand
+    a owl:Class ;
+    rdfs:label "Brand"@en,
+        "Merk"@nl ;
+    skos:definition "A name under which one or more companies run trains, such as Blauwnet."@en,
+        "Een naam waaronder een of meer bedrijven treinen rijden, zoals Blauwnet."@nl ;
+    rdfs:subClassOf railo:Operator ;
+    adms:status admsstatus:UnderDevelopment ;
+    rdfs:isDefinedBy rail:trains .
+
+railo:Cause
+    a owl:Class ;
+    rdfs:label "Cause"@en,
+        "Oorzaak"@nl ;
+    skos:definition "What brought about a disruption."@en,
+        "Wat een verstoring heeft veroorzaakt."@nl ;
+    adms:status admsstatus:UnderDevelopment ;
+    dcterms:subject rail:cause ;
+    rdfs:isDefinedBy rail:disruptions .
+
+railo:Company
+    a owl:Class ;
+    rdfs:label "Company"@en,
+        "Bedrijf"@nl ;
+    skos:definition "A train operator that is one company, such as NS."@en,
+        "Een vervoerder die één bedrijf is, zoals NS."@nl ;
+    rdfs:subClassOf railo:Operator ;
+    adms:status admsstatus:UnderDevelopment ;
+    rdfs:isDefinedBy rail:trains .
+
+railo:Disruption
+    a owl:Class ;
+    rdfs:label "Disruption"@en,
+        "Verstoring"@nl ;
+    skos:definition "A problem on the railway that makes several trains late or cancelled, and that passengers are told about."@en,
+        "Een probleem op het spoor waardoor meer treinen vertraagd zijn of uitvallen, en dat aan reizigers wordt gemeld."@nl ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty railo:affectsStation ;
+        owl:someValuesFrom railo:Station
+    ] ;
+    adms:status admsstatus:UnderDevelopment ;
+    dcterms:subject rail:disruption ;
+    owl:disjointWith railo:Cause ;
+    rdfs:isDefinedBy rail:disruptions .
+
+railo:Operator
+    a owl:Class ;
+    rdfs:label "Train operator"@en,
+        "Vervoerder"@nl ;
+    skos:definition "The company, or the brand of several companies, that runs a train service."@en,
+        "Het bedrijf, of het merk van meer bedrijven, dat een treinrit uitvoert."@nl ;
+    adms:status admsstatus:UnderDevelopment ;
+    dcterms:subject rail:train-operator ;
+    owl:disjointUnionOf ( railo:Company railo:Brand ) ;
+    rdfs:isDefinedBy rail:trains .
+
+railo:ReplacementService
+    a owl:Class ;
+    rdfs:label "Replacement service"@en,
+        "Vervangend vervoer"@nl ;
+    skos:definition "A train service that a bus, a taxi bus or a metro runs in place of a train."@en,
+        "Een treinrit die een bus, een taxibus of een metro rijdt in plaats van een trein."@nl ;
+    adms:status admsstatus:UnderDevelopment ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            railo:TrainService
+            [
+                a owl:Restriction ;
+                owl:onProperty railo:hasTrainType ;
+                owl:someValuesFrom [
+                    a owl:Class ;
+                    owl:unionOf (
+                        [
+                            a owl:Restriction ;
+                            owl:hasValue rail:bus ;
+                            owl:onProperty railo:usesVehicle
+                        ]
+                        [
+                            a owl:Restriction ;
+                            owl:hasValue rail:taxi-bus ;
+                            owl:onProperty railo:usesVehicle
+                        ]
+                        [
+                            a owl:Restriction ;
+                            owl:hasValue rail:metro ;
+                            owl:onProperty railo:usesVehicle
+                        ]
+                    )
+                ]
+            ]
+        )
+    ] ;
+    rdfs:isDefinedBy rail:trains .
+
+railo:Station
+    a owl:Class ;
+    rdfs:label "Station"@en,
+        "Station"@nl ;
+    skos:definition "A place where trains stop to let passengers get on and off."@en,
+        "Een plaats waar treinen stoppen om reizigers te laten in- en uitstappen."@nl ;
+    adms:status admsstatus:UnderDevelopment ;
+    dcterms:subject rail:station ;
+    rdfs:isDefinedBy rail:trains .
+
+railo:Stop
+    a owl:Class ;
+    rdfs:label "Stop"@en,
+        "Stop"@nl ;
+    skos:definition "A station in the timetable of one train service, with the times and the platform there."@en,
+        "Een station in de dienstregeling van één treinrit, met de tijden en het spoor daar."@nl ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onClass railo:Station ;
+        owl:onProperty railo:atStation ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger
+    ],
+        [
+            a owl:Restriction ;
+            owl:onClass railo:TrainService ;
+            owl:onProperty railo:partOfService ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger
+        ] ;
+    adms:status admsstatus:UnderDevelopment ;
+    dcterms:subject rail:stop ;
+    owl:disjointWith railo:TrainService ;
+    rdfs:isDefinedBy rail:trains .
+
+railo:TrainService
+    a owl:Class ;
+    rdfs:label "Train service"@en,
+        "Treinrit"@nl ;
+    skos:definition "One run of a train along its stops on one service date."@en,
+        "Eén rit van een trein langs zijn stops op één dienstdatum."@nl ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onClass railo:Operator ;
+        owl:onProperty railo:runBy ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger
+    ],
+        [
+            a owl:Restriction ;
+            owl:onClass railo:TrainType ;
+            owl:onProperty railo:hasTrainType ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger
+        ] ;
+    adms:status admsstatus:UnderDevelopment ;
+    dcterms:subject rail:train-service ;
+    rdfs:isDefinedBy rail:trains .
+
+railo:TrainType
+    a owl:Class ;
+    rdfs:label "Train type"@en,
+        "Treinsoort"@nl ;
+    skos:definition "The kind of service that a train offers, by how often it stops and how far it goes."@en,
+        "Het soort vervoer dat een trein biedt, naar hoe vaak hij stopt en hoe ver hij gaat."@nl ;
+    adms:status admsstatus:UnderDevelopment ;
+    dcterms:subject rail:train-type ;
+    rdfs:isDefinedBy rail:trains .
+
+railo:affectsStation
+    a owl:ObjectProperty ;
+    rdfs:label "affects station"@en,
+        "treft station"@nl ;
+    skos:definition "A station on the part of the railway where the disruption is."@en,
+        "Een station op het deel van het spoor waar de verstoring is."@nl ;
+    adms:status admsstatus:UnderDevelopment ;
+    rdfs:domain railo:Disruption ;
+    rdfs:isDefinedBy rail:disruptions ;
+    rdfs:range railo:Station .
+
+railo:arrivalDelay
+    a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "arrival delay"@en,
+        "vertraging bij aankomst"@nl ;
+    skos:definition "The minutes between the planned and the real arrival."@en,
+        "De minuten tussen de geplande en de werkelijke aankomst."@nl ;
+    adms:status admsstatus:UnderDevelopment ;
+    rdfs:domain railo:Stop ;
+    rdfs:isDefinedBy rail:trains ;
+    rdfs:range [
+        a rdfs:Datatype ;
+        owl:onDatatype xsd:integer ;
+        owl:withRestrictions (
+            [
+                xsd:minInclusive 0
+            ]
+        )
+    ] .
+
+railo:atStation
+    a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "at station"@en,
+        "op station"@nl ;
+    skos:definition "The station where the train service stops."@en,
+        "Het station waar de treinrit stopt."@nl ;
+    adms:status admsstatus:UnderDevelopment ;
+    rdfs:domain railo:Stop ;
+    rdfs:isDefinedBy rail:trains ;
+    rdfs:range railo:Station .
+
+railo:departureDelay
+    a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "departure delay"@en,
+        "vertraging bij vertrek"@nl ;
+    skos:definition "The minutes between the planned and the real departure."@en,
+        "De minuten tussen het geplande en het werkelijke vertrek."@nl ;
+    adms:status admsstatus:UnderDevelopment ;
+    rdfs:domain railo:Stop ;
+    rdfs:isDefinedBy rail:trains ;
+    rdfs:range [
+        a rdfs:Datatype ;
+        owl:onDatatype xsd:integer ;
+        owl:withRestrictions (
+            [
+                xsd:minInclusive 0
+            ]
+        )
+    ] .
+
+railo:endedAt
+    a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "ended at"@en,
+        "voorbij op"@nl ;
+    skos:definition "The moment at which the disruption is over."@en,
+        "Het moment waarop de verstoring voorbij is."@nl ;
+    adms:status admsstatus:UnderDevelopment ;
+    rdfs:domain railo:Disruption ;
+    rdfs:isDefinedBy rail:disruptions ;
+    rdfs:range xsd:dateTime .
+
+railo:hasCause
+    a owl:ObjectProperty ;
+    rdfs:label "has cause"@en,
+        "heeft oorzaak"@nl ;
+    skos:definition "What brought about the disruption, whether it was told to passengers or worked out later."@en,
+        "Wat de verstoring veroorzaakte, of het nu aan reizigers is gemeld of later is vastgesteld."@nl ;
+    adms:status admsstatus:UnderDevelopment ;
+    rdfs:domain railo:Disruption ;
+    rdfs:isDefinedBy rail:disruptions ;
+    rdfs:range railo:Cause .
+
+railo:hasCommunicatedCause
+    a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has communicated cause"@en,
+        "heeft gemelde oorzaak"@nl ;
+    skos:definition "The last cause of the disruption that passengers were told."@en,
+        "De laatste oorzaak van de verstoring die aan reizigers is gemeld."@nl ;
+    adms:status admsstatus:UnderDevelopment ;
+    rdfs:domain railo:Disruption ;
+    rdfs:isDefinedBy rail:disruptions ;
+    rdfs:range railo:Cause ;
+    rdfs:subPropertyOf railo:hasCause .
+
+railo:hasStatisticalCause
+    a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has statistical cause"@en,
+        "heeft statistische oorzaak"@nl ;
+    skos:definition "The most precise cause given during the disruption, kept for counting."@en,
+        "De meest precieze oorzaak die tijdens de verstoring is gegeven, bewaard om mee te tellen."@nl ;
+    adms:status admsstatus:UnderDevelopment ;
+    rdfs:domain railo:Disruption ;
+    rdfs:isDefinedBy rail:disruptions ;
+    rdfs:range railo:Cause ;
+    rdfs:subPropertyOf railo:hasCause .
+
+railo:hasTrainType
+    a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has train type"@en,
+        "heeft treinsoort"@nl ;
+    skos:definition "The kind of service that the train offers."@en,
+        "Het soort vervoer dat de trein biedt."@nl ;
+    adms:status admsstatus:UnderDevelopment ;
+    rdfs:domain railo:TrainService ;
+    rdfs:isDefinedBy rail:trains ;
+    rdfs:range railo:TrainType .
+
+railo:partOfService
+    a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "part of service"@en,
+        "deel van treinrit"@nl ;
+    skos:definition "The train service that the stop belongs to."@en,
+        "De treinrit waar de stop bij hoort."@nl ;
+    adms:status admsstatus:UnderDevelopment ;
+    rdfs:domain railo:Stop ;
+    rdfs:isDefinedBy rail:trains ;
+    rdfs:range railo:TrainService .
+
+railo:runBy
+    a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "run by"@en,
+        "gereden door"@nl ;
+    skos:definition "The company or the brand that runs the train service."@en,
+        "Het bedrijf of het merk dat de treinrit uitvoert."@nl ;
+    adms:status admsstatus:UnderDevelopment ;
+    rdfs:domain railo:TrainService ;
+    rdfs:isDefinedBy rail:trains ;
+    rdfs:range railo:Operator .
+
+railo:runsUnderBrand
+    a owl:ObjectProperty ;
+    rdfs:label "runs under brand"@en,
+        "rijdt onder merk"@nl ;
+    skos:definition "A brand that is on trains this company runs."@en,
+        "Een merk dat op treinen van dit bedrijf staat."@nl ;
+    adms:status admsstatus:UnderDevelopment ;
+    rdfs:domain railo:Company ;
+    rdfs:isDefinedBy rail:trains ;
+    rdfs:range railo:Brand .
+
+railo:startedAt
+    a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "started at"@en,
+        "begonnen op"@nl ;
+    skos:definition "The moment from which passengers are told about the disruption."@en,
+        "Het moment vanaf wanneer de verstoring aan reizigers wordt gemeld."@nl ;
+    adms:status admsstatus:UnderDevelopment ;
+    rdfs:domain railo:Disruption ;
+    rdfs:isDefinedBy rail:disruptions ;
+    rdfs:range xsd:dateTime .
+
+railo:usesVehicle
+    a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "uses vehicle"@en,
+        "gebruikt voertuig"@nl ;
+    skos:definition "What passengers travel in, as one of the terms below Vehicle."@en,
+        "Waarin reizigers reizen, als een van de begrippen onder Voertuig."@nl ;
+    adms:status admsstatus:UnderDevelopment ;
+    rdfs:domain railo:TrainType ;
+    rdfs:isDefinedBy rail:trains ;
+    rdfs:range skos:Concept .
+
 rail:operator-codes
     a rdfs:Datatype ;
     rdfs:label "Operators"@en,
@@ -1898,6 +2254,188 @@ rail:zlsm
     skos:inScheme rail:trains ;
     adms:status admsstatus:UnderDevelopment ;
     skos:notation "ZLSM"^^rail:operator-codes .
+
+railid:arriva
+    a owl:NamedIndividual,
+        railo:Company ;
+    rdfs:label "Arriva"@en,
+        "Arriva"@nl ;
+    skos:definition "A company that runs regional trains and buses in several parts of the Netherlands."@en,
+        "Een bedrijf dat regionale treinen en bussen rijdt in verschillende delen van Nederland."@nl ;
+    adms:status admsstatus:UnderDevelopment ;
+    dcterms:subject rail:arriva ;
+    railo:runsUnderBrand railid:blauwnet,
+        railid:rrreis ;
+    rdfs:isDefinedBy rail:trains .
+
+railid:blauwnet
+    a owl:NamedIndividual,
+        railo:Brand ;
+    rdfs:label "Blauwnet"@en,
+        "Blauwnet"@nl ;
+    skos:definition "A brand for regional public transport in the east of the Netherlands."@en,
+        "Een merk voor regionaal openbaar vervoer in het oosten van Nederland."@nl ;
+    adms:status admsstatus:UnderDevelopment ;
+    dcterms:subject rail:blauwnet ;
+    rdfs:isDefinedBy rail:trains .
+
+railid:breng
+    a owl:NamedIndividual,
+        railo:Brand ;
+    rdfs:label "Breng"@en,
+        "Breng"@nl ;
+    skos:definition "A brand for public transport around Arnhem and Nijmegen. It had trains between Arnhem and Doetinchem until December 2025."@en,
+        "Een merk voor openbaar vervoer rond Arnhem en Nijmegen. Het had tot december 2025 treinen tussen Arnhem en Doetinchem."@nl ;
+    adms:status admsstatus:UnderDevelopment ;
+    dcterms:subject rail:breng ;
+    rdfs:isDefinedBy rail:trains .
+
+railid:db
+    a owl:NamedIndividual,
+        railo:Company ;
+    rdfs:label "DB"@en,
+        "DB"@nl ;
+    skos:definition "The national railway company of Germany. Some of its regional trains cross the border."@en,
+        "Het nationale spoorwegbedrijf van Duitsland. Een deel van zijn regionale treinen rijdt over de grens."@nl ;
+    adms:status admsstatus:UnderDevelopment ;
+    dcterms:subject rail:db ;
+    rdfs:isDefinedBy rail:trains .
+
+railid:eurobahn
+    a owl:NamedIndividual,
+        railo:Company ;
+    rdfs:label "Eurobahn"@en,
+        "Eurobahn"@nl ;
+    skos:definition "A German company for regional trains, some of which cross the border to the Netherlands."@en,
+        "Een Duits bedrijf voor regionale treinen, waarvan een deel over de grens naar Nederland rijdt."@nl ;
+    adms:status admsstatus:UnderDevelopment ;
+    dcterms:subject rail:eurobahn ;
+    rdfs:isDefinedBy rail:trains .
+
+railid:european-sleeper
+    a owl:NamedIndividual,
+        railo:Company ;
+    rdfs:label "European Sleeper"@en,
+        "European Sleeper"@nl ;
+    skos:definition "A company that runs night trains between several countries in Europe."@en,
+        "Een bedrijf dat nachttreinen rijdt tussen verschillende landen in Europa."@nl ;
+    adms:status admsstatus:UnderDevelopment ;
+    dcterms:subject rail:european-sleeper ;
+    rdfs:isDefinedBy rail:trains .
+
+railid:keolis
+    a owl:NamedIndividual,
+        railo:Company ;
+    rdfs:label "Keolis"@en,
+        "Keolis"@nl ;
+    skos:definition "A company that runs regional trains and buses in the Netherlands."@en,
+        "Een bedrijf dat regionale treinen en bussen rijdt in Nederland."@nl ;
+    adms:status admsstatus:UnderDevelopment ;
+    dcterms:subject rail:keolis ;
+    railo:runsUnderBrand railid:blauwnet,
+        railid:rrreis ;
+    rdfs:isDefinedBy rail:trains .
+
+railid:nmbs
+    a owl:NamedIndividual,
+        railo:Company ;
+    rdfs:label "NMBS"@en,
+        "NMBS"@nl ;
+    skos:definition "The national railway company of Belgium."@en,
+        "Het nationale spoorwegbedrijf van België."@nl ;
+    adms:status admsstatus:UnderDevelopment ;
+    dcterms:subject rail:nmbs ;
+    rdfs:isDefinedBy rail:trains .
+
+railid:ns
+    a owl:NamedIndividual,
+        railo:Company ;
+    rdfs:label "NS"@en,
+        "NS"@nl ;
+    skos:definition "The largest passenger railway company of the Netherlands, owned by the state."@en,
+        "Het grootste spoorwegbedrijf voor reizigers van Nederland, eigendom van de staat."@nl ;
+    adms:status admsstatus:UnderDevelopment ;
+    dcterms:subject rail:ns ;
+    railo:runsUnderBrand railid:r-net ;
+    rdfs:isDefinedBy rail:trains .
+
+railid:ns-international
+    a owl:NamedIndividual,
+        railo:Company ;
+    rdfs:label "NS International"@en,
+        "NS International"@nl ;
+    skos:definition "The part of NS for trains to other countries, such as the Eurostar, ICE and EuroCity."@en,
+        "Het onderdeel van NS voor treinen naar het buitenland, zoals de Eurostar, ICE en EuroCity."@nl ;
+    adms:status admsstatus:UnderDevelopment ;
+    dcterms:subject rail:ns-international ;
+    rdfs:isDefinedBy rail:trains .
+
+railid:qbuzz
+    a owl:NamedIndividual,
+        railo:Company ;
+    rdfs:label "Qbuzz"@en,
+        "Qbuzz"@nl ;
+    skos:definition "A company that runs regional trains and buses in the Netherlands."@en,
+        "Een bedrijf dat regionale treinen en bussen rijdt in Nederland."@nl ;
+    adms:status admsstatus:UnderDevelopment ;
+    dcterms:subject rail:qbuzz ;
+    railo:runsUnderBrand railid:r-net ;
+    rdfs:isDefinedBy rail:trains .
+
+railid:r-net
+    a owl:NamedIndividual,
+        railo:Brand ;
+    rdfs:label "R-net"@en,
+        "R-net"@nl ;
+    skos:definition "A brand for regional public transport in the Randstad and around it. NS and Qbuzz run its trains."@en,
+        "Een merk voor regionaal openbaar vervoer in en rond de Randstad. NS en Qbuzz rijden de treinen."@nl ;
+    adms:status admsstatus:UnderDevelopment ;
+    dcterms:subject rail:r-net ;
+    rdfs:isDefinedBy rail:trains .
+
+railid:rrreis
+    a owl:NamedIndividual,
+        railo:Brand ;
+    rdfs:label "RRReis"@en,
+        "RRReis"@nl ;
+    skos:definition "A brand for regional public transport in the middle and east of the Netherlands."@en,
+        "Een merk voor regionaal openbaar vervoer in het midden en oosten van Nederland."@nl ;
+    adms:status admsstatus:UnderDevelopment ;
+    dcterms:subject rail:rrreis ;
+    rdfs:isDefinedBy rail:trains .
+
+railid:tcs
+    a owl:NamedIndividual,
+        railo:Company ;
+    rdfs:label "TCS"@en,
+        "TCS"@nl ;
+    skos:definition "A company that runs trains between Venlo and Mönchengladbach."@en,
+        "Een bedrijf dat treinen rijdt tussen Venlo en Mönchengladbach."@nl ;
+    adms:status admsstatus:UnderDevelopment ;
+    dcterms:subject rail:tcs ;
+    rdfs:isDefinedBy rail:trains .
+
+railid:vias
+    a owl:NamedIndividual,
+        railo:Company ;
+    rdfs:label "VIAS"@en,
+        "VIAS"@nl ;
+    skos:definition "A German company for regional trains, some of which cross the border to the Netherlands."@en,
+        "Een Duits bedrijf voor regionale treinen, waarvan een deel over de grens naar Nederland rijdt."@nl ;
+    adms:status admsstatus:UnderDevelopment ;
+    dcterms:subject rail:vias ;
+    rdfs:isDefinedBy rail:trains .
+
+railid:zlsm
+    a owl:NamedIndividual,
+        railo:Company ;
+    rdfs:label "ZLSM"@en,
+        "ZLSM"@nl ;
+    skos:definition "A museum railway with steam trains in the south of Limburg."@en,
+        "Een museumspoorlijn met stoomtreinen in Zuid-Limburg."@nl ;
+    adms:status admsstatus:UnderDevelopment ;
+    dcterms:subject rail:zlsm ;
+    rdfs:isDefinedBy rail:trains .
 
 cmns-av:usageNote
     a owl:AnnotationProperty ;

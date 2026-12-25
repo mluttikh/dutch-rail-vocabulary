@@ -1,0 +1,149 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Stop",
+ "page": "o/Stop.html",
+ "name": "Stop",
+ "kind": "class",
+ "id": "Stop",
+ "path": "vocab/trains/_ontology/Stop.ttl",
+ "module": {
+  "id": "trains",
+  "title": "Trains and stations"
+ },
+ "labels": {
+  "en": "Stop",
+  "nl": "Stop"
+ },
+ "definitions": {
+  "en": "A station in the timetable of one train service, with the times and the platform there.",
+  "nl": "Een station in de dienstregeling van één treinrit, met de tijden en het spoor daar."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [],
+ "terms": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/stop"
+ ],
+ "superclasses": [],
+ "subclasses": [],
+ "disjoint": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/TrainService"
+ ],
+ "disjointSiblings": [],
+ "rules": [
+  [
+   {
+    "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/atStation"
+   },
+   ": exactly 1 ",
+   {
+    "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Station"
+   }
+  ],
+  [
+   {
+    "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/partOfService"
+   },
+   ": exactly 1 ",
+   {
+    "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/TrainService"
+   }
+  ]
+ ],
+ "inheritedRules": [],
+ "equivalent": [],
+ "divisions": [],
+ "keys": [],
+ "properties": [
+  {
+   "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/arrivalDelay",
+   "range": [
+    [
+     {
+      "key": "http://www.w3.org/2001/XMLSchema#integer"
+     },
+     " (at least 0)"
+    ]
+   ]
+  },
+  {
+   "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/atStation",
+   "range": [
+    [
+     {
+      "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Station"
+     }
+    ]
+   ]
+  },
+  {
+   "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/departureDelay",
+   "range": [
+    [
+     {
+      "key": "http://www.w3.org/2001/XMLSchema#integer"
+     },
+     " (at least 0)"
+    ]
+   ]
+  },
+  {
+   "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/partOfService",
+   "range": [
+    [
+     {
+      "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/TrainService"
+     }
+    ]
+   ]
+  }
+ ],
+ "inheritedProperties": [],
+ "members": [],
+ "usedBy": [
+  {
+   "how": "Checked by the SHACL rules",
+   "keys": [
+    "https://mluttikh.github.io/dutch-rail-vocabulary/def/shapes/Stop"
+   ]
+  }
+ ],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Trains and stations"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Stop is a top class: it is not a kind of another class."
+  },
+  {
+   "aspect": "has",
+   "text": "Every Stop at station: exactly 1 Station."
+  },
+  {
+   "aspect": "has",
+   "text": "Every Stop part of service: exactly 1 Train service."
+  },
+  {
+   "aspect": "not",
+   "text": "A Stop is never also a Train service."
+  }
+ ]
+}

@@ -25,3 +25,9 @@ Passenger trains in the Netherlands and what became of them: stations, train ser
 
 - Counting a cancelled stop as on time.
 
+## Questions it answers
+
+- Which Companies run under brand Blauwnet? (a good first question)
+- Which Brands are there?
+- Which Companies are there?
+

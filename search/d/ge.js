@@ -1,1 +1,1 @@
-TermloomShard("d/ge",{"general":[192],"german":[8,28],"germany":[0],"get":[24],"getting":[140]});
+TermloomShard("d/ge",{"general":[232],"german":[13,14,48,49],"germany":[0,1],"get":[41,43],"getting":[180]});

@@ -1,0 +1,88 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/departureDelay",
+ "page": "o/departureDelay.html",
+ "name": "departure delay",
+ "kind": "datatype",
+ "id": "departureDelay",
+ "path": "vocab/trains/_ontology/departureDelay.ttl",
+ "module": {
+  "id": "trains",
+  "title": "Trains and stations"
+ },
+ "labels": {
+  "en": "departure delay",
+  "nl": "vertraging bij vertrek"
+ },
+ "definitions": {
+  "en": "The minutes between the planned and the real departure.",
+  "nl": "De minuten tussen het geplande en het werkelijke vertrek."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [],
+ "terms": [],
+ "domain": [
+  [
+   {
+    "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Stop"
+   }
+  ]
+ ],
+ "range": [
+  [
+   {
+    "key": "http://www.w3.org/2001/XMLSchema#integer"
+   },
+   " (at least 0)"
+  ]
+ ],
+ "superproperties": [],
+ "subproperties": [],
+ "inverse": [],
+ "characteristics": [
+  "functional"
+ ],
+ "same": [],
+ "disjointProperties": [],
+ "chains": [],
+ "relationship": null,
+ "usedBy": [
+  {
+   "how": "Checked by the SHACL rules",
+   "keys": [
+    "https://mluttikh.github.io/dutch-rail-vocabulary/def/shapes/Stop"
+   ]
+  }
+ ],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Trains and stations"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "departure delay gives Stop a value: whole number (at least 0)."
+  },
+  {
+   "aspect": "has",
+   "text": "It is functional: a thing has it once, or not at all."
+  }
+ ]
+}

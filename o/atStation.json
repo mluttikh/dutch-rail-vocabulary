@@ -1,0 +1,108 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/atStation",
+ "page": "o/atStation.html",
+ "name": "at station",
+ "kind": "object",
+ "id": "atStation",
+ "path": "vocab/trains/_ontology/atStation.ttl",
+ "module": {
+  "id": "trains",
+  "title": "Trains and stations"
+ },
+ "labels": {
+  "en": "at station",
+  "nl": "op station"
+ },
+ "definitions": {
+  "en": "The station where the train service stops.",
+  "nl": "Het station waar de treinrit stopt."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [],
+ "terms": [],
+ "domain": [
+  [
+   {
+    "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Stop"
+   }
+  ]
+ ],
+ "range": [
+  [
+   {
+    "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Station"
+   }
+  ]
+ ],
+ "superproperties": [],
+ "subproperties": [],
+ "inverse": [],
+ "characteristics": [
+  "functional"
+ ],
+ "same": [],
+ "disjointProperties": [],
+ "chains": [],
+ "relationship": {
+  "from": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Stop",
+  "to": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Station",
+  "forward": {
+   "min": 1,
+   "max": 1
+  },
+  "reverse": {
+   "min": 0,
+   "max": null
+  },
+  "shape": "many-to-one",
+  "text": "Each Stop links to exactly one Station; each Station is linked from any number of Stops.",
+  "short": "exactly one Station per Stop; any number of Stops per Station",
+  "toWords": "exactly one Station"
+ },
+ "usedBy": [
+  {
+   "how": "Checked by the SHACL rules",
+   "keys": [
+    "https://mluttikh.github.io/dutch-rail-vocabulary/def/shapes/Stop"
+   ]
+  },
+  {
+   "how": "In the rules of",
+   "keys": [
+    "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Stop"
+   ]
+  }
+ ],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Trains and stations"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "at station links Stop to Station."
+  },
+  {
+   "aspect": "has",
+   "text": "Each Stop links to exactly one Station; each Station is linked from any number of Stops (many-to-one)."
+  }
+ ]
+}

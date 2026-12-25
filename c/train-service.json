@@ -66,7 +66,9 @@
  ],
  "codes": [],
  "mappings": [],
- "classes": [],
+ "classes": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/TrainService"
+ ],
  "notConfusedWith": [
   {
    "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-number",
@@ -106,6 +108,10 @@
   {
    "aspect": "is",
    "text": "It is related to Service date, Stop, Train line, Train number, Train operator, Train type and 1 more."
+  },
+  {
+   "aspect": "is",
+   "text": "In the ontology it is the class Train service."
   }
  ]
 }

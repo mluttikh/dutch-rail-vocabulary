@@ -1,9 +1,11 @@
 @prefix adms: <http://www.w3.org/ns/adms#> .
 @prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix railo: <https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix shapes: <https://mluttikh.github.io/dutch-rail-vocabulary/def/shapes/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 shapes:ConceptDefinition
     sh:path skos:definition ;
@@ -39,6 +41,39 @@ shapes:ConceptStatus
     sh:message "needs exactly one status: draft, approved, deprecated or withdrawn." ;
     sh:minCount 1 .
 
+shapes:Disruption
+    a sh:NodeShape ;
+    sh:targetClass railo:Disruption ;
+    sh:property [
+        sh:path railo:affectsStation ;
+        sh:class railo:Station ;
+        sh:minCount 1
+    ],
+        [
+            sh:path railo:endedAt ;
+            sh:datatype xsd:dateTime ;
+            sh:maxCount 1
+        ],
+        [
+            sh:path railo:hasCause ;
+            sh:class railo:Cause
+        ],
+        [
+            sh:path railo:hasCommunicatedCause ;
+            sh:class railo:Cause ;
+            sh:maxCount 1
+        ],
+        [
+            sh:path railo:hasStatisticalCause ;
+            sh:class railo:Cause ;
+            sh:maxCount 1
+        ],
+        [
+            sh:path railo:startedAt ;
+            sh:datatype xsd:dateTime ;
+            sh:maxCount 1
+        ] .
+
 shapes:OneDefinitionPerLanguage
     sh:path skos:definition ;
     sh:message "has more than one definition in a language. Join them into one." ;
@@ -59,3 +94,47 @@ shapes:SchemeShape
         sh:message "module has no name." ;
         sh:minCount 1
     ] .
+
+shapes:Stop
+    a sh:NodeShape ;
+    sh:targetClass railo:Stop ;
+    sh:property [
+        sh:path railo:arrivalDelay ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1 ;
+        sh:minInclusive 0
+    ],
+        [
+            sh:path railo:atStation ;
+            sh:class railo:Station ;
+            sh:maxCount 1 ;
+            sh:minCount 1
+        ],
+        [
+            sh:path railo:departureDelay ;
+            sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:minInclusive 0
+        ],
+        [
+            sh:path railo:partOfService ;
+            sh:class railo:TrainService ;
+            sh:maxCount 1 ;
+            sh:minCount 1
+        ] .
+
+shapes:TrainService
+    a sh:NodeShape ;
+    sh:targetClass railo:TrainService ;
+    sh:property [
+        sh:path railo:hasTrainType ;
+        sh:class railo:TrainType ;
+        sh:maxCount 1 ;
+        sh:minCount 1
+    ],
+        [
+            sh:path railo:runBy ;
+            sh:class railo:Operator ;
+            sh:maxCount 1 ;
+            sh:minCount 1
+        ] .

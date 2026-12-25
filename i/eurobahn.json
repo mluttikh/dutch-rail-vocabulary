@@ -1,0 +1,67 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/id/eurobahn",
+ "page": "i/eurobahn.html",
+ "name": "Eurobahn",
+ "kind": "individual",
+ "id": "eurobahn",
+ "path": "vocab/trains/_individuals/eurobahn.ttl",
+ "module": {
+  "id": "trains",
+  "title": "Trains and stations"
+ },
+ "labels": {
+  "en": "Eurobahn",
+  "nl": "Eurobahn"
+ },
+ "definitions": {
+  "en": "A German company for regional trains, some of which cross the border to the Netherlands.",
+  "nl": "Een Duits bedrijf voor regionale treinen, waarvan een deel over de grens naar Nederland rijdt."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [],
+ "terms": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/eurobahn"
+ ],
+ "types": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Company"
+ ],
+ "values": [
+  {
+   "prop": "http://purl.org/dc/terms/subject",
+   "value": {
+    "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/eurobahn"
+   }
+  }
+ ],
+ "sameAs": [],
+ "differentFrom": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Trains and stations"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Eurobahn is a Company."
+  }
+ ]
+}

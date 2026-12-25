@@ -6,6 +6,7 @@ A problem on the railway that makes several trains late or cancelled, and that p
 
 - Disruption is a top term of Disruptions and causes.
 - It is related to Affected station, Cause, Disruption duration, End of a disruption and Start of a disruption.
+- In the ontology it is the class Disruption.
 - Also called: service disruption, train disruption.
 - Usage: Don't compare the number of disruptions before and after 2017, because NS then began to announce many more short ones.
 - Usage: Don't look for a disruption behind every late train, because NS only announces one when several trains are affected.

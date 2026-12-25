@@ -1,0 +1,108 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/partOfService",
+ "page": "o/partOfService.html",
+ "name": "part of service",
+ "kind": "object",
+ "id": "partOfService",
+ "path": "vocab/trains/_ontology/partOfService.ttl",
+ "module": {
+  "id": "trains",
+  "title": "Trains and stations"
+ },
+ "labels": {
+  "en": "part of service",
+  "nl": "deel van treinrit"
+ },
+ "definitions": {
+  "en": "The train service that the stop belongs to.",
+  "nl": "De treinrit waar de stop bij hoort."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [],
+ "terms": [],
+ "domain": [
+  [
+   {
+    "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Stop"
+   }
+  ]
+ ],
+ "range": [
+  [
+   {
+    "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/TrainService"
+   }
+  ]
+ ],
+ "superproperties": [],
+ "subproperties": [],
+ "inverse": [],
+ "characteristics": [
+  "functional"
+ ],
+ "same": [],
+ "disjointProperties": [],
+ "chains": [],
+ "relationship": {
+  "from": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Stop",
+  "to": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/TrainService",
+  "forward": {
+   "min": 1,
+   "max": 1
+  },
+  "reverse": {
+   "min": 0,
+   "max": null
+  },
+  "shape": "many-to-one",
+  "text": "Each Stop links to exactly one Train service; each Train service is linked from any number of Stops.",
+  "short": "exactly one Train service per Stop; any number of Stops per Train service",
+  "toWords": "exactly one Train service"
+ },
+ "usedBy": [
+  {
+   "how": "Checked by the SHACL rules",
+   "keys": [
+    "https://mluttikh.github.io/dutch-rail-vocabulary/def/shapes/Stop"
+   ]
+  },
+  {
+   "how": "In the rules of",
+   "keys": [
+    "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Stop"
+   ]
+  }
+ ],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Trains and stations"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "part of service links Stop to Train service."
+  },
+  {
+   "aspect": "has",
+   "text": "Each Stop links to exactly one Train service; each Train service is linked from any number of Stops (many-to-one)."
+  }
+ ]
+}

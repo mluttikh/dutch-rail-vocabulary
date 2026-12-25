@@ -62,18 +62,18 @@
   }
  ],
  "minimum": null,
- "score": 0.87,
- "passed": 941,
- "applicable": 1082,
+ "score": 0.866,
+ "passed": 1065,
+ "applicable": 1230,
  "ready": 0,
- "total": 135,
+ "total": 159,
  "modules": {
   "trains": {
-   "score": 0.859,
-   "passed": 317,
-   "applicable": 369,
+   "score": 0.854,
+   "passed": 399,
+   "applicable": 467,
    "ready": 0,
-   "total": 46,
+   "total": 62,
    "complete": false,
    "gaps": {
     "definition": 0,
@@ -81,7 +81,7 @@
     "synonyms": 0,
     "datatype": 0,
     "owner": 0,
-    "approved": 46,
+    "approved": 62,
     "ai-checked": 0,
     "disambiguated": 0,
     "clean-text": 0,
@@ -113,11 +113,11 @@
    }
   },
   "disruptions": {
-   "score": 0.875,
-   "passed": 624,
-   "applicable": 713,
+   "score": 0.873,
+   "passed": 666,
+   "applicable": 763,
    "ready": 0,
-   "total": 89,
+   "total": 97,
    "complete": false,
    "gaps": {
     "definition": 0,
@@ -125,7 +125,7 @@
     "synonyms": 0,
     "datatype": 0,
     "owner": 0,
-    "approved": 89,
+    "approved": 97,
     "ai-checked": 0,
     "disambiguated": 0,
     "clean-text": 0,
@@ -373,6 +373,78 @@
    "approved"
   ],
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/obstruction-on-the-track": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Brand": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Cause": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Company": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Disruption": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Operator": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/ReplacementService": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Station": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Stop": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/TrainService": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/TrainType": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/affectsStation": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/arrivalDelay": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/atStation": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/departureDelay": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/endedAt": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/hasCause": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/hasCommunicatedCause": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/hasStatisticalCause": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/hasTrainType": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/partOfService": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/runBy": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/runsUnderBrand": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/startedAt": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/usesVehicle": [
    "approved"
   ],
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/overrunning-engineering-works": [

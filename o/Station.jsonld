@@ -1,0 +1,47 @@
+{
+ "@context": {
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "dcterms": "http://purl.org/dc/terms/",
+  "owl": "http://www.w3.org/2002/07/owl#",
+  "rail": "https://mluttikh.github.io/dutch-rail-vocabulary/def/",
+  "railo": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/",
+  "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "railo:Station",
+   "@type": "owl:Class",
+   "rdfs:label": [
+    {
+     "@value": "Station",
+     "@language": "en"
+    },
+    {
+     "@value": "Station",
+     "@language": "nl"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "A place where trains stop to let passengers get on and off.",
+     "@language": "en"
+    },
+    {
+     "@value": "Een plaats waar treinen stoppen om reizigers te laten in- en uitstappen.",
+     "@language": "nl"
+    }
+   ],
+   "adms:status": {
+    "@id": "admsstatus:UnderDevelopment"
+   },
+   "dcterms:subject": {
+    "@id": "rail:station"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "rail:trains"
+   }
+  }
+ ]
+}

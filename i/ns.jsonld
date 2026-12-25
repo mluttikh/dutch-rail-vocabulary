@@ -1,0 +1,54 @@
+{
+ "@context": {
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "dcterms": "http://purl.org/dc/terms/",
+  "owl": "http://www.w3.org/2002/07/owl#",
+  "rail": "https://mluttikh.github.io/dutch-rail-vocabulary/def/",
+  "railid": "https://mluttikh.github.io/dutch-rail-vocabulary/id/",
+  "railo": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/",
+  "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "railid:ns",
+   "@type": [
+    "owl:NamedIndividual",
+    "railo:Company"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "NS",
+     "@language": "en"
+    },
+    {
+     "@value": "NS",
+     "@language": "nl"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "The largest passenger railway company of the Netherlands, owned by the state.",
+     "@language": "en"
+    },
+    {
+     "@value": "Het grootste spoorwegbedrijf voor reizigers van Nederland, eigendom van de staat.",
+     "@language": "nl"
+    }
+   ],
+   "adms:status": {
+    "@id": "admsstatus:UnderDevelopment"
+   },
+   "dcterms:subject": {
+    "@id": "rail:ns"
+   },
+   "railo:runsUnderBrand": {
+    "@id": "railid:r-net"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "rail:trains"
+   }
+  }
+ ]
+}

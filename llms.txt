@@ -10,8 +10,8 @@ Every term, group of terms, class, property and individual has a page (HTML) and
 
 ## Modules
 
-- [Trains and stations](https://mluttikh.github.io/dutch-rail-vocabulary/m/trains.html): 46 terms. Stations, train services, their stops, and how late they are.
-- [Disruptions and causes](https://mluttikh.github.io/dutch-rail-vocabulary/m/disruptions.html): 89 terms. Disruptions that passengers are told about, and what causes them.
+- [Trains and stations](https://mluttikh.github.io/dutch-rail-vocabulary/m/trains.html): 46 terms, 8 classes. Stations, train services, their stops, and how late they are.
+- [Disruptions and causes](https://mluttikh.github.io/dutch-rail-vocabulary/m/disruptions.html): 89 terms, 2 classes. Disruptions that passengers are told about, and what causes them.
 
 ## Data
 

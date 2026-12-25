@@ -55,7 +55,14 @@
  "mentionedIn": [],
  "memberOf": [],
  "more": [],
- "usedBy": [],
+ "usedBy": [
+  {
+   "how": "In the rules of",
+   "keys": [
+    "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/ReplacementService"
+   ]
+  }
+ ],
  "nonExamples": [],
  "stewards": [
   "@mluttikh"

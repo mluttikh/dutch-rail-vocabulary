@@ -1,0 +1,108 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/runBy",
+ "page": "o/runBy.html",
+ "name": "run by",
+ "kind": "object",
+ "id": "runBy",
+ "path": "vocab/trains/_ontology/runBy.ttl",
+ "module": {
+  "id": "trains",
+  "title": "Trains and stations"
+ },
+ "labels": {
+  "en": "run by",
+  "nl": "gereden door"
+ },
+ "definitions": {
+  "en": "The company or the brand that runs the train service.",
+  "nl": "Het bedrijf of het merk dat de treinrit uitvoert."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [],
+ "terms": [],
+ "domain": [
+  [
+   {
+    "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/TrainService"
+   }
+  ]
+ ],
+ "range": [
+  [
+   {
+    "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Operator"
+   }
+  ]
+ ],
+ "superproperties": [],
+ "subproperties": [],
+ "inverse": [],
+ "characteristics": [
+  "functional"
+ ],
+ "same": [],
+ "disjointProperties": [],
+ "chains": [],
+ "relationship": {
+  "from": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/TrainService",
+  "to": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Operator",
+  "forward": {
+   "min": 1,
+   "max": 1
+  },
+  "reverse": {
+   "min": 0,
+   "max": null
+  },
+  "shape": "many-to-one",
+  "text": "Each Train service links to exactly one Train operator; each Train operator is linked from any number of Train services.",
+  "short": "exactly one Train operator per Train service; any number of Train services per Train operator",
+  "toWords": "exactly one Train operator"
+ },
+ "usedBy": [
+  {
+   "how": "Checked by the SHACL rules",
+   "keys": [
+    "https://mluttikh.github.io/dutch-rail-vocabulary/def/shapes/TrainService"
+   ]
+  },
+  {
+   "how": "In the rules of",
+   "keys": [
+    "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/TrainService"
+   ]
+  }
+ ],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Trains and stations"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "run by links Train service to Train operator."
+  },
+  {
+   "aspect": "has",
+   "text": "Each Train service links to exactly one Train operator; each Train operator is linked from any number of Train services (many-to-one)."
+  }
+ ]
+}

@@ -1,1 +1,1 @@
-TermloomShard("d/po",{"points":[66,76,133,161],"police":[58,112],"power":[115,140]});
+TermloomShard("d/po",{"points":[96,110,173,201],"police":[86,150],"power":[154,180]});

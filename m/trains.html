@@ -80,7 +80,7 @@
 <main class="wrap">
 <nav class="crumbs"><a href="../index.html">Home</a> › Trains and stations</nav>
 <h1>Trains and stations</h1>
-<p class="lead">Stations, train services, their stops, and how late they are.</p><p class="muted">46 terms · 46 draft · steward @mluttikh · stage <a href="trains/progress.html" title="How far this module is">Taxonomy</a>: terms are arranged as broader and narrower</p>
+<p class="lead">Stations, train services, their stops, and how late they are.</p><p class="muted">46 terms · 46 draft · steward @mluttikh · stage <a href="trains/progress.html" title="How far this module is">Ontology</a>: classes and properties with rules describe things in data</p>
 <h2 id="terms">Terms</h2>
 <div class="toolbar js-only">
   <button type="button" data-tree="open">Expand all</button>
@@ -258,10 +258,87 @@
 <ul><li>If someone asks how many trains were late, ask from how many minutes on, and whether they mean arrivals or departures.</li></ul>
 <h3>Common mistakes</h3>
 <ul><li>Counting a cancelled stop as on time.</li></ul>
-</details><p class="muted small"><a href="trains/progress.html">How far this module is</a>: its stage, what it still needs, its readiness for data and AI, and its test cards.</p>
+</details><h2 id="answers">Questions this module answers</h2>
+<ul class="answers">
+  <li><span class="chip">start here</span> Which Companies run under brand Blauwnet?</li>
+  <li>Which Brands are there?</li>
+  <li>Which Companies are there?</li>
+</ul>
+<details class="onto-more" id="classes">
+<summary><h2>Ontology</h2> <span class="muted">8 classes and 8 properties, 16 individuals: for data and AI teams</span></summary>
+<p class="muted">Classes say what things are and what they have; they model the terms above.</p>
+<h3>Classes</h3><ul class="tree root">
+  <li>
+    <span class="leaf"><a href="../o/ReplacementService.html" title="A train service that a bus, a taxi bus or a metro runs in place of a train.">Replacement service</a><span class="badge s-draft"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.1 2.182a10 10 0 0 1 3.8 0"/><path d="M13.9 21.818a10 10 0 0 1-3.8 0"/><path d="M17.609 3.721a10 10 0 0 1 2.69 2.7"/><path d="M2.182 13.9a10 10 0 0 1 0-3.8"/><path d="M20.279 17.609a10 10 0 0 1-2.7 2.69"/><path d="M21.818 10.1a10 10 0 0 1 0 3.8"/><path d="M3.721 6.391a10 10 0 0 1 2.7-2.69"/><path d="M6.391 20.279a10 10 0 0 1-2.69-2.7"/></svg>Draft</span></span>
+  </li>
+  <li>
+    <span class="leaf"><a href="../o/Station.html" title="A place where trains stop to let passengers get on and off.">Station</a><span class="badge s-draft"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.1 2.182a10 10 0 0 1 3.8 0"/><path d="M13.9 21.818a10 10 0 0 1-3.8 0"/><path d="M17.609 3.721a10 10 0 0 1 2.69 2.7"/><path d="M2.182 13.9a10 10 0 0 1 0-3.8"/><path d="M20.279 17.609a10 10 0 0 1-2.7 2.69"/><path d="M21.818 10.1a10 10 0 0 1 0 3.8"/><path d="M3.721 6.391a10 10 0 0 1 2.7-2.69"/><path d="M6.391 20.279a10 10 0 0 1-2.69-2.7"/></svg>Draft</span></span>
+  </li>
+  <li>
+    <span class="leaf"><a href="../o/Stop.html" title="A station in the timetable of one train service, with the times and the platform there.">Stop</a><span class="badge s-draft"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.1 2.182a10 10 0 0 1 3.8 0"/><path d="M13.9 21.818a10 10 0 0 1-3.8 0"/><path d="M17.609 3.721a10 10 0 0 1 2.69 2.7"/><path d="M2.182 13.9a10 10 0 0 1 0-3.8"/><path d="M20.279 17.609a10 10 0 0 1-2.7 2.69"/><path d="M21.818 10.1a10 10 0 0 1 0 3.8"/><path d="M3.721 6.391a10 10 0 0 1 2.7-2.69"/><path d="M6.391 20.279a10 10 0 0 1-2.69-2.7"/></svg>Draft</span></span>
+  </li>
+  <li>
+    <details open>
+      <summary><a href="../o/Operator.html" title="The company, or the brand of several companies, that runs a train service.">Train operator</a><span class="badge s-draft"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.1 2.182a10 10 0 0 1 3.8 0"/><path d="M13.9 21.818a10 10 0 0 1-3.8 0"/><path d="M17.609 3.721a10 10 0 0 1 2.69 2.7"/><path d="M2.182 13.9a10 10 0 0 1 0-3.8"/><path d="M20.279 17.609a10 10 0 0 1-2.7 2.69"/><path d="M21.818 10.1a10 10 0 0 1 0 3.8"/><path d="M3.721 6.391a10 10 0 0 1 2.7-2.69"/><path d="M6.391 20.279a10 10 0 0 1-2.69-2.7"/></svg>Draft</span><span class="count">2</span></summary>
+      <ul class="tree">
+  <li>
+    <span class="leaf"><a href="../o/Brand.html" title="A name under which one or more companies run trains, such as Blauwnet.">Brand</a><span class="badge s-draft"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.1 2.182a10 10 0 0 1 3.8 0"/><path d="M13.9 21.818a10 10 0 0 1-3.8 0"/><path d="M17.609 3.721a10 10 0 0 1 2.69 2.7"/><path d="M2.182 13.9a10 10 0 0 1 0-3.8"/><path d="M20.279 17.609a10 10 0 0 1-2.7 2.69"/><path d="M21.818 10.1a10 10 0 0 1 0 3.8"/><path d="M3.721 6.391a10 10 0 0 1 2.7-2.69"/><path d="M6.391 20.279a10 10 0 0 1-2.69-2.7"/></svg>Draft</span></span>
+  </li>
+  <li>
+    <span class="leaf"><a href="../o/Company.html" title="A train operator that is one company, such as NS.">Company</a><span class="badge s-draft"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.1 2.182a10 10 0 0 1 3.8 0"/><path d="M13.9 21.818a10 10 0 0 1-3.8 0"/><path d="M17.609 3.721a10 10 0 0 1 2.69 2.7"/><path d="M2.182 13.9a10 10 0 0 1 0-3.8"/><path d="M20.279 17.609a10 10 0 0 1-2.7 2.69"/><path d="M21.818 10.1a10 10 0 0 1 0 3.8"/><path d="M3.721 6.391a10 10 0 0 1 2.7-2.69"/><path d="M6.391 20.279a10 10 0 0 1-2.69-2.7"/></svg>Draft</span></span>
+  </li>
+</ul>
+
+    </details>
+  </li>
+  <li>
+    <span class="leaf"><a href="../o/TrainService.html" title="One run of a train along its stops on one service date.">Train service</a><span class="badge s-draft"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.1 2.182a10 10 0 0 1 3.8 0"/><path d="M13.9 21.818a10 10 0 0 1-3.8 0"/><path d="M17.609 3.721a10 10 0 0 1 2.69 2.7"/><path d="M2.182 13.9a10 10 0 0 1 0-3.8"/><path d="M20.279 17.609a10 10 0 0 1-2.7 2.69"/><path d="M21.818 10.1a10 10 0 0 1 0 3.8"/><path d="M3.721 6.391a10 10 0 0 1 2.7-2.69"/><path d="M6.391 20.279a10 10 0 0 1-2.69-2.7"/></svg>Draft</span></span>
+  </li>
+  <li>
+    <span class="leaf"><a href="../o/TrainType.html" title="The kind of service that a train offers, by how often it stops and how far it goes.">Train type</a><span class="badge s-draft"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.1 2.182a10 10 0 0 1 3.8 0"/><path d="M13.9 21.818a10 10 0 0 1-3.8 0"/><path d="M17.609 3.721a10 10 0 0 1 2.69 2.7"/><path d="M2.182 13.9a10 10 0 0 1 0-3.8"/><path d="M20.279 17.609a10 10 0 0 1-2.7 2.69"/><path d="M21.818 10.1a10 10 0 0 1 0 3.8"/><path d="M3.721 6.391a10 10 0 0 1 2.7-2.69"/><path d="M6.391 20.279a10 10 0 0 1-2.69-2.7"/></svg>Draft</span></span>
+  </li>
+</ul>
+<p class="small js-only"><a href="../map.html#classes&amp;m=trains">See the classes on the map</a></p><h3>Properties</h3>
+<table class="props">
+  <thead><tr><th>Property</th><th>Domain</th><th>Range</th></tr></thead>
+  <tbody>
+    <tr><td><a href="../o/arrivalDelay.html" title="The minutes between the planned and the real arrival.">arrival delay</a></td><td><a href="../o/Stop.html" title="A station in the timetable of one train service, with the times and the platform there.">Stop</a></td><td>whole number (at least 0)</td></tr>
+    <tr><td><a href="../o/atStation.html" title="The station where the train service stops.">at station</a></td><td><a href="../o/Stop.html" title="A station in the timetable of one train service, with the times and the platform there.">Stop</a></td><td><a href="../o/Station.html" title="A place where trains stop to let passengers get on and off.">Station</a></td></tr>
+    <tr><td><a href="../o/departureDelay.html" title="The minutes between the planned and the real departure.">departure delay</a></td><td><a href="../o/Stop.html" title="A station in the timetable of one train service, with the times and the platform there.">Stop</a></td><td>whole number (at least 0)</td></tr>
+    <tr><td><a href="../o/hasTrainType.html" title="The kind of service that the train offers.">has train type</a></td><td><a href="../o/TrainService.html" title="One run of a train along its stops on one service date.">Train service</a></td><td><a href="../o/TrainType.html" title="The kind of service that a train offers, by how often it stops and how far it goes.">Train type</a></td></tr>
+    <tr><td><a href="../o/partOfService.html" title="The train service that the stop belongs to.">part of service</a></td><td><a href="../o/Stop.html" title="A station in the timetable of one train service, with the times and the platform there.">Stop</a></td><td><a href="../o/TrainService.html" title="One run of a train along its stops on one service date.">Train service</a></td></tr>
+    <tr><td><a href="../o/runBy.html" title="The company or the brand that runs the train service.">run by</a></td><td><a href="../o/TrainService.html" title="One run of a train along its stops on one service date.">Train service</a></td><td><a href="../o/Operator.html" title="The company, or the brand of several companies, that runs a train service.">Train operator</a></td></tr>
+    <tr><td><a href="../o/runsUnderBrand.html" title="A brand that is on trains this company runs.">runs under brand</a></td><td><a href="../o/Company.html" title="A train operator that is one company, such as NS.">Company</a></td><td><a href="../o/Brand.html" title="A name under which one or more companies run trains, such as Blauwnet.">Brand</a></td></tr>
+    <tr><td><a href="../o/usesVehicle.html" title="What passengers travel in, as one of the terms below Vehicle.">uses vehicle</a></td><td><a href="../o/TrainType.html" title="The kind of service that a train offers, by how often it stops and how far it goes.">Train type</a></td><td><a href="http://www.w3.org/2004/02/skos/core#Concept" title="">Concept</a></td></tr>
+  </tbody>
+</table>
+<h3>Individuals</h3>
+<table class="props">
+  <thead><tr><th>Individual</th><th>Is a</th></tr></thead>
+  <tbody>
+    <tr><td><a href="../i/arriva.html" title="A company that runs regional trains and buses in several parts of the Netherlands.">Arriva</a></td><td>Company</td></tr>
+    <tr><td><a href="../i/blauwnet.html" title="A brand for regional public transport in the east of the Netherlands.">Blauwnet</a></td><td>Brand</td></tr>
+    <tr><td><a href="../i/breng.html" title="A brand for public transport around Arnhem and Nijmegen. It had trains between Arnhem and Doetinchem until December 2025.">Breng</a></td><td>Brand</td></tr>
+    <tr><td><a href="../i/db.html" title="The national railway company of Germany. Some of its regional trains cross the border.">DB</a></td><td>Company</td></tr>
+    <tr><td><a href="../i/eurobahn.html" title="A German company for regional trains, some of which cross the border to the Netherlands.">Eurobahn</a></td><td>Company</td></tr>
+    <tr><td><a href="../i/european-sleeper.html" title="A company that runs night trains between several countries in Europe.">European Sleeper</a></td><td>Company</td></tr>
+    <tr><td><a href="../i/keolis.html" title="A company that runs regional trains and buses in the Netherlands.">Keolis</a></td><td>Company</td></tr>
+    <tr><td><a href="../i/nmbs.html" title="The national railway company of Belgium.">NMBS</a></td><td>Company</td></tr>
+    <tr><td><a href="../i/ns.html" title="The largest passenger railway company of the Netherlands, owned by the state.">NS</a></td><td>Company</td></tr>
+    <tr><td><a href="../i/ns-international.html" title="The part of NS for trains to other countries, such as the Eurostar, ICE and EuroCity.">NS International</a></td><td>Company</td></tr>
+    <tr><td><a href="../i/qbuzz.html" title="A company that runs regional trains and buses in the Netherlands.">Qbuzz</a></td><td>Company</td></tr>
+    <tr><td><a href="../i/r-net.html" title="A brand for regional public transport in the Randstad and around it. NS and Qbuzz run its trains.">R-net</a></td><td>Brand</td></tr>
+    <tr><td><a href="../i/rrreis.html" title="A brand for regional public transport in the middle and east of the Netherlands.">RRReis</a></td><td>Brand</td></tr>
+    <tr><td><a href="../i/tcs.html" title="A company that runs trains between Venlo and Mönchengladbach.">TCS</a></td><td>Company</td></tr>
+    <tr><td><a href="../i/vias.html" title="A German company for regional trains, some of which cross the border to the Netherlands.">VIAS</a></td><td>Company</td></tr>
+    <tr><td><a href="../i/zlsm.html" title="A museum railway with steam trains in the south of Limburg.">ZLSM</a></td><td>Company</td></tr>
+  </tbody>
+</table>
+</details>
+<p class="muted small"><a href="trains/progress.html">How far this module is</a>: its stage, what it still needs, its readiness for data and AI, and its test cards.</p>
 </main>
 <footer class="wrap foot">
-  <span>Dutch Rail Vocabulary · version 0.4.0 (cb2a292) · built 2026-12-25<br>License: <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a> · Made from <a href="https://www.rijdendetreinen.nl/en/open-data">Rijden de Treinen</a></span>
+  <span>Dutch Rail Vocabulary · version 0.4.0 (f4b7483) · built 2026-12-25<br>License: <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a> · Made from <a href="https://www.rijdendetreinen.nl/en/open-data">Rijden de Treinen</a></span>
   <div class="theme-switch js-only" role="group" aria-label="Theme">
     <button type="button" data-theme-choice="" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>System</button><button type="button" data-theme-choice="light" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>Light</button><button type="button" data-theme-choice="dark" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>Dark</button>
   </div>

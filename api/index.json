@@ -20,9 +20,9 @@
    "page": "m/trains.html",
    "json": "api/m/trains.json",
    "terms": 46,
-   "classes": 0,
-   "properties": 0,
-   "individuals": 0,
+   "classes": 8,
+   "properties": 8,
+   "individuals": 16,
    "groups": 0
   },
   {
@@ -31,8 +31,8 @@
    "page": "m/disruptions.html",
    "json": "api/m/disruptions.json",
    "terms": 89,
-   "classes": 0,
-   "properties": 0,
+   "classes": 2,
+   "properties": 6,
    "individuals": 0,
    "groups": 0
   }

@@ -1,0 +1,127 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Operator",
+ "page": "o/Operator.html",
+ "name": "Train operator",
+ "kind": "class",
+ "id": "Operator",
+ "path": "vocab/trains/_ontology/Operator.ttl",
+ "module": {
+  "id": "trains",
+  "title": "Trains and stations"
+ },
+ "labels": {
+  "en": "Train operator",
+  "nl": "Vervoerder"
+ },
+ "definitions": {
+  "en": "The company, or the brand of several companies, that runs a train service.",
+  "nl": "Het bedrijf, of het merk van meer bedrijven, dat een treinrit uitvoert."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": [
+   "https://mluttikh.github.io/dutch-rail-vocabulary/id/arriva",
+   "https://mluttikh.github.io/dutch-rail-vocabulary/id/blauwnet",
+   "https://mluttikh.github.io/dutch-rail-vocabulary/id/breng",
+   "https://mluttikh.github.io/dutch-rail-vocabulary/id/db",
+   "https://mluttikh.github.io/dutch-rail-vocabulary/id/eurobahn",
+   "https://mluttikh.github.io/dutch-rail-vocabulary/id/european-sleeper",
+   "https://mluttikh.github.io/dutch-rail-vocabulary/id/keolis",
+   "https://mluttikh.github.io/dutch-rail-vocabulary/id/nmbs"
+  ]
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [],
+ "terms": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-operator"
+ ],
+ "superclasses": [],
+ "subclasses": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Brand",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Company"
+ ],
+ "disjoint": [],
+ "disjointSiblings": [],
+ "rules": [],
+ "inheritedRules": [],
+ "equivalent": [],
+ "divisions": [
+  [
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Company",
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Brand"
+  ]
+ ],
+ "keys": [],
+ "properties": [],
+ "inheritedProperties": [],
+ "members": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/id/arriva",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/id/blauwnet",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/id/breng",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/id/db",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/id/eurobahn",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/id/european-sleeper",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/id/keolis",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/id/nmbs",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/id/ns",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/id/ns-international",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/id/qbuzz",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/id/r-net",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/id/rrreis",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/id/tcs",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/id/vias",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/id/zlsm"
+ ],
+ "usedBy": [
+  {
+   "how": "Checked by the SHACL rules",
+   "keys": [
+    "https://mluttikh.github.io/dutch-rail-vocabulary/def/shapes/TrainService"
+   ]
+  },
+  {
+   "how": "The value of",
+   "keys": [
+    "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/runBy"
+   ]
+  },
+  {
+   "how": "In the rules of",
+   "keys": [
+    "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/TrainService"
+   ]
+  }
+ ],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Trains and stations"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Train operator is a top class: it is not a kind of another class."
+  },
+  {
+   "aspect": "is",
+   "text": "Every Train operator is exactly one of Company and Brand."
+  },
+  {
+   "aspect": "has",
+   "text": "It has 2 narrower classes: Brand and Company."
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix railo: <https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+railo:startedAt
+    a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "started at"@en,
+        "begonnen op"@nl ;
+    skos:definition "The moment from which passengers are told about the disruption."@en,
+        "Het moment vanaf wanneer de verstoring aan reizigers wordt gemeld."@nl ;
+    adms:status admsstatus:UnderDevelopment ;
+    rdfs:domain railo:Disruption ;
+    rdfs:isDefinedBy rail:disruptions ;
+    rdfs:range xsd:dateTime .

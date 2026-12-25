@@ -1,0 +1,28 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix railo: <https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+railo:departureDelay
+    a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "departure delay"@en,
+        "vertraging bij vertrek"@nl ;
+    skos:definition "The minutes between the planned and the real departure."@en,
+        "De minuten tussen het geplande en het werkelijke vertrek."@nl ;
+    adms:status admsstatus:UnderDevelopment ;
+    rdfs:domain railo:Stop ;
+    rdfs:isDefinedBy rail:trains ;
+    rdfs:range [
+        a rdfs:Datatype ;
+        owl:onDatatype xsd:integer ;
+        owl:withRestrictions (
+            [
+                xsd:minInclusive 0
+            ]
+        )
+    ] .

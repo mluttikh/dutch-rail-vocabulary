@@ -1,0 +1,113 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/hasCommunicatedCause",
+ "page": "o/hasCommunicatedCause.html",
+ "name": "has communicated cause",
+ "kind": "object",
+ "id": "hasCommunicatedCause",
+ "path": "vocab/disruptions/_ontology/hasCommunicatedCause.ttl",
+ "module": {
+  "id": "disruptions",
+  "title": "Disruptions and causes"
+ },
+ "labels": {
+  "en": "has communicated cause",
+  "nl": "heeft gemelde oorzaak"
+ },
+ "definitions": {
+  "en": "The last cause of the disruption that passengers were told.",
+  "nl": "De laatste oorzaak van de verstoring die aan reizigers is gemeld."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [
+  [
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/hasCause"
+  ]
+ ],
+ "terms": [],
+ "domain": [
+  [
+   {
+    "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Disruption"
+   }
+  ]
+ ],
+ "range": [
+  [
+   {
+    "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Cause"
+   }
+  ]
+ ],
+ "superproperties": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/hasCause"
+ ],
+ "subproperties": [],
+ "inverse": [],
+ "characteristics": [
+  "functional"
+ ],
+ "same": [],
+ "disjointProperties": [],
+ "chains": [],
+ "relationship": {
+  "from": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Disruption",
+  "to": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Cause",
+  "forward": {
+   "min": 0,
+   "max": 1
+  },
+  "reverse": {
+   "min": 0,
+   "max": null
+  },
+  "shape": "many-to-one",
+  "text": "Each Disruption links to at most one Cause; each Cause is linked from any number of Disruptions.",
+  "short": "at most one Cause per Disruption; any number of Disruptions per Cause",
+  "toWords": "at most one Cause"
+ },
+ "usedBy": [
+  {
+   "how": "Checked by the SHACL rules",
+   "keys": [
+    "https://mluttikh.github.io/dutch-rail-vocabulary/def/shapes/Disruption"
+   ]
+  }
+ ],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Disruptions and causes",
+  "has cause"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "has communicated cause links Disruption to Cause."
+  },
+  {
+   "aspect": "is",
+   "text": "It is a more specific kind of has cause."
+  },
+  {
+   "aspect": "has",
+   "text": "Each Disruption links to at most one Cause; each Cause is linked from any number of Disruptions (many-to-one)."
+  }
+ ]
+}

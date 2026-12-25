@@ -1,0 +1,51 @@
+{
+ "@context": {
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "dcterms": "http://purl.org/dc/terms/",
+  "owl": "http://www.w3.org/2002/07/owl#",
+  "rail": "https://mluttikh.github.io/dutch-rail-vocabulary/def/",
+  "railid": "https://mluttikh.github.io/dutch-rail-vocabulary/id/",
+  "railo": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/",
+  "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "railid:blauwnet",
+   "@type": [
+    "owl:NamedIndividual",
+    "railo:Brand"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "Blauwnet",
+     "@language": "en"
+    },
+    {
+     "@value": "Blauwnet",
+     "@language": "nl"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "A brand for regional public transport in the east of the Netherlands.",
+     "@language": "en"
+    },
+    {
+     "@value": "Een merk voor regionaal openbaar vervoer in het oosten van Nederland.",
+     "@language": "nl"
+    }
+   ],
+   "adms:status": {
+    "@id": "admsstatus:UnderDevelopment"
+   },
+   "dcterms:subject": {
+    "@id": "rail:blauwnet"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "rail:trains"
+   }
+  }
+ ]
+}

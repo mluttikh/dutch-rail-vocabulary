@@ -1,1 +1,1 @@
-TermloomShard("n/sy",[[70,"System failure","Systeemstoring","computerstoring","systeemstoring"]]);
+TermloomShard("n/sy",[[100,"System failure","Systeemstoring","computerstoring","systeemstoring"]]);

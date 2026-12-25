@@ -1,0 +1,53 @@
+{
+ "@context": {
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "owl": "http://www.w3.org/2002/07/owl#",
+  "rail": "https://mluttikh.github.io/dutch-rail-vocabulary/def/",
+  "railo": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/",
+  "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+  "skos": "http://www.w3.org/2004/02/skos/core#",
+  "xsd": "http://www.w3.org/2001/XMLSchema#"
+ },
+ "@graph": [
+  {
+   "@id": "railo:startedAt",
+   "@type": [
+    "owl:DatatypeProperty",
+    "owl:FunctionalProperty"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "started at",
+     "@language": "en"
+    },
+    {
+     "@value": "begonnen op",
+     "@language": "nl"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "The moment from which passengers are told about the disruption.",
+     "@language": "en"
+    },
+    {
+     "@value": "Het moment vanaf wanneer de verstoring aan reizigers wordt gemeld.",
+     "@language": "nl"
+    }
+   ],
+   "adms:status": {
+    "@id": "admsstatus:UnderDevelopment"
+   },
+   "rdfs:domain": {
+    "@id": "railo:Disruption"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "rail:disruptions"
+   },
+   "rdfs:range": {
+    "@id": "xsd:dateTime"
+   }
+  }
+ ]
+}
