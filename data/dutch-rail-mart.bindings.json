@@ -4,7 +4,7 @@
  "source": {
   "name": "dutch-rail-mart",
   "title": "Dutch rail mart",
-  "version": "0.1.0",
+  "version": "0.4.0",
   "engine": "duckdb",
   "schema": "mart",
   "site": "https://mluttikh.github.io/dutch-rail-mart/",
@@ -14,7 +14,7 @@
   {
    "name": "rail",
    "title": "Dutch Rail Vocabulary",
-   "version": "0.2.0",
+   "version": "0.4.0",
    "site": "https://mluttikh.github.io/dutch-rail-vocabulary/"
   }
  ],
@@ -153,6 +153,15 @@
      "description": "As the source writes it, as in NS or Arriva.",
      "page": "tables/operator.html#operator_name",
      "is": "http://www.w3.org/2000/01/rdf-schema#label"
+    },
+    {
+     "name": "operator_group",
+     "type": "string",
+     "required": false,
+     "role": "attribute",
+     "description": "The operator under one name that stays the same, to compare months. The source has several names for one operator, most of them since 14 December 2025. Empty where we can't tell.",
+     "page": "tables/operator.html#operator_group",
+     "codes": "OperatorCode"
     }
    ]
   },
@@ -222,7 +231,7 @@
      "required": false,
      "role": "attribute",
      "page": "tables/station.html#latitude",
-     "is": "http://www.opengis.net/ont/geosparql#lat"
+     "is": "https://schema.org/latitude"
     },
     {
      "name": "longitude",
@@ -230,7 +239,7 @@
      "required": false,
      "role": "attribute",
      "page": "tables/station.html#longitude",
-     "is": "http://www.opengis.net/ont/geosparql#long"
+     "is": "https://schema.org/longitude"
     },
     {
      "name": "valid_from",
@@ -1142,6 +1151,93 @@
    ]
   },
   {
+   "name": "OperatorCode",
+   "kinds_of": "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-operator",
+   "system": "https://mluttikh.github.io/dutch-rail-vocabulary/def/operator-codes",
+   "codes": [
+    {
+     "code": "Arriva",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/arriva",
+     "title": "Arriva"
+    },
+    {
+     "code": "Blauwnet",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/blauwnet",
+     "title": "Blauwnet"
+    },
+    {
+     "code": "Breng",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/breng",
+     "title": "Breng"
+    },
+    {
+     "code": "DB",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/db",
+     "title": "DB"
+    },
+    {
+     "code": "Eurobahn",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/eurobahn",
+     "title": "Eurobahn"
+    },
+    {
+     "code": "European Sleeper",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/european-sleeper",
+     "title": "European Sleeper"
+    },
+    {
+     "code": "Keolis",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/keolis",
+     "title": "Keolis"
+    },
+    {
+     "code": "NMBS",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/nmbs",
+     "title": "NMBS"
+    },
+    {
+     "code": "NS",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ns",
+     "title": "NS"
+    },
+    {
+     "code": "NS International",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ns-international",
+     "title": "NS International"
+    },
+    {
+     "code": "Qbuzz",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/qbuzz",
+     "title": "Qbuzz"
+    },
+    {
+     "code": "R-net",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/r-net",
+     "title": "R-net"
+    },
+    {
+     "code": "RRReis",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/rrreis",
+     "title": "RRReis"
+    },
+    {
+     "code": "TCS",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/tcs",
+     "title": "TCS"
+    },
+    {
+     "code": "VIAS",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/vias",
+     "title": "VIAS"
+    },
+    {
+     "code": "ZLSM",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/zlsm",
+     "title": "ZLSM"
+    }
+   ]
+  },
+  {
    "name": "StationTypeCode",
    "kinds_of": "https://mluttikh.github.io/dutch-rail-vocabulary/def/station-type",
    "system": "https://mluttikh.github.io/dutch-rail-vocabulary/def/station-type-codes",
@@ -1197,6 +1293,11 @@
      "code": "BUS",
      "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/bus",
      "title": "Bus"
+    },
+    {
+     "code": "METRO",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/metro",
+     "title": "Metro"
     },
     {
      "code": "TAXI",
