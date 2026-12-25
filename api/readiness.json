@@ -63,17 +63,17 @@
  ],
  "minimum": null,
  "score": 0.874,
- "passed": 806,
- "applicable": 922,
+ "passed": 827,
+ "applicable": 946,
  "ready": 0,
- "total": 115,
+ "total": 118,
  "modules": {
   "trains": {
    "score": 0.876,
-   "passed": 197,
-   "applicable": 225,
+   "passed": 204,
+   "applicable": 233,
    "ready": 0,
-   "total": 28,
+   "total": 29,
    "complete": false,
    "gaps": {
     "definition": 0,
@@ -81,7 +81,7 @@
     "synonyms": 0,
     "datatype": 0,
     "owner": 0,
-    "approved": 28,
+    "approved": 29,
     "ai-checked": 0,
     "disambiguated": 0,
     "clean-text": 0,
@@ -108,10 +108,10 @@
   },
   "disruptions": {
    "score": 0.874,
-   "passed": 609,
-   "applicable": 697,
+   "passed": 623,
+   "applicable": 713,
    "ready": 0,
-   "total": 87,
+   "total": 89,
    "complete": false,
    "gaps": {
     "definition": 0,
@@ -119,7 +119,7 @@
     "synonyms": 0,
     "datatype": 0,
     "owner": 0,
-    "approved": 87,
+    "approved": 89,
     "ai-checked": 0,
     "disambiguated": 0,
     "clean-text": 0,
@@ -222,6 +222,12 @@
    "approved"
   ],
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption-elsewhere": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption-end": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption-start": [
    "approved"
   ],
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/earlier-disruption": [
@@ -457,6 +463,9 @@
    "approved"
   ],
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/train": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-line": [
    "approved"
   ],
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-number": [

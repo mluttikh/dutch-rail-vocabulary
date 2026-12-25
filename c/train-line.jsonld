@@ -1,0 +1,59 @@
+{
+ "@context": {
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "rail": "https://mluttikh.github.io/dutch-rail-vocabulary/def/",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "rail:train-line",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "Train line",
+     "@language": "en"
+    },
+    {
+     "@value": "Treinlijn",
+     "@language": "nl"
+    }
+   ],
+   "skos:altLabel": {
+    "@value": "line",
+    "@language": "en"
+   },
+   "skos:definition": [
+    {
+     "@value": "A route between two or more stations that trains run along under one name.",
+     "@language": "en"
+    },
+    {
+     "@value": "Een route tussen twee of meer stations waarop treinen onder één naam rijden.",
+     "@language": "nl"
+    }
+   ],
+   "skos:example": {
+    "@value": "Amersfoort-Schiphol.",
+    "@language": "en"
+   },
+   "skos:related": [
+    {
+     "@id": "rail:station"
+    },
+    {
+     "@id": "rail:train-service"
+    }
+   ],
+   "skos:topConceptOf": {
+    "@id": "rail:trains"
+   },
+   "skos:inScheme": {
+    "@id": "rail:trains"
+   },
+   "adms:status": {
+    "@id": "admsstatus:UnderDevelopment"
+   }
+  }
+ ]
+}

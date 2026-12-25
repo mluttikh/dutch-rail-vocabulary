@@ -1,0 +1,71 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption-start",
+ "page": "c/disruption-start.html",
+ "name": "Start of a disruption",
+ "kind": "term",
+ "id": "disruption-start",
+ "path": "vocab/disruptions/disruption-start.ttl",
+ "module": {
+  "id": "disruptions",
+  "title": "Disruptions and causes"
+ },
+ "labels": {
+  "en": "Start of a disruption",
+  "nl": "Begin van een verstoring"
+ },
+ "definitions": {
+  "en": "The moment from which passengers are told about a disruption.",
+  "nl": "Het moment vanaf wanneer een verstoring aan reizigers wordt gemeld."
+ },
+ "synonyms": {
+  "en": [
+   "disruption start"
+  ]
+ },
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [],
+ "broader": [],
+ "narrower": [],
+ "related": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption"
+ ],
+ "codes": [],
+ "mappings": [],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Disruptions and causes"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Start of a disruption is a top term of Disruptions and causes."
+  },
+  {
+   "aspect": "is",
+   "text": "It is related to Disruption."
+  }
+ ]
+}

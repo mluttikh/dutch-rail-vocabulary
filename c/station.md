@@ -5,6 +5,6 @@ Term in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-
 A place where trains stop to let passengers get on and off.
 
 - Station is a top term of Trains and stations.
-- It is related to Platform, Station code, Station type and Stop.
+- It is related to Platform, Station code, Station type, Stop and Train line.
 - Also called: railway station.
 - Example: Utrecht Centraal, with the code UT.

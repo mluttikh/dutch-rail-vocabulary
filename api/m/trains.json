@@ -280,6 +280,18 @@
    "md": "c/train.md"
   },
   {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-line",
+   "id": "train-line",
+   "name": "Train line",
+   "kind": "term",
+   "status": "draft",
+   "page": "c/train-line.html",
+   "json": "c/train-line.json",
+   "ttl": "c/train-line.ttl",
+   "jsonld": "c/train-line.jsonld",
+   "md": "c/train-line.md"
+  },
+  {
    "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-number",
    "id": "train-number",
    "name": "Train number",

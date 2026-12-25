@@ -1,1 +1,1 @@
-TermloomShard("d/no",{"nobody":[73],"not":[39]});
+TermloomShard("d/no",{"nobody":[82],"not":[47],"nothing":[127],"now":[126]});

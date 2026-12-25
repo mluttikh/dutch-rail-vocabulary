@@ -26,9 +26,11 @@ Disruptions on the Dutch railways that passengers were told about, and their cau
         rail:communicated-cause,
         rail:disruption,
         rail:disruption-duration,
+        rail:disruption-end,
+        rail:disruption-start,
         rail:statistical-cause ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-    owl:versionInfo "0.1.0" .
+    owl:versionInfo "0.2.0" .
 
 rail:trains
     a skos:ConceptScheme ;
@@ -57,13 +59,14 @@ Passenger trains in the Netherlands and what became of them: stations, train ser
         rail:station-code,
         rail:station-type,
         rail:stop,
+        rail:train-line,
         rail:train-number,
         rail:train-operator,
         rail:train-service,
         rail:train-type,
         rail:vehicle ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-    owl:versionInfo "0.1.0" .
+    owl:versionInfo "0.2.0" .
 
 rail:accident-cause
     a skos:Concept ;
@@ -414,6 +417,30 @@ rail:disruption-elsewhere
     skos:inScheme rail:disruptions ;
     adms:status admsstatus:UnderDevelopment ;
     skos:notation "verstoring elders"^^rail:cause-codes .
+
+rail:disruption-end
+    a skos:Concept ;
+    skos:prefLabel "End of a disruption"@en,
+        "Einde van een verstoring"@nl ;
+    skos:altLabel "disruption end"@en ;
+    skos:definition "The moment at which a disruption is over."@en,
+        "Het moment waarop een verstoring voorbij is."@nl ;
+    skos:related rail:disruption ;
+    skos:topConceptOf rail:disruptions ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment .
+
+rail:disruption-start
+    a skos:Concept ;
+    skos:prefLabel "Start of a disruption"@en,
+        "Begin van een verstoring"@nl ;
+    skos:altLabel "disruption start"@en ;
+    skos:definition "The moment from which passengers are told about a disruption."@en,
+        "Het moment vanaf wanneer een verstoring aan reizigers wordt gemeld."@nl ;
+    skos:related rail:disruption ;
+    skos:topConceptOf rail:disruptions ;
+    skos:inScheme rail:disruptions ;
+    adms:status admsstatus:UnderDevelopment .
 
 rail:earlier-disruption
     a skos:Concept ;
@@ -1448,6 +1475,20 @@ rail:train
     skos:inScheme rail:trains ;
     adms:status admsstatus:UnderDevelopment ;
     skos:notation "TRAIN"^^rail:vehicle-codes .
+
+rail:train-line
+    a skos:Concept ;
+    skos:prefLabel "Train line"@en,
+        "Treinlijn"@nl ;
+    skos:altLabel "line"@en ;
+    skos:definition "A route between two or more stations that trains run along under one name."@en,
+        "Een route tussen twee of meer stations waarop treinen onder één naam rijden."@nl ;
+    skos:example "Amersfoort-Schiphol."@en ;
+    skos:related rail:station,
+        rail:train-service ;
+    skos:topConceptOf rail:trains ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment .
 
 rail:train-number
     a skos:Concept ;

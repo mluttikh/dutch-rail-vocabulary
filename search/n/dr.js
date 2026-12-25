@@ -1,1 +1,1 @@
-TermloomShard("n/dr",[[24,"Large crowds","Grote drukte","grote drukte"]]);
+TermloomShard("n/dr",[[32,"Large crowds","Grote drukte","grote drukte"]]);

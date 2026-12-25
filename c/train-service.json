@@ -58,6 +58,7 @@
  "related": [
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/service-date",
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/stop",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-line",
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-number",
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-operator",
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-type",
@@ -104,7 +105,7 @@
   },
   {
    "aspect": "is",
-   "text": "It is related to Service date, Stop, Train number, Train operator, Train type and Vehicle."
+   "text": "It is related to Service date, Stop, Train line, Train number, Train operator, Train type and 1 more."
   }
  ]
 }

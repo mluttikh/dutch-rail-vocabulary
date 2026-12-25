@@ -1,0 +1,1 @@
+TermloomShard("n/rd",[[111,"mart.dim_cause.cause_name","cause_name","rdfs:label"],[138,"mart.dim_station.station_name","station_name","rdfs:label"],[145,"mart.dim_operator.operator_name","operator_name","rdfs:label"],[158,"mart.dim_train_type.train_type_name","train_type_name","rdfs:label"]]);

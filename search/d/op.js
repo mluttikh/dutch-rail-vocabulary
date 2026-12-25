@@ -1,1 +1,1 @@
-TermloomShard("d/op",{"operator":[30]});
+TermloomShard("d/op",{"open":[114],"operator":[38]});

@@ -268,7 +268,7 @@ Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-ra
 A problem on the railway that makes several trains late or cancelled, and that passengers are told about.
 
 - Disruption is a top term of Disruptions and causes.
-- It is related to Affected station, Cause and Disruption duration.
+- It is related to Affected station, Cause, Disruption duration, End of a disruption and Start of a disruption.
 - Also called: service disruption, train disruption.
 - Usage: Don't compare the number of disruptions before and after 2017, because NS then began to announce many more short ones.
 - Usage: Don't look for a disruption behind every late train, because NS only announces one when several trains are affected.
@@ -294,6 +294,26 @@ A disruption on another part of the railway also affects the trains here.
 
 - Disruption elsewhere is a kind of Logistical cause.
 - Code: verstoring elders (Causes of Rijden de Treinen).
+
+## End of a disruption
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/disruption-end.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption-end>
+
+The moment at which a disruption is over.
+
+- End of a disruption is a top term of Disruptions and causes.
+- It is related to Disruption.
+- Also called: disruption end.
+
+## Start of a disruption
+
+Term in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/disruption-start.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption-start>
+
+The moment from which passengers are told about a disruption.
+
+- Start of a disruption is a top term of Disruptions and causes.
+- It is related to Disruption.
+- Also called: disruption start.
 
 ## Earlier disruption
 
@@ -907,7 +927,7 @@ Term in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-
 A place where trains stop to let passengers get on and off.
 
 - Station is a top term of Trains and stations.
-- It is related to Platform, Station code, Station type and Stop.
+- It is related to Platform, Station code, Station type, Stop and Train line.
 - Also called: railway station.
 - Example: Utrecht Centraal, with the code UT.
 
@@ -1061,6 +1081,17 @@ A vehicle, or several coupled together, that runs on rails.
 - Train is a kind of Vehicle.
 - Code: TRAIN (Vehicle codes).
 
+## Train line
+
+Term in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/train-line.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/train-line>
+
+A route between two or more stations that trains run along under one name.
+
+- Train line is a top term of Trains and stations.
+- It is related to Station and Train service.
+- Also called: line.
+- Example: Amersfoort-Schiphol.
+
 ## Train number
 
 Term in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/train-number.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/train-number>
@@ -1093,7 +1124,7 @@ Term in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-
 One run of a train along its stops on one service date.
 
 - Train service is a top term of Trains and stations.
-- It is related to Service date, Stop, Train number, Train operator, Train type and Vehicle.
+- It is related to Service date, Stop, Train line, Train number, Train operator, Train type and 1 more.
 - Also called: train run.
 - Usage: Count train services, not train numbers, for the number of trains, because a train can change its number along the way.
 - Example: The Sprinter from Den Haag Centraal that leaves at 7:02 on 23 October 2025.

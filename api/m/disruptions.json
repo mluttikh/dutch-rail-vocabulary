@@ -256,6 +256,18 @@
    "md": "c/emergency-services-at-work.md"
   },
   {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption-end",
+   "id": "disruption-end",
+   "name": "End of a disruption",
+   "kind": "term",
+   "status": "draft",
+   "page": "c/disruption-end.html",
+   "json": "c/disruption-end.json",
+   "ttl": "c/disruption-end.ttl",
+   "jsonld": "c/disruption-end.jsonld",
+   "md": "c/disruption-end.md"
+  },
+  {
    "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/engineering-works",
    "id": "engineering-works",
    "name": "Engineering works",
@@ -854,6 +866,18 @@
    "ttl": "c/staffing-problems.ttl",
    "jsonld": "c/staffing-problems.jsonld",
    "md": "c/staffing-problems.md"
+  },
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption-start",
+   "id": "disruption-start",
+   "name": "Start of a disruption",
+   "kind": "term",
+   "status": "draft",
+   "page": "c/disruption-start.html",
+   "json": "c/disruption-start.json",
+   "ttl": "c/disruption-start.ttl",
+   "jsonld": "c/disruption-start.jsonld",
+   "md": "c/disruption-start.md"
   },
   {
    "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/statistical-cause",

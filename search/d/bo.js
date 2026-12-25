@@ -1,1 +1,1 @@
-TermloomShard("d/bo",{"both":[98,109]});
+TermloomShard("d/bo",{"both":[116,152]});

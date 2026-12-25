@@ -1,1 +1,1 @@
-TermloomShard("n/sc",[[2,"Stop","Stop","scheduled stop","train stop","halte van een treinrit"],[27,"Service date","Dienstdatum","schedule date"]]);
+TermloomShard("n/sc",[[3,"Stop","Stop","scheduled stop","train stop","halte van een treinrit"],[25,"Train stop","mart.fct_train_stop","Stop","halte van een treinrit","scheduled stop","train stop"],[35,"Service date","Dienstdatum","schedule date"],[164,"mart.fct_train_stop.service_date_key","service_date_key","Service date","schedule date"]]);

@@ -1,1 +1,1 @@
-TermloomShard("n/bi",[[20,"Staff cause","Oorzaak bij het personeel","staff"],[30,"Strike at NS","Staking bij NS","staking bij NS"],[65,"Strike at ProRail","Staking bij ProRail","staking bij ProRail"]]);
+TermloomShard("n/bi",[[28,"Staff cause","Oorzaak bij het personeel","staff"],[38,"Strike at NS","Staking bij NS","staking bij NS"],[73,"Strike at ProRail","Staking bij ProRail","staking bij ProRail"]]);
