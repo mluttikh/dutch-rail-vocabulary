@@ -1,0 +1,52 @@
+{
+ "@context": {
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "owl": "http://www.w3.org/2002/07/owl#",
+  "rail": "https://mluttikh.github.io/dutch-rail-vocabulary/def/",
+  "railo": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/",
+  "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "railo:usesVehicle",
+   "@type": [
+    "owl:FunctionalProperty",
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "uses vehicle",
+     "@language": "en"
+    },
+    {
+     "@value": "gebruikt voertuig",
+     "@language": "nl"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "What passengers travel in, as one of the terms below Vehicle.",
+     "@language": "en"
+    },
+    {
+     "@value": "Waarin reizigers reizen, als een van de begrippen onder Voertuig.",
+     "@language": "nl"
+    }
+   ],
+   "adms:status": {
+    "@id": "admsstatus:UnderDevelopment"
+   },
+   "rdfs:domain": {
+    "@id": "railo:TrainType"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "rail:trains"
+   },
+   "rdfs:range": {
+    "@id": "skos:Concept"
+   }
+  }
+ ]
+}

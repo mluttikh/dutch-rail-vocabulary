@@ -1,0 +1,67 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/id/tcs",
+ "page": "i/tcs.html",
+ "name": "TCS",
+ "kind": "individual",
+ "id": "tcs",
+ "path": "vocab/trains/_individuals/tcs.ttl",
+ "module": {
+  "id": "trains",
+  "title": "Trains and stations"
+ },
+ "labels": {
+  "en": "TCS",
+  "nl": "TCS"
+ },
+ "definitions": {
+  "en": "A company that runs trains between Venlo and Mönchengladbach.",
+  "nl": "Een bedrijf dat treinen rijdt tussen Venlo en Mönchengladbach."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [],
+ "terms": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/tcs"
+ ],
+ "types": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Company"
+ ],
+ "values": [
+  {
+   "prop": "http://purl.org/dc/terms/subject",
+   "value": {
+    "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/tcs"
+   }
+  }
+ ],
+ "sameAs": [],
+ "differentFrom": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Trains and stations"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "TCS is a Company."
+  }
+ ]
+}

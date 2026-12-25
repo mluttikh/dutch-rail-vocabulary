@@ -1,0 +1,75 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/id/rrreis",
+ "page": "i/rrreis.html",
+ "name": "RRReis",
+ "kind": "individual",
+ "id": "rrreis",
+ "path": "vocab/trains/_individuals/rrreis.ttl",
+ "module": {
+  "id": "trains",
+  "title": "Trains and stations"
+ },
+ "labels": {
+  "en": "RRReis",
+  "nl": "RRReis"
+ },
+ "definitions": {
+  "en": "A brand for regional public transport in the middle and east of the Netherlands.",
+  "nl": "Een merk voor regionaal openbaar vervoer in het midden en oosten van Nederland."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [],
+ "terms": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/rrreis"
+ ],
+ "types": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Brand"
+ ],
+ "values": [
+  {
+   "prop": "http://purl.org/dc/terms/subject",
+   "value": {
+    "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/rrreis"
+   }
+  }
+ ],
+ "sameAs": [],
+ "differentFrom": [],
+ "usedBy": [
+  {
+   "how": "The value of, for",
+   "keys": [
+    "https://mluttikh.github.io/dutch-rail-vocabulary/id/arriva",
+    "https://mluttikh.github.io/dutch-rail-vocabulary/id/keolis"
+   ]
+  }
+ ],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Trains and stations"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "RRReis is a Brand."
+  }
+ ]
+}

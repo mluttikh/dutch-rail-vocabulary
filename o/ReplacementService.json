@@ -1,0 +1,103 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/ReplacementService",
+ "page": "o/ReplacementService.html",
+ "name": "Replacement service",
+ "kind": "class",
+ "id": "ReplacementService",
+ "path": "vocab/trains/_ontology/ReplacementService.ttl",
+ "module": {
+  "id": "trains",
+  "title": "Trains and stations"
+ },
+ "labels": {
+  "en": "Replacement service",
+  "nl": "Vervangend vervoer"
+ },
+ "definitions": {
+  "en": "A train service that a bus, a taxi bus or a metro runs in place of a train.",
+  "nl": "Een treinrit die een bus, een taxibus of een metro rijdt in plaats van een trein."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [],
+ "terms": [],
+ "superclasses": [],
+ "subclasses": [],
+ "disjoint": [],
+ "disjointSiblings": [],
+ "rules": [],
+ "inheritedRules": [],
+ "equivalent": [
+  [
+   {
+    "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/TrainService"
+   },
+   " and (",
+   {
+    "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/hasTrainType"
+   },
+   ": at least one ((",
+   {
+    "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/usesVehicle"
+   },
+   ": ",
+   {
+    "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/bus"
+   },
+   ") or (",
+   {
+    "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/usesVehicle"
+   },
+   ": ",
+   {
+    "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/taxi-bus"
+   },
+   ") or (",
+   {
+    "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/usesVehicle"
+   },
+   ": ",
+   {
+    "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/metro"
+   },
+   ")))"
+  ]
+ ],
+ "divisions": [],
+ "keys": [],
+ "properties": [],
+ "inheritedProperties": [],
+ "members": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Trains and stations"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Replacement service is a top class: it is not a kind of another class."
+  },
+  {
+   "aspect": "is",
+   "text": "Anything that is Train service and (has train type: at least one ((uses vehicle: Bus) or (uses vehicle: Taxi bus) or (uses vehicle: Metro))) is a Replacement service, and the other way round."
+  }
+ ]
+}

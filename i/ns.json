@@ -1,0 +1,73 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/id/ns",
+ "page": "i/ns.html",
+ "name": "NS",
+ "kind": "individual",
+ "id": "ns",
+ "path": "vocab/trains/_individuals/ns.ttl",
+ "module": {
+  "id": "trains",
+  "title": "Trains and stations"
+ },
+ "labels": {
+  "en": "NS",
+  "nl": "NS"
+ },
+ "definitions": {
+  "en": "The largest passenger railway company of the Netherlands, owned by the state.",
+  "nl": "Het grootste spoorwegbedrijf voor reizigers van Nederland, eigendom van de staat."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [],
+ "terms": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ns"
+ ],
+ "types": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Company"
+ ],
+ "values": [
+  {
+   "prop": "http://purl.org/dc/terms/subject",
+   "value": {
+    "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ns"
+   }
+  },
+  {
+   "prop": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/runsUnderBrand",
+   "value": {
+    "key": "https://mluttikh.github.io/dutch-rail-vocabulary/id/r-net"
+   }
+  }
+ ],
+ "sameAs": [],
+ "differentFrom": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Trains and stations"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "NS is a Company."
+  }
+ ]
+}

@@ -556,9 +556,415 @@
    "md": "c/zlsm.md"
   }
  ],
- "classes": [],
- "properties": [],
- "individuals": [],
+ "classes": [
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Brand",
+   "id": "Brand",
+   "name": "Brand",
+   "kind": "class",
+   "status": "draft",
+   "page": "o/Brand.html",
+   "json": "o/Brand.json",
+   "ttl": "o/Brand.ttl",
+   "jsonld": "o/Brand.jsonld",
+   "md": "o/Brand.md"
+  },
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Company",
+   "id": "Company",
+   "name": "Company",
+   "kind": "class",
+   "status": "draft",
+   "page": "o/Company.html",
+   "json": "o/Company.json",
+   "ttl": "o/Company.ttl",
+   "jsonld": "o/Company.jsonld",
+   "md": "o/Company.md"
+  },
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/ReplacementService",
+   "id": "ReplacementService",
+   "name": "Replacement service",
+   "kind": "class",
+   "status": "draft",
+   "page": "o/ReplacementService.html",
+   "json": "o/ReplacementService.json",
+   "ttl": "o/ReplacementService.ttl",
+   "jsonld": "o/ReplacementService.jsonld",
+   "md": "o/ReplacementService.md"
+  },
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Station",
+   "id": "Station",
+   "name": "Station",
+   "kind": "class",
+   "status": "draft",
+   "page": "o/Station.html",
+   "json": "o/Station.json",
+   "ttl": "o/Station.ttl",
+   "jsonld": "o/Station.jsonld",
+   "md": "o/Station.md"
+  },
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Stop",
+   "id": "Stop",
+   "name": "Stop",
+   "kind": "class",
+   "status": "draft",
+   "page": "o/Stop.html",
+   "json": "o/Stop.json",
+   "ttl": "o/Stop.ttl",
+   "jsonld": "o/Stop.jsonld",
+   "md": "o/Stop.md"
+  },
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Operator",
+   "id": "Operator",
+   "name": "Train operator",
+   "kind": "class",
+   "status": "draft",
+   "page": "o/Operator.html",
+   "json": "o/Operator.json",
+   "ttl": "o/Operator.ttl",
+   "jsonld": "o/Operator.jsonld",
+   "md": "o/Operator.md"
+  },
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/TrainService",
+   "id": "TrainService",
+   "name": "Train service",
+   "kind": "class",
+   "status": "draft",
+   "page": "o/TrainService.html",
+   "json": "o/TrainService.json",
+   "ttl": "o/TrainService.ttl",
+   "jsonld": "o/TrainService.jsonld",
+   "md": "o/TrainService.md"
+  },
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/TrainType",
+   "id": "TrainType",
+   "name": "Train type",
+   "kind": "class",
+   "status": "draft",
+   "page": "o/TrainType.html",
+   "json": "o/TrainType.json",
+   "ttl": "o/TrainType.ttl",
+   "jsonld": "o/TrainType.jsonld",
+   "md": "o/TrainType.md"
+  }
+ ],
+ "properties": [
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/arrivalDelay",
+   "id": "arrivalDelay",
+   "name": "arrival delay",
+   "kind": "datatype",
+   "status": "draft",
+   "page": "o/arrivalDelay.html",
+   "json": "o/arrivalDelay.json",
+   "ttl": "o/arrivalDelay.ttl",
+   "jsonld": "o/arrivalDelay.jsonld",
+   "md": "o/arrivalDelay.md"
+  },
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/atStation",
+   "id": "atStation",
+   "name": "at station",
+   "kind": "object",
+   "status": "draft",
+   "page": "o/atStation.html",
+   "json": "o/atStation.json",
+   "ttl": "o/atStation.ttl",
+   "jsonld": "o/atStation.jsonld",
+   "md": "o/atStation.md"
+  },
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/departureDelay",
+   "id": "departureDelay",
+   "name": "departure delay",
+   "kind": "datatype",
+   "status": "draft",
+   "page": "o/departureDelay.html",
+   "json": "o/departureDelay.json",
+   "ttl": "o/departureDelay.ttl",
+   "jsonld": "o/departureDelay.jsonld",
+   "md": "o/departureDelay.md"
+  },
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/hasTrainType",
+   "id": "hasTrainType",
+   "name": "has train type",
+   "kind": "object",
+   "status": "draft",
+   "page": "o/hasTrainType.html",
+   "json": "o/hasTrainType.json",
+   "ttl": "o/hasTrainType.ttl",
+   "jsonld": "o/hasTrainType.jsonld",
+   "md": "o/hasTrainType.md"
+  },
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/partOfService",
+   "id": "partOfService",
+   "name": "part of service",
+   "kind": "object",
+   "status": "draft",
+   "page": "o/partOfService.html",
+   "json": "o/partOfService.json",
+   "ttl": "o/partOfService.ttl",
+   "jsonld": "o/partOfService.jsonld",
+   "md": "o/partOfService.md"
+  },
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/runBy",
+   "id": "runBy",
+   "name": "run by",
+   "kind": "object",
+   "status": "draft",
+   "page": "o/runBy.html",
+   "json": "o/runBy.json",
+   "ttl": "o/runBy.ttl",
+   "jsonld": "o/runBy.jsonld",
+   "md": "o/runBy.md"
+  },
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/runsUnderBrand",
+   "id": "runsUnderBrand",
+   "name": "runs under brand",
+   "kind": "object",
+   "status": "draft",
+   "page": "o/runsUnderBrand.html",
+   "json": "o/runsUnderBrand.json",
+   "ttl": "o/runsUnderBrand.ttl",
+   "jsonld": "o/runsUnderBrand.jsonld",
+   "md": "o/runsUnderBrand.md"
+  },
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/usesVehicle",
+   "id": "usesVehicle",
+   "name": "uses vehicle",
+   "kind": "object",
+   "status": "draft",
+   "page": "o/usesVehicle.html",
+   "json": "o/usesVehicle.json",
+   "ttl": "o/usesVehicle.ttl",
+   "jsonld": "o/usesVehicle.jsonld",
+   "md": "o/usesVehicle.md"
+  }
+ ],
+ "individuals": [
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/id/arriva",
+   "id": "arriva",
+   "name": "Arriva",
+   "kind": "individual",
+   "status": "draft",
+   "page": "i/arriva.html",
+   "json": "i/arriva.json",
+   "ttl": "i/arriva.ttl",
+   "jsonld": "i/arriva.jsonld",
+   "md": "i/arriva.md"
+  },
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/id/blauwnet",
+   "id": "blauwnet",
+   "name": "Blauwnet",
+   "kind": "individual",
+   "status": "draft",
+   "page": "i/blauwnet.html",
+   "json": "i/blauwnet.json",
+   "ttl": "i/blauwnet.ttl",
+   "jsonld": "i/blauwnet.jsonld",
+   "md": "i/blauwnet.md"
+  },
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/id/breng",
+   "id": "breng",
+   "name": "Breng",
+   "kind": "individual",
+   "status": "draft",
+   "page": "i/breng.html",
+   "json": "i/breng.json",
+   "ttl": "i/breng.ttl",
+   "jsonld": "i/breng.jsonld",
+   "md": "i/breng.md"
+  },
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/id/db",
+   "id": "db",
+   "name": "DB",
+   "kind": "individual",
+   "status": "draft",
+   "page": "i/db.html",
+   "json": "i/db.json",
+   "ttl": "i/db.ttl",
+   "jsonld": "i/db.jsonld",
+   "md": "i/db.md"
+  },
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/id/eurobahn",
+   "id": "eurobahn",
+   "name": "Eurobahn",
+   "kind": "individual",
+   "status": "draft",
+   "page": "i/eurobahn.html",
+   "json": "i/eurobahn.json",
+   "ttl": "i/eurobahn.ttl",
+   "jsonld": "i/eurobahn.jsonld",
+   "md": "i/eurobahn.md"
+  },
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/id/european-sleeper",
+   "id": "european-sleeper",
+   "name": "European Sleeper",
+   "kind": "individual",
+   "status": "draft",
+   "page": "i/european-sleeper.html",
+   "json": "i/european-sleeper.json",
+   "ttl": "i/european-sleeper.ttl",
+   "jsonld": "i/european-sleeper.jsonld",
+   "md": "i/european-sleeper.md"
+  },
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/id/keolis",
+   "id": "keolis",
+   "name": "Keolis",
+   "kind": "individual",
+   "status": "draft",
+   "page": "i/keolis.html",
+   "json": "i/keolis.json",
+   "ttl": "i/keolis.ttl",
+   "jsonld": "i/keolis.jsonld",
+   "md": "i/keolis.md"
+  },
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/id/nmbs",
+   "id": "nmbs",
+   "name": "NMBS",
+   "kind": "individual",
+   "status": "draft",
+   "page": "i/nmbs.html",
+   "json": "i/nmbs.json",
+   "ttl": "i/nmbs.ttl",
+   "jsonld": "i/nmbs.jsonld",
+   "md": "i/nmbs.md"
+  },
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/id/ns",
+   "id": "ns",
+   "name": "NS",
+   "kind": "individual",
+   "status": "draft",
+   "page": "i/ns.html",
+   "json": "i/ns.json",
+   "ttl": "i/ns.ttl",
+   "jsonld": "i/ns.jsonld",
+   "md": "i/ns.md"
+  },
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/id/ns-international",
+   "id": "ns-international",
+   "name": "NS International",
+   "kind": "individual",
+   "status": "draft",
+   "page": "i/ns-international.html",
+   "json": "i/ns-international.json",
+   "ttl": "i/ns-international.ttl",
+   "jsonld": "i/ns-international.jsonld",
+   "md": "i/ns-international.md"
+  },
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/id/qbuzz",
+   "id": "qbuzz",
+   "name": "Qbuzz",
+   "kind": "individual",
+   "status": "draft",
+   "page": "i/qbuzz.html",
+   "json": "i/qbuzz.json",
+   "ttl": "i/qbuzz.ttl",
+   "jsonld": "i/qbuzz.jsonld",
+   "md": "i/qbuzz.md"
+  },
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/id/r-net",
+   "id": "r-net",
+   "name": "R-net",
+   "kind": "individual",
+   "status": "draft",
+   "page": "i/r-net.html",
+   "json": "i/r-net.json",
+   "ttl": "i/r-net.ttl",
+   "jsonld": "i/r-net.jsonld",
+   "md": "i/r-net.md"
+  },
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/id/rrreis",
+   "id": "rrreis",
+   "name": "RRReis",
+   "kind": "individual",
+   "status": "draft",
+   "page": "i/rrreis.html",
+   "json": "i/rrreis.json",
+   "ttl": "i/rrreis.ttl",
+   "jsonld": "i/rrreis.jsonld",
+   "md": "i/rrreis.md"
+  },
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/id/tcs",
+   "id": "tcs",
+   "name": "TCS",
+   "kind": "individual",
+   "status": "draft",
+   "page": "i/tcs.html",
+   "json": "i/tcs.json",
+   "ttl": "i/tcs.ttl",
+   "jsonld": "i/tcs.jsonld",
+   "md": "i/tcs.md"
+  },
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/id/vias",
+   "id": "vias",
+   "name": "VIAS",
+   "kind": "individual",
+   "status": "draft",
+   "page": "i/vias.html",
+   "json": "i/vias.json",
+   "ttl": "i/vias.ttl",
+   "jsonld": "i/vias.jsonld",
+   "md": "i/vias.md"
+  },
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/id/zlsm",
+   "id": "zlsm",
+   "name": "ZLSM",
+   "kind": "individual",
+   "status": "draft",
+   "page": "i/zlsm.html",
+   "json": "i/zlsm.json",
+   "ttl": "i/zlsm.ttl",
+   "jsonld": "i/zlsm.jsonld",
+   "md": "i/zlsm.md"
+  }
+ ],
  "groups": [],
- "questions": []
+ "questions": [
+  {
+   "question": "Which Companies run under brand Blauwnet?",
+   "phrasings": [],
+   "onboarding": true,
+   "answered": true
+  },
+  {
+   "question": "Which Brands are there?",
+   "phrasings": [],
+   "onboarding": false,
+   "answered": true
+  },
+  {
+   "question": "Which Companies are there?",
+   "phrasings": [],
+   "onboarding": false,
+   "answered": true
+  }
+ ]
 }

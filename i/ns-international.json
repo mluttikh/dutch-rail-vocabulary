@@ -1,0 +1,67 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/id/ns-international",
+ "page": "i/ns-international.html",
+ "name": "NS International",
+ "kind": "individual",
+ "id": "ns-international",
+ "path": "vocab/trains/_individuals/ns-international.ttl",
+ "module": {
+  "id": "trains",
+  "title": "Trains and stations"
+ },
+ "labels": {
+  "en": "NS International",
+  "nl": "NS International"
+ },
+ "definitions": {
+  "en": "The part of NS for trains to other countries, such as the Eurostar, ICE and EuroCity.",
+  "nl": "Het onderdeel van NS voor treinen naar het buitenland, zoals de Eurostar, ICE en EuroCity."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [],
+ "terms": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ns-international"
+ ],
+ "types": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Company"
+ ],
+ "values": [
+  {
+   "prop": "http://purl.org/dc/terms/subject",
+   "value": {
+    "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ns-international"
+   }
+  }
+ ],
+ "sameAs": [],
+ "differentFrom": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Trains and stations"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "NS International is a Company."
+  }
+ ]
+}

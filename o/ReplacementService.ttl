@@ -1,0 +1,46 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix railo: <https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+railo:ReplacementService
+    a owl:Class ;
+    rdfs:label "Replacement service"@en,
+        "Vervangend vervoer"@nl ;
+    skos:definition "A train service that a bus, a taxi bus or a metro runs in place of a train."@en,
+        "Een treinrit die een bus, een taxibus of een metro rijdt in plaats van een trein."@nl ;
+    adms:status admsstatus:UnderDevelopment ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            railo:TrainService
+            [
+                a owl:Restriction ;
+                owl:onProperty railo:hasTrainType ;
+                owl:someValuesFrom [
+                    a owl:Class ;
+                    owl:unionOf (
+                        [
+                            a owl:Restriction ;
+                            owl:hasValue rail:bus ;
+                            owl:onProperty railo:usesVehicle
+                        ]
+                        [
+                            a owl:Restriction ;
+                            owl:hasValue rail:taxi-bus ;
+                            owl:onProperty railo:usesVehicle
+                        ]
+                        [
+                            a owl:Restriction ;
+                            owl:hasValue rail:metro ;
+                            owl:onProperty railo:usesVehicle
+                        ]
+                    )
+                ]
+            ]
+        )
+    ] ;
+    rdfs:isDefinedBy rail:trains .

@@ -1,1 +1,1 @@
-TermloomShard("d/el",{"electricity":[59],"else":[33],"elsewhere":[79]});
+TermloomShard("d/el",{"electricity":[87],"else":[54],"elsewhere":[114]});

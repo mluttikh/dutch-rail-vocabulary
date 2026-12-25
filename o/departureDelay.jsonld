@@ -1,0 +1,80 @@
+{
+ "@context": {
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "owl": "http://www.w3.org/2002/07/owl#",
+  "rail": "https://mluttikh.github.io/dutch-rail-vocabulary/def/",
+  "railo": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/",
+  "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+  "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+  "skos": "http://www.w3.org/2004/02/skos/core#",
+  "xsd": "http://www.w3.org/2001/XMLSchema#"
+ },
+ "@graph": [
+  {
+   "@id": "railo:departureDelay",
+   "@type": [
+    "owl:DatatypeProperty",
+    "owl:FunctionalProperty"
+   ],
+   "rdfs:label": [
+    {
+     "@value": "departure delay",
+     "@language": "en"
+    },
+    {
+     "@value": "vertraging bij vertrek",
+     "@language": "nl"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "The minutes between the planned and the real departure.",
+     "@language": "en"
+    },
+    {
+     "@value": "De minuten tussen het geplande en het werkelijke vertrek.",
+     "@language": "nl"
+    }
+   ],
+   "adms:status": {
+    "@id": "admsstatus:UnderDevelopment"
+   },
+   "rdfs:domain": {
+    "@id": "railo:Stop"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "rail:trains"
+   },
+   "rdfs:range": {
+    "@id": "_:b0"
+   }
+  },
+  {
+   "@id": "_:b0",
+   "@type": "rdfs:Datatype",
+   "owl:onDatatype": {
+    "@id": "xsd:integer"
+   },
+   "owl:withRestrictions": {
+    "@id": "_:b2"
+   }
+  },
+  {
+   "@id": "_:b1",
+   "xsd:minInclusive": {
+    "@value": "0",
+    "@type": "xsd:integer"
+   }
+  },
+  {
+   "@id": "_:b2",
+   "rdf:first": {
+    "@id": "_:b1"
+   },
+   "rdf:rest": {
+    "@id": "rdf:nil"
+   }
+  }
+ ]
+}

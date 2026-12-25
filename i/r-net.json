@@ -1,0 +1,75 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/id/r-net",
+ "page": "i/r-net.html",
+ "name": "R-net",
+ "kind": "individual",
+ "id": "r-net",
+ "path": "vocab/trains/_individuals/r-net.ttl",
+ "module": {
+  "id": "trains",
+  "title": "Trains and stations"
+ },
+ "labels": {
+  "en": "R-net",
+  "nl": "R-net"
+ },
+ "definitions": {
+  "en": "A brand for regional public transport in the Randstad and around it. NS and Qbuzz run its trains.",
+  "nl": "Een merk voor regionaal openbaar vervoer in en rond de Randstad. NS en Qbuzz rijden de treinen."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [],
+ "terms": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/r-net"
+ ],
+ "types": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Brand"
+ ],
+ "values": [
+  {
+   "prop": "http://purl.org/dc/terms/subject",
+   "value": {
+    "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/r-net"
+   }
+  }
+ ],
+ "sameAs": [],
+ "differentFrom": [],
+ "usedBy": [
+  {
+   "how": "The value of, for",
+   "keys": [
+    "https://mluttikh.github.io/dutch-rail-vocabulary/id/ns",
+    "https://mluttikh.github.io/dutch-rail-vocabulary/id/qbuzz"
+   ]
+  }
+ ],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Trains and stations"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "R-net is a Brand."
+  }
+ ]
+}

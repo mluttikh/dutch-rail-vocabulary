@@ -1,1 +1,1 @@
-TermloomShard("n/ge",[[69,"Stranded train","Gestrande trein","gestrande trein"],[75,"Affected station","Getroffen station"],[92,"Communicated cause","Gemelde oorzaak"]]);
+TermloomShard("n/ge",[[37,"run by","gereden door"],[81,"uses vehicle","gebruikt voertuig"],[99,"Stranded train","Gestrande trein","gestrande trein"],[109,"Affected station","Getroffen station"],[129,"Communicated cause","Gemelde oorzaak"],[155,"has communicated cause","heeft gemelde oorzaak"]]);

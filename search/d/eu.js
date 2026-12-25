@@ -1,1 +1,1 @@
-TermloomShard("d/eu",{"eurocity":[80],"europe":[77],"eurostar":[80]});
+TermloomShard("d/eu",{"eurocity":[115,116],"europe":[111,112],"eurostar":[115,116]});

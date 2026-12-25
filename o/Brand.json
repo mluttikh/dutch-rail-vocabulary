@@ -1,0 +1,94 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Brand",
+ "page": "o/Brand.html",
+ "name": "Brand",
+ "kind": "class",
+ "id": "Brand",
+ "path": "vocab/trains/_ontology/Brand.ttl",
+ "module": {
+  "id": "trains",
+  "title": "Trains and stations"
+ },
+ "labels": {
+  "en": "Brand",
+  "nl": "Merk"
+ },
+ "definitions": {
+  "en": "A name under which one or more companies run trains, such as Blauwnet.",
+  "nl": "Een naam waaronder een of meer bedrijven treinen rijden, zoals Blauwnet."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": [
+   "https://mluttikh.github.io/dutch-rail-vocabulary/id/blauwnet",
+   "https://mluttikh.github.io/dutch-rail-vocabulary/id/breng",
+   "https://mluttikh.github.io/dutch-rail-vocabulary/id/r-net",
+   "https://mluttikh.github.io/dutch-rail-vocabulary/id/rrreis"
+  ]
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [
+  [
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Operator"
+  ]
+ ],
+ "terms": [],
+ "superclasses": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Operator"
+ ],
+ "subclasses": [],
+ "disjoint": [],
+ "disjointSiblings": [],
+ "rules": [],
+ "inheritedRules": [],
+ "equivalent": [],
+ "divisions": [],
+ "keys": [],
+ "properties": [],
+ "inheritedProperties": [],
+ "members": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/id/blauwnet",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/id/breng",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/id/r-net",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/id/rrreis"
+ ],
+ "usedBy": [
+  {
+   "how": "In the rules of",
+   "keys": [
+    "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Operator"
+   ]
+  },
+  {
+   "how": "The value of",
+   "keys": [
+    "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/runsUnderBrand"
+   ]
+  }
+ ],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Trains and stations",
+  "Train operator"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Every Brand is a Train operator."
+  }
+ ]
+}

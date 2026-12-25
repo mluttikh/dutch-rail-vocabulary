@@ -1,0 +1,87 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/endedAt",
+ "page": "o/endedAt.html",
+ "name": "ended at",
+ "kind": "datatype",
+ "id": "endedAt",
+ "path": "vocab/disruptions/_ontology/endedAt.ttl",
+ "module": {
+  "id": "disruptions",
+  "title": "Disruptions and causes"
+ },
+ "labels": {
+  "en": "ended at",
+  "nl": "voorbij op"
+ },
+ "definitions": {
+  "en": "The moment at which the disruption is over.",
+  "nl": "Het moment waarop de verstoring voorbij is."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [],
+ "terms": [],
+ "domain": [
+  [
+   {
+    "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Disruption"
+   }
+  ]
+ ],
+ "range": [
+  [
+   {
+    "key": "http://www.w3.org/2001/XMLSchema#dateTime"
+   }
+  ]
+ ],
+ "superproperties": [],
+ "subproperties": [],
+ "inverse": [],
+ "characteristics": [
+  "functional"
+ ],
+ "same": [],
+ "disjointProperties": [],
+ "chains": [],
+ "relationship": null,
+ "usedBy": [
+  {
+   "how": "Checked by the SHACL rules",
+   "keys": [
+    "https://mluttikh.github.io/dutch-rail-vocabulary/def/shapes/Disruption"
+   ]
+  }
+ ],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Disruptions and causes"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "ended at gives Disruption a value: date and time."
+  },
+  {
+   "aspect": "has",
+   "text": "It is functional: a thing has it once, or not at all."
+  }
+ ]
+}

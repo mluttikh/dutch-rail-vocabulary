@@ -1,1 +1,1 @@
-TermloomShard("d/sl",{"slippery":[68],"slowly":[68]});
+TermloomShard("d/sl",{"slippery":[98],"slowly":[98]});

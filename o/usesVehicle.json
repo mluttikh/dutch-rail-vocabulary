@@ -1,0 +1,102 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/usesVehicle",
+ "page": "o/usesVehicle.html",
+ "name": "uses vehicle",
+ "kind": "object",
+ "id": "usesVehicle",
+ "path": "vocab/trains/_ontology/usesVehicle.ttl",
+ "module": {
+  "id": "trains",
+  "title": "Trains and stations"
+ },
+ "labels": {
+  "en": "uses vehicle",
+  "nl": "gebruikt voertuig"
+ },
+ "definitions": {
+  "en": "What passengers travel in, as one of the terms below Vehicle.",
+  "nl": "Waarin reizigers reizen, als een van de begrippen onder Voertuig."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [],
+ "terms": [],
+ "domain": [
+  [
+   {
+    "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/TrainType"
+   }
+  ]
+ ],
+ "range": [
+  [
+   {
+    "key": "http://www.w3.org/2004/02/skos/core#Concept"
+   }
+  ]
+ ],
+ "superproperties": [],
+ "subproperties": [],
+ "inverse": [],
+ "characteristics": [
+  "functional"
+ ],
+ "same": [],
+ "disjointProperties": [],
+ "chains": [],
+ "relationship": {
+  "from": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/TrainType",
+  "to": "http://www.w3.org/2004/02/skos/core#Concept",
+  "forward": {
+   "min": 0,
+   "max": 1
+  },
+  "reverse": {
+   "min": 0,
+   "max": null
+  },
+  "shape": "many-to-one",
+  "text": "Each Train type links to at most one skos:Concept; each skos:Concept is linked from any number of Train types.",
+  "short": "at most one skos:Concept per Train type; any number of Train types per skos:Concept",
+  "toWords": "at most one skos:Concept"
+ },
+ "usedBy": [
+  {
+   "how": "In the rules of",
+   "keys": [
+    "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/ReplacementService"
+   ]
+  }
+ ],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Trains and stations"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "uses vehicle links Train type to skos:Concept."
+  },
+  {
+   "aspect": "has",
+   "text": "Each Train type links to at most one skos:Concept; each skos:Concept is linked from any number of Train types (many-to-one)."
+  }
+ ]
+}

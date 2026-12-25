@@ -1,0 +1,69 @@
+{
+ "@context": {
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "dcterms": "http://purl.org/dc/terms/",
+  "owl": "http://www.w3.org/2002/07/owl#",
+  "rail": "https://mluttikh.github.io/dutch-rail-vocabulary/def/",
+  "railo": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/",
+  "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+  "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "railo:Operator",
+   "@type": "owl:Class",
+   "rdfs:label": [
+    {
+     "@value": "Train operator",
+     "@language": "en"
+    },
+    {
+     "@value": "Vervoerder",
+     "@language": "nl"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "The company, or the brand of several companies, that runs a train service.",
+     "@language": "en"
+    },
+    {
+     "@value": "Het bedrijf, of het merk van meer bedrijven, dat een treinrit uitvoert.",
+     "@language": "nl"
+    }
+   ],
+   "adms:status": {
+    "@id": "admsstatus:UnderDevelopment"
+   },
+   "dcterms:subject": {
+    "@id": "rail:train-operator"
+   },
+   "owl:disjointUnionOf": {
+    "@id": "_:b0"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "rail:trains"
+   }
+  },
+  {
+   "@id": "_:b0",
+   "rdf:first": {
+    "@id": "railo:Company"
+   },
+   "rdf:rest": {
+    "@id": "_:b1"
+   }
+  },
+  {
+   "@id": "_:b1",
+   "rdf:first": {
+    "@id": "railo:Brand"
+   },
+   "rdf:rest": {
+    "@id": "rdf:nil"
+   }
+  }
+ ]
+}

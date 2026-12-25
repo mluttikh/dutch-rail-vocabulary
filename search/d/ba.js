@@ -1,1 +1,1 @@
-TermloomShard("d/ba",{"back":[94],"bad":[139,168],"balloon":[152],"barriers":[116]});
+TermloomShard("d/ba",{"back":[131],"bad":[179,208],"balloon":[192],"barriers":[156]});

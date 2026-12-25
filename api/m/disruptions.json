@@ -1072,8 +1072,106 @@
    "md": "c/works-cause.md"
   }
  ],
- "classes": [],
- "properties": [],
+ "classes": [
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Cause",
+   "id": "Cause",
+   "name": "Cause",
+   "kind": "class",
+   "status": "draft",
+   "page": "o/Cause.html",
+   "json": "o/Cause.json",
+   "ttl": "o/Cause.ttl",
+   "jsonld": "o/Cause.jsonld",
+   "md": "o/Cause.md"
+  },
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Disruption",
+   "id": "Disruption",
+   "name": "Disruption",
+   "kind": "class",
+   "status": "draft",
+   "page": "o/Disruption.html",
+   "json": "o/Disruption.json",
+   "ttl": "o/Disruption.ttl",
+   "jsonld": "o/Disruption.jsonld",
+   "md": "o/Disruption.md"
+  }
+ ],
+ "properties": [
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/affectsStation",
+   "id": "affectsStation",
+   "name": "affects station",
+   "kind": "object",
+   "status": "draft",
+   "page": "o/affectsStation.html",
+   "json": "o/affectsStation.json",
+   "ttl": "o/affectsStation.ttl",
+   "jsonld": "o/affectsStation.jsonld",
+   "md": "o/affectsStation.md"
+  },
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/endedAt",
+   "id": "endedAt",
+   "name": "ended at",
+   "kind": "datatype",
+   "status": "draft",
+   "page": "o/endedAt.html",
+   "json": "o/endedAt.json",
+   "ttl": "o/endedAt.ttl",
+   "jsonld": "o/endedAt.jsonld",
+   "md": "o/endedAt.md"
+  },
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/hasCause",
+   "id": "hasCause",
+   "name": "has cause",
+   "kind": "object",
+   "status": "draft",
+   "page": "o/hasCause.html",
+   "json": "o/hasCause.json",
+   "ttl": "o/hasCause.ttl",
+   "jsonld": "o/hasCause.jsonld",
+   "md": "o/hasCause.md"
+  },
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/hasCommunicatedCause",
+   "id": "hasCommunicatedCause",
+   "name": "has communicated cause",
+   "kind": "object",
+   "status": "draft",
+   "page": "o/hasCommunicatedCause.html",
+   "json": "o/hasCommunicatedCause.json",
+   "ttl": "o/hasCommunicatedCause.ttl",
+   "jsonld": "o/hasCommunicatedCause.jsonld",
+   "md": "o/hasCommunicatedCause.md"
+  },
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/hasStatisticalCause",
+   "id": "hasStatisticalCause",
+   "name": "has statistical cause",
+   "kind": "object",
+   "status": "draft",
+   "page": "o/hasStatisticalCause.html",
+   "json": "o/hasStatisticalCause.json",
+   "ttl": "o/hasStatisticalCause.ttl",
+   "jsonld": "o/hasStatisticalCause.jsonld",
+   "md": "o/hasStatisticalCause.md"
+  },
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/startedAt",
+   "id": "startedAt",
+   "name": "started at",
+   "kind": "datatype",
+   "status": "draft",
+   "page": "o/startedAt.html",
+   "json": "o/startedAt.json",
+   "ttl": "o/startedAt.ttl",
+   "jsonld": "o/startedAt.jsonld",
+   "md": "o/startedAt.md"
+  }
+ ],
  "individuals": [],
  "groups": [],
  "questions": []

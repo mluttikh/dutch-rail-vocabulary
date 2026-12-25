@@ -1,0 +1,154 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Disruption",
+ "page": "o/Disruption.html",
+ "name": "Disruption",
+ "kind": "class",
+ "id": "Disruption",
+ "path": "vocab/disruptions/_ontology/Disruption.ttl",
+ "module": {
+  "id": "disruptions",
+  "title": "Disruptions and causes"
+ },
+ "labels": {
+  "en": "Disruption",
+  "nl": "Verstoring"
+ },
+ "definitions": {
+  "en": "A problem on the railway that makes several trains late or cancelled, and that passengers are told about.",
+  "nl": "Een probleem op het spoor waardoor meer treinen vertraagd zijn of uitvallen, en dat aan reizigers wordt gemeld."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [],
+ "terms": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption"
+ ],
+ "superclasses": [],
+ "subclasses": [],
+ "disjoint": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Cause"
+ ],
+ "disjointSiblings": [],
+ "rules": [
+  [
+   {
+    "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/affectsStation"
+   },
+   ": at least one ",
+   {
+    "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Station"
+   }
+  ]
+ ],
+ "inheritedRules": [],
+ "equivalent": [],
+ "divisions": [],
+ "keys": [],
+ "properties": [
+  {
+   "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/affectsStation",
+   "range": [
+    [
+     {
+      "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Station"
+     }
+    ]
+   ]
+  },
+  {
+   "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/endedAt",
+   "range": [
+    [
+     {
+      "key": "http://www.w3.org/2001/XMLSchema#dateTime"
+     }
+    ]
+   ]
+  },
+  {
+   "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/hasCause",
+   "range": [
+    [
+     {
+      "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Cause"
+     }
+    ]
+   ]
+  },
+  {
+   "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/hasCommunicatedCause",
+   "range": [
+    [
+     {
+      "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Cause"
+     }
+    ]
+   ]
+  },
+  {
+   "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/hasStatisticalCause",
+   "range": [
+    [
+     {
+      "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Cause"
+     }
+    ]
+   ]
+  },
+  {
+   "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/startedAt",
+   "range": [
+    [
+     {
+      "key": "http://www.w3.org/2001/XMLSchema#dateTime"
+     }
+    ]
+   ]
+  }
+ ],
+ "inheritedProperties": [],
+ "members": [],
+ "usedBy": [
+  {
+   "how": "Checked by the SHACL rules",
+   "keys": [
+    "https://mluttikh.github.io/dutch-rail-vocabulary/def/shapes/Disruption"
+   ]
+  }
+ ],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Disruptions and causes"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Disruption is a top class: it is not a kind of another class."
+  },
+  {
+   "aspect": "has",
+   "text": "Every Disruption affects station: at least one Station."
+  },
+  {
+   "aspect": "not",
+   "text": "A Disruption is never also a Cause."
+  }
+ ]
+}

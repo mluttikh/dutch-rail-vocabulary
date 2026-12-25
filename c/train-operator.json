@@ -75,7 +75,9 @@
  ],
  "codes": [],
  "mappings": [],
- "classes": [],
+ "classes": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Operator"
+ ],
  "notConfusedWith": [],
  "mentionedIn": [],
  "memberOf": [],
@@ -100,6 +102,10 @@
   {
    "aspect": "is",
    "text": "It is related to Train service."
+  },
+  {
+   "aspect": "is",
+   "text": "In the ontology it is the class Train operator."
   }
  ]
 }

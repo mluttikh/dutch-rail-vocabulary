@@ -58,7 +58,9 @@
  ],
  "codes": [],
  "mappings": [],
- "classes": [],
+ "classes": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Stop"
+ ],
  "notConfusedWith": [],
  "mentionedIn": [
   {
@@ -90,6 +92,10 @@
   {
    "aspect": "is",
    "text": "It is related to Arrival, Cancellation, Departure, Platform, Station and Train service."
+  },
+  {
+   "aspect": "is",
+   "text": "In the ontology it is the class Stop."
   }
  ]
 }

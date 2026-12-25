@@ -1,0 +1,146 @@
+{
+ "@context": {
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "owl": "http://www.w3.org/2002/07/owl#",
+  "rail": "https://mluttikh.github.io/dutch-rail-vocabulary/def/",
+  "railo": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/",
+  "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+  "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "railo:ReplacementService",
+   "@type": "owl:Class",
+   "rdfs:label": [
+    {
+     "@value": "Replacement service",
+     "@language": "en"
+    },
+    {
+     "@value": "Vervangend vervoer",
+     "@language": "nl"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "A train service that a bus, a taxi bus or a metro runs in place of a train.",
+     "@language": "en"
+    },
+    {
+     "@value": "Een treinrit die een bus, een taxibus of een metro rijdt in plaats van een trein.",
+     "@language": "nl"
+    }
+   ],
+   "adms:status": {
+    "@id": "admsstatus:UnderDevelopment"
+   },
+   "owl:equivalentClass": {
+    "@id": "_:b0"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "rail:trains"
+   }
+  },
+  {
+   "@id": "_:b0",
+   "@type": "owl:Class",
+   "owl:intersectionOf": {
+    "@id": "_:b9"
+   }
+  },
+  {
+   "@id": "_:b1",
+   "@type": "owl:Restriction",
+   "owl:onProperty": {
+    "@id": "railo:hasTrainType"
+   },
+   "owl:someValuesFrom": {
+    "@id": "_:b2"
+   }
+  },
+  {
+   "@id": "_:b2",
+   "@type": "owl:Class",
+   "owl:unionOf": {
+    "@id": "_:b6"
+   }
+  },
+  {
+   "@id": "_:b3",
+   "@type": "owl:Restriction",
+   "owl:hasValue": {
+    "@id": "rail:bus"
+   },
+   "owl:onProperty": {
+    "@id": "railo:usesVehicle"
+   }
+  },
+  {
+   "@id": "_:b4",
+   "@type": "owl:Restriction",
+   "owl:hasValue": {
+    "@id": "rail:taxi-bus"
+   },
+   "owl:onProperty": {
+    "@id": "railo:usesVehicle"
+   }
+  },
+  {
+   "@id": "_:b5",
+   "@type": "owl:Restriction",
+   "owl:hasValue": {
+    "@id": "rail:metro"
+   },
+   "owl:onProperty": {
+    "@id": "railo:usesVehicle"
+   }
+  },
+  {
+   "@id": "_:b6",
+   "rdf:first": {
+    "@id": "_:b3"
+   },
+   "rdf:rest": {
+    "@id": "_:b7"
+   }
+  },
+  {
+   "@id": "_:b7",
+   "rdf:first": {
+    "@id": "_:b4"
+   },
+   "rdf:rest": {
+    "@id": "_:b8"
+   }
+  },
+  {
+   "@id": "_:b8",
+   "rdf:first": {
+    "@id": "_:b5"
+   },
+   "rdf:rest": {
+    "@id": "rdf:nil"
+   }
+  },
+  {
+   "@id": "_:b9",
+   "rdf:first": {
+    "@id": "railo:TrainService"
+   },
+   "rdf:rest": {
+    "@id": "_:b10"
+   }
+  },
+  {
+   "@id": "_:b10",
+   "rdf:first": {
+    "@id": "_:b1"
+   },
+   "rdf:rest": {
+    "@id": "rdf:nil"
+   }
+  }
+ ]
+}

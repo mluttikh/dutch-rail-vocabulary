@@ -1,0 +1,63 @@
+{
+ "@context": {
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "dcterms": "http://purl.org/dc/terms/",
+  "owl": "http://www.w3.org/2002/07/owl#",
+  "rail": "https://mluttikh.github.io/dutch-rail-vocabulary/def/",
+  "railo": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/",
+  "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "railo:Disruption",
+   "@type": "owl:Class",
+   "rdfs:label": [
+    {
+     "@value": "Disruption",
+     "@language": "en"
+    },
+    {
+     "@value": "Verstoring",
+     "@language": "nl"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "A problem on the railway that makes several trains late or cancelled, and that passengers are told about.",
+     "@language": "en"
+    },
+    {
+     "@value": "Een probleem op het spoor waardoor meer treinen vertraagd zijn of uitvallen, en dat aan reizigers wordt gemeld.",
+     "@language": "nl"
+    }
+   ],
+   "rdfs:subClassOf": {
+    "@id": "_:b0"
+   },
+   "adms:status": {
+    "@id": "admsstatus:UnderDevelopment"
+   },
+   "dcterms:subject": {
+    "@id": "rail:disruption"
+   },
+   "owl:disjointWith": {
+    "@id": "railo:Cause"
+   },
+   "rdfs:isDefinedBy": {
+    "@id": "rail:disruptions"
+   }
+  },
+  {
+   "@id": "_:b0",
+   "@type": "owl:Restriction",
+   "owl:onProperty": {
+    "@id": "railo:affectsStation"
+   },
+   "owl:someValuesFrom": {
+    "@id": "railo:Station"
+   }
+  }
+ ]
+}

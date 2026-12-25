@@ -1,0 +1,67 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/id/db",
+ "page": "i/db.html",
+ "name": "DB",
+ "kind": "individual",
+ "id": "db",
+ "path": "vocab/trains/_individuals/db.ttl",
+ "module": {
+  "id": "trains",
+  "title": "Trains and stations"
+ },
+ "labels": {
+  "en": "DB",
+  "nl": "DB"
+ },
+ "definitions": {
+  "en": "The national railway company of Germany. Some of its regional trains cross the border.",
+  "nl": "Het nationale spoorwegbedrijf van Duitsland. Een deel van zijn regionale treinen rijdt over de grens."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [],
+ "terms": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/db"
+ ],
+ "types": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Company"
+ ],
+ "values": [
+  {
+   "prop": "http://purl.org/dc/terms/subject",
+   "value": {
+    "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/db"
+   }
+  }
+ ],
+ "sameAs": [],
+ "differentFrom": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Trains and stations"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "DB is a Company."
+  }
+ ]
+}

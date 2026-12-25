@@ -74,7 +74,9 @@
    "url": "http://data.europa.eu/949/concepts/op-types/70"
   }
  ],
- "classes": [],
+ "classes": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Station"
+ ],
  "notConfusedWith": [],
  "mentionedIn": [
   {
@@ -101,6 +103,10 @@
   {
    "aspect": "is",
    "text": "It is related to Platform, Station code, Station type, Stop and Train line."
+  },
+  {
+   "aspect": "is",
+   "text": "In the ontology it is the class Station."
   }
  ]
 }

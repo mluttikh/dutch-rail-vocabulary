@@ -1,1 +1,1 @@
-TermloomShard("d/fa",{"fallen":[6,68,91],"far":[41],"fast":[95,102],"fault":[49,84,106,109,123]});
+TermloomShard("d/fa",{"fallen":[10,98,128],"far":[66,68],"fast":[132,139],"fault":[75,121,144,147,163]});

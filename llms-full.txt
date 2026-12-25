@@ -168,6 +168,7 @@ What brought about a disruption.
 - Cause is a top term of Disruptions and causes.
 - It has 9 narrower terms: Accident cause, External cause, Infrastructure cause, Logistical cause, Rolling stock cause, Staff cause and 3 more.
 - It is related to Communicated cause, Disruption and Statistical cause.
+- In the ontology it is the class Cause.
 - Also called: cause of disruption, disruption cause.
 - Source: https://www.rijdendetreinen.nl/en/open-data/disruptions.
 
@@ -308,6 +309,7 @@ A problem on the railway that makes several trains late or cancelled, and that p
 
 - Disruption is a top term of Disruptions and causes.
 - It is related to Affected station, Cause, Disruption duration, End of a disruption and Start of a disruption.
+- In the ontology it is the class Disruption.
 - Also called: service disruption, train disruption.
 - Usage: Don't compare the number of disruptions before and after 2017, because NS then began to announce many more short ones.
 - Usage: Don't look for a disruption behind every late train, because NS only announces one when several trains are affected.
@@ -1062,6 +1064,7 @@ A place where trains stop to let passengers get on and off.
 
 - Station is a top term of Trains and stations.
 - It is related to Platform, Station code, Station type, Stop and Train line.
+- In the ontology it is the class Station.
 - Also called: railway station.
 - Example: Utrecht Centraal, with the code UT.
 
@@ -1109,6 +1112,7 @@ A station in the timetable of one train service, with the times and the platform
 
 - Stop is a top term of Trains and stations.
 - It is related to Arrival, Cancellation, Departure, Platform, Station and Train service.
+- In the ontology it is the class Stop.
 - Also called: scheduled stop, train stop.
 - Source: https://www.rijdendetreinen.nl/en/open-data/train-archive.
 
@@ -1256,6 +1260,7 @@ The company, or the brand of several companies, that runs a train service.
 - Train operator is a top term of Trains and stations.
 - It has 16 narrower terms: Arriva, Blauwnet, Breng, DB, Eurobahn, European Sleeper and 10 more.
 - It is related to Train service.
+- In the ontology it is the class Train operator.
 - Also called: railway company, railway undertaking.
 - Example: NS, Arriva.
 - Source: https://www.rijdendetreinen.nl/en/open-data/train-archive.
@@ -1268,6 +1273,7 @@ One run of a train along its stops on one service date.
 
 - Train service is a top term of Trains and stations.
 - It is related to Service date, Stop, Train line, Train number, Train operator, Train type and 1 more.
+- In the ontology it is the class Train service.
 - Also called: train run.
 - Usage: Count train services, not train numbers, for the number of trains, because a train can change its number along the way.
 - Example: The Sprinter from Den Haag Centraal that leaves at 7:02 on 23 October 2025.
@@ -1282,6 +1288,7 @@ The kind of service that a train offers, by how often it stops and how far it go
 
 - Train type is a top term of Trains and stations.
 - It is related to Train service.
+- In the ontology it is the class Train type.
 - Also called: kind of train, service type.
 - Example: Sprinter, Intercity, Nightjet.
 - Source: https://www.rijdendetreinen.nl/en/open-data/train-archive.
@@ -1382,4 +1389,352 @@ A museum railway with steam trains in the south of Limburg.
 
 - ZLSM is a kind of Train operator.
 - Code: ZLSM (Operators).
+
+## Brand
+
+Class in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/o/Brand.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Brand>
+
+A name under which one or more companies run trains, such as Blauwnet.
+
+- Every Brand is a Train operator.
+
+## Cause
+
+Class in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/o/Cause.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Cause>
+
+What brought about a disruption.
+
+- Cause is a top class: it is not a kind of another class.
+- A Cause is never also a Disruption.
+
+## Company
+
+Class in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/o/Company.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Company>
+
+A train operator that is one company, such as NS.
+
+- Every Company is a Train operator.
+
+## Disruption
+
+Class in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/o/Disruption.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Disruption>
+
+A problem on the railway that makes several trains late or cancelled, and that passengers are told about.
+
+- Disruption is a top class: it is not a kind of another class.
+- Every Disruption affects station: at least one Station.
+- A Disruption is never also a Cause.
+
+## Train operator
+
+Class in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/o/Operator.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Operator>
+
+The company, or the brand of several companies, that runs a train service.
+
+- Train operator is a top class: it is not a kind of another class.
+- Every Train operator is exactly one of Company and Brand.
+- It has 2 narrower classes: Brand and Company.
+
+## Replacement service
+
+Class in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/o/ReplacementService.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/ReplacementService>
+
+A train service that a bus, a taxi bus or a metro runs in place of a train.
+
+- Replacement service is a top class: it is not a kind of another class.
+- Anything that is Train service and (has train type: at least one ((uses vehicle: Bus) or (uses vehicle: Taxi bus) or (uses vehicle: Metro))) is a Replacement service, and the other way round.
+
+## Station
+
+Class in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/o/Station.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Station>
+
+A place where trains stop to let passengers get on and off.
+
+- Station is a top class: it is not a kind of another class.
+
+## Stop
+
+Class in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/o/Stop.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Stop>
+
+A station in the timetable of one train service, with the times and the platform there.
+
+- Stop is a top class: it is not a kind of another class.
+- Every Stop at station: exactly 1 Station.
+- Every Stop part of service: exactly 1 Train service.
+- A Stop is never also a Train service.
+
+## Train service
+
+Class in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/o/TrainService.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/TrainService>
+
+One run of a train along its stops on one service date.
+
+- Train service is a top class: it is not a kind of another class.
+- Every Train service has train type: exactly 1 Train type.
+- Every Train service run by: exactly 1 Train operator.
+- A Train service is never also a Stop.
+
+## Train type
+
+Class in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/o/TrainType.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/TrainType>
+
+The kind of service that a train offers, by how often it stops and how far it goes.
+
+- Train type is a top class: it is not a kind of another class.
+
+## affects station
+
+Relationship (object property) in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/o/affectsStation.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/affectsStation>
+
+A station on the part of the railway where the disruption is.
+
+- affects station links Disruption to Station.
+- Each Disruption links to at least one Station; each Station is linked from any number of Disruptions (many-to-many).
+
+## arrival delay
+
+Value (datatype property) in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/o/arrivalDelay.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/arrivalDelay>
+
+The minutes between the planned and the real arrival.
+
+- arrival delay gives Stop a value: whole number (at least 0).
+- It is functional: a thing has it once, or not at all.
+
+## at station
+
+Relationship (object property) in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/o/atStation.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/atStation>
+
+The station where the train service stops.
+
+- at station links Stop to Station.
+- Each Stop links to exactly one Station; each Station is linked from any number of Stops (many-to-one).
+
+## departure delay
+
+Value (datatype property) in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/o/departureDelay.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/departureDelay>
+
+The minutes between the planned and the real departure.
+
+- departure delay gives Stop a value: whole number (at least 0).
+- It is functional: a thing has it once, or not at all.
+
+## ended at
+
+Value (datatype property) in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/o/endedAt.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/endedAt>
+
+The moment at which the disruption is over.
+
+- ended at gives Disruption a value: date and time.
+- It is functional: a thing has it once, or not at all.
+
+## has cause
+
+Relationship (object property) in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/o/hasCause.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/hasCause>
+
+What brought about the disruption, whether it was told to passengers or worked out later.
+
+- has cause links Disruption to Cause.
+- Each Disruption links to any number of Causes; each Cause is linked from any number of Disruptions (many-to-many).
+
+## has communicated cause
+
+Relationship (object property) in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/o/hasCommunicatedCause.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/hasCommunicatedCause>
+
+The last cause of the disruption that passengers were told.
+
+- has communicated cause links Disruption to Cause.
+- It is a more specific kind of has cause.
+- Each Disruption links to at most one Cause; each Cause is linked from any number of Disruptions (many-to-one).
+
+## has statistical cause
+
+Relationship (object property) in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/o/hasStatisticalCause.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/hasStatisticalCause>
+
+The most precise cause given during the disruption, kept for counting.
+
+- has statistical cause links Disruption to Cause.
+- It is a more specific kind of has cause.
+- Each Disruption links to at most one Cause; each Cause is linked from any number of Disruptions (many-to-one).
+
+## has train type
+
+Relationship (object property) in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/o/hasTrainType.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/hasTrainType>
+
+The kind of service that the train offers.
+
+- has train type links Train service to Train type.
+- Each Train service links to exactly one Train type; each Train type is linked from any number of Train services (many-to-one).
+
+## part of service
+
+Relationship (object property) in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/o/partOfService.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/partOfService>
+
+The train service that the stop belongs to.
+
+- part of service links Stop to Train service.
+- Each Stop links to exactly one Train service; each Train service is linked from any number of Stops (many-to-one).
+
+## run by
+
+Relationship (object property) in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/o/runBy.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/runBy>
+
+The company or the brand that runs the train service.
+
+- run by links Train service to Train operator.
+- Each Train service links to exactly one Train operator; each Train operator is linked from any number of Train services (many-to-one).
+
+## runs under brand
+
+Relationship (object property) in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/o/runsUnderBrand.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/runsUnderBrand>
+
+A brand that is on trains this company runs.
+
+- runs under brand links Company to Brand.
+- Each Company links to any number of Brands; each Brand is linked from any number of Companies (many-to-many).
+
+## started at
+
+Value (datatype property) in Disruptions and causes, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/o/startedAt.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/startedAt>
+
+The moment from which passengers are told about the disruption.
+
+- started at gives Disruption a value: date and time.
+- It is functional: a thing has it once, or not at all.
+
+## uses vehicle
+
+Relationship (object property) in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/o/usesVehicle.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/usesVehicle>
+
+What passengers travel in, as one of the terms below Vehicle.
+
+- uses vehicle links Train type to skos:Concept.
+- Each Train type links to at most one skos:Concept; each skos:Concept is linked from any number of Train types (many-to-one).
+
+## Arriva
+
+Individual in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/i/arriva.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/id/arriva>
+
+A company that runs regional trains and buses in several parts of the Netherlands.
+
+- Arriva is a Company.
+
+## Blauwnet
+
+Individual in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/i/blauwnet.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/id/blauwnet>
+
+A brand for regional public transport in the east of the Netherlands.
+
+- Blauwnet is a Brand.
+
+## Breng
+
+Individual in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/i/breng.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/id/breng>
+
+A brand for public transport around Arnhem and Nijmegen. It had trains between Arnhem and Doetinchem until December 2025.
+
+- Breng is a Brand.
+
+## DB
+
+Individual in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/i/db.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/id/db>
+
+The national railway company of Germany. Some of its regional trains cross the border.
+
+- DB is a Company.
+
+## Eurobahn
+
+Individual in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/i/eurobahn.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/id/eurobahn>
+
+A German company for regional trains, some of which cross the border to the Netherlands.
+
+- Eurobahn is a Company.
+
+## European Sleeper
+
+Individual in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/i/european-sleeper.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/id/european-sleeper>
+
+A company that runs night trains between several countries in Europe.
+
+- European Sleeper is a Company.
+
+## Keolis
+
+Individual in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/i/keolis.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/id/keolis>
+
+A company that runs regional trains and buses in the Netherlands.
+
+- Keolis is a Company.
+
+## NMBS
+
+Individual in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/i/nmbs.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/id/nmbs>
+
+The national railway company of Belgium.
+
+- NMBS is a Company.
+
+## NS
+
+Individual in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/i/ns.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/id/ns>
+
+The largest passenger railway company of the Netherlands, owned by the state.
+
+- NS is a Company.
+
+## NS International
+
+Individual in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/i/ns-international.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/id/ns-international>
+
+The part of NS for trains to other countries, such as the Eurostar, ICE and EuroCity.
+
+- NS International is a Company.
+
+## Qbuzz
+
+Individual in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/i/qbuzz.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/id/qbuzz>
+
+A company that runs regional trains and buses in the Netherlands.
+
+- Qbuzz is a Company.
+
+## R-net
+
+Individual in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/i/r-net.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/id/r-net>
+
+A brand for regional public transport in the Randstad and around it. NS and Qbuzz run its trains.
+
+- R-net is a Brand.
+
+## RRReis
+
+Individual in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/i/rrreis.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/id/rrreis>
+
+A brand for regional public transport in the middle and east of the Netherlands.
+
+- RRReis is a Brand.
+
+## TCS
+
+Individual in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/i/tcs.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/id/tcs>
+
+A company that runs trains between Venlo and Mönchengladbach.
+
+- TCS is a Company.
+
+## VIAS
+
+Individual in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/i/vias.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/id/vias>
+
+A German company for regional trains, some of which cross the border to the Netherlands.
+
+- VIAS is a Company.
+
+## ZLSM
+
+Individual in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/i/zlsm.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/id/zlsm>
+
+A museum railway with steam trains in the south of Limburg.
+
+- ZLSM is a Company.
 

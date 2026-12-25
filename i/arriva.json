@@ -1,0 +1,79 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/id/arriva",
+ "page": "i/arriva.html",
+ "name": "Arriva",
+ "kind": "individual",
+ "id": "arriva",
+ "path": "vocab/trains/_individuals/arriva.ttl",
+ "module": {
+  "id": "trains",
+  "title": "Trains and stations"
+ },
+ "labels": {
+  "en": "Arriva",
+  "nl": "Arriva"
+ },
+ "definitions": {
+  "en": "A company that runs regional trains and buses in several parts of the Netherlands.",
+  "nl": "Een bedrijf dat regionale treinen en bussen rijdt in verschillende delen van Nederland."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [],
+ "terms": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/arriva"
+ ],
+ "types": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Company"
+ ],
+ "values": [
+  {
+   "prop": "http://purl.org/dc/terms/subject",
+   "value": {
+    "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/arriva"
+   }
+  },
+  {
+   "prop": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/runsUnderBrand",
+   "value": {
+    "key": "https://mluttikh.github.io/dutch-rail-vocabulary/id/blauwnet"
+   }
+  },
+  {
+   "prop": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/runsUnderBrand",
+   "value": {
+    "key": "https://mluttikh.github.io/dutch-rail-vocabulary/id/rrreis"
+   }
+  }
+ ],
+ "sameAs": [],
+ "differentFrom": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Trains and stations"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Arriva is a Company."
+  }
+ ]
+}

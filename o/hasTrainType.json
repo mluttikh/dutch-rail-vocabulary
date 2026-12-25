@@ -1,0 +1,109 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/hasTrainType",
+ "page": "o/hasTrainType.html",
+ "name": "has train type",
+ "kind": "object",
+ "id": "hasTrainType",
+ "path": "vocab/trains/_ontology/hasTrainType.ttl",
+ "module": {
+  "id": "trains",
+  "title": "Trains and stations"
+ },
+ "labels": {
+  "en": "has train type",
+  "nl": "heeft treinsoort"
+ },
+ "definitions": {
+  "en": "The kind of service that the train offers.",
+  "nl": "Het soort vervoer dat de trein biedt."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [],
+ "terms": [],
+ "domain": [
+  [
+   {
+    "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/TrainService"
+   }
+  ]
+ ],
+ "range": [
+  [
+   {
+    "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/TrainType"
+   }
+  ]
+ ],
+ "superproperties": [],
+ "subproperties": [],
+ "inverse": [],
+ "characteristics": [
+  "functional"
+ ],
+ "same": [],
+ "disjointProperties": [],
+ "chains": [],
+ "relationship": {
+  "from": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/TrainService",
+  "to": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/TrainType",
+  "forward": {
+   "min": 1,
+   "max": 1
+  },
+  "reverse": {
+   "min": 0,
+   "max": null
+  },
+  "shape": "many-to-one",
+  "text": "Each Train service links to exactly one Train type; each Train type is linked from any number of Train services.",
+  "short": "exactly one Train type per Train service; any number of Train services per Train type",
+  "toWords": "exactly one Train type"
+ },
+ "usedBy": [
+  {
+   "how": "Checked by the SHACL rules",
+   "keys": [
+    "https://mluttikh.github.io/dutch-rail-vocabulary/def/shapes/TrainService"
+   ]
+  },
+  {
+   "how": "In the rules of",
+   "keys": [
+    "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/ReplacementService",
+    "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/TrainService"
+   ]
+  }
+ ],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Trains and stations"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "has train type links Train service to Train type."
+  },
+  {
+   "aspect": "has",
+   "text": "Each Train service links to exactly one Train type; each Train type is linked from any number of Train services (many-to-one)."
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/id/nmbs",
+ "page": "i/nmbs.html",
+ "name": "NMBS",
+ "kind": "individual",
+ "id": "nmbs",
+ "path": "vocab/trains/_individuals/nmbs.ttl",
+ "module": {
+  "id": "trains",
+  "title": "Trains and stations"
+ },
+ "labels": {
+  "en": "NMBS",
+  "nl": "NMBS"
+ },
+ "definitions": {
+  "en": "The national railway company of Belgium.",
+  "nl": "Het nationale spoorwegbedrijf van België."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [],
+ "terms": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/nmbs"
+ ],
+ "types": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Company"
+ ],
+ "values": [
+  {
+   "prop": "http://purl.org/dc/terms/subject",
+   "value": {
+    "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/nmbs"
+   }
+  }
+ ],
+ "sameAs": [],
+ "differentFrom": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Trains and stations"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "NMBS is a Company."
+  }
+ ]
+}

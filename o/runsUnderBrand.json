@@ -1,0 +1,103 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/runsUnderBrand",
+ "page": "o/runsUnderBrand.html",
+ "name": "runs under brand",
+ "kind": "object",
+ "id": "runsUnderBrand",
+ "path": "vocab/trains/_ontology/runsUnderBrand.ttl",
+ "module": {
+  "id": "trains",
+  "title": "Trains and stations"
+ },
+ "labels": {
+  "en": "runs under brand",
+  "nl": "rijdt onder merk"
+ },
+ "definitions": {
+  "en": "A brand that is on trains this company runs.",
+  "nl": "Een merk dat op treinen van dit bedrijf staat."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [],
+ "terms": [],
+ "domain": [
+  [
+   {
+    "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Company"
+   }
+  ]
+ ],
+ "range": [
+  [
+   {
+    "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Brand"
+   }
+  ]
+ ],
+ "superproperties": [],
+ "subproperties": [],
+ "inverse": [],
+ "characteristics": [],
+ "same": [],
+ "disjointProperties": [],
+ "chains": [],
+ "relationship": {
+  "from": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Company",
+  "to": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Brand",
+  "forward": {
+   "min": 0,
+   "max": null
+  },
+  "reverse": {
+   "min": 0,
+   "max": null
+  },
+  "shape": "many-to-many",
+  "text": "Each Company links to any number of Brands; each Brand is linked from any number of Companies.",
+  "short": "any number of Brands per Company; any number of Companies per Brand",
+  "toWords": "any number of Brands"
+ },
+ "usedBy": [
+  {
+   "how": "Given a value by",
+   "keys": [
+    "https://mluttikh.github.io/dutch-rail-vocabulary/id/arriva",
+    "https://mluttikh.github.io/dutch-rail-vocabulary/id/keolis",
+    "https://mluttikh.github.io/dutch-rail-vocabulary/id/ns",
+    "https://mluttikh.github.io/dutch-rail-vocabulary/id/qbuzz"
+   ]
+  }
+ ],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Trains and stations"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "runs under brand links Company to Brand."
+  },
+  {
+   "aspect": "has",
+   "text": "Each Company links to any number of Brands; each Brand is linked from any number of Companies (many-to-many)."
+  }
+ ]
+}

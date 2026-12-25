@@ -1,0 +1,141 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/TrainService",
+ "page": "o/TrainService.html",
+ "name": "Train service",
+ "kind": "class",
+ "id": "TrainService",
+ "path": "vocab/trains/_ontology/TrainService.ttl",
+ "module": {
+  "id": "trains",
+  "title": "Trains and stations"
+ },
+ "labels": {
+  "en": "Train service",
+  "nl": "Treinrit"
+ },
+ "definitions": {
+  "en": "One run of a train along its stops on one service date.",
+  "nl": "Eén rit van een trein langs zijn stops op één dienstdatum."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [],
+ "terms": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-service"
+ ],
+ "superclasses": [],
+ "subclasses": [],
+ "disjoint": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Stop"
+ ],
+ "disjointSiblings": [],
+ "rules": [
+  [
+   {
+    "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/hasTrainType"
+   },
+   ": exactly 1 ",
+   {
+    "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/TrainType"
+   }
+  ],
+  [
+   {
+    "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/runBy"
+   },
+   ": exactly 1 ",
+   {
+    "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Operator"
+   }
+  ]
+ ],
+ "inheritedRules": [],
+ "equivalent": [],
+ "divisions": [],
+ "keys": [],
+ "properties": [
+  {
+   "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/hasTrainType",
+   "range": [
+    [
+     {
+      "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/TrainType"
+     }
+    ]
+   ]
+  },
+  {
+   "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/runBy",
+   "range": [
+    [
+     {
+      "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Operator"
+     }
+    ]
+   ]
+  }
+ ],
+ "inheritedProperties": [],
+ "members": [],
+ "usedBy": [
+  {
+   "how": "Checked by the SHACL rules",
+   "keys": [
+    "https://mluttikh.github.io/dutch-rail-vocabulary/def/shapes/Stop",
+    "https://mluttikh.github.io/dutch-rail-vocabulary/def/shapes/TrainService"
+   ]
+  },
+  {
+   "how": "In the rules of",
+   "keys": [
+    "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/ReplacementService",
+    "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Stop"
+   ]
+  },
+  {
+   "how": "The value of",
+   "keys": [
+    "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/partOfService"
+   ]
+  }
+ ],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Trains and stations"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Train service is a top class: it is not a kind of another class."
+  },
+  {
+   "aspect": "has",
+   "text": "Every Train service has train type: exactly 1 Train type."
+  },
+  {
+   "aspect": "has",
+   "text": "Every Train service run by: exactly 1 Train operator."
+  },
+  {
+   "aspect": "not",
+   "text": "A Train service is never also a Stop."
+  }
+ ]
+}

@@ -26,5 +26,17 @@
    }
   ],
   "precedence": "A term's usage rule comes before this guidance where the two differ."
- }
+ },
+ "questions": [
+  {
+   "question": "Which Companies run under brand Blauwnet?",
+   "onboarding": true
+  },
+  {
+   "question": "Which Brands are there?"
+  },
+  {
+   "question": "Which Companies are there?"
+  }
+ ]
 }

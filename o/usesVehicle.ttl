@@ -1,0 +1,19 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix railo: <https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+railo:usesVehicle
+    a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "uses vehicle"@en,
+        "gebruikt voertuig"@nl ;
+    skos:definition "What passengers travel in, as one of the terms below Vehicle."@en,
+        "Waarin reizigers reizen, als een van de begrippen onder Voertuig."@nl ;
+    adms:status admsstatus:UnderDevelopment ;
+    rdfs:domain railo:TrainType ;
+    rdfs:isDefinedBy rail:trains ;
+    rdfs:range skos:Concept .
