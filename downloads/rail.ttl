@@ -30,7 +30,7 @@ Disruptions on the Dutch railways that passengers were told about, and their cau
         rail:disruption-start,
         rail:statistical-cause ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-    owl:versionInfo "0.2.0" .
+    owl:versionInfo "0.3.0" .
 
 rail:trains
     a skos:ConceptScheme ;
@@ -66,7 +66,7 @@ Passenger trains in the Netherlands and what became of them: stations, train ser
         rail:train-type,
         rail:vehicle ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-    owl:versionInfo "0.2.0" .
+    owl:versionInfo "0.3.0" .
 
 rail:accident-cause
     a skos:Concept ;
@@ -857,6 +857,17 @@ rail:mega-station
     adms:status admsstatus:UnderDevelopment ;
     skos:notation "megastation"^^rail:station-type-codes .
 
+rail:metro
+    a skos:Concept ;
+    skos:prefLabel "Metro"@en,
+        "Metro"@nl ;
+    skos:definition "A vehicle on a city's own rail network. It is in the railway timetable only where it runs in place of a train."@en,
+        "Een voertuig op het eigen spoornet van een stad. In de dienstregeling van de spoorwegen staat het alleen waar het in plaats van een trein rijdt."@nl ;
+    skos:broader rail:vehicle ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "METRO"^^rail:vehicle-codes .
+
 rail:multiple-disruptions
     a skos:Concept ;
     skos:prefLabel "Multiple disruptions"@en,
@@ -1599,6 +1610,7 @@ rail:vehicle
         "Waarin reizigers op een treinrit reizen."@nl ;
     cmns-av:usageNote "Leave out buses and taxis when you ask how well trains run, because they are in the timetable too."@en ;
     skos:narrower rail:bus,
+        rail:metro,
         rail:taxi-bus,
         rail:train ;
     skos:related rail:train-service ;

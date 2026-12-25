@@ -1,0 +1,15 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:metro
+    a skos:Concept ;
+    skos:prefLabel "Metro"@en,
+        "Metro"@nl ;
+    skos:definition "A vehicle on a city's own rail network. It is in the railway timetable only where it runs in place of a train."@en,
+        "Een voertuig op het eigen spoornet van een stad. In de dienstregeling van de spoorwegen staat het alleen waar het in plaats van een trein rijdt."@nl ;
+    skos:broader rail:vehicle ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "METRO"^^rail:vehicle-codes .

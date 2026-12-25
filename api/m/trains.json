@@ -184,6 +184,18 @@
    "md": "c/mega-station.md"
   },
   {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/metro",
+   "id": "metro",
+   "name": "Metro",
+   "kind": "term",
+   "status": "draft",
+   "page": "c/metro.html",
+   "json": "c/metro.json",
+   "ttl": "c/metro.ttl",
+   "jsonld": "c/metro.jsonld",
+   "md": "c/metro.md"
+  },
+  {
    "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/platform",
    "id": "platform",
    "name": "Platform",

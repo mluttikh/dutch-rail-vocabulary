@@ -63,17 +63,17 @@
  ],
  "minimum": null,
  "score": 0.874,
- "passed": 827,
- "applicable": 946,
+ "passed": 834,
+ "applicable": 954,
  "ready": 0,
- "total": 118,
+ "total": 119,
  "modules": {
   "trains": {
    "score": 0.876,
-   "passed": 204,
-   "applicable": 233,
+   "passed": 211,
+   "applicable": 241,
    "ready": 0,
-   "total": 29,
+   "total": 30,
    "complete": false,
    "gaps": {
     "definition": 0,
@@ -81,7 +81,7 @@
     "synonyms": 0,
     "datatype": 0,
     "owner": 0,
-    "approved": 29,
+    "approved": 30,
     "ai-checked": 0,
     "disambiguated": 0,
     "clean-text": 0,
@@ -323,6 +323,9 @@
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/mega-station": [
    "approved"
   ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/metro": [
+   "approved"
+  ],
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/multiple-disruptions": [
    "approved"
   ],
@@ -508,7 +511,7 @@
  "branches": {
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/delay": 2,
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/station-type": 8,
-  "https://mluttikh.github.io/dutch-rail-vocabulary/def/vehicle": 3,
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/vehicle": 4,
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/accident-cause": 4,
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause": 81,
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/emergency-services-at-work": 2,

@@ -1,0 +1,73 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/metro",
+ "page": "c/metro.html",
+ "name": "Metro",
+ "kind": "term",
+ "id": "metro",
+ "path": "vocab/trains/metro.ttl",
+ "module": {
+  "id": "trains",
+  "title": "Trains and stations"
+ },
+ "labels": {
+  "en": "Metro",
+  "nl": "Metro"
+ },
+ "definitions": {
+  "en": "A vehicle on a city's own rail network. It is in the railway timetable only where it runs in place of a train.",
+  "nl": "Een voertuig op het eigen spoornet van een stad. In de dienstregeling van de spoorwegen staat het alleen waar het in plaats van een trein rijdt."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [
+  [
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/vehicle"
+  ]
+ ],
+ "broader": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/vehicle"
+ ],
+ "narrower": [],
+ "related": [],
+ "codes": [
+  {
+   "code": "METRO",
+   "system": "https://mluttikh.github.io/dutch-rail-vocabulary/def/vehicle-codes"
+  }
+ ],
+ "mappings": [],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Trains and stations",
+  "Vehicle"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Metro is a kind of Vehicle."
+  }
+ ]
+}
