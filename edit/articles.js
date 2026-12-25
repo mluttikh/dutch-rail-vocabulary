@@ -24,14 +24,14 @@
 
 import { articleId, articleKey, cmp, curieOf, decode, dirOf, entityKey, folderOf, isArticlePath, joinPath, KEYS,
   kindOf, lookups, LOOKUPS, nameOf, names, NO_MATCH, PICTURE_WARN, PICTURES, readFrontMatter, resolveLink, shownName,
-  slugOf, slugPart, stem } from "./articleindex.js?v=5a7b40fb6f";
-import { katex } from "./katex.js?v=5a7b40fb6f";
-import { markdownit } from "./markdownit.js?v=5a7b40fb6f";
-import { mdfootnote } from "./mdfootnote.js?v=5a7b40fb6f";
-import { mentionsIn } from "./mentions.js?v=5a7b40fb6f";
-import { Vocabulary } from "./model.js?v=5a7b40fb6f";
-import { Ontology } from "./ontology.js?v=5a7b40fb6f";
-import { injection } from "./usage.js?v=5a7b40fb6f";
+  slugOf, slugPart, stem } from "./articleindex.js?v=4b888439ab";
+import { katex } from "./katex.js?v=4b888439ab";
+import { markdownit } from "./markdownit.js?v=4b888439ab";
+import { mdfootnote } from "./mdfootnote.js?v=4b888439ab";
+import { mentionsIn } from "./mentions.js?v=4b888439ab";
+import { Vocabulary } from "./model.js?v=4b888439ab";
+import { Ontology } from "./ontology.js?v=4b888439ab";
+import { injection } from "./usage.js?v=4b888439ab";
 
 const ERROR = "error", WARNING = "warning", INFO = "info";
 const ORDER = { error: 0, warning: 1, info: 2 };

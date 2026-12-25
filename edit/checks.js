@@ -4,22 +4,22 @@
 // The rules are described in rules.json. Rules that need other tools stay in Python: SHACL shapes
 // (pyshacl), competency questions (SPARQL), review campaigns and the layout of the files on disk.
 
-import { NS, iri, parse, compareStrings } from "./turtle.js?v=5a7b40fb6f";
-import { Graph } from "./store.js?v=5a7b40fb6f";
-import { FIELDS, propertyOf, withArticle, fieldNamed } from "./fields.js?v=5a7b40fb6f";
-import { classIndex, severalClasses, unsatisfiable, valueProblem } from "./ontology.js?v=5a7b40fb6f";
-import { runTests, OUTCOMES } from "./testcards.js?v=5a7b40fb6f";
-import { Reasoner } from "./el.js?v=5a7b40fb6f";
-import { reviewCards } from "./reviewcards.js?v=5a7b40fb6f";
-import { NOTATION, codesOf, codeSystems, systemOf } from "./codes.js?v=5a7b40fb6f";
-import { ALLOWED, aiReadiness } from "./aiready.js?v=5a7b40fb6f";
-import { LIMITS, length, injection } from "./usage.js?v=5a7b40fb6f";
-import { graphIndex, notConfusedWith, oneSided, whereWords } from "./contrasts.js?v=5a7b40fb6f";
-import { contentWords, normalised, writingProblems } from "./writing.js?v=5a7b40fb6f";
-import { MAX_EXPERTS, handle as expertHandle } from "./experts.js?v=5a7b40fb6f";
-import { conceptShapes, termRules } from "./termrules.js?v=5a7b40fb6f";
-import { joinChecks } from "./relationships.js?v=5a7b40fb6f";
-import { groupIndex, groupLoops } from "./groups.js?v=5a7b40fb6f";
+import { NS, iri, parse, compareStrings } from "./turtle.js?v=4b888439ab";
+import { Graph } from "./store.js?v=4b888439ab";
+import { FIELDS, propertyOf, withArticle, fieldNamed } from "./fields.js?v=4b888439ab";
+import { classIndex, severalClasses, unsatisfiable, valueProblem } from "./ontology.js?v=4b888439ab";
+import { runTests, OUTCOMES } from "./testcards.js?v=4b888439ab";
+import { Reasoner } from "./el.js?v=4b888439ab";
+import { reviewCards } from "./reviewcards.js?v=4b888439ab";
+import { NOTATION, codesOf, codeSystems, systemOf } from "./codes.js?v=4b888439ab";
+import { ALLOWED, aiReadiness } from "./aiready.js?v=4b888439ab";
+import { LIMITS, length, injection } from "./usage.js?v=4b888439ab";
+import { graphIndex, notConfusedWith, oneSided, whereWords } from "./contrasts.js?v=4b888439ab";
+import { contentWords, normalised, writingProblems } from "./writing.js?v=4b888439ab";
+import { MAX_EXPERTS, handle as expertHandle } from "./experts.js?v=4b888439ab";
+import { conceptShapes, termRules } from "./termrules.js?v=4b888439ab";
+import { joinChecks } from "./relationships.js?v=4b888439ab";
+import { groupIndex, groupLoops } from "./groups.js?v=4b888439ab";
 
 const RDF_TYPE = NS.rdf + "type";
 const SKOS = (n) => NS.skos + n;
@@ -512,15 +512,20 @@ function codeChecks(P, add) {
     }
   }
   // Below or beside coded terms: the systems a term's broader terms and the terms beside it (the other
-  // narrower terms of its broader terms) use.
+  // narrower terms of its broader terms) use. A broader term's system doesn't count when the terms below it
+  // have codes, but all in other systems: groups of causes have one list of codes, and the causes another.
   const narrower = new Map();
   for (const c of concepts) for (const b of g.objects(c, SKOS("broader"))) (narrower.get(b.v) || narrower.set(b.v, []).get(b.v)).push(c.v);
+  const used = new Map(); // term -> the scopes of the codes of its narrower terms
+  const usedBelow = (t) => used.get(t) || used.set(t, new Set((narrower.get(t) || []).filter((k) => !retired(iri(k)))
+    .flatMap((k) => codes.get(k).map((x) => scope(iri(k), x.system))))).get(t);
   for (const c of concepts) {
     if (retired(c)) continue;
     const mine = new Set(codes.get(c.v).map((x) => scope(c, x.system)));
     const wanted = new Map(); // scope -> [system, why]
     for (const b of g.objects(c, SKOS("broader"))) {
-      for (const x of codes.get(b.v) || []) if (!x.system || systems.has(x.system)) wanted.set(scope(c, x.system), [x.system, `its broader term ${P.label(b)} has one`]);
+      const below = usedBelow(b.v);
+      for (const x of codes.get(b.v) || []) if ((!x.system || systems.has(x.system)) && (!below.size || below.has(scope(c, x.system)))) wanted.set(scope(c, x.system), [x.system, `its broader term ${P.label(b)} has one`]);
       for (const k of narrower.get(b.v) || []) {
         if (k === c.v || retired(iri(k))) continue;
         for (const x of codes.get(k)) {
