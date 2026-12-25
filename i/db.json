@@ -40,14 +40,7 @@
  "types": [
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Company"
  ],
- "values": [
-  {
-   "prop": "http://purl.org/dc/terms/subject",
-   "value": {
-    "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/db"
-   }
-  }
- ],
+ "values": [],
  "sameAs": [],
  "differentFrom": [],
  "usedBy": [],

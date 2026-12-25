@@ -38,7 +38,9 @@
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-service"
  ],
  "superclasses": [],
- "subclasses": [],
+ "subclasses": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/ReplacementService"
+ ],
  "disjoint": [
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Stop"
  ],
@@ -136,6 +138,10 @@
   {
    "aspect": "not",
    "text": "A Train service is never also a Stop."
+  },
+  {
+   "aspect": "has",
+   "text": "It has 1 narrower class: Replacement service."
   }
  ]
 }

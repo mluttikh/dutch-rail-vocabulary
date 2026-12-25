@@ -8,3 +8,4 @@ One run of a train along its stops on one service date.
 - Every Train service has train type: exactly 1 Train type.
 - Every Train service run by: exactly 1 Train operator.
 - A Train service is never also a Stop.
+- It has 1 narrower class: Replacement service.

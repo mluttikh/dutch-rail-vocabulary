@@ -42,12 +42,6 @@
  ],
  "values": [
   {
-   "prop": "http://purl.org/dc/terms/subject",
-   "value": {
-    "key": "https://mluttikh.github.io/dutch-rail-vocabulary/def/arriva"
-   }
-  },
-  {
    "prop": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/runsUnderBrand",
    "value": {
     "key": "https://mluttikh.github.io/dutch-rail-vocabulary/id/blauwnet"
