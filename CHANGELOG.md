@@ -2,6 +2,18 @@
 
 The releases of this vocabulary, newest first (written by `termloom release prepare`).
 
+## 0.3.0 (2026-12-25)
+
+2 changes since 0.2.0: 1 new, 1 changed, 0 removed.
+
+### New
+
+- New term **Metro** (`rail:metro`), a kind of *Vehicle*: A vehicle on a city's own rail network. It is in the railway timetable only where it runs in place of a train.
+
+### Changed
+
+- **Train number** (`rail:train-number`): removed the other name "service number" (en).
+
 ## 0.2.0 (2026-12-25)
 
 3 changes since 0.1.0: 3 new, 0 changed, 0 removed.

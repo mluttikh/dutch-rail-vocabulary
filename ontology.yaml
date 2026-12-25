@@ -7,7 +7,7 @@ base_iri: https://mluttikh.github.io/dutch-rail-vocabulary/def/
 prefix: rail
 
 # The version of the last release (termloom release prepare sets it).
-version: 0.2.0
+version: 0.3.0
 
 # The first language is the default. Add more for translations, e.g. [en, nl, de].
 languages: [en, nl]
