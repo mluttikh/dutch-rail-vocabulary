@@ -9,8 +9,7 @@ rail:train-number
     a skos:Concept ;
     skos:prefLabel "Train number"@en,
         "Treinnummer"@nl ;
-    skos:altLabel "service number"@en,
-        "ritnummer"@nl ;
+    skos:altLabel "ritnummer"@nl ;
     skos:definition "The number that the railways and passengers use for a train on one day."@en,
         "Het nummer waarmee de spoorwegen en reizigers een trein op één dag aanduiden."@nl ;
     dcterms:source <https://www.rijdendetreinen.nl/en/open-data/train-archive> ;

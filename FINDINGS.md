@@ -26,3 +26,6 @@ These are with the others, in [dutch-rail-mart](https://github.com/mluttikh/dutc
   spoorbrug* (a fault) are both "damaged railway bridge". Here they have two names.
 - **Four pairs are one cause.** *Defecte trein* and *defecte treinen*, for example. Each pair became one term with
   two codes. Tables keep both codes, so nothing gets lost.
+- **"Service number" isn't a train number here.** It was another name of *Train number*, until varda proposed that term for
+  the column `service_number`, which is the source's own number for one train on one day. A comparison with real tables
+  finds what reading the list doesn't.

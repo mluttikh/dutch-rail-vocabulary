@@ -1091,6 +1091,7 @@
   },
   {
    "name": "CauseGroupCode",
+   "kinds_of": "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause",
    "system": "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause-group-codes",
    "codes": [
     {
