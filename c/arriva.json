@@ -1,0 +1,86 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/arriva",
+ "page": "c/arriva.html",
+ "name": "Arriva",
+ "kind": "term",
+ "id": "arriva",
+ "path": "vocab/trains/arriva.ttl",
+ "module": {
+  "id": "trains",
+  "title": "Trains and stations"
+ },
+ "labels": {
+  "en": "Arriva",
+  "nl": "Arriva"
+ },
+ "definitions": {
+  "en": "A company that runs regional trains and buses in several parts of the Netherlands.",
+  "nl": "Een bedrijf dat regionale treinen en bussen rijdt in verschillende delen van Nederland."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {
+  "en": "Includes its trains under the brand RRReis, since 14 December 2025. Its trains under the brand Blauwnet are at Blauwnet, because until that day the source doesn't say whose those are."
+ },
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [
+  [
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-operator"
+  ]
+ ],
+ "broader": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-operator"
+ ],
+ "narrower": [],
+ "related": [],
+ "codes": [
+  {
+   "code": "Arriva",
+   "system": "https://mluttikh.github.io/dutch-rail-vocabulary/def/operator-codes"
+  }
+ ],
+ "mappings": [],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/breng",
+   "name": "Breng",
+   "field": "scope"
+  },
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/rrreis",
+   "name": "RRReis",
+   "field": "scope"
+  }
+ ],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Trains and stations",
+  "Train operator"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Arriva is a kind of Train operator."
+  }
+ ]
+}

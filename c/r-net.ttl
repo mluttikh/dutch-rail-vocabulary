@@ -1,0 +1,15 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:r-net
+    a skos:Concept ;
+    skos:prefLabel "R-net"@en,
+        "R-net"@nl ;
+    skos:definition "A brand for regional public transport in the Randstad and around it. NS and Qbuzz run its trains."@en,
+        "Een merk voor regionaal openbaar vervoer in en rond de Randstad. NS en Qbuzz rijden de treinen."@nl ;
+    skos:broader rail:train-operator ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "R-net"^^rail:operator-codes .

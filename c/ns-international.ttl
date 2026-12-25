@@ -1,0 +1,15 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:ns-international
+    a skos:Concept ;
+    skos:prefLabel "NS International"@en,
+        "NS International"@nl ;
+    skos:definition "The part of NS for trains to other countries, such as the Eurostar, ICE and EuroCity."@en,
+        "Het onderdeel van NS voor treinen naar het buitenland, zoals de Eurostar, ICE en EuroCity."@nl ;
+    skos:broader rail:train-operator ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "NS International"^^rail:operator-codes .

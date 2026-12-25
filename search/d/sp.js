@@ -1,1 +1,1 @@
-TermloomShard("d/sp",{"special":[42],"speed":[163],"sprinter":[159]});
+TermloomShard("d/sp",{"special":[56],"speed":[179],"sprinter":[175]});

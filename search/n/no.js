@@ -1,1 +1,1 @@
-TermloomShard("n/no",[[83,"Cause not yet known","Nog onbekende oorzaak","cause yet unknown","nog onbekende oorzaak"],[121,"Necessary timetable change","Noodzakelijke aanpassing in de dienstregeling","necessary adjustment to the timetable","noodzakelijke aanpassing in de dienstregeling"]]);
+TermloomShard("n/no",[[99,"Cause not yet known","Nog onbekende oorzaak","cause yet unknown","nog onbekende oorzaak"],[137,"Necessary timetable change","Noodzakelijke aanpassing in de dienstregeling","necessary adjustment to the timetable","noodzakelijke aanpassing in de dienstregeling"]]);

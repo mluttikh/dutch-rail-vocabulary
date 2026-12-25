@@ -1,1 +1,1 @@
-TermloomShard("d/fr",{"freezing":[111],"from":[46,51,54,65,84,98,105,124,175],"frost":[124]});
+TermloomShard("d/fr",{"freezing":[127],"from":[60,65,68,81,100,114,121,140,191],"frost":[140]});

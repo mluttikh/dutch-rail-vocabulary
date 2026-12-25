@@ -1,0 +1,17 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:db
+    a skos:Concept ;
+    skos:prefLabel "DB"@en,
+        "DB"@nl ;
+    skos:altLabel "Deutsche Bahn"@en,
+        "Deutsche Bahn"@nl ;
+    skos:definition "The national railway company of Germany. Some of its regional trains cross the border."@en,
+        "Het nationale spoorwegbedrijf van Duitsland. Een deel van zijn regionale treinen rijdt over de grens."@nl ;
+    skos:broader rail:train-operator ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "DB"^^rail:operator-codes .

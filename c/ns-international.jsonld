@@ -1,0 +1,47 @@
+{
+ "@context": {
+  "adms": "http://www.w3.org/ns/adms#",
+  "admsstatus": "http://purl.org/adms/status/",
+  "rail": "https://mluttikh.github.io/dutch-rail-vocabulary/def/",
+  "skos": "http://www.w3.org/2004/02/skos/core#"
+ },
+ "@graph": [
+  {
+   "@id": "rail:ns-international",
+   "@type": "skos:Concept",
+   "skos:prefLabel": [
+    {
+     "@value": "NS International",
+     "@language": "en"
+    },
+    {
+     "@value": "NS International",
+     "@language": "nl"
+    }
+   ],
+   "skos:definition": [
+    {
+     "@value": "The part of NS for trains to other countries, such as the Eurostar, ICE and EuroCity.",
+     "@language": "en"
+    },
+    {
+     "@value": "Het onderdeel van NS voor treinen naar het buitenland, zoals de Eurostar, ICE en EuroCity.",
+     "@language": "nl"
+    }
+   ],
+   "skos:broader": {
+    "@id": "rail:train-operator"
+   },
+   "skos:inScheme": {
+    "@id": "rail:trains"
+   },
+   "adms:status": {
+    "@id": "admsstatus:UnderDevelopment"
+   },
+   "skos:notation": {
+    "@value": "NS International",
+    "@type": "rail:operator-codes"
+   }
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:nmbs
+    a skos:Concept ;
+    skos:prefLabel "NMBS"@en,
+        "NMBS"@nl ;
+    skos:altLabel "Belgian Railways"@en,
+        "SNCB"@en ;
+    skos:definition "The national railway company of Belgium."@en,
+        "Het nationale spoorwegbedrijf van België."@nl ;
+    skos:broader rail:train-operator ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "NMBS"^^rail:operator-codes .

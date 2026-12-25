@@ -1,0 +1,86 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/rrreis",
+ "page": "c/rrreis.html",
+ "name": "RRReis",
+ "kind": "term",
+ "id": "rrreis",
+ "path": "vocab/trains/rrreis.ttl",
+ "module": {
+  "id": "trains",
+  "title": "Trains and stations"
+ },
+ "labels": {
+  "en": "RRReis",
+  "nl": "RRReis"
+ },
+ "definitions": {
+  "en": "A brand for regional public transport in the middle and east of the Netherlands.",
+  "nl": "Een merk voor regionaal openbaar vervoer in het midden en oosten van Nederland."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {
+  "en": "Only the trains of Keolis between Amersfoort and Ede-Wageningen. Those of Arriva got the same brand on 14 December 2025 and are at Arriva, so that numbers from before and after that day can be compared."
+ },
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [
+  [
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-operator"
+  ]
+ ],
+ "broader": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-operator"
+ ],
+ "narrower": [],
+ "related": [],
+ "codes": [
+  {
+   "code": "RRReis",
+   "system": "https://mluttikh.github.io/dutch-rail-vocabulary/def/operator-codes"
+  }
+ ],
+ "mappings": [],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/arriva",
+   "name": "Arriva",
+   "field": "scope"
+  },
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/keolis",
+   "name": "Keolis",
+   "field": "scope"
+  }
+ ],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Trains and stations",
+  "Train operator"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "RRReis is a kind of Train operator."
+  }
+ ]
+}

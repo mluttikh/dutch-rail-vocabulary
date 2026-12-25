@@ -5,6 +5,7 @@ Term in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-
 The company, or the brand of several companies, that runs a train service.
 
 - Train operator is a top term of Trains and stations.
+- It has 16 narrower terms: Arriva, Blauwnet, Breng, DB, Eurobahn, European Sleeper and 10 more.
 - It is related to Train service.
 - Also called: railway company, railway undertaking.
 - Example: NS, Arriva.
