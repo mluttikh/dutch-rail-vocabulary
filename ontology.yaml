@@ -9,6 +9,14 @@ prefix: rail
 # The version of the last release (termloom release prepare sets it).
 version: 0.4.0
 
+# What others may do with it, and what it was made from: at the foot of every page and in the downloads.
+license:
+  title: CC BY 4.0
+  url: https://creativecommons.org/licenses/by/4.0/
+sources:
+  - title: Rijden de Treinen
+    url: https://www.rijdendetreinen.nl/en/open-data
+
 # The first language is the default. Add more for translations, e.g. [en, nl, de].
 languages: [en, nl]
 

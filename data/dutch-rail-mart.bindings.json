@@ -5,6 +5,16 @@
   "name": "dutch-rail-mart",
   "title": "Dutch rail mart",
   "version": "0.4.0",
+  "license": {
+   "title": "CC BY 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "sources": [
+   {
+    "title": "Rijden de Treinen",
+    "url": "https://www.rijdendetreinen.nl/en/open-data"
+   }
+  ],
   "engine": "duckdb",
   "schema": "mart",
   "site": "https://mluttikh.github.io/dutch-rail-mart/",

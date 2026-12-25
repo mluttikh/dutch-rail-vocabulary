@@ -31,7 +31,7 @@ env:
   #   PIP_INDEX_URL          internal package index (Artifactory, Nexus, ...)
   #   TERMLOOM_RUNS_ON       runner as JSON, e.g. ["self-hosted", "linux"]
   #   TERMLOOM_SETUP_PYTHON  "false" on runners that already have Python 3.11+
-  TERMLOOM_SPEC: ${{ vars.TERMLOOM_SPEC || 'termloom~=0.14.0' }}
+  TERMLOOM_SPEC: ${{ vars.TERMLOOM_SPEC || 'termloom~=0.15.0' }}
   PIP_INDEX: ${{ vars.PIP_INDEX_URL }}
   PR: ${{ github.event.pull_request.number || inputs.pr }}
   GITHUB_TOKEN: ${{ github.token }}

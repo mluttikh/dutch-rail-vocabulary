@@ -1,6 +1,6 @@
 # Findings
 
-What building this vocabulary told us about its tools. T1, T2 and T8 are fixed in termloom 0.14.1, and T10 in 0.14.3. The findings about the data and the tables are in
+What building this vocabulary told us about its tools. T1, T2 and T8 are fixed in termloom 0.14.1, T10 in 0.14.3 and T6 in 0.15.0. The findings about the data and the tables are in
 [dutch-rail-mart](https://github.com/mluttikh/dutch-rail-mart/blob/main/FINDINGS.md).
 
 ## termloom
@@ -12,7 +12,7 @@ What building this vocabulary told us about its tools. T1, T2 and T8 are fixed i
 | T3 | A spreadsheet with codes is refused until the code system exists. The message doesn't say how to make one, and there is no command for it, only the editor | Wrote the four systems by hand | A command, or let the import make them |
 | T4 | A spreadsheet has no column for links to other vocabularies, and the Python API has no edit for them | A script on the Turtle files | A column, and an edit |
 | T5 | A link to another vocabulary shows as a bare address, unless we keep a copy of that vocabulary. The copy holds its texts, so its license comes along | Bare addresses | Keep only the names of the terms we link to |
-| T6 | The website doesn't show the license of the vocabulary | The README, and `dcterms:license` in both modules | A setting, shown at the downloads |
+| T6 | The website doesn't show the license of the vocabulary | The README, and `dcterms:license` in both modules | Fixed in 0.15.0: `license` and `sources` in `ontology.yaml`, shown on every page and in the downloads |
 | T7 | *Source* is for the definition. There is no place to say that a *name* comes from somewhere | The README | Perhaps nothing |
 | T8 | The first run on GitHub failed: a module with a steward needs `.github/CODEOWNERS`. `add-module` doesn't write it, and `termloom check` on our computer said nothing | Ran `termloom codeowners` | Write it with the module, or let `check` say so |
 | T9 | The 16 operators are terms below *Train operator*, so their pages say "Arriva is a kind of Train operator". It is *one of* them. Individuals would say so, but a code list takes its codes from terms | Lived with the words | Let a term say that it is one of its broader term, not a kind of it. ISO 25964 has this difference |
