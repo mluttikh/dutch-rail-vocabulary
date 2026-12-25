@@ -1,1 +1,1 @@
-TermloomShard("d/sh",{"ship":[170],"short":[37],"shortage":[29,90],"should":[100]});
+TermloomShard("d/sh",{"ship":[186],"short":[51],"shortage":[43,106],"should":[116]});

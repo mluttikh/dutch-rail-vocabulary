@@ -1,0 +1,16 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:breng
+    a skos:Concept ;
+    skos:prefLabel "Breng"@en,
+        "Breng"@nl ;
+    skos:definition "A brand for public transport around Arnhem and Nijmegen. It had trains between Arnhem and Doetinchem until December 2025."@en,
+        "Een merk voor openbaar vervoer rond Arnhem en Nijmegen. Het had tot december 2025 treinen tussen Arnhem en Doetinchem."@nl ;
+    skos:scopeNote "Arriva runs these trains since 14 December 2025."@en ;
+    skos:broader rail:train-operator ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "Breng"^^rail:operator-codes .

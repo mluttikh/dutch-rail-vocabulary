@@ -1,1 +1,1 @@
-TermloomShard("d/eq",{"equipment":[45,63,89,93]});
+TermloomShard("d/eq",{"equipment":[59,78,105,109]});

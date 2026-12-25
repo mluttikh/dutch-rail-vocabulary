@@ -1,1 +1,1 @@
-TermloomShard("n/du",[[84,"Disruption duration","Duur van een verstoring"],[134,"mart.fct_disruption.duration","duration","Disruption duration"]]);
+TermloomShard("n/du",[[1,"NS","NS","Dutch Railways","Nederlandse Spoorwegen","NS"],[100,"Disruption duration","Duur van een verstoring"],[150,"mart.fct_disruption.duration","duration","Disruption duration"]]);

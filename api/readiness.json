@@ -62,26 +62,26 @@
   }
  ],
  "minimum": null,
- "score": 0.874,
- "passed": 834,
- "applicable": 954,
+ "score": 0.87,
+ "passed": 941,
+ "applicable": 1082,
  "ready": 0,
- "total": 119,
+ "total": 135,
  "modules": {
   "trains": {
-   "score": 0.876,
-   "passed": 211,
-   "applicable": 241,
+   "score": 0.859,
+   "passed": 317,
+   "applicable": 369,
    "ready": 0,
-   "total": 30,
+   "total": 46,
    "complete": false,
    "gaps": {
     "definition": 0,
-    "names": 0,
+    "names": 6,
     "synonyms": 0,
     "datatype": 0,
     "owner": 0,
-    "approved": 30,
+    "approved": 46,
     "ai-checked": 0,
     "disambiguated": 0,
     "clean-text": 0,
@@ -89,16 +89,22 @@
    },
    "items": {
     "definition": [],
-    "names": [],
+    "names": [
+     "DB (rail:db)",
+     "NMBS (rail:nmbs)",
+     "NS (rail:ns)",
+     "TCS (rail:tcs)",
+     "VIAS (rail:vias)"
+    ],
     "synonyms": [],
     "datatype": [],
     "owner": [],
     "approved": [
+     "Arriva (rail:arriva)",
      "Arrival (rail:arrival)",
      "Arrival delay (rail:arrival-delay)",
-     "Bus (rail:bus)",
-     "Cancellation (rail:cancellation)",
-     "Delay (rail:delay)"
+     "Blauwnet (rail:blauwnet)",
+     "Breng (rail:breng)"
     ],
     "ai-checked": [],
     "disambiguated": [],
@@ -107,15 +113,15 @@
    }
   },
   "disruptions": {
-   "score": 0.874,
-   "passed": 623,
+   "score": 0.875,
+   "passed": 624,
    "applicable": 713,
    "ready": 0,
    "total": 89,
    "complete": false,
    "gaps": {
     "definition": 0,
-    "names": 1,
+    "names": 0,
     "synonyms": 0,
     "datatype": 0,
     "owner": 0,
@@ -127,9 +133,7 @@
    },
    "items": {
     "definition": [],
-    "names": [
-     "Strike at NS (rail:strike-at-ns)"
-    ],
+    "names": [],
     "synonyms": [],
     "datatype": [],
     "owner": [],
@@ -161,10 +165,19 @@
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/animal-on-the-track": [
    "approved"
   ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/arriva": [
+   "approved"
+  ],
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/arrival": [
    "approved"
   ],
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/arrival-delay": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/blauwnet": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/breng": [
    "approved"
   ],
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/broken-down-train": [
@@ -192,6 +205,10 @@
    "approved"
   ],
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/damaged-overhead-wires": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/db": [
+   "names",
    "approved"
   ],
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/defective-points": [
@@ -245,6 +262,12 @@
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/engineering-works-elsewhere": [
    "approved"
   ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/eurobahn": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/european-sleeper": [
+   "approved"
+  ],
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/event": [
    "approved"
   ],
@@ -290,6 +313,9 @@
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/intercity-station": [
    "approved"
   ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/keolis": [
+   "approved"
+  ],
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/large-crowds": [
    "approved"
   ],
@@ -332,6 +358,17 @@
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/necessary-timetable-change": [
    "approved"
   ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/nmbs": [
+   "names",
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ns": [
+   "names",
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ns-international": [
+   "approved"
+  ],
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/object-in-the-overhead-wires": [
    "approved"
   ],
@@ -365,6 +402,12 @@
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/problem-in-a-tunnel": [
    "approved"
   ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/qbuzz": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/r-net": [
+   "approved"
+  ],
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/railway-bridge-damaged-by-accident": [
    "approved"
   ],
@@ -381,6 +424,9 @@
    "approved"
   ],
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/rolling-stock-shortage": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/rrreis": [
    "approved"
   ],
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/rubbish-on-the-track": [
@@ -444,7 +490,6 @@
    "approved"
   ],
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/strike-at-ns": [
-   "names",
    "approved"
   ],
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/strike-at-prorail": [
@@ -457,6 +502,10 @@
    "approved"
   ],
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/taxi-bus": [
+   "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/tcs": [
+   "names",
    "approved"
   ],
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/technical-investigation": [
@@ -498,6 +547,10 @@
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/vehicle-on-the-track": [
    "approved"
   ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/vias": [
+   "names",
+   "approved"
+  ],
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/weather-cause": [
    "approved"
   ],
@@ -506,11 +559,16 @@
   ],
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/works-cause": [
    "approved"
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/zlsm": [
+   "names",
+   "approved"
   ]
  },
  "branches": {
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/delay": 2,
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/station-type": 8,
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-operator": 16,
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/vehicle": 4,
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/accident-cause": 4,
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause": 81,

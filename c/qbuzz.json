@@ -1,0 +1,75 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/qbuzz",
+ "page": "c/qbuzz.html",
+ "name": "Qbuzz",
+ "kind": "term",
+ "id": "qbuzz",
+ "path": "vocab/trains/qbuzz.ttl",
+ "module": {
+  "id": "trains",
+  "title": "Trains and stations"
+ },
+ "labels": {
+  "en": "Qbuzz",
+  "nl": "Qbuzz"
+ },
+ "definitions": {
+  "en": "A company that runs regional trains and buses in the Netherlands.",
+  "nl": "Een bedrijf dat regionale treinen en bussen rijdt in Nederland."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {
+  "en": "Only its buses in place of trains. Its trains are at R-net, the brand they run under."
+ },
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [
+  [
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-operator"
+  ]
+ ],
+ "broader": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-operator"
+ ],
+ "narrower": [],
+ "related": [],
+ "codes": [
+  {
+   "code": "Qbuzz",
+   "system": "https://mluttikh.github.io/dutch-rail-vocabulary/def/operator-codes"
+  }
+ ],
+ "mappings": [],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Trains and stations",
+  "Train operator"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Qbuzz is a kind of Train operator."
+  }
+ ]
+}

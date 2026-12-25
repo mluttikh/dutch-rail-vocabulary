@@ -4,6 +4,18 @@
  "page": "m/trains.html",
  "terms": [
   {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/arriva",
+   "id": "arriva",
+   "name": "Arriva",
+   "kind": "term",
+   "status": "draft",
+   "page": "c/arriva.html",
+   "json": "c/arriva.json",
+   "ttl": "c/arriva.ttl",
+   "jsonld": "c/arriva.jsonld",
+   "md": "c/arriva.md"
+  },
+  {
    "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/arrival",
    "id": "arrival",
    "name": "Arrival",
@@ -28,6 +40,30 @@
    "md": "c/arrival-delay.md"
   },
   {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/blauwnet",
+   "id": "blauwnet",
+   "name": "Blauwnet",
+   "kind": "term",
+   "status": "draft",
+   "page": "c/blauwnet.html",
+   "json": "c/blauwnet.json",
+   "ttl": "c/blauwnet.ttl",
+   "jsonld": "c/blauwnet.jsonld",
+   "md": "c/blauwnet.md"
+  },
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/breng",
+   "id": "breng",
+   "name": "Breng",
+   "kind": "term",
+   "status": "draft",
+   "page": "c/breng.html",
+   "json": "c/breng.json",
+   "ttl": "c/breng.ttl",
+   "jsonld": "c/breng.jsonld",
+   "md": "c/breng.md"
+  },
+  {
    "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/bus",
    "id": "bus",
    "name": "Bus",
@@ -50,6 +86,18 @@
    "ttl": "c/cancellation.ttl",
    "jsonld": "c/cancellation.jsonld",
    "md": "c/cancellation.md"
+  },
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/db",
+   "id": "db",
+   "name": "DB",
+   "kind": "term",
+   "status": "draft",
+   "page": "c/db.html",
+   "json": "c/db.json",
+   "ttl": "c/db.ttl",
+   "jsonld": "c/db.jsonld",
+   "md": "c/db.md"
   },
   {
    "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/delay",
@@ -86,6 +134,30 @@
    "ttl": "c/departure-delay.ttl",
    "jsonld": "c/departure-delay.jsonld",
    "md": "c/departure-delay.md"
+  },
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/eurobahn",
+   "id": "eurobahn",
+   "name": "Eurobahn",
+   "kind": "term",
+   "status": "draft",
+   "page": "c/eurobahn.html",
+   "json": "c/eurobahn.json",
+   "ttl": "c/eurobahn.ttl",
+   "jsonld": "c/eurobahn.jsonld",
+   "md": "c/eurobahn.md"
+  },
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/european-sleeper",
+   "id": "european-sleeper",
+   "name": "European Sleeper",
+   "kind": "term",
+   "status": "draft",
+   "page": "c/european-sleeper.html",
+   "json": "c/european-sleeper.json",
+   "ttl": "c/european-sleeper.ttl",
+   "jsonld": "c/european-sleeper.jsonld",
+   "md": "c/european-sleeper.md"
   },
   {
    "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/event-station",
@@ -148,6 +220,18 @@
    "md": "c/intercity-station.md"
   },
   {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/keolis",
+   "id": "keolis",
+   "name": "Keolis",
+   "kind": "term",
+   "status": "draft",
+   "page": "c/keolis.html",
+   "json": "c/keolis.json",
+   "ttl": "c/keolis.ttl",
+   "jsonld": "c/keolis.jsonld",
+   "md": "c/keolis.md"
+  },
+  {
    "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/local-train-junction",
    "id": "local-train-junction",
    "name": "Local train junction",
@@ -196,6 +280,42 @@
    "md": "c/metro.md"
   },
   {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/nmbs",
+   "id": "nmbs",
+   "name": "NMBS",
+   "kind": "term",
+   "status": "draft",
+   "page": "c/nmbs.html",
+   "json": "c/nmbs.json",
+   "ttl": "c/nmbs.ttl",
+   "jsonld": "c/nmbs.jsonld",
+   "md": "c/nmbs.md"
+  },
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ns",
+   "id": "ns",
+   "name": "NS",
+   "kind": "term",
+   "status": "draft",
+   "page": "c/ns.html",
+   "json": "c/ns.json",
+   "ttl": "c/ns.ttl",
+   "jsonld": "c/ns.jsonld",
+   "md": "c/ns.md"
+  },
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ns-international",
+   "id": "ns-international",
+   "name": "NS International",
+   "kind": "term",
+   "status": "draft",
+   "page": "c/ns-international.html",
+   "json": "c/ns-international.json",
+   "ttl": "c/ns-international.ttl",
+   "jsonld": "c/ns-international.jsonld",
+   "md": "c/ns-international.md"
+  },
+  {
    "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/platform",
    "id": "platform",
    "name": "Platform",
@@ -206,6 +326,42 @@
    "ttl": "c/platform.ttl",
    "jsonld": "c/platform.jsonld",
    "md": "c/platform.md"
+  },
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/qbuzz",
+   "id": "qbuzz",
+   "name": "Qbuzz",
+   "kind": "term",
+   "status": "draft",
+   "page": "c/qbuzz.html",
+   "json": "c/qbuzz.json",
+   "ttl": "c/qbuzz.ttl",
+   "jsonld": "c/qbuzz.jsonld",
+   "md": "c/qbuzz.md"
+  },
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/r-net",
+   "id": "r-net",
+   "name": "R-net",
+   "kind": "term",
+   "status": "draft",
+   "page": "c/r-net.html",
+   "json": "c/r-net.json",
+   "ttl": "c/r-net.ttl",
+   "jsonld": "c/r-net.jsonld",
+   "md": "c/r-net.md"
+  },
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/rrreis",
+   "id": "rrreis",
+   "name": "RRReis",
+   "kind": "term",
+   "status": "draft",
+   "page": "c/rrreis.html",
+   "json": "c/rrreis.json",
+   "ttl": "c/rrreis.ttl",
+   "jsonld": "c/rrreis.jsonld",
+   "md": "c/rrreis.md"
   },
   {
    "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/service-date",
@@ -278,6 +434,18 @@
    "ttl": "c/taxi-bus.ttl",
    "jsonld": "c/taxi-bus.jsonld",
    "md": "c/taxi-bus.md"
+  },
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/tcs",
+   "id": "tcs",
+   "name": "TCS",
+   "kind": "term",
+   "status": "draft",
+   "page": "c/tcs.html",
+   "json": "c/tcs.json",
+   "ttl": "c/tcs.ttl",
+   "jsonld": "c/tcs.jsonld",
+   "md": "c/tcs.md"
   },
   {
    "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/train",
@@ -362,6 +530,30 @@
    "ttl": "c/vehicle.ttl",
    "jsonld": "c/vehicle.jsonld",
    "md": "c/vehicle.md"
+  },
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/vias",
+   "id": "vias",
+   "name": "VIAS",
+   "kind": "term",
+   "status": "draft",
+   "page": "c/vias.html",
+   "json": "c/vias.json",
+   "ttl": "c/vias.ttl",
+   "jsonld": "c/vias.jsonld",
+   "md": "c/vias.md"
+  },
+  {
+   "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/zlsm",
+   "id": "zlsm",
+   "name": "ZLSM",
+   "kind": "term",
+   "status": "draft",
+   "page": "c/zlsm.html",
+   "json": "c/zlsm.json",
+   "ttl": "c/zlsm.ttl",
+   "jsonld": "c/zlsm.jsonld",
+   "md": "c/zlsm.md"
   }
  ],
  "classes": [],

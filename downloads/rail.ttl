@@ -30,7 +30,7 @@ Disruptions on the Dutch railways that passengers were told about, and their cau
         rail:disruption-start,
         rail:statistical-cause ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-    owl:versionInfo "0.3.0" .
+    owl:versionInfo "0.4.0" .
 
 rail:trains
     a skos:ConceptScheme ;
@@ -66,7 +66,7 @@ Passenger trains in the Netherlands and what became of them: stations, train ser
         rail:train-type,
         rail:vehicle ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-    owl:versionInfo "0.3.0" .
+    owl:versionInfo "0.4.0" .
 
 rail:accident-cause
     a skos:Concept ;
@@ -118,6 +118,18 @@ rail:animal-on-the-track
     adms:status admsstatus:UnderDevelopment ;
     skos:notation "dier op het spoor"^^rail:cause-codes .
 
+rail:arriva
+    a skos:Concept ;
+    skos:prefLabel "Arriva"@en,
+        "Arriva"@nl ;
+    skos:definition "A company that runs regional trains and buses in several parts of the Netherlands."@en,
+        "Een bedrijf dat regionale treinen en bussen rijdt in verschillende delen van Nederland."@nl ;
+    skos:scopeNote "Includes its trains under the brand RRReis, since 14 December 2025. Its trains under the brand Blauwnet are at Blauwnet, because until that day the source doesn't say whose those are."@en ;
+    skos:broader rail:train-operator ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "Arriva"^^rail:operator-codes .
+
 rail:arrival
     a skos:Concept ;
     skos:prefLabel "Arrival"@en,
@@ -141,6 +153,29 @@ rail:arrival-delay
     skos:broader rail:delay ;
     skos:inScheme rail:trains ;
     adms:status admsstatus:UnderDevelopment .
+
+rail:blauwnet
+    a skos:Concept ;
+    skos:prefLabel "Blauwnet"@en,
+        "Blauwnet"@nl ;
+    skos:definition "A brand for regional public transport in the east of the Netherlands. Arriva and Keolis run its trains."@en,
+        "Een merk voor regionaal openbaar vervoer in het oosten van Nederland. Arriva en Keolis rijden de treinen."@nl ;
+    skos:broader rail:train-operator ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "Blauwnet"^^rail:operator-codes .
+
+rail:breng
+    a skos:Concept ;
+    skos:prefLabel "Breng"@en,
+        "Breng"@nl ;
+    skos:definition "A brand for public transport around Arnhem and Nijmegen. It had trains between Arnhem and Doetinchem until December 2025."@en,
+        "Een merk voor openbaar vervoer rond Arnhem en Nijmegen. Het had tot december 2025 treinen tussen Arnhem en Doetinchem."@nl ;
+    skos:scopeNote "Arriva runs these trains since 14 December 2025."@en ;
+    skos:broader rail:train-operator ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "Breng"^^rail:operator-codes .
 
 rail:broken-down-train
     a skos:Concept ;
@@ -283,6 +318,19 @@ rail:damaged-overhead-wires
     adms:status admsstatus:UnderDevelopment ;
     skos:notation "beschadigde bovenleiding"^^rail:cause-codes,
         "defecte bovenleiding"^^rail:cause-codes .
+
+rail:db
+    a skos:Concept ;
+    skos:prefLabel "DB"@en,
+        "DB"@nl ;
+    skos:altLabel "Deutsche Bahn"@en,
+        "Deutsche Bahn"@nl ;
+    skos:definition "The national railway company of Germany. Some of its regional trains cross the border."@en,
+        "Het nationale spoorwegbedrijf van Duitsland. Een deel van zijn regionale treinen rijdt over de grens."@nl ;
+    skos:broader rail:train-operator ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "DB"^^rail:operator-codes .
 
 rail:defective-points
     a skos:Concept ;
@@ -504,6 +552,28 @@ rail:engineering-works-elsewhere
     adms:status admsstatus:UnderDevelopment ;
     skos:notation "werkzaamheden elders"^^rail:cause-codes .
 
+rail:eurobahn
+    a skos:Concept ;
+    skos:prefLabel "Eurobahn"@en,
+        "Eurobahn"@nl ;
+    skos:definition "A German company for regional trains, some of which cross the border to the Netherlands."@en,
+        "Een Duits bedrijf voor regionale treinen, waarvan een deel over de grens naar Nederland rijdt."@nl ;
+    skos:broader rail:train-operator ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "Eurobahn"^^rail:operator-codes .
+
+rail:european-sleeper
+    a skos:Concept ;
+    skos:prefLabel "European Sleeper"@en,
+        "European Sleeper"@nl ;
+    skos:definition "A company that runs night trains between several countries in Europe."@en,
+        "Een bedrijf dat nachttreinen rijdt tussen verschillende landen in Europa."@nl ;
+    skos:broader rail:train-operator ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "European Sleeper"^^rail:operator-codes .
+
 rail:event
     a skos:Concept ;
     skos:prefLabel "Event"@en,
@@ -722,6 +792,18 @@ rail:intercity-station
     adms:status admsstatus:UnderDevelopment ;
     skos:notation "intercitystation"^^rail:station-type-codes .
 
+rail:keolis
+    a skos:Concept ;
+    skos:prefLabel "Keolis"@en,
+        "Keolis"@nl ;
+    skos:definition "A company that runs regional trains and buses in the Netherlands."@en,
+        "Een bedrijf dat regionale treinen en bussen rijdt in Nederland."@nl ;
+    skos:scopeNote "Only its buses in place of trains. Its trains are at Blauwnet and RRReis, the brands they run under."@en ;
+    skos:broader rail:train-operator ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "Keolis"^^rail:operator-codes .
+
 rail:large-crowds
     a skos:Concept ;
     skos:prefLabel "Large crowds"@en,
@@ -891,6 +973,43 @@ rail:necessary-timetable-change
     adms:status admsstatus:UnderDevelopment ;
     skos:notation "noodzakelijke aanpassing in de dienstregeling"^^rail:cause-codes .
 
+rail:nmbs
+    a skos:Concept ;
+    skos:prefLabel "NMBS"@en,
+        "NMBS"@nl ;
+    skos:altLabel "Belgian Railways"@en,
+        "SNCB"@en ;
+    skos:definition "The national railway company of Belgium."@en,
+        "Het nationale spoorwegbedrijf van België."@nl ;
+    skos:broader rail:train-operator ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "NMBS"^^rail:operator-codes .
+
+rail:ns
+    a skos:Concept ;
+    skos:prefLabel "NS"@en,
+        "NS"@nl ;
+    skos:altLabel "Dutch Railways"@en,
+        "Nederlandse Spoorwegen"@nl ;
+    skos:definition "The largest passenger railway company of the Netherlands, owned by the state."@en,
+        "Het grootste spoorwegbedrijf voor reizigers van Nederland, eigendom van de staat."@nl ;
+    skos:broader rail:train-operator ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "NS"^^rail:operator-codes .
+
+rail:ns-international
+    a skos:Concept ;
+    skos:prefLabel "NS International"@en,
+        "NS International"@nl ;
+    skos:definition "The part of NS for trains to other countries, such as the Eurostar, ICE and EuroCity."@en,
+        "Het onderdeel van NS voor treinen naar het buitenland, zoals de Eurostar, ICE en EuroCity."@nl ;
+    skos:broader rail:train-operator ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "NS International"^^rail:operator-codes .
+
 rail:object-in-the-overhead-wires
     a skos:Concept ;
     skos:prefLabel "Object in the overhead wires"@en,
@@ -913,6 +1032,13 @@ rail:obstruction-on-the-track
     skos:inScheme rail:disruptions ;
     adms:status admsstatus:UnderDevelopment ;
     skos:notation "hinder op het spoor"^^rail:cause-codes .
+
+rail:operator-codes
+    a rdfs:Datatype ;
+    rdfs:label "Operators"@en,
+        "Vervoerders"@nl ;
+    skos:definition "One name for each train operator, that stays the same. The source changes its names, so these are our own."@en ;
+    rdfs:isDefinedBy rail:trains .
 
 rail:overrunning-engineering-works
     a skos:Concept ;
@@ -1037,6 +1163,29 @@ rail:problem-in-a-tunnel
     adms:status admsstatus:UnderDevelopment ;
     skos:notation "storing in een tunnel"^^rail:cause-codes .
 
+rail:qbuzz
+    a skos:Concept ;
+    skos:prefLabel "Qbuzz"@en,
+        "Qbuzz"@nl ;
+    skos:definition "A company that runs regional trains and buses in the Netherlands."@en,
+        "Een bedrijf dat regionale treinen en bussen rijdt in Nederland."@nl ;
+    skos:scopeNote "Only its buses in place of trains. Its trains are at R-net, the brand they run under."@en ;
+    skos:broader rail:train-operator ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "Qbuzz"^^rail:operator-codes .
+
+rail:r-net
+    a skos:Concept ;
+    skos:prefLabel "R-net"@en,
+        "R-net"@nl ;
+    skos:definition "A brand for regional public transport in the Randstad and around it. NS and Qbuzz run its trains."@en,
+        "Een merk voor regionaal openbaar vervoer in en rond de Randstad. NS en Qbuzz rijden de treinen."@nl ;
+    skos:broader rail:train-operator ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "R-net"^^rail:operator-codes .
+
 rail:railway-bridge-damaged-by-accident
     a skos:Concept ;
     skos:prefLabel "Railway bridge damaged by an accident"@en,
@@ -1113,6 +1262,18 @@ rail:rolling-stock-shortage
     skos:inScheme rail:disruptions ;
     adms:status admsstatus:UnderDevelopment ;
     skos:notation "beperkingen in de materieelinzet"^^rail:cause-codes .
+
+rail:rrreis
+    a skos:Concept ;
+    skos:prefLabel "RRReis"@en,
+        "RRReis"@nl ;
+    skos:definition "A brand for regional public transport in the middle and east of the Netherlands."@en,
+        "Een merk voor regionaal openbaar vervoer in het midden en oosten van Nederland."@nl ;
+    skos:scopeNote "Only the trains of Keolis between Amersfoort and Ede-Wageningen. Those of Arriva got the same brand on 14 December 2025 and are at Arriva, so that numbers from before and after that day can be compared."@en ;
+    skos:broader rail:train-operator ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "RRReis"^^rail:operator-codes .
 
 rail:rubbish-on-the-track
     a skos:Concept ;
@@ -1451,6 +1612,17 @@ rail:taxi-bus
     adms:status admsstatus:UnderDevelopment ;
     skos:notation "TAXI"^^rail:vehicle-codes .
 
+rail:tcs
+    a skos:Concept ;
+    skos:prefLabel "TCS"@en,
+        "TCS"@nl ;
+    skos:definition "A company that runs trains between Venlo and Mönchengladbach."@en,
+        "Een bedrijf dat treinen rijdt tussen Venlo en Mönchengladbach."@nl ;
+    skos:broader rail:train-operator ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "TCS"^^rail:operator-codes .
+
 rail:technical-investigation
     a skos:Concept ;
     skos:prefLabel "Technical investigation"@en,
@@ -1527,6 +1699,22 @@ rail:train-operator
         "Het bedrijf, of het merk van meer bedrijven, dat een treinrit uitvoert."@nl ;
     dcterms:source <https://www.rijdendetreinen.nl/en/open-data/train-archive> ;
     skos:example "NS, Arriva."@en ;
+    skos:narrower rail:arriva,
+        rail:blauwnet,
+        rail:breng,
+        rail:db,
+        rail:eurobahn,
+        rail:european-sleeper,
+        rail:keolis,
+        rail:nmbs,
+        rail:ns,
+        rail:ns-international,
+        rail:qbuzz,
+        rail:r-net,
+        rail:rrreis,
+        rail:tcs,
+        rail:vias,
+        rail:zlsm ;
     skos:related rail:train-service ;
     skos:topConceptOf rail:trains ;
     skos:inScheme rail:trains ;
@@ -1637,6 +1825,17 @@ rail:vehicle-on-the-track
     adms:status admsstatus:UnderDevelopment ;
     skos:notation "voertuig op het spoor"^^rail:cause-codes .
 
+rail:vias
+    a skos:Concept ;
+    skos:prefLabel "VIAS"@en,
+        "VIAS"@nl ;
+    skos:definition "A German company for regional trains, some of which cross the border to the Netherlands."@en,
+        "Een Duits bedrijf voor regionale treinen, waarvan een deel over de grens naar Nederland rijdt."@nl ;
+    skos:broader rail:train-operator ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "VIAS"^^rail:operator-codes .
+
 rail:weather-cause
     a skos:Concept ;
     skos:prefLabel "Weather cause"@en,
@@ -1685,6 +1884,18 @@ rail:works-cause
     skos:inScheme rail:disruptions ;
     adms:status admsstatus:UnderDevelopment ;
     skos:notation "engineering work"^^rail:cause-group-codes .
+
+rail:zlsm
+    a skos:Concept ;
+    skos:prefLabel "ZLSM"@en,
+        "ZLSM"@nl ;
+    skos:altLabel "Zuid-Limburgse Stoomtrein Maatschappij"@nl ;
+    skos:definition "A museum railway with steam trains in the south of Limburg."@en,
+        "Een museumspoorlijn met stoomtreinen in Zuid-Limburg."@nl ;
+    skos:broader rail:train-operator ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "ZLSM"^^rail:operator-codes .
 
 cmns-av:usageNote
     a owl:AnnotationProperty ;

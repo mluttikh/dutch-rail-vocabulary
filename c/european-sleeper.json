@@ -1,0 +1,73 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/european-sleeper",
+ "page": "c/european-sleeper.html",
+ "name": "European Sleeper",
+ "kind": "term",
+ "id": "european-sleeper",
+ "path": "vocab/trains/european-sleeper.ttl",
+ "module": {
+  "id": "trains",
+  "title": "Trains and stations"
+ },
+ "labels": {
+  "en": "European Sleeper",
+  "nl": "European Sleeper"
+ },
+ "definitions": {
+  "en": "A company that runs night trains between several countries in Europe.",
+  "nl": "Een bedrijf dat nachttreinen rijdt tussen verschillende landen in Europa."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [
+  [
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-operator"
+  ]
+ ],
+ "broader": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-operator"
+ ],
+ "narrower": [],
+ "related": [],
+ "codes": [
+  {
+   "code": "European Sleeper",
+   "system": "https://mluttikh.github.io/dutch-rail-vocabulary/def/operator-codes"
+  }
+ ],
+ "mappings": [],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Trains and stations",
+  "Train operator"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "European Sleeper is a kind of Train operator."
+  }
+ ]
+}

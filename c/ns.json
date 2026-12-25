@@ -1,0 +1,80 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ns",
+ "page": "c/ns.html",
+ "name": "NS",
+ "kind": "term",
+ "id": "ns",
+ "path": "vocab/trains/ns.ttl",
+ "module": {
+  "id": "trains",
+  "title": "Trains and stations"
+ },
+ "labels": {
+  "en": "NS",
+  "nl": "NS"
+ },
+ "definitions": {
+  "en": "The largest passenger railway company of the Netherlands, owned by the state.",
+  "nl": "Het grootste spoorwegbedrijf voor reizigers van Nederland, eigendom van de staat."
+ },
+ "synonyms": {
+  "en": [
+   "Dutch Railways"
+  ],
+  "nl": [
+   "Nederlandse Spoorwegen"
+  ]
+ },
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {},
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [
+  [
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-operator"
+  ]
+ ],
+ "broader": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-operator"
+ ],
+ "narrower": [],
+ "related": [],
+ "codes": [
+  {
+   "code": "NS",
+   "system": "https://mluttikh.github.io/dutch-rail-vocabulary/def/operator-codes"
+  }
+ ],
+ "mappings": [],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Trains and stations",
+  "Train operator"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "NS is a kind of Train operator."
+  }
+ ]
+}

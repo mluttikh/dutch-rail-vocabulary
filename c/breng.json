@@ -1,0 +1,75 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/breng",
+ "page": "c/breng.html",
+ "name": "Breng",
+ "kind": "term",
+ "id": "breng",
+ "path": "vocab/trains/breng.ttl",
+ "module": {
+  "id": "trains",
+  "title": "Trains and stations"
+ },
+ "labels": {
+  "en": "Breng",
+  "nl": "Breng"
+ },
+ "definitions": {
+  "en": "A brand for public transport around Arnhem and Nijmegen. It had trains between Arnhem and Doetinchem until December 2025.",
+  "nl": "Een merk voor openbaar vervoer rond Arnhem en Nijmegen. Het had tot december 2025 treinen tussen Arnhem en Doetinchem."
+ },
+ "synonyms": {},
+ "ai": [],
+ "examples": {
+  "texts": {},
+  "items": []
+ },
+ "scope": {
+  "en": "Arriva runs these trains since 14 December 2025."
+ },
+ "usage": {},
+ "notes": {},
+ "history": {},
+ "sources": [],
+ "status": "draft",
+ "deprecated": false,
+ "replacedBy": null,
+ "replacements": [],
+ "why": "",
+ "paths": [
+  [
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-operator"
+  ]
+ ],
+ "broader": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-operator"
+ ],
+ "narrower": [],
+ "related": [],
+ "codes": [
+  {
+   "code": "Breng",
+   "system": "https://mluttikh.github.io/dutch-rail-vocabulary/def/operator-codes"
+  }
+ ],
+ "mappings": [],
+ "classes": [],
+ "notConfusedWith": [],
+ "mentionedIn": [],
+ "memberOf": [],
+ "more": [],
+ "usedBy": [],
+ "nonExamples": [],
+ "stewards": [
+  "@mluttikh"
+ ],
+ "where": [
+  "Trains and stations",
+  "Train operator"
+ ],
+ "summary": [
+  {
+   "aspect": "is",
+   "text": "Breng is a kind of Train operator."
+  }
+ ]
+}

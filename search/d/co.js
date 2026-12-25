@@ -1,1 +1,1 @@
-TermloomShard("d/co",{"code":[37,138],"collision":[50],"comes":[11],"companies":[16,57],"company":[16,57],"computer":[56],"control":[171],"copper":[32],"count":[175],"counting":[73],"country":[13,46,105,137],"coupled":[9],"covered":[2,111],"cow":[82]});
+TermloomShard("d/co",{"code":[51,154],"collision":[64],"comes":[23],"companies":[30,71],"company":[0,1,3,5,8,16,19,20,28,30,71,77],"computer":[70],"control":[187],"copper":[46],"count":[191],"counting":[89],"countries":[77,80],"country":[25,60,121,153],"coupled":[18],"covered":[6,127],"cow":[98]});

@@ -1,1 +1,1 @@
-TermloomShard("d/pl",{"place":[0,8,12,17,18,28],"places":[78],"planned":[70,122,142,152,161],"planning":[64],"plastic":[136],"plate":[137],"platform":[3]});
+TermloomShard("d/pl",{"place":[2,15,24,31,32,42],"places":[94],"planned":[86,138,158,168,177],"planning":[79],"plastic":[152],"plate":[153],"platform":[7]});

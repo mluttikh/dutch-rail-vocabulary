@@ -1,1 +1,1 @@
-TermloomShard("d/en",{"end":[84,115],"ends":[161,169,174],"english":[112,113,131],"enough":[72,104,124,171]});
+TermloomShard("d/en",{"end":[100,131],"ends":[177,185,190],"english":[128,129,147],"enough":[88,120,140,187]});

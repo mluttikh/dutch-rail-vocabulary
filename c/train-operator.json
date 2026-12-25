@@ -52,7 +52,24 @@
  "why": "",
  "paths": [],
  "broader": [],
- "narrower": [],
+ "narrower": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/arriva",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/blauwnet",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/breng",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/db",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/eurobahn",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/european-sleeper",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/keolis",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/nmbs",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ns",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ns-international",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/qbuzz",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/r-net",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/rrreis",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/tcs",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/vias",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/zlsm"
+ ],
  "related": [
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-service"
  ],
@@ -75,6 +92,10 @@
   {
    "aspect": "is",
    "text": "Train operator is a top term of Trains and stations."
+  },
+  {
+   "aspect": "has",
+   "text": "It has 16 narrower terms: Arriva, Blauwnet, Breng, DB, Eurobahn, European Sleeper and 10 more."
   },
   {
    "aspect": "is",
