@@ -21,16 +21,10 @@
      "@language": "nl"
     }
    ],
-   "skos:altLabel": [
-    {
-     "@value": "service number",
-     "@language": "en"
-    },
-    {
-     "@value": "ritnummer",
-     "@language": "nl"
-    }
-   ],
+   "skos:altLabel": {
+    "@value": "ritnummer",
+    "@language": "nl"
+   },
    "skos:definition": [
     {
      "@value": "The number that the railways and passengers use for a train on one day.",

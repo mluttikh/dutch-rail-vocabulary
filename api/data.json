@@ -189,6 +189,13 @@
     "column": "cause_name_nl",
     "how": "codes",
     "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   },
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_group",
+    "how": "codes",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_group"
    }
   ],
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause-not-yet-known": [
