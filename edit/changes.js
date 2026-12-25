@@ -15,11 +15,11 @@
 // or leave out on its own, each with the statements it takes away and adds, and its own reasons (see itemsOf).
 //
 // Pure, without the DOM; Python runs it in V8 (forpython.js).
-import { NS, compareStrings, parse } from "./turtle.js?v=0367f33e79";
-import { ruleWords } from "./expressions.js?v=0367f33e79";
-import { changed as fieldWord, fieldOf, labelOf, withArticle } from "./fields.js?v=0367f33e79";
-import { isGroup } from "./groups.js?v=0367f33e79";
-import { Graph } from "./store.js?v=0367f33e79";
+import { NS, compareStrings, parse } from "./turtle.js?v=c4cf761c84";
+import { ruleWords } from "./expressions.js?v=c4cf761c84";
+import { changed as fieldWord, fieldOf, labelOf, withArticle } from "./fields.js?v=c4cf761c84";
+import { isGroup } from "./groups.js?v=c4cf761c84";
+import { Graph } from "./store.js?v=c4cf761c84";
 
 const SKOS = (n) => NS.skos + n, OWL = (n) => NS.owl + n, RDFS = (n) => NS.rdfs + n, RDF = (n) => NS.rdf + n;
 const TYPE = RDF("type"), FIRST = RDF("first"), REST = RDF("rest");

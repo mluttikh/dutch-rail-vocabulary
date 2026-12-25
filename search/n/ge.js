@@ -1,1 +1,1 @@
-TermloomShard("n/ge",[[69,"Stranded train","Gestrande trein","gestrande trein"],[75,"Affected station","Getroffen station"],[92,"Communicated cause","Gemelde oorzaak"],[130,"mart.dim_station.latitude","latitude","http://www.opengis.net/ont/geosparql#lat"],[136,"mart.dim_station.longitude","longitude","http://www.opengis.net/ont/geosparql#long"]]);
+TermloomShard("n/ge",[[69,"Stranded train","Gestrande trein","gestrande trein"],[75,"Affected station","Getroffen station"],[92,"Communicated cause","Gemelde oorzaak"]]);

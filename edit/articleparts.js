@@ -3,14 +3,14 @@
 // the articles' texts; on the website only their index, and a text is read when its article is opened (design D13).
 // articles.js, with Markdown and formulas, loads when a text is read or shown.
 
-import { articlesFor, indexFrom, moduleOfArticle, nameKeys, namesToDefine, pageOf } from "./articleindex.js?v=0367f33e79";
-import { articleFile, isPicture } from "./backends.js?v=0367f33e79";
-import { rank } from "./find.js?v=0367f33e79";
-import { load, loaded } from "./loading.js?v=0367f33e79";
-import { go, pageHash, renderTree } from "./nav.js?v=0367f33e79";
-import { articlesHtml } from "./page.js?v=0367f33e79";
-import { B, canWrite, changed, moduleTitle, O, S, V } from "./state.js?v=0367f33e79";
-import { darkTheme, h } from "./ui.js?v=0367f33e79";
+import { articlesFor, indexFrom, moduleOfArticle, nameKeys, namesToDefine, pageOf } from "./articleindex.js?v=c4cf761c84";
+import { articleFile, isPicture } from "./backends.js?v=c4cf761c84";
+import { rank } from "./find.js?v=c4cf761c84";
+import { load, loaded } from "./loading.js?v=c4cf761c84";
+import { go, pageHash, renderTree } from "./nav.js?v=c4cf761c84";
+import { articlesHtml } from "./page.js?v=c4cf761c84";
+import { B, canWrite, changed, moduleTitle, O, S, V } from "./state.js?v=c4cf761c84";
+import { darkTheme, h } from "./ui.js?v=c4cf761c84";
 
 
 export const X = { on: false, index: null, texts: new Map(), stale: {}, blobs: new Map(), loading: new Map(), former: {} };
