@@ -1,1 +1,0 @@
-TermloomShard("n/ht",[[130,"mart.dim_station.latitude","latitude","http://www.opengis.net/ont/geosparql#lat"],[136,"mart.dim_station.longitude","longitude","http://www.opengis.net/ont/geosparql#long"]]);

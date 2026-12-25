@@ -3,12 +3,12 @@
   {
    "name": "dutch-rail-mart",
    "title": "Dutch rail mart",
-   "version": "0.1.0",
+   "version": "0.4.0",
    "publish": "full",
    "page": "data/dutch-rail-mart.html",
    "site": "https://mluttikh.github.io/dutch-rail-mart/",
    "tables": 8,
-   "columns": 51
+   "columns": 52
   }
  ],
  "entities": {
@@ -26,24 +26,6 @@
     "column": "stop_number",
     "how": "is",
     "page": "https://mluttikh.github.io/dutch-rail-mart/tables/train-stop.html#stop_number"
-   }
-  ],
-  "http://www.opengis.net/ont/geosparql#lat": [
-   {
-    "source": "dutch-rail-mart",
-    "table": "mart.dim_station",
-    "column": "latitude",
-    "how": "is",
-    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/station.html#latitude"
-   }
-  ],
-  "http://www.opengis.net/ont/geosparql#long": [
-   {
-    "source": "dutch-rail-mart",
-    "table": "mart.dim_station",
-    "column": "longitude",
-    "how": "is",
-    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/station.html#longitude"
    }
   ],
   "http://www.w3.org/2000/01/rdf-schema#label": [
@@ -114,6 +96,16 @@
     "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
    }
   ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/arriva": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_operator",
+    "column": "operator_group",
+    "how": "code",
+    "code": "Arriva",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/operator.html#operator_group"
+   }
+  ],
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/arrival": [
    {
     "source": "dutch-rail-mart",
@@ -130,6 +122,26 @@
     "column": "arrival_delay",
     "how": "about",
     "page": "https://mluttikh.github.io/dutch-rail-mart/tables/train-stop.html#arrival_delay"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/blauwnet": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_operator",
+    "column": "operator_group",
+    "how": "code",
+    "code": "Blauwnet",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/operator.html#operator_group"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/breng": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_operator",
+    "column": "operator_group",
+    "how": "code",
+    "code": "Breng",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/operator.html#operator_group"
    }
   ],
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/broken-down-train": [
@@ -253,6 +265,16 @@
     "how": "code",
     "code": "defecte bovenleiding",
     "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/db": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_operator",
+    "column": "operator_group",
+    "how": "code",
+    "code": "DB",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/operator.html#operator_group"
    }
   ],
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/defective-points": [
@@ -422,6 +444,26 @@
     "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
    }
   ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/eurobahn": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_operator",
+    "column": "operator_group",
+    "how": "code",
+    "code": "Eurobahn",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/operator.html#operator_group"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/european-sleeper": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_operator",
+    "column": "operator_group",
+    "how": "code",
+    "code": "European Sleeper",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/operator.html#operator_group"
+   }
+  ],
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/event": [
    {
     "source": "dutch-rail-mart",
@@ -572,6 +614,16 @@
     "page": "https://mluttikh.github.io/dutch-rail-mart/tables/station.html#station_type"
    }
   ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/keolis": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_operator",
+    "column": "operator_group",
+    "how": "code",
+    "code": "Keolis",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/operator.html#operator_group"
+   }
+  ],
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/large-crowds": [
    {
     "source": "dutch-rail-mart",
@@ -682,6 +734,16 @@
     "page": "https://mluttikh.github.io/dutch-rail-mart/tables/station.html#station_type"
    }
   ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/metro": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_train_type",
+    "column": "vehicle",
+    "how": "code",
+    "code": "METRO",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/train-type.html#vehicle"
+   }
+  ],
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/multiple-disruptions": [
    {
     "source": "dutch-rail-mart",
@@ -700,6 +762,36 @@
     "how": "code",
     "code": "noodzakelijke aanpassing in de dienstregeling",
     "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/nmbs": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_operator",
+    "column": "operator_group",
+    "how": "code",
+    "code": "NMBS",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/operator.html#operator_group"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ns": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_operator",
+    "column": "operator_group",
+    "how": "code",
+    "code": "NS",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/operator.html#operator_group"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ns-international": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_operator",
+    "column": "operator_group",
+    "how": "code",
+    "code": "NS International",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/operator.html#operator_group"
    }
   ],
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/object-in-the-overhead-wires": [
@@ -834,6 +926,26 @@
     "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
    }
   ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/qbuzz": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_operator",
+    "column": "operator_group",
+    "how": "code",
+    "code": "Qbuzz",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/operator.html#operator_group"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/r-net": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_operator",
+    "column": "operator_group",
+    "how": "code",
+    "code": "R-net",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/operator.html#operator_group"
+   }
+  ],
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/railway-bridge-damaged-by-accident": [
    {
     "source": "dutch-rail-mart",
@@ -892,6 +1004,16 @@
     "how": "code",
     "code": "beperkingen in de materieelinzet",
     "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/rrreis": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_operator",
+    "column": "operator_group",
+    "how": "code",
+    "code": "RRReis",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/operator.html#operator_group"
    }
   ],
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/rubbish-on-the-track": [
@@ -1136,6 +1258,16 @@
     "page": "https://mluttikh.github.io/dutch-rail-mart/tables/train-type.html#vehicle"
    }
   ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/tcs": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_operator",
+    "column": "operator_group",
+    "how": "code",
+    "code": "TCS",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/operator.html#operator_group"
+   }
+  ],
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/technical-investigation": [
    {
     "source": "dutch-rail-mart",
@@ -1190,6 +1322,13 @@
     "table": "mart.dim_operator",
     "how": "about",
     "page": "https://mluttikh.github.io/dutch-rail-mart/tables/operator.html"
+   },
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_operator",
+    "column": "operator_group",
+    "how": "codes",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/operator.html#operator_group"
    }
   ],
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-service": [
@@ -1258,6 +1397,16 @@
     "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
    }
   ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/vias": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_operator",
+    "column": "operator_group",
+    "how": "code",
+    "code": "VIAS",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/operator.html#operator_group"
+   }
+  ],
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/weather-cause": [
    {
     "source": "dutch-rail-mart",
@@ -1286,6 +1435,34 @@
     "how": "code",
     "code": "engineering work",
     "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_group"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/zlsm": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_operator",
+    "column": "operator_group",
+    "how": "code",
+    "code": "ZLSM",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/operator.html#operator_group"
+   }
+  ],
+  "https://schema.org/latitude": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_station",
+    "column": "latitude",
+    "how": "is",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/station.html#latitude"
+   }
+  ],
+  "https://schema.org/longitude": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_station",
+    "column": "longitude",
+    "how": "is",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/station.html#longitude"
    }
   ]
  }

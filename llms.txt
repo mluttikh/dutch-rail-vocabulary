@@ -27,5 +27,5 @@ Each module's approved vocabulary, compact (at most 8,000 bytes each): read the 
 
 ## Data that uses the vocabulary
 
-- [Dutch rail mart](https://mluttikh.github.io/dutch-rail-vocabulary/data/dutch-rail-mart.html): dutch-rail-mart 0.1.0, 8 tables, 51 columns
+- [Dutch rail mart](https://mluttikh.github.io/dutch-rail-vocabulary/data/dutch-rail-mart.html): dutch-rail-mart 0.4.0, 8 tables, 52 columns
 - [Where data uses each entity](https://mluttikh.github.io/dutch-rail-vocabulary/api/data.json): for each IRI, the tables, columns and codes that use it (JSON)
