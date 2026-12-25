@@ -23,6 +23,13 @@ Passenger trains in the Netherlands and what became of them: stations, train ser
 - Counting a cancelled stop as on time."""@en ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> .
 
+rail:operator-codes
+    a rdfs:Datatype ;
+    rdfs:label "Operators"@en,
+        "Vervoerders"@nl ;
+    skos:definition "One name for each train operator, that stays the same. The source changes its names, so these are our own."@en ;
+    rdfs:isDefinedBy rail:trains .
+
 rail:station-type-codes
     a rdfs:Datatype ;
     rdfs:label "Station type codes"@en,

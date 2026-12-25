@@ -1,0 +1,15 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:european-sleeper
+    a skos:Concept ;
+    skos:prefLabel "European Sleeper"@en,
+        "European Sleeper"@nl ;
+    skos:definition "A company that runs night trains between several countries in Europe."@en,
+        "Een bedrijf dat nachttreinen rijdt tussen verschillende landen in Europa."@nl ;
+    skos:broader rail:train-operator ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "European Sleeper"^^rail:operator-codes .

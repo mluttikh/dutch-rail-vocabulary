@@ -1,0 +1,16 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+rail:qbuzz
+    a skos:Concept ;
+    skos:prefLabel "Qbuzz"@en,
+        "Qbuzz"@nl ;
+    skos:definition "A company that runs regional trains and buses in the Netherlands."@en,
+        "Een bedrijf dat regionale treinen en bussen rijdt in Nederland."@nl ;
+    skos:scopeNote "Only its buses in place of trains. Its trains are at R-net, the brand they run under."@en ;
+    skos:broader rail:train-operator ;
+    skos:inScheme rail:trains ;
+    adms:status admsstatus:UnderDevelopment ;
+    skos:notation "Qbuzz"^^rail:operator-codes .

@@ -15,6 +15,7 @@ What building this vocabulary told us about its tools. T1, T2 and T8 are fixed i
 | T6 | The website doesn't show the license of the vocabulary | The README, and `dcterms:license` in both modules | A setting, shown at the downloads |
 | T7 | *Source* is for the definition. There is no place to say that a *name* comes from somewhere | The README | Perhaps nothing |
 | T8 | The first run on GitHub failed: a module with a steward needs `.github/CODEOWNERS`. `add-module` doesn't write it, and `termloom check` on our computer said nothing | Ran `termloom codeowners` | Write it with the module, or let `check` say so |
+| T9 | The 16 operators are terms below *Train operator*, so their pages say "Arriva is a kind of Train operator". It is *one of* them. Individuals would say so, but a code list takes its codes from terms | Lived with the words | Let a term say that it is one of its broader term, not a kind of it. ISO 25964 has this difference |
 
 ## varda
 
