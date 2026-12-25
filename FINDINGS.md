@@ -16,6 +16,7 @@ What building this vocabulary told us about its tools. T1, T2 and T8 are fixed i
 | T7 | *Source* is for the definition. There is no place to say that a *name* comes from somewhere | The README | Perhaps nothing |
 | T8 | The first run on GitHub failed: a module with a steward needs `.github/CODEOWNERS`. `add-module` doesn't write it, and `termloom check` on our computer said nothing | Ran `termloom codeowners` | Write it with the module, or let `check` say so |
 | T9 | The 16 operators are terms below *Train operator*, so their pages say "Arriva is a kind of Train operator". It is *one of* them. Individuals would say so, but a code list takes its codes from terms | Lived with the words | Let a term say that it is one of its broader term, not a kind of it. ISO 25964 has this difference |
+| T10 | termloom knew version 0.1.0 of the tables, while 0.3.0 was public. So when we retired *Arriva* to see what happens, it didn't say that a table uses it. After `termloom data pull` it did | Nothing. The pinned file is still that of 0.1.0 | Say when the pinned file is older than the public one |
 
 ## varda
 
