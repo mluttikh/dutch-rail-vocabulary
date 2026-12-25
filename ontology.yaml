@@ -7,7 +7,7 @@ base_iri: https://mluttikh.github.io/dutch-rail-vocabulary/def/
 prefix: rail
 
 # The version of the last release (termloom release prepare sets it).
-version: 0.1.0
+version: 0.2.0
 
 # The first language is the default. Add more for translations, e.g. [en, nl, de].
 languages: [en, nl]
@@ -62,3 +62,9 @@ modules:
     stage: taxonomy
     steward: "@mluttikh"
     description: "Disruptions that passengers are told about, and what causes them."
+
+# Data sources whose tables and columns are bound to this vocabulary (termloom data pull).
+data:
+  - name: dutch-rail-mart
+    title: Dutch rail mart
+    manifest: https://mluttikh.github.io/dutch-rail-mart/bindings.json

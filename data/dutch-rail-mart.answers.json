@@ -1,0 +1,18 @@
+{
+ "Disruption.affected_lines": {
+  "asked": "A route between two or more stations that trains run along under one name",
+  "term": "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-line"
+ },
+ "Disruption.ended_at": {
+  "asked": "The moment at which a disruption is over",
+  "term": "https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption-end"
+ },
+ "Disruption.start_date_key": {
+  "asked": "The moment from which passengers are told about a disruption",
+  "term": "https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption-start"
+ },
+ "Disruption.started_at": {
+  "asked": "The moment from which passengers are told about a disruption",
+  "term": "https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption-start"
+ }
+}

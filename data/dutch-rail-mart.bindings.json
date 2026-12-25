@@ -1,0 +1,1215 @@
+{
+ "@context": "https://mluttikh.github.io/termloom/schemas/binding-manifest-1.context.json",
+ "format": "binding-manifest/1",
+ "source": {
+  "name": "dutch-rail-mart",
+  "title": "Dutch rail mart",
+  "version": "0.1.0",
+  "engine": "duckdb",
+  "schema": "mart",
+  "site": "https://mluttikh.github.io/dutch-rail-mart/",
+  "producer": "varda"
+ },
+ "ontologies": [
+  {
+   "name": "rail",
+   "title": "Dutch Rail Vocabulary",
+   "version": "0.1.0",
+   "site": "https://mluttikh.github.io/dutch-rail-vocabulary/"
+  }
+ ],
+ "tables": [
+  {
+   "name": "mart.dim_cause",
+   "model": "Cause",
+   "role": "dimension",
+   "title": "Cause",
+   "description": "Why trains were disrupted.",
+   "page": "tables/cause.html",
+   "about": [
+    {
+     "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause",
+     "match": "exact"
+    }
+   ],
+   "columns": [
+    {
+     "name": "cause_key",
+     "type": "integer",
+     "required": true,
+     "role": "surrogate_key"
+    },
+    {
+     "name": "cause_name_nl",
+     "type": "string",
+     "required": true,
+     "role": "natural_key",
+     "description": "The cause in Dutch. This is the key, because two of the English names each stand for more than one Dutch cause.",
+     "page": "tables/cause.html#cause_name_nl",
+     "codes": "CauseCode"
+    },
+    {
+     "name": "cause_name",
+     "type": "string",
+     "required": true,
+     "role": "attribute",
+     "description": "The cause in English.",
+     "page": "tables/cause.html#cause_name",
+     "is": "http://www.w3.org/2000/01/rdf-schema#label"
+    },
+    {
+     "name": "cause_group",
+     "type": "string",
+     "required": true,
+     "role": "attribute",
+     "description": "The group of causes, as in infrastructure.",
+     "page": "tables/cause.html#cause_group",
+     "codes": "CauseGroupCode"
+    }
+   ]
+  },
+  {
+   "name": "mart.dim_date",
+   "model": "Date",
+   "role": "dimension",
+   "title": "Date",
+   "description": "The calendar, one row per day of the years in the mart.",
+   "page": "tables/date.html",
+   "unbound": "out_of_scope",
+   "columns": [
+    {
+     "name": "date_key",
+     "type": "integer",
+     "required": true,
+     "role": "surrogate_key",
+     "description": "The day as a number, as in 20251031."
+    },
+    {
+     "name": "calendar_date",
+     "type": "date",
+     "required": true,
+     "role": "natural_key",
+     "description": "The day this row describes.",
+     "page": "tables/date.html#calendar_date"
+    },
+    {
+     "name": "calendar_year",
+     "type": "integer",
+     "required": false,
+     "role": "attribute",
+     "page": "tables/date.html#calendar_year"
+    },
+    {
+     "name": "calendar_month",
+     "type": "string",
+     "required": false,
+     "role": "attribute",
+     "description": "The month with its year, as in 2025-10.",
+     "page": "tables/date.html#calendar_month"
+    },
+    {
+     "name": "day_of_week",
+     "type": "string",
+     "required": false,
+     "role": "attribute",
+     "description": "The day's English name, as in Monday.",
+     "page": "tables/date.html#day_of_week"
+    },
+    {
+     "name": "is_weekend",
+     "type": "boolean",
+     "required": false,
+     "role": "attribute",
+     "description": "Whether it is a Saturday or a Sunday.",
+     "page": "tables/date.html#is_weekend"
+    }
+   ]
+  },
+  {
+   "name": "mart.dim_operator",
+   "model": "Operator",
+   "role": "dimension",
+   "title": "Operator",
+   "description": "The company, or the brand of several companies, that runs a train.",
+   "page": "tables/operator.html",
+   "about": [
+    {
+     "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-operator",
+     "match": "exact"
+    }
+   ],
+   "columns": [
+    {
+     "name": "operator_key",
+     "type": "integer",
+     "required": true,
+     "role": "surrogate_key"
+    },
+    {
+     "name": "operator_name",
+     "type": "string",
+     "required": true,
+     "role": "natural_key",
+     "description": "As the source writes it, as in NS or Arriva.",
+     "page": "tables/operator.html#operator_name",
+     "is": "http://www.w3.org/2000/01/rdf-schema#label"
+    }
+   ]
+  },
+  {
+   "name": "mart.dim_station",
+   "model": "Station",
+   "role": "dimension",
+   "title": "Station",
+   "description": "A railway station, with a new row each time its name, type or country changes. The source publishes a list every year or two, so a change is dated to the list it is in.",
+   "page": "tables/station.html",
+   "about": [
+    {
+     "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/station",
+     "match": "exact"
+    }
+   ],
+   "columns": [
+    {
+     "name": "station_key",
+     "type": "integer",
+     "required": true,
+     "role": "surrogate_key"
+    },
+    {
+     "name": "station_code",
+     "type": "string",
+     "required": true,
+     "role": "natural_key",
+     "description": "The code the railways use, as in UT for Utrecht Centraal.",
+     "page": "tables/station.html#station_code",
+     "about": [
+      {
+       "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/station-code",
+       "match": "exact"
+      }
+     ]
+    },
+    {
+     "name": "station_name",
+     "type": "string",
+     "required": false,
+     "role": "attribute",
+     "page": "tables/station.html#station_name",
+     "is": "http://www.w3.org/2000/01/rdf-schema#label"
+    },
+    {
+     "name": "station_type",
+     "type": "string",
+     "required": false,
+     "role": "attribute",
+     "description": "Empty for a station that is in no list, only in the trains' stops.",
+     "page": "tables/station.html#station_type",
+     "codes": "StationTypeCode"
+    },
+    {
+     "name": "country_code",
+     "type": "string",
+     "required": false,
+     "role": "attribute",
+     "description": "The country as on a car's number plate, as in NL, D or B.",
+     "page": "tables/station.html#country_code",
+     "unbound": "external"
+    },
+    {
+     "name": "latitude",
+     "type": "decimal",
+     "required": false,
+     "role": "attribute",
+     "page": "tables/station.html#latitude",
+     "is": "http://www.opengis.net/ont/geosparql#lat"
+    },
+    {
+     "name": "longitude",
+     "type": "decimal",
+     "required": false,
+     "role": "attribute",
+     "page": "tables/station.html#longitude",
+     "is": "http://www.opengis.net/ont/geosparql#long"
+    },
+    {
+     "name": "valid_from",
+     "type": "datetime",
+     "required": true,
+     "role": "version_start",
+     "description": "Start of this version's period, inclusive. The first version starts in 1900, because nothing is known about the time before the first list.",
+     "page": "tables/station.html#valid_from"
+    },
+    {
+     "name": "valid_to",
+     "type": "datetime",
+     "required": false,
+     "role": "version_end",
+     "description": "End of this version's period, exclusive; open if null.",
+     "page": "tables/station.html#valid_to"
+    },
+    {
+     "name": "is_current",
+     "type": "boolean",
+     "required": true,
+     "role": "is_current",
+     "description": "Flags the version in force now.",
+     "page": "tables/station.html#is_current"
+    }
+   ]
+  },
+  {
+   "name": "mart.dim_train_type",
+   "model": "TrainType",
+   "role": "dimension",
+   "title": "Train type",
+   "description": "The kind of train, including the buses that run in place of one.",
+   "page": "tables/train-type.html",
+   "about": [
+    {
+     "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-type",
+     "match": "exact"
+    }
+   ],
+   "columns": [
+    {
+     "name": "train_type_key",
+     "type": "integer",
+     "required": true,
+     "role": "surrogate_key"
+    },
+    {
+     "name": "train_type_name",
+     "type": "string",
+     "required": true,
+     "role": "natural_key",
+     "description": "As the source writes it, as in Sprinter.",
+     "page": "tables/train-type.html#train_type_name",
+     "is": "http://www.w3.org/2000/01/rdf-schema#label"
+    },
+    {
+     "name": "vehicle",
+     "type": "string",
+     "required": true,
+     "role": "attribute",
+     "page": "tables/train-type.html#vehicle",
+     "codes": "VehicleCode"
+    }
+   ]
+  },
+  {
+   "name": "mart.fct_disruption",
+   "model": "Disruption",
+   "role": "fact",
+   "title": "Disruption",
+   "description": "A disruption that passengers were told about.",
+   "page": "tables/disruption.html",
+   "grain": [
+    "disruption_number"
+   ],
+   "grain_statement": "one row per disruption",
+   "about": [
+    {
+     "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption",
+     "match": "exact"
+    }
+   ],
+   "columns": [
+    {
+     "name": "start_date_key",
+     "type": "integer",
+     "required": true,
+     "role": "foreign_key",
+     "description": "The day the disruption began.",
+     "page": "tables/disruption.html#start_date_key",
+     "joins": "mart.dim_date",
+     "on": "date_key",
+     "unbound": "pending"
+    },
+    {
+     "name": "cause_key",
+     "type": "integer",
+     "required": true,
+     "role": "foreign_key",
+     "description": "The last cause that passengers were told.",
+     "page": "tables/disruption.html#cause_key",
+     "joins": "mart.dim_cause",
+     "on": "cause_key",
+     "about": [
+      {
+       "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/communicated-cause",
+       "match": "exact"
+      }
+     ]
+    },
+    {
+     "name": "statistical_cause_key",
+     "type": "integer",
+     "required": true,
+     "role": "foreign_key",
+     "description": "The cause to count by. It differs from what passengers were told where that became something general, such as an earlier disruption.",
+     "page": "tables/disruption.html#statistical_cause_key",
+     "joins": "mart.dim_cause",
+     "on": "cause_key",
+     "about": [
+      {
+       "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/statistical-cause",
+       "match": "exact"
+      }
+     ]
+    },
+    {
+     "name": "disruption_number",
+     "type": "integer",
+     "required": true,
+     "role": "degenerate_dimension",
+     "description": "The source's number, also in the address of its page.",
+     "page": "tables/disruption.html#disruption_number",
+     "is": "http://purl.org/dc/terms/identifier"
+    },
+    {
+     "name": "affected_lines",
+     "type": "string",
+     "required": false,
+     "role": "degenerate_dimension",
+     "description": "The lines as the railways wrote them.",
+     "page": "tables/disruption.html#affected_lines",
+     "unbound": "pending"
+    },
+    {
+     "name": "started_at",
+     "type": "datetime",
+     "required": true,
+     "role": "degenerate_dimension",
+     "description": "In Dutch local time.",
+     "page": "tables/disruption.html#started_at",
+     "unbound": "pending"
+    },
+    {
+     "name": "ended_at",
+     "type": "datetime",
+     "required": false,
+     "role": "degenerate_dimension",
+     "description": "In Dutch local time.",
+     "page": "tables/disruption.html#ended_at",
+     "unbound": "pending"
+    },
+    {
+     "name": "duration",
+     "type": "integer",
+     "required": false,
+     "role": "measure",
+     "description": "How many minutes it lasted. Disruptions overlap, so a sum isn't a length of time.",
+     "page": "tables/disruption.html#duration",
+     "about": [
+      {
+       "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption-duration",
+       "match": "exact"
+      }
+     ],
+     "unit": "min",
+     "additivity": "additive"
+    }
+   ]
+  },
+  {
+   "name": "mart.fct_disruption_station",
+   "model": "DisruptionStation",
+   "role": "fact",
+   "title": "Disruption station",
+   "description": "A station that a disruption affected.",
+   "page": "tables/disruption-station.html",
+   "grain": [
+    "disruption_number",
+    "station_key"
+   ],
+   "grain_statement": "one row per station per disruption",
+   "about": [
+    {
+     "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/affected-station",
+     "match": "exact"
+    }
+   ],
+   "columns": [
+    {
+     "name": "start_date_key",
+     "type": "integer",
+     "required": true,
+     "role": "foreign_key",
+     "description": "The day the disruption began.",
+     "page": "tables/disruption-station.html#start_date_key",
+     "joins": "mart.dim_date",
+     "on": "date_key"
+    },
+    {
+     "name": "station_key",
+     "type": "integer",
+     "required": true,
+     "role": "foreign_key",
+     "page": "tables/disruption-station.html#station_key",
+     "joins": "mart.dim_station",
+     "on": "station_key"
+    },
+    {
+     "name": "disruption_number",
+     "type": "integer",
+     "required": true,
+     "role": "degenerate_dimension",
+     "description": "The same number as in Disruption.",
+     "page": "tables/disruption-station.html#disruption_number",
+     "about": [
+      {
+       "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption",
+       "match": "close"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "mart.fct_train_stop",
+   "model": "TrainStop",
+   "role": "fact",
+   "title": "Train stop",
+   "description": "A stop in a train's timetable, with what became of it.",
+   "page": "tables/train-stop.html",
+   "grain": [
+    "stop_number"
+   ],
+   "grain_statement": "one row per station where a train service was planned to stop",
+   "about": [
+    {
+     "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/stop",
+     "match": "exact"
+    }
+   ],
+   "columns": [
+    {
+     "name": "service_date_key",
+     "type": "integer",
+     "required": true,
+     "role": "foreign_key",
+     "description": "The day in the timetable. A train that runs past midnight keeps its first day.",
+     "page": "tables/train-stop.html#service_date_key",
+     "joins": "mart.dim_date",
+     "on": "date_key",
+     "about": [
+      {
+       "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/service-date",
+       "match": "exact"
+      }
+     ]
+    },
+    {
+     "name": "station_key",
+     "type": "integer",
+     "required": true,
+     "role": "foreign_key",
+     "page": "tables/train-stop.html#station_key",
+     "joins": "mart.dim_station",
+     "on": "station_key"
+    },
+    {
+     "name": "operator_key",
+     "type": "integer",
+     "required": true,
+     "role": "foreign_key",
+     "page": "tables/train-stop.html#operator_key",
+     "joins": "mart.dim_operator",
+     "on": "operator_key"
+    },
+    {
+     "name": "train_type_key",
+     "type": "integer",
+     "required": true,
+     "role": "foreign_key",
+     "page": "tables/train-stop.html#train_type_key",
+     "joins": "mart.dim_train_type",
+     "on": "train_type_key"
+    },
+    {
+     "name": "stop_number",
+     "type": "integer",
+     "required": true,
+     "role": "degenerate_dimension",
+     "description": "The source's number for the stop.",
+     "page": "tables/train-stop.html#stop_number",
+     "is": "http://purl.org/dc/terms/identifier"
+    },
+    {
+     "name": "service_number",
+     "type": "integer",
+     "required": true,
+     "role": "degenerate_dimension",
+     "description": "The source's number for one train on one day. It holds a train's stops together.",
+     "page": "tables/train-stop.html#service_number",
+     "about": [
+      {
+       "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-service",
+       "match": "close"
+      }
+     ]
+    },
+    {
+     "name": "train_number",
+     "type": "string",
+     "required": true,
+     "role": "degenerate_dimension",
+     "description": "The number passengers see. It can change along the way.",
+     "page": "tables/train-stop.html#train_number",
+     "about": [
+      {
+       "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-number",
+       "match": "exact"
+      }
+     ]
+    },
+    {
+     "name": "planned_arrival",
+     "type": "datetime",
+     "required": false,
+     "role": "degenerate_dimension",
+     "description": "In Dutch local time. Empty where the train starts.",
+     "page": "tables/train-stop.html#planned_arrival",
+     "about": [
+      {
+       "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/arrival",
+       "match": "close"
+      }
+     ]
+    },
+    {
+     "name": "planned_departure",
+     "type": "datetime",
+     "required": false,
+     "role": "degenerate_dimension",
+     "description": "In Dutch local time. Empty where the train ends.",
+     "page": "tables/train-stop.html#planned_departure",
+     "about": [
+      {
+       "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/departure",
+       "match": "close"
+      }
+     ]
+    },
+    {
+     "name": "arrival_cancelled",
+     "type": "boolean",
+     "required": false,
+     "role": "degenerate_dimension",
+     "description": "Empty where the train starts.",
+     "page": "tables/train-stop.html#arrival_cancelled",
+     "about": [
+      {
+       "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/cancellation",
+       "match": "close"
+      }
+     ]
+    },
+    {
+     "name": "departure_cancelled",
+     "type": "boolean",
+     "required": false,
+     "role": "degenerate_dimension",
+     "description": "Empty where the train ends.",
+     "page": "tables/train-stop.html#departure_cancelled",
+     "about": [
+      {
+       "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/cancellation",
+       "match": "close"
+      }
+     ]
+    },
+    {
+     "name": "planned_platform",
+     "type": "string",
+     "required": false,
+     "role": "degenerate_dimension",
+     "page": "tables/train-stop.html#planned_platform",
+     "about": [
+      {
+       "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/platform",
+       "match": "close"
+      }
+     ]
+    },
+    {
+     "name": "actual_platform",
+     "type": "string",
+     "required": false,
+     "role": "degenerate_dimension",
+     "page": "tables/train-stop.html#actual_platform",
+     "about": [
+      {
+       "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/platform",
+       "match": "exact"
+      }
+     ]
+    },
+    {
+     "name": "arrival_delay",
+     "type": "integer",
+     "required": false,
+     "role": "measure",
+     "description": "Minutes after the planned arrival, 0 for a train that is early. Empty where the train starts and where the arrival was cancelled.",
+     "page": "tables/train-stop.html#arrival_delay",
+     "about": [
+      {
+       "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/arrival-delay",
+       "match": "exact"
+      }
+     ],
+     "unit": "min",
+     "additivity": "additive"
+    },
+    {
+     "name": "departure_delay",
+     "type": "integer",
+     "required": false,
+     "role": "measure",
+     "description": "Minutes after the planned departure. Empty where the train ends and where the departure was cancelled.",
+     "page": "tables/train-stop.html#departure_delay",
+     "about": [
+      {
+       "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/departure-delay",
+       "match": "exact"
+      }
+     ],
+     "unit": "min",
+     "additivity": "additive"
+    }
+   ]
+  }
+ ],
+ "code_lists": [
+  {
+   "name": "CauseCode",
+   "kinds_of": "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause",
+   "system": "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause-codes",
+   "codes": [
+    {
+     "code": "aangepaste dienstregeling",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/amended-timetable-for-weather",
+     "title": "Amended timetable for bad weather"
+    },
+    {
+     "code": "aanrijding",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/collision",
+     "title": "Collision"
+    },
+    {
+     "code": "acties in het buitenland",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/strike-abroad",
+     "title": "Strike abroad"
+    },
+    {
+     "code": "beperkingen in de materieelinzet",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/rolling-stock-shortage",
+     "title": "Rolling stock shortage"
+    },
+    {
+     "code": "bermbrand",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/lineside-fire",
+     "title": "Lineside fire"
+    },
+    {
+     "code": "beschadigd spoorviaduct",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/railway-viaduct-damaged-by-accident",
+     "title": "Railway viaduct damaged by an accident"
+    },
+    {
+     "code": "beschadigde bovenleiding",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/damaged-overhead-wires",
+     "title": "Damaged overhead wires"
+    },
+    {
+     "code": "beschadigde overweg",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/level-crossing-damaged-by-accident",
+     "title": "Level crossing damaged by an accident"
+    },
+    {
+     "code": "beschadigde spoorbrug",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/railway-bridge-damaged-by-accident",
+     "title": "Railway bridge damaged by an accident"
+    },
+    {
+     "code": "blikseminslag",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/lightning-strike",
+     "title": "Lightning strike"
+    },
+    {
+     "code": "boom op het spoor",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/tree-on-the-track",
+     "title": "Tree on the track"
+    },
+    {
+     "code": "brandmelding",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/fire-alarm",
+     "title": "Fire alarm"
+    },
+    {
+     "code": "de sneeuw",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/snow",
+     "title": "Snow"
+    },
+    {
+     "code": "de verwachte weersomstandigheden",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/expected-weather-conditions",
+     "title": "Expected weather conditions"
+    },
+    {
+     "code": "de weersomstandigheden",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/weather-conditions",
+     "title": "Weather conditions"
+    },
+    {
+     "code": "defect spoor",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/defective-track",
+     "title": "Defective track"
+    },
+    {
+     "code": "defect wissel",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/defective-points",
+     "title": "Defective points"
+    },
+    {
+     "code": "defecte bovenleiding",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/damaged-overhead-wires",
+     "title": "Damaged overhead wires"
+    },
+    {
+     "code": "defecte spoorbrug",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/defective-railway-bridge",
+     "title": "Defective railway bridge"
+    },
+    {
+     "code": "defecte trein",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/broken-down-train",
+     "title": "Broken down train"
+    },
+    {
+     "code": "defecte treinen",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/broken-down-train",
+     "title": "Broken down train"
+    },
+    {
+     "code": "dienstregelingswijziging",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/timetable-change",
+     "title": "Timetable change"
+    },
+    {
+     "code": "dier op het spoor",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/animal-on-the-track",
+     "title": "Animal on the track"
+    },
+    {
+     "code": "eerdere verstoring",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/earlier-disruption",
+     "title": "Earlier disruption"
+    },
+    {
+     "code": "evenement",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/event",
+     "title": "Event"
+    },
+    {
+     "code": "gestrande trein",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/stranded-train",
+     "title": "Stranded train"
+    },
+    {
+     "code": "gladde sporen",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/slippery-rails",
+     "title": "Slippery rails"
+    },
+    {
+     "code": "grote drukte",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/large-crowds",
+     "title": "Large crowds"
+    },
+    {
+     "code": "grote sein- en wisselstoring",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/large-signal-and-points-failure",
+     "title": "Large signal and points failure"
+    },
+    {
+     "code": "harde wind op de hogesnelheidslijn",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/strong-winds-on-the-high-speed-line",
+     "title": "Strong winds on the high-speed line"
+    },
+    {
+     "code": "herstelwerkzaamheden",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/repair-works",
+     "title": "Repair works"
+    },
+    {
+     "code": "hinder op het spoor",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/obstruction-on-the-track",
+     "title": "Obstruction on the track"
+    },
+    {
+     "code": "ijzelvorming aan de bovenleiding",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ice-on-the-overhead-wires",
+     "title": "Ice on the overhead wires"
+    },
+    {
+     "code": "inzet van de brandweer",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/fire-brigade-at-work",
+     "title": "Fire brigade at work"
+    },
+    {
+     "code": "inzet van de politie",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/police-action",
+     "title": "Police action"
+    },
+    {
+     "code": "inzet van hulpdiensten",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/emergency-services-at-work",
+     "title": "Emergency services at work"
+    },
+    {
+     "code": "inzet veiligheidsmedewerkers",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/deployment-of-security-staff",
+     "title": "Deployment of security staff"
+    },
+    {
+     "code": "koperdiefstal",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/copper-theft",
+     "title": "Copper theft"
+    },
+    {
+     "code": "logistieke beperkingen",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/logistical-limitations",
+     "title": "Logistical limitations"
+    },
+    {
+     "code": "meerdere verstoringen",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/multiple-disruptions",
+     "title": "Multiple disruptions"
+    },
+    {
+     "code": "mensen langs het spoor",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/people-along-the-track",
+     "title": "People along the track"
+    },
+    {
+     "code": "mensen op het spoor",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/people-on-the-track",
+     "title": "People on the track"
+    },
+    {
+     "code": "nog onbekende oorzaak",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause-not-yet-known",
+     "title": "Cause not yet known"
+    },
+    {
+     "code": "noodzakelijke aanpassing in de dienstregeling",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/necessary-timetable-change",
+     "title": "Necessary timetable change"
+    },
+    {
+     "code": "om veiligheidsredenen",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/security-reasons",
+     "title": "Security reasons"
+    },
+    {
+     "code": "overwegstoring",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/level-crossing-failure",
+     "title": "Level crossing failure"
+    },
+    {
+     "code": "persoon langs het spoor",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/people-along-the-track",
+     "title": "People along the track"
+    },
+    {
+     "code": "persoon op het spoor",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/people-on-the-track",
+     "title": "People on the track"
+    },
+    {
+     "code": "politieonderzoek",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/police-investigation",
+     "title": "Police investigation"
+    },
+    {
+     "code": "problemen met de personeelsinzet",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/staffing-problems",
+     "title": "Staffing problems"
+    },
+    {
+     "code": "problemen op het spoor in het buitenland",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/railway-problems-abroad",
+     "title": "Railway problems abroad"
+    },
+    {
+     "code": "rijp aan de bovenleiding",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/frost-on-the-overhead-wires",
+     "title": "Frost on the overhead wires"
+    },
+    {
+     "code": "rommel op het spoor",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/rubbish-on-the-track",
+     "title": "Rubbish on the track"
+    },
+    {
+     "code": "rook in een trein",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/smoke-in-a-train",
+     "title": "Smoke in a train"
+    },
+    {
+     "code": "sein- en wisselstoring",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/signal-and-points-failure",
+     "title": "Signal and points failure"
+    },
+    {
+     "code": "sein-en overwegstoring",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/signal-and-level-crossing-failure",
+     "title": "Signal and level crossing failure"
+    },
+    {
+     "code": "seinstoring",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/signal-failure",
+     "title": "Signal failure"
+    },
+    {
+     "code": "spoedreparatie aan het spoor",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/emergency-repairs",
+     "title": "Emergency repairs"
+    },
+    {
+     "code": "staking",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/strike",
+     "title": "Strike"
+    },
+    {
+     "code": "staking bij NS",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/strike-at-ns",
+     "title": "Strike at NS"
+    },
+    {
+     "code": "staking bij ProRail",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/strike-at-prorail",
+     "title": "Strike at ProRail"
+    },
+    {
+     "code": "storing in een tunnel",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/problem-in-a-tunnel",
+     "title": "Problem in a tunnel"
+    },
+    {
+     "code": "stroomstoring",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/power-failure",
+     "title": "Power failure"
+    },
+    {
+     "code": "systeemstoring",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/system-failure",
+     "title": "System failure"
+    },
+    {
+     "code": "te grote vertraging",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/excessive-delay",
+     "title": "Excessive delay"
+    },
+    {
+     "code": "technisch onderzoek",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/technical-investigation",
+     "title": "Technical investigation"
+    },
+    {
+     "code": "tekort aan verkeersleiders",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/shortage-of-train-traffic-controllers",
+     "title": "Shortage of train traffic controllers"
+    },
+    {
+     "code": "uitloop van werkzaamheden",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/overrunning-engineering-works",
+     "title": "Overrunning engineering works"
+    },
+    {
+     "code": "vandalisme",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/vandalism",
+     "title": "Vandalism"
+    },
+    {
+     "code": "verstoring elders",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption-elsewhere",
+     "title": "Disruption elsewhere"
+    },
+    {
+     "code": "voertuig op het spoor",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/vehicle-on-the-track",
+     "title": "Road vehicle on the track"
+    },
+    {
+     "code": "voorwerp in de bovenleiding",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/object-in-the-overhead-wires",
+     "title": "Object in the overhead wires"
+    },
+    {
+     "code": "wateroverlast",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/flooding",
+     "title": "Flooding"
+    },
+    {
+     "code": "werkzaamheden",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/engineering-works",
+     "title": "Engineering works"
+    },
+    {
+     "code": "werkzaamheden elders",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/engineering-works-elsewhere",
+     "title": "Engineering works elsewhere"
+    },
+    {
+     "code": "wisselstoring",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/points-failure",
+     "title": "Points failure"
+    }
+   ]
+  },
+  {
+   "name": "CauseGroupCode",
+   "system": "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause-group-codes",
+   "codes": [
+    {
+     "code": "accidents",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/accident-cause",
+     "title": "Accident cause"
+    },
+    {
+     "code": "engineering work",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/works-cause",
+     "title": "Works cause"
+    },
+    {
+     "code": "external",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/external-cause",
+     "title": "External cause"
+    },
+    {
+     "code": "infrastructure",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/infrastructure-cause",
+     "title": "Infrastructure cause"
+    },
+    {
+     "code": "logistical",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/logistical-cause",
+     "title": "Logistical cause"
+    },
+    {
+     "code": "rolling stock",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/rolling-stock-cause",
+     "title": "Rolling stock cause"
+    },
+    {
+     "code": "staff",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/staff-cause",
+     "title": "Staff cause"
+    },
+    {
+     "code": "unknown",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/unknown-cause",
+     "title": "Unknown cause"
+    },
+    {
+     "code": "weather",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/weather-cause",
+     "title": "Weather cause"
+    }
+   ]
+  },
+  {
+   "name": "StationTypeCode",
+   "kinds_of": "https://mluttikh.github.io/dutch-rail-vocabulary/def/station-type",
+   "system": "https://mluttikh.github.io/dutch-rail-vocabulary/def/station-type-codes",
+   "codes": [
+    {
+     "code": "facultatiefStation",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/event-station",
+     "title": "Event station"
+    },
+    {
+     "code": "intercitystation",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/intercity-station",
+     "title": "Intercity station"
+    },
+    {
+     "code": "knooppuntIntercitystation",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/intercity-junction",
+     "title": "Intercity junction"
+    },
+    {
+     "code": "knooppuntSneltreinstation",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/fast-train-junction",
+     "title": "Fast train junction"
+    },
+    {
+     "code": "knooppuntStoptreinstation",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/local-train-junction",
+     "title": "Local train junction"
+    },
+    {
+     "code": "megastation",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/mega-station",
+     "title": "Mega station"
+    },
+    {
+     "code": "sneltreinstation",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/fast-train-station",
+     "title": "Fast train station"
+    },
+    {
+     "code": "stoptreinstation",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/local-train-station",
+     "title": "Local train station"
+    }
+   ]
+  },
+  {
+   "name": "VehicleCode",
+   "kinds_of": "https://mluttikh.github.io/dutch-rail-vocabulary/def/vehicle",
+   "system": "https://mluttikh.github.io/dutch-rail-vocabulary/def/vehicle-codes",
+   "codes": [
+    {
+     "code": "BUS",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/bus",
+     "title": "Bus"
+    },
+    {
+     "code": "TAXI",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/taxi-bus",
+     "title": "Taxi bus"
+    },
+    {
+     "code": "TRAIN",
+     "means": "https://mluttikh.github.io/dutch-rail-vocabulary/def/train",
+     "title": "Train"
+    }
+   ]
+  }
+ ],
+ "wanted": [
+  {
+   "id": "Disruption.start_date_key",
+   "column": "mart.fct_disruption.start_date_key",
+   "description": "The moment from which passengers are told about a disruption"
+  },
+  {
+   "id": "Disruption.affected_lines",
+   "column": "mart.fct_disruption.affected_lines",
+   "description": "A route between two or more stations that trains run along under one name"
+  },
+  {
+   "id": "Disruption.started_at",
+   "column": "mart.fct_disruption.started_at",
+   "description": "The moment from which passengers are told about a disruption"
+  },
+  {
+   "id": "Disruption.ended_at",
+   "column": "mart.fct_disruption.ended_at",
+   "description": "The moment at which a disruption is over"
+  }
+ ]
+}

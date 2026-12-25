@@ -1,6 +1,6 @@
 # Findings
 
-What building this vocabulary told us about its tools. The findings about the data and the tables are in
+What building this vocabulary told us about its tools. T1, T2 and T8 are fixed in termloom 0.14.1. The findings about the data and the tables are in
 [dutch-rail-mart](https://github.com/mluttikh/dutch-rail-mart/blob/main/FINDINGS.md).
 
 ## termloom
@@ -18,10 +18,7 @@ What building this vocabulary told us about its tools. The findings about the da
 
 ## varda
 
-| | What happened | What varda could do |
-|---|---|---|
-| V1 | `varda bind enums rail:cause` finds codes in two systems and explains how to choose in `varda.yaml`, not that `--system` exists | Name the option |
-| V2 | A code list that is already there can't be linked to a term with a command: "there already is a code list" | Offer to link it |
+These are with the others, in [dutch-rail-mart](https://github.com/mluttikh/dutch-rail-mart/blob/main/FINDINGS.md).
 
 ## The words themselves
 

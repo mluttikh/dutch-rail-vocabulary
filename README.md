@@ -7,8 +7,8 @@ Rijden de Treinen gives of its data, and nobody who knows railways has checked t
 
 | Module | What is in it |
 |---|---|
-| Trains and stations | 28 terms: station, train service, stop, delay, cancellation, and the 8 types of station |
-| Disruptions and causes | 87 terms: disruption, and 72 causes in 9 groups |
+| Trains and stations | 29 terms: station, train service, stop, delay, cancellation, and the 8 types of station |
+| Disruptions and causes | 89 terms: disruption, and 72 causes in 9 groups |
 
 Every term has a name and a definition in English and Dutch. The causes also hold the exact text that
 the data uses, as a code, so a database can take its code list from here.
