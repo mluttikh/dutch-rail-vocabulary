@@ -1,12 +1,11 @@
 // The head of a module's page and its views: its name, the row of views, and More actions.
 
-import { askReplace } from "./bulkview.js?v=c4cf761c84";
-import { go } from "./nav.js?v=c4cf761c84";
-import { moreMenu } from "./parts.js?v=c4cf761c84";
-import { quickAdd } from "./quickaddview.js?v=c4cf761c84";
-import { downloadSheet } from "./sheetview.js?v=c4cf761c84";
-import { canWrite, hasOntology, lastHash, moduleOf, patterns, side } from "./state.js?v=c4cf761c84";
-import { $, h } from "./ui.js?v=c4cf761c84";
+import { askReplace } from "./bulkview.js?v=bd75c8dbd1";
+import { addTerm, go } from "./nav.js?v=bd75c8dbd1";
+import { moreMenu } from "./parts.js?v=bd75c8dbd1";
+import { downloadSheet } from "./sheetview.js?v=bd75c8dbd1";
+import { canWrite, hasOntology, lastHash, moduleOf, patterns, side } from "./state.js?v=bd75c8dbd1";
+import { $, h } from "./ui.js?v=bd75c8dbd1";
 
 const MODULE_VIEWS = [["module", "Overview"], ["table", "Table"], ["board", "Board"], ["map", "Map"]];
 
@@ -23,7 +22,7 @@ export function moduleHead(id, view, sub = null) {
       h("nav", { class: "ed-viewswitch", "aria-label": `Views of ${m.title || id}` }, MODULE_VIEWS.map(([k, label]) =>
         h("a", { href: href(k), class: k === view ? "on" : null, "aria-current": k === view ? "page" : null }, label))),
       h("span", { class: "ed-spacer" }),
-      canWrite ? h("button", { class: "ed-btn primary", type: "button", onclick: () => quickAdd({ module: id }) }, "+ New term") : null,
+      canWrite ? h("button", { class: "ed-btn primary", type: "button", onclick: () => addTerm({ module: id }) }, "+ New term") : null,
       moreMenu(moduleActions(id))));
 }
 

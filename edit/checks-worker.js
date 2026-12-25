@@ -1,6 +1,6 @@
 // Runs the checks engine (checks.js) away from the page, so the editor stays responsive while a big
 // project is checked. Receives {settings, files, external}; answers with checkProject's result.
-import { checkProject } from "./checks.js?v=c4cf761c84";
+import { checkProject } from "./checks.js?v=bd75c8dbd1";
 
 self.onmessage = (e) => {
   try {
