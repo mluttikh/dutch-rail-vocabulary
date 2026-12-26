@@ -39,7 +39,11 @@ Each module's approved vocabulary, compact (at most 8,000 bytes each): read the 
 
 Longer explanations of terms, in Markdown. They explain the definitions; where they differ, the term's definition and usage rules hold.
 
+- [A train that runs past midnight](https://mluttikh.github.io/dutch-rail-vocabulary/a/trains/a-train-that-runs-past-midnight.md): One real train, stop by stop, from 31 October into 1 November. Which day it belongs to, and why it has two numbers. About Service date.
+- [Frost, slippery rails and wind](https://mluttikh.github.io/dutch-rail-vocabulary/a/disruptions/frost-slippery-rails-and-wind.md): The weather is the counted cause of 77 of 12,640 disruptions, and frost leads. Why frost strikes in the morning, and what the small number leaves out. About Weather cause.
+- [How a disruption is put together](https://mluttikh.github.io/dutch-rail-vocabulary/a/disruptions/how-a-disruption-is-put-together.md): Start here. What a disruption has (a start, an end, stations and causes), the nine groups of causes, and what to read next. About Disruptions and causes.
 - [Often or long?](https://mluttikh.github.io/dutch-rail-vocabulary/a/disruptions/often-or-long.md): Broken down trains cause the most disruptions, but half of the signal failures last longer than two hours. About Disruption duration.
 - [When is a train on time?](https://mluttikh.github.io/dutch-rail-vocabulary/a/trains/when-is-a-train-on-time.md): Why the same trains can be 85% or 95% on time, and the three choices to make before you count. About Delay.
   - In Dutch: [Wanneer is een trein op tijd?](https://mluttikh.github.io/dutch-rail-vocabulary/a/trains/wanneer-is-een-trein-op-tijd.md)
 - [Which brand, which company?](https://mluttikh.github.io/dutch-rail-vocabulary/a/trains/which-brand-which-company.md): Blauwnet and RRReis are names on trains, not companies. Who runs them, and what changed on 14 December 2025. About Train operator.
+- [Which cause counts?](https://mluttikh.github.io/dutch-rail-vocabulary/a/disruptions/which-cause-counts.md): Every disruption has two causes, the one passengers heard last and the one kept for counting. When they differ, and when that matters. About Statistical cause.

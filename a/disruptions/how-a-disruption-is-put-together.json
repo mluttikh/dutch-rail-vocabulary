@@ -1,0 +1,50 @@
+{
+ "title": "How a disruption is put together",
+ "url": "a/disruptions/how-a-disruption-is-put-together.html",
+ "lang": "en",
+ "summary": "Start here. What a disruption has (a start, an end, stations and causes), the nine groups of causes, and what to read next.",
+ "about": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/disruptions"
+ ],
+ "main": "https://mluttikh.github.io/dutch-rail-vocabulary/def/disruptions",
+ "links": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/accident-cause",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/affected-station",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/broken-down-train",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/collision",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption-duration",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption-end",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption-start",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/earlier-disruption",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/external-cause",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/infrastructure-cause",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/logistical-cause",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/overrunning-engineering-works",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/people-on-the-track",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/rolling-stock-cause",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/signal-failure",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/slippery-rails",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/staff-cause",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/staffing-problems",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/technical-investigation",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/unknown-cause",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/weather-cause",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/works-cause"
+ ],
+ "mentions": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/delay",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/station",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/train"
+ ],
+ "articles": [
+  "disruptions/which-cause-counts",
+  "disruptions/often-or-long",
+  "disruptions/frost-slippery-rails-and-wind",
+  "trains/when-is-a-train-on-time"
+ ],
+ "updated": "2026-12-27T00:04:05+01:00",
+ "stale": "",
+ "markdown": "a/disruptions/how-a-disruption-is-put-together.md"
+}

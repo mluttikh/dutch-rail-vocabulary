@@ -1,0 +1,39 @@
+{
+ "title": "Which cause counts?",
+ "url": "a/disruptions/which-cause-counts.html",
+ "lang": "en",
+ "summary": "Every disruption has two causes, the one passengers heard last and the one kept for counting. When they differ, and when that matters.",
+ "about": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/statistical-cause",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/communicated-cause",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/hasStatisticalCause",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/hasCommunicatedCause"
+ ],
+ "main": "https://mluttikh.github.io/dutch-rail-vocabulary/def/statistical-cause",
+ "links": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause-not-yet-known",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/communicated-cause",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/earlier-disruption",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/logistical-cause",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/multiple-disruptions",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/hasCause",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/hasCommunicatedCause",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/hasStatisticalCause",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/statistical-cause",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/technical-investigation"
+ ],
+ "mentions": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/broken-down-train",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/collision",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/earlier-disruption",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/signal-failure",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/train"
+ ],
+ "articles": [],
+ "updated": "2026-12-27T00:04:05+01:00",
+ "stale": "",
+ "markdown": "a/disruptions/which-cause-counts.md"
+}

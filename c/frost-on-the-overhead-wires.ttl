@@ -14,3 +14,6 @@ rail:frost-on-the-overhead-wires
     skos:inScheme rail:disruptions ;
     adms:status admsstatus:UnderDevelopment ;
     skos:notation "rijp aan de bovenleiding"^^rail:cause-codes .
+
+# Built: articles about it (not in the vocabulary's files)
+<https://mluttikh.github.io/dutch-rail-vocabulary/def/frost-on-the-overhead-wires> <https://schema.org/subjectOf> <https://mluttikh.github.io/dutch-rail-vocabulary/a/disruptions/frost-slippery-rails-and-wind> .

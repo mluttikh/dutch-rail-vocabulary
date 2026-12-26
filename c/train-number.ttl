@@ -18,3 +18,6 @@ rail:train-number
     skos:topConceptOf rail:trains ;
     skos:inScheme rail:trains ;
     adms:status admsstatus:UnderDevelopment .
+
+# Built: articles about it (not in the vocabulary's files)
+<https://mluttikh.github.io/dutch-rail-vocabulary/def/train-number> <https://schema.org/subjectOf> <https://mluttikh.github.io/dutch-rail-vocabulary/a/trains/a-train-that-runs-past-midnight> .

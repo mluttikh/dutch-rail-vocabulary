@@ -3,6 +3,71 @@
 @prefix schema: <https://schema.org/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
+<https://mluttikh.github.io/dutch-rail-vocabulary/a/disruptions/frost-slippery-rails-and-wind> a schema:Article ;
+    schema:about rail:frost-on-the-overhead-wires,
+        rail:slippery-rails,
+        rail:strong-winds-on-the-high-speed-line,
+        rail:weather-cause ;
+    schema:abstract "The weather is the counted cause of 77 of 12,640 disruptions, and frost leads. Why frost strikes in the morning, and what the small number leaves out."@en ;
+    schema:dateModified "2026-12-27"^^xsd:date ;
+    schema:encoding [ a schema:MediaObject ;
+            schema:contentUrl <https://mluttikh.github.io/dutch-rail-vocabulary/a/disruptions/frost-slippery-rails-and-wind.md> ;
+            schema:encodingFormat "text/markdown" ] ;
+    schema:inLanguage "en" ;
+    schema:mainEntity rail:weather-cause ;
+    schema:mentions rail:amended-timetable-for-weather,
+        rail:arrival,
+        rail:cause,
+        rail:damaged-overhead-wires,
+        rail:disruption,
+        rail:external-cause,
+        rail:flooding,
+        rail:infrastructure-cause,
+        rail:lightning-strike,
+        rail:ns-international,
+        rail:snow,
+        rail:train,
+        rail:tree-on-the-track ;
+    schema:name "Frost, slippery rails and wind"@en .
+
+<https://mluttikh.github.io/dutch-rail-vocabulary/a/disruptions/how-a-disruption-is-put-together> a schema:Article ;
+    schema:about rail:disruptions ;
+    schema:abstract "Start here. What a disruption has (a start, an end, stations and causes), the nine groups of causes, and what to read next."@en ;
+    schema:dateModified "2026-12-27"^^xsd:date ;
+    schema:encoding [ a schema:MediaObject ;
+            schema:contentUrl <https://mluttikh.github.io/dutch-rail-vocabulary/a/disruptions/how-a-disruption-is-put-together.md> ;
+            schema:encodingFormat "text/markdown" ] ;
+    schema:inLanguage "en" ;
+    schema:mainEntity rail:disruptions ;
+    schema:mentions rail:accident-cause,
+        rail:affected-station,
+        rail:broken-down-train,
+        rail:cause,
+        rail:collision,
+        rail:delay,
+        rail:disruption,
+        rail:disruption-duration,
+        rail:disruption-end,
+        rail:disruption-start,
+        rail:earlier-disruption,
+        rail:external-cause,
+        rail:infrastructure-cause,
+        rail:logistical-cause,
+        rail:overrunning-engineering-works,
+        rail:people-on-the-track,
+        rail:rolling-stock-cause,
+        rail:signal-failure,
+        rail:slippery-rails,
+        rail:staff-cause,
+        rail:staffing-problems,
+        rail:station,
+        rail:technical-investigation,
+        rail:train,
+        rail:unknown-cause,
+        rail:weather-cause,
+        rail:works-cause ;
+    schema:name "How a disruption is put together"@en .
+
 <https://mluttikh.github.io/dutch-rail-vocabulary/a/disruptions/often-or-long> a schema:Article ;
     schema:about rail:broken-down-train,
         rail:disruption-duration,
@@ -21,6 +86,51 @@
         rail:statistical-cause,
         rail:train ;
     schema:name "Often or long?"@en .
+
+<https://mluttikh.github.io/dutch-rail-vocabulary/a/disruptions/which-cause-counts> a schema:Article ;
+    schema:about rail:communicated-cause,
+        railo:hasCommunicatedCause,
+        railo:hasStatisticalCause,
+        rail:statistical-cause ;
+    schema:abstract "Every disruption has two causes, the one passengers heard last and the one kept for counting. When they differ, and when that matters."@en ;
+    schema:dateModified "2026-12-27"^^xsd:date ;
+    schema:encoding [ a schema:MediaObject ;
+            schema:contentUrl <https://mluttikh.github.io/dutch-rail-vocabulary/a/disruptions/which-cause-counts.md> ;
+            schema:encodingFormat "text/markdown" ] ;
+    schema:inLanguage "en" ;
+    schema:mainEntity rail:statistical-cause ;
+    schema:mentions rail:broken-down-train,
+        rail:cause,
+        rail:cause-not-yet-known,
+        rail:collision,
+        rail:disruption,
+        rail:earlier-disruption,
+        rail:logistical-cause,
+        rail:multiple-disruptions,
+        railo:hasCause,
+        rail:signal-failure,
+        rail:technical-investigation,
+        rail:train ;
+    schema:name "Which cause counts?"@en .
+
+<https://mluttikh.github.io/dutch-rail-vocabulary/a/trains/a-train-that-runs-past-midnight> a schema:Article ;
+    schema:about rail:service-date,
+        rail:stop,
+        rail:train-number,
+        rail:train-service ;
+    schema:abstract "One real train, stop by stop, from 31 October into 1 November. Which day it belongs to, and why it has two numbers."@en ;
+    schema:dateModified "2026-12-27"^^xsd:date ;
+    schema:encoding [ a schema:MediaObject ;
+            schema:contentUrl <https://mluttikh.github.io/dutch-rail-vocabulary/a/trains/a-train-that-runs-past-midnight.md> ;
+            schema:encodingFormat "text/markdown" ] ;
+    schema:inLanguage "en" ;
+    schema:mainEntity rail:service-date ;
+    schema:mentions rail:arrival,
+        rail:departure,
+        rail:disruption,
+        rail:station,
+        rail:train ;
+    schema:name "A train that runs past midnight"@en .
 
 <https://mluttikh.github.io/dutch-rail-vocabulary/a/trains/wanneer-is-een-trein-op-tijd> a schema:Article ;
     schema:about rail:arrival-delay,

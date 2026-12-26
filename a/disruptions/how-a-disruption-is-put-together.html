@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; script-src &#39;self&#39; &#39;sha256-3rshZqvWS3HglxQQJ7Wo+5+AQgVrBPw82bTjU6pMw9c=&#39; &#39;sha256-Nl7LCZ/I0Tmone+95e5FzFJ4b/CgtxbcgYOIl+rjxzY=&#39; https://cdn.jsdelivr.net; style-src &#39;self&#39; &#39;unsafe-inline&#39;; img-src &#39;self&#39; data:; font-src &#39;self&#39; data:; object-src &#39;none&#39;; base-uri &#39;self&#39;; form-action &#39;self&#39;">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a disruption is put together · Dutch Rail Vocabulary</title>
+<link rel="stylesheet" href="../../assets/tokens.css?v=9c6364e559">
+<link rel="stylesheet" href="../../assets/style.css?v=9c6364e559">
+<script>(function () {
+  var root = document.documentElement, dark = [], locked = false;
+  root.classList.add("js");
+  for (var i = 0; i < document.styleSheets.length; i++) {
+    var sheet = document.styleSheets[i], rules;
+    try { rules = sheet.cssRules; } catch (e) { locked = locked || /(tokens|style|site|editor)\.css/.test(sheet.href); continue; }
+    for (var j = 0; j < rules.length; j++) {
+      var m = rules[j].media;
+      if (m && /prefers-color-scheme:\s*dark/.test(m.mediaText)) dark.push([m, m.mediaText]);
+    }
+  }
+  function apply() {
+    var t;
+    try { t = localStorage.getItem("termloom-theme"); } catch (e) {}
+    if (locked || (t !== "light" && t !== "dark")) t = "";
+    dark.forEach(function (d) { d[0].mediaText = t ? (t === "dark" ? "all" : "not all") : d[1]; });
+    if (t) root.setAttribute("data-theme", t); else root.removeAttribute("data-theme");
+    root.style.colorScheme = t;
+    return t;
+  }
+  window.termloomTheme = function (theme) {
+    if (theme === undefined) return apply();
+    try { if (theme) localStorage.setItem("termloom-theme", theme); else localStorage.removeItem("termloom-theme"); } catch (e) {}
+    theme = apply();
+    dispatchEvent(new Event("termloom-theme"));
+    return theme;
+  };
+  window.termloomTheme.locked = locked; /* pages opened from a file: the browser keeps their rules from scripts */
+  addEventListener("storage", function (e) {
+    if (e.key === "termloom-theme") { apply(); dispatchEvent(new Event("termloom-theme")); }
+  });
+  apply();
+})();</script><script src="../../assets/search.js?v=9c6364e559" defer></script>
+<script src="../../assets/app.js?v=9c6364e559" defer></script>
+<script type="speculationrules">{"prerender": [{"where": {"and": [{"href_matches": {"pathname": "/*.html"}}, {"not": {"href_matches": {"pathname": "/edit/*"}}}, {"not": {"href_matches": {"pathname": "/*/edit/*"}}}, {"not": {"selector_matches": "[target], [download], [rel~=nofollow]"}}]}, "eagerness": "moderate"}]}</script><link rel="alternate" type="text/markdown" href="how-a-disruption-is-put-together.md">
+<link rel="alternate" type="application/json" href="how-a-disruption-is-put-together.json">
+</head>
+<body class="site" data-root="../../" data-v="9c6364e559" data-mermaid="https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.min.js" data-mermaid-sri="sha384-z0cuOi4jvuyyFKlaE/uufTDT1IuX+FasUgwIYWcQpTQbzihEruzZs4waB7YMxREO">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../../index.html">Dutch Rail Vocabulary</a>    <nav class="site-switch" aria-label="Vocabulary or data"><a href="../../index.html" aria-current="true">Vocabulary</a><a href="https://mluttikh.github.io/dutch-rail-mart/" title="Dutch rail mart">Data</a></nav><nav class="site-nav" aria-label="Sections">
+      <ul class="nav-list">
+        <li><a href="../../terms.html">Terms</a></li>
+        <li class="nav-keep"><details class="nav-menu nav-modules">
+          <summary>Modules</summary>
+          <ul class="nav-menu-list">
+<li><a href="../../m/trains.html">Trains and stations</a></li><li><a href="../../m/disruptions.html">Disruptions and causes</a></li>            <li class="nav-all"><a href="../../index.html#modules">All 2 modules, with their progress</a></li>
+          </ul>
+        </details></li>        <li><a href="../../a/index.html" aria-current="page">Articles</a></li>        <li><a href="../../recent.html">Changes</a></li>
+        <li class="nav-keep"><details class="nav-menu nav-explore">
+          <summary>Explore</summary>
+          <ul class="nav-menu-list">
+            <li class="js-only"><a href="../../map.html">Map</a></li>            <li><a href="../../data/index.html">Data sources</a></li>          </ul>
+        </details></li>      </ul>
+      <details class="nav-menu nav-more js-only" hidden>
+        <summary>More</summary>
+        <ul class="nav-menu-list nav-more-list"></ul>
+      </details>
+    </nav>
+    <div class="search js-only">
+      <input id="q" type="search" placeholder="Search terms and tables" autocomplete="off" aria-label="Search terms and tables"
+        role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="results"        data-propose="https://github.com/mluttikh/dutch-rail-vocabulary/issues/new?template=new-term.yml">
+      <div class="search-pop" hidden>
+        <div class="search-facets" hidden>
+          <select id="q-module" aria-label="Only in module"></select>
+          <select id="q-status" aria-label="Only with status"></select>
+        </div>
+        <ol id="results" class="results" role="listbox" aria-label="Search results"></ol>
+      </div>
+    </div>
+    <button type="button" class="theme-toggle js-only" data-theme-now="" hidden><span data-for=""><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>System</span><span data-for="light"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>Light</span><span data-for="dark"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>Dark</span></button>
+  </div>
+</header>
+<main class="wrap">
+<article class="article-page">
+<nav class="crumbs" aria-label="Where it sits"><a href="../../a/index.html">Articles</a> › <a href="../../m/disruptions.html">Disruptions and causes</a></nav>
+<p class="kind">Article</p>
+<h1>How a disruption is put together</h1>
+<p class="about-chips"><span class="label">About</span> <a class="chip" href="../../m/disruptions.html">Disruptions and causes</a></p><p class="meta muted small">Changed 27 December 2026 by mluttikh · explains the terms; their definitions decide</p>
+<nav class="toc" aria-label="On this page"><p class="toc-head">On this page</p><ol>
+<li class="toc-2"><a href="#one-disruption-from-start-to-end">One disruption, from start to end</a></li><li class="toc-2"><a href="#one-problem-can-be-several-disruptions">One problem can be several disruptions</a></li><li class="toc-2"><a href="#the-nine-groups-of-causes">The nine groups of causes</a></li><li class="toc-2"><a href="#what-isn-t-in-it">What isn&#39;t in it</a></li><li class="toc-2"><a href="#read-on">Read on</a></li></ol></nav>
+<div class="article-body">
+<p>A <a class="term-link" href="../../c/disruption.html" title="A problem on the railway that makes several trains late or cancelled, and that passengers are told about.">Disruption</a> is a problem on the railway that passengers are told about. This page shows what we know of each one, and where to read more.</p>
+<h2 id="one-disruption-from-start-to-end">One disruption, from start to end</h2>
+<p>On the morning of 20 November 2025 there was frost on the wires between Utrecht and Rhenen. In the data that looks like this:</p>
+<pre class="mermaid">flowchart LR
+  D((Disruption))
+  D -- started at --&gt; S[&quot;20 November 2025, 6:09&quot;]
+  D -- ended at --&gt; E[&quot;20 November 2025, 9:29&quot;]
+  D -- affects station --&gt; P[&quot;Bunnik, Maarn&lt;br&gt;and 4 more stations&quot;]
+  D -- has cause --&gt; C[Frost on the overhead wires]
+  C -- is a --&gt; G[Weather cause]
+</pre>
+<ul>
+<li><strong>It has a <a class="term-link" href="../../c/disruption-start.html" title="The moment from which passengers are told about a disruption.">start</a> and an <a class="term-link" href="../../c/disruption-end.html" title="The moment at which a disruption is over.">end</a>.</strong> That is when the message for passengers appeared and disappeared. The time between them is the
+<a class="term-link" href="../../c/disruption-duration.html" title="The time from the start to the end of a disruption.">duration</a>, here 200 minutes.</li>
+<li><strong>It has <a class="term-link" href="../../c/affected-station.html" title="A station on the part of the railway where a disruption is.">affected stations</a>.</strong> Half of the disruptions have four or fewer. One had 51.</li>
+<li><strong>It has a <a class="term-link" href="../../c/cause.html" title="What brought about a disruption.">Cause</a>.</strong> In fact two, but they are nearly always the same: see <a class="article-link" href="../../a/disruptions/which-cause-counts.html">Which cause counts?</a></li>
+</ul>
+<h2 id="one-problem-can-be-several-disruptions">One problem can be several disruptions</h2>
+<p>A disruption belongs to a part of the railway, and not to what went wrong. The same frost gave six of them that morning, each for its own part. So 12,640
+disruptions in 2024 and 2025 doesn't mean that 12,640 things broke.</p>
+<h2 id="the-nine-groups-of-causes">The nine groups of causes</h2>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th style="text-align:right">Disruptions</th>
+<th style="text-align:right">Half lasted longer than</th>
+<th>For example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="term-link" href="../../c/rolling-stock-cause.html" title="A cause that is a fault in a train or a shortage of trains.">Rolling stock cause</a></td>
+<td style="text-align:right">5,260</td>
+<td style="text-align:right">29 min</td>
+<td><a class="term-link" href="../../c/broken-down-train.html" title="One or more trains have a fault, so they can&#39;t run or can&#39;t run as usual.">broken down train</a></td>
+</tr>
+<tr>
+<td><a class="term-link" href="../../c/infrastructure-cause.html" title="A cause that is a fault in the track or in the equipment along it.">Infrastructure cause</a></td>
+<td style="text-align:right">2,970</td>
+<td style="text-align:right">117 min</td>
+<td><a class="term-link" href="../../c/signal-failure.html" title="Signals don&#39;t work, or the system behind them doesn&#39;t.">signal failure</a></td>
+</tr>
+<tr>
+<td><a class="term-link" href="../../c/external-cause.html" title="A cause from outside the railway, such as people, animals or things on the track.">External cause</a></td>
+<td style="text-align:right">1,672</td>
+<td style="text-align:right">35 min</td>
+<td><a class="term-link" href="../../c/people-on-the-track.html" title="One or more people are on the track where they aren&#39;t allowed to be.">people on the track</a></td>
+</tr>
+<tr>
+<td><a class="term-link" href="../../c/accident-cause.html" title="A cause that is a collision or the damage it did.">Accident cause</a></td>
+<td style="text-align:right">1,023</td>
+<td style="text-align:right">126 min</td>
+<td><a class="term-link" href="../../c/collision.html" title="A train has hit a person, a vehicle, an animal or something else.">collision</a></td>
+</tr>
+<tr>
+<td><a class="term-link" href="../../c/unknown-cause.html" title="A cause that wasn&#39;t known, or not given, when passengers were told about the disruption.">Unknown cause</a></td>
+<td style="text-align:right">556</td>
+<td style="text-align:right">55 min</td>
+<td><a class="term-link" href="../../c/technical-investigation.html" title="Something may be wrong with the track or a train, and it is being checked.">technical investigation</a></td>
+</tr>
+<tr>
+<td><a class="term-link" href="../../c/staff-cause.html" title="A cause that is a shortage of railway staff or a strike.">Staff cause</a></td>
+<td style="text-align:right">469</td>
+<td style="text-align:right">428 min</td>
+<td><a class="term-link" href="../../c/staffing-problems.html" title="There aren&#39;t enough train staff, or they aren&#39;t where they are needed.">staffing problems</a></td>
+</tr>
+<tr>
+<td><a class="term-link" href="../../c/logistical-cause.html" title="A cause in the planning of trains, or a result of trouble elsewhere.">Logistical cause</a></td>
+<td style="text-align:right">322</td>
+<td style="text-align:right">134 min</td>
+<td><a class="term-link" href="../../c/earlier-disruption.html" title="A disruption is over, but trains and staff aren&#39;t back in their places yet.">earlier disruption</a></td>
+</tr>
+<tr>
+<td><a class="term-link" href="../../c/works-cause.html" title="A cause that is work on the railway.">Works cause</a></td>
+<td style="text-align:right">291</td>
+<td style="text-align:right">157 min</td>
+<td><a class="term-link" href="../../c/overrunning-engineering-works.html" title="Planned work on the railway that isn&#39;t finished in time.">overrunning engineering works</a></td>
+</tr>
+<tr>
+<td><a class="term-link" href="../../c/weather-cause.html" title="A cause that is the weather, or a measure taken because of it.">Weather cause</a></td>
+<td style="text-align:right">77</td>
+<td style="text-align:right">142 min</td>
+<td><a class="term-link" href="../../c/slippery-rails.html" title="The rails are slippery, for example from fallen leaves, so trains brake and pull away more slowly.">slippery rails</a></td>
+</tr>
+</tbody>
+</table>
+<p>These are the groups that the source uses. They say where a cause was, and not whose fault it is.</p>
+<h2 id="what-isn-t-in-it">What isn't in it</h2>
+<ul>
+<li>How many passengers it hit, and how many <a class="mention" href="../../c/train.html" title="A vehicle, or several coupled together, that runs on rails.">trains</a>.</li>
+<li>Which train was late because of it. A disruption and a train meet only in a <a class="mention" href="../../c/station.html" title="A place where trains stop to let passengers get on and off.">station</a> and a time.</li>
+<li>Small <a class="mention" href="../../c/delay.html" title="The number of minutes that a train arrives or leaves after the time in the timetable.">delays</a>. NS gives no message when only a few trains are late.</li>
+</ul>
+<h2 id="read-on">Read on</h2>
+<ul>
+<li><a class="article-link" href="../../a/disruptions/often-or-long.html">Often or long?</a> compares the most common causes, and explains why you shouldn't add up durations.</li>
+<li><a class="article-link" href="../../a/disruptions/which-cause-counts.html">Which cause counts?</a> is about the two causes, and when they differ.</li>
+<li><a class="article-link" href="../../a/disruptions/frost-slippery-rails-and-wind.html">Frost, slippery rails and wind</a> shows how little of the weather ends up in the figures.</li>
+<li><a class="article-link" href="../../a/trains/when-is-a-train-on-time.html">When is a train on time?</a> is about single trains instead of disruptions.</li>
+</ul>
+
+</div>
+<p class="article-foot muted small">
+Own figures: Dutch rail mart, made from the open data of Rijden de Treinen (CC BY 4.0). · <a href="https://github.com/mluttikh/dutch-rail-vocabulary/issues/new?template=term-comment.yml&amp;title=%5Bcomment%5D+article+How+a+disruption+is+put+together&amp;concept=Article%3A+How+a+disruption+is+put+together+%28articles%2Fdisruptions%2Fhow-a-disruption-is-put-together.md%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Fdutch-rail-vocabulary%2Fa%2Fdisruptions%2Fhow-a-disruption-is-put-together.html&amp;version=49a42ba&amp;current=Start+here.+What+a+disruption+has+%28a+start%2C+an+end%2C+stations+and+causes%29%2C+the+nine+groups+of+causes%2C+and+what+to+read+next." target="_blank" rel="noopener">Ask or comment</a> · <a href="https://github.com/mluttikh/dutch-rail-vocabulary/issues/new?template=suggest-change.yml&amp;title=%5Bchange%5D+article+How+a+disruption+is+put+together&amp;concept=Article%3A+How+a+disruption+is+put+together+%28articles%2Fdisruptions%2Fhow-a-disruption-is-put-together.md%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Fdutch-rail-vocabulary%2Fa%2Fdisruptions%2Fhow-a-disruption-is-put-together.html&amp;version=49a42ba&amp;current=Start+here.+What+a+disruption+has+%28a+start%2C+an+end%2C+stations+and+causes%29%2C+the+nine+groups+of+causes%2C+and+what+to+read+next." target="_blank" rel="noopener">Suggest a change</a> · <a href="https://github.com/mluttikh/dutch-rail-vocabulary/blob/main/articles/disruptions/how-a-disruption-is-put-together.md">View on GitHub</a> · <a href="https://github.com/mluttikh/dutch-rail-vocabulary/commits/main/articles/disruptions/how-a-disruption-is-put-together.md">Change history</a> ·   <a href="how-a-disruption-is-put-together.md">Markdown</a> · <code>articles/disruptions/how-a-disruption-is-put-together.md</code>
+</p>
+</article>
+</main>
+<footer class="wrap foot">
+  <span>Dutch Rail Vocabulary · version 0.5.0 (49a42ba) · built 2026-12-26<br>License: <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a> · Made from <a href="https://www.rijdendetreinen.nl/en/open-data">Rijden de Treinen</a></span>
+  <div class="theme-switch js-only" role="group" aria-label="Theme">
+    <button type="button" data-theme-choice="" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>System</button><button type="button" data-theme-choice="light" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>Light</button><button type="button" data-theme-choice="dark" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>Dark</button>
+  </div>
+  <span><a href="../../feedback.html">How to give feedback</a> · <a href="../../picker.html">Use these terms in your forms</a> · made with termloom 0.19.0</span>
+</footer>
+</body>
+</html>

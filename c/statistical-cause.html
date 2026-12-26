@@ -110,7 +110,86 @@
 <p class="ask muted small" id="ask"><span class="label">Ask about this term</span> <a href="https://github.com/mluttikh" rel="noopener">@mluttikh</a> (steward of Disruptions and causes)</p>
 </div>
 <section class="part part-articles" aria-labelledby="articles-head">
-<p class="part-head" id="articles-head">Articles</p>
+<p class="part-head" id="articles-head">Article · not part of the definition</p>
+<div class="article-main"><h2>Which cause counts?</h2>
+<div class="article-body"><p>On 10 October 2025, at three minutes past five, a <a class="mention" href="../c/train.html" title="A vehicle, or several coupled together, that runs on rails.">train</a> broke down between Groningen and Leeuwarden. The <a class="mention" href="../c/disruption.html" title="A problem on the railway that makes several trains late or cancelled, and that passengers are told about.">disruption</a> lasted until half past
+ten. By then, passengers read another reason: <em>an <a class="mention" href="../c/earlier-disruption.html" title="A disruption is over, but trains and staff aren&#39;t back in their places yet.">earlier disruption</a></em>. True, but it no longer says what had happened.</p>
+<p>That is why every <a class="term-link" href="../c/disruption.html" title="A problem on the railway that makes several trains late or cancelled, and that passengers are told about.">Disruption</a> here has two <a class="mention" href="../c/cause.html" title="What brought about a disruption.">causes</a>:</p>
+<ul>
+<li>the <a class="term-link" href="../c/communicated-cause.html" title="The last cause of a disruption that passengers were told.">communicated cause</a>: the last one that passengers were told. Here, an earlier disruption;</li>
+<li>the <strong class="self">statistical cause</strong>: the most precise one that was given, kept for counting. Here, a <a class="mention" href="../c/broken-down-train.html" title="One or more trains have a fault, so they can&#39;t run or can&#39;t run as usual.">broken down train</a>.</li>
+</ul>
+<pre class="mermaid">flowchart LR
+  D[&quot;Disruption&lt;br&gt;Groningen - Leeuwarden&quot;]
+  D -- has communicated cause --&gt; E[Earlier disruption]
+  D -- has statistical cause --&gt; B[Broken down train]
+</pre>
+</div>
+<details class="article-more"><summary>Show the whole article</summary><div class="article-body"><h3 id="article-how-often-do-they-differ">How often do they differ?</h3>
+<p>Hardly ever: in 69 of the 12,640 disruptions of 2024 and 2025, about 1 in 180.</p>
+<table>
+<thead>
+<tr>
+<th>What passengers were told last</th>
+<th style="text-align:right">How often a more precise cause was kept</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="term-link" href="../c/earlier-disruption.html" title="A disruption is over, but trains and staff aren&#39;t back in their places yet.">Earlier disruption</a></td>
+<td style="text-align:right">62</td>
+</tr>
+<tr>
+<td><a class="term-link" href="../c/multiple-disruptions.html" title="Several disruptions at once affect the same trains.">Multiple disruptions</a></td>
+<td style="text-align:right">6</td>
+</tr>
+<tr>
+<td><a class="term-link" href="../c/cause-not-yet-known.html" title="Nobody knew yet what was wrong when passengers were told.">Cause not yet known</a></td>
+<td style="text-align:right">1</td>
+</tr>
+</tbody>
+</table>
+<p>They are the long ones. Half of these 69 lasted longer than 109 minutes, against 51 minutes for the others. That makes sense:
+the longer a disruption lasts, the more chance that its message changes.</p>
+<h3 id="article-when-does-the-choice-matter">When does the choice matter?</h3>
+<ul>
+<li><strong>For the common causes it doesn't.</strong> Broken down trains, <a class="mention" href="../c/signal-failure.html" title="Signals don&#39;t work, or the system behind them doesn&#39;t.">signal failures</a> and <a class="mention" href="../c/collision.html" title="A train has hit a person, a vehicle, an animal or something else.">collisions</a> change by less than one in a hundred.</li>
+<li><strong>For the <a class="term-link" href="../c/logistical-cause.html" title="A cause in the planning of trains, or a result of trouble elsewhere.">logistical causes</a> it does.</strong> By the communicated cause there are 383, by the statistical cause 322.
+Nearly all of that difference is <em>an earlier disruption</em>: 96 against 34.</li>
+<li><strong>For the question what passengers heard</strong>, take the communicated cause. That is what it is for.</li>
+</ul>
+<blockquote class="callout callout-tip">
+<p class="callout-title">Tip</p>
+<p>Count by the statistical cause, unless your question is about the message itself. Name the one you used.</p>
+</blockquote>
+<h3 id="article-in-the-tables">In the tables</h3>
+<p>The table <a href="https://mluttikh.github.io/dutch-rail-mart/tables/disruption.html" rel="noopener noreferrer" class="external">Disruption</a> has a column for each. Both point to the
+same table with <a href="https://mluttikh.github.io/dutch-rail-mart/tables/cause.html" rel="noopener noreferrer" class="external">causes</a>, so a query must choose:</p>
+<pre><code class="language-sql">select cause_name, count(*) as disruptions
+from mart.fct_disruption
+join mart.dim_cause on dim_cause.cause_key = fct_disruption.statistical_cause_key
+group by cause_name
+order by disruptions desc
+</code></pre>
+<p>In the ontology these are two relations, <a class="term-link" href="../o/hasStatisticalCause.html" title="The most precise cause given during the disruption, kept for counting.">has statistical cause</a> and <a class="term-link" href="../o/hasCommunicatedCause.html" title="The last cause of the disruption that passengers were told.">has communicated cause</a>. Both are a kind of <a class="term-link" href="../o/hasCause.html" title="What brought about the disruption, whether it was told to passengers or worked out later.">has cause</a>. Asking for
+<em>the</em> cause of a disruption can therefore give two answers.</p>
+<h3 id="article-the-most-precise-cause-can-still-be-vague">The most precise cause can still be vague</h3>
+<p>The statistical cause is only as good as the messages were. If <em>an earlier disruption</em> was the only reason ever given, that is what is kept: it
+happened 34 times. And 548 disruptions have a <a class="term-link" href="../c/technical-investigation.html" title="Something may be wrong with the track or a train, and it is being checked.">technical investigation</a> as their cause, which says that somebody went to look, but not
+what they found.</p>
+<p>The website that keeps these messages, Rijden de Treinen, describes both causes<sup class="footnote-ref"><a href="#fn-article-disruptions-which-cause-counts-1" id="fnref-article-disruptions-which-cause-counts-1">[1]</a></sup> and how it counts them<sup class="footnote-ref"><a href="#fn-article-disruptions-which-cause-counts-2" id="fnref-article-disruptions-which-cause-counts-2">[2]</a></sup>.</p>
+<hr class="footnotes-sep">
+<section class="footnotes">
+<ol class="footnotes-list">
+<li id="fn-article-disruptions-which-cause-counts-1" class="footnote-item"><p>Rijden de Treinen, <a href="https://www.rijdendetreinen.nl/en/open-data/disruptions" rel="noopener noreferrer" class="external">the columns of the disruption files</a>. <a href="#fnref-article-disruptions-which-cause-counts-1" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="fn-article-disruptions-which-cause-counts-2" class="footnote-item"><p>Rijden de Treinen, <a href="https://www.rijdendetreinen.nl/en/statistics/explanation" rel="noopener noreferrer" class="external">how it counts</a>. <a href="#fnref-article-disruptions-which-cause-counts-2" class="footnote-backref">↩︎</a></p>
+</li>
+</ol>
+</section>
+</div></details>
+<p class="small"><a href="../a/disruptions/which-cause-counts.html">Open the article as a page</a></p>
+</div>
 <h3>Mentioned in</h3><ul class="refs"><li><a href="../a/disruptions/often-or-long.html">Often or long?</a></li></ul>
 </section>
 <div class="part part-ref"><p class="part-head">Reference</p>

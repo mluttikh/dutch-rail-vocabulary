@@ -13,3 +13,6 @@ rail:strong-winds-on-the-high-speed-line
     skos:inScheme rail:disruptions ;
     adms:status admsstatus:UnderDevelopment ;
     skos:notation "harde wind op de hogesnelheidslijn"^^rail:cause-codes .
+
+# Built: articles about it (not in the vocabulary's files)
+<https://mluttikh.github.io/dutch-rail-vocabulary/def/strong-winds-on-the-high-speed-line> <https://schema.org/subjectOf> <https://mluttikh.github.io/dutch-rail-vocabulary/a/disruptions/frost-slippery-rails-and-wind> .

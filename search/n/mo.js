@@ -1,1 +1,1 @@
-TermloomShard("n/mo",[[191,"mart.dim_date.calendar_month","calendar_month"]]);
+TermloomShard("n/mo",[[146,"Which cause counts?","Which cause counts?","How often do they differ?","When does the choice matter?","In the tables","The most precise cause can still be vague"],[192,"mart.dim_date.calendar_month","calendar_month"]]);

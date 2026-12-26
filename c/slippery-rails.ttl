@@ -16,3 +16,6 @@ rail:slippery-rails
     skos:inScheme rail:disruptions ;
     adms:status admsstatus:UnderDevelopment ;
     skos:notation "gladde sporen"^^rail:cause-codes .
+
+# Built: articles about it (not in the vocabulary's files)
+<https://mluttikh.github.io/dutch-rail-vocabulary/def/slippery-rails> <https://schema.org/subjectOf> <https://mluttikh.github.io/dutch-rail-vocabulary/a/disruptions/frost-slippery-rails-and-wind> .

@@ -1,0 +1,31 @@
+{
+ "title": "A train that runs past midnight",
+ "url": "a/trains/a-train-that-runs-past-midnight.html",
+ "lang": "en",
+ "summary": "One real train, stop by stop, from 31 October into 1 November. Which day it belongs to, and why it has two numbers.",
+ "about": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/service-date",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-service",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-number",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/stop"
+ ],
+ "main": "https://mluttikh.github.io/dutch-rail-vocabulary/def/service-date",
+ "links": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/service-date",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/stop",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-number",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-service"
+ ],
+ "mentions": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/arrival",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/departure",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/station",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/train"
+ ],
+ "articles": [],
+ "updated": "2026-12-27T00:04:05+01:00",
+ "stale": "",
+ "markdown": "a/trains/a-train-that-runs-past-midnight.md"
+}

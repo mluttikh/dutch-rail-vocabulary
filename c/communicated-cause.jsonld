@@ -4,6 +4,7 @@
   "admsstatus": "http://purl.org/adms/status/",
   "dcterms": "http://purl.org/dc/terms/",
   "rail": "https://mluttikh.github.io/dutch-rail-vocabulary/def/",
+  "schema": "https://schema.org/",
   "skos": "http://www.w3.org/2004/02/skos/core#"
  },
  "@graph": [
@@ -49,6 +50,9 @@
    },
    "adms:status": {
     "@id": "admsstatus:UnderDevelopment"
+   },
+   "schema:subjectOf": {
+    "@id": "https://mluttikh.github.io/dutch-rail-vocabulary/a/disruptions/which-cause-counts"
    }
   }
  ]
