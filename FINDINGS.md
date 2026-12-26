@@ -74,6 +74,25 @@ definition: Eurobahn and DB, for the lines into Germany.
 
 What went well: the editor saved a new article with its picture in one go. Formulas, a diagram, tables and footnotes look right, also on a phone.
 
+### The second round
+
+Found while writing four more, with termloom 0.19.0. Nothing of this is repaired yet.
+
+| | What happened | What we did here | What termloom could do |
+|---|---|---|---|
+| T35 | "A modern train stops by itself" got a link to *Stop*, the station in a timetable | `unlinked: [stops]`, which works | Nothing more, or warn when a name is also a common verb |
+| T36 | The article for beginners stands below all the terms on the page of its module. In the list of articles it is second, by the alphabet | "Start here" in its summary | Show an article about the whole module at the top of both |
+| T37 | The list of articles names only the first subject: *A train that runs past midnight* is "about Service date", though it has four | Nothing | Name them all, or "and 3 more" |
+| T38 | A photo by somebody else needs its maker and licence beside it. A picture has no caption, and `credit` is one line for the whole article, at the bottom | A line in italics below the photo, and the maker in `credit` too | A caption and a credit for each picture, and a hint when a photo has none |
+| T39 | On a phone a wide table is cut at the edge. It does scroll, but nothing shows that there is more, and rows are high because of a column you can't see | Nothing | A shadow at the edge |
+| T40 | A link to a table of the data needs its whole web address, though the website and its search know the tables. `[[Train stop]]` leads to the term *Stop* without a message, because that is another name of it | Whole addresses | A short link to a table, such as `[[data:train-stop]]` |
+| T41 | The names in a diagram and in a query are plain text. When a term or a column gets another name, nothing says that they are old | Nothing | Check the names in a diagram; not clear yet for a query |
+
+In these 4 articles, 21 links were made from names in the text, and 1 was wrong (T35).
+
+What went well: links to relations and to other articles, also with a question mark or a comma in the title. The page of each subject shows its
+article, also when it has four. The page of a relation does so too.
+
 ## varda
 
 These are with the others, in [dutch-rail-mart](https://github.com/mluttikh/dutch-rail-mart/blob/main/FINDINGS.md).
