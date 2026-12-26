@@ -15,6 +15,13 @@
   "http://purl.org/dc/terms/identifier": [
    {
     "source": "dutch-rail-mart",
+    "table": "mart.dim_station",
+    "column": "station_code",
+    "how": "is",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/station.html#station_code"
+   },
+   {
+    "source": "dutch-rail-mart",
     "table": "mart.fct_disruption",
     "column": "disruption_number",
     "how": "is",
@@ -26,6 +33,31 @@
     "column": "stop_number",
     "how": "is",
     "page": "https://mluttikh.github.io/dutch-rail-mart/tables/train-stop.html#stop_number"
+   }
+  ],
+  "http://purl.org/dc/terms/subject": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_operator",
+    "column": "operator_group",
+    "how": "is",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/operator.html#operator_group"
+   }
+  ],
+  "http://purl.org/dc/terms/type": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "column": "cause_name_nl",
+    "how": "is",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
+   },
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_station",
+    "column": "station_type",
+    "how": "is",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/station.html#station_type"
    }
   ],
   "http://www.w3.org/2000/01/rdf-schema#label": [
@@ -68,14 +100,6 @@
     "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_group"
    }
   ],
-  "https://mluttikh.github.io/dutch-rail-vocabulary/def/affected-station": [
-   {
-    "source": "dutch-rail-mart",
-    "table": "mart.fct_disruption_station",
-    "how": "about",
-    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/disruption-station.html"
-   }
-  ],
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/amended-timetable-for-weather": [
    {
     "source": "dutch-rail-mart",
@@ -113,15 +137,6 @@
     "column": "planned_arrival",
     "how": "about",
     "page": "https://mluttikh.github.io/dutch-rail-mart/tables/train-stop.html#planned_arrival"
-   }
-  ],
-  "https://mluttikh.github.io/dutch-rail-vocabulary/def/arrival-delay": [
-   {
-    "source": "dutch-rail-mart",
-    "table": "mart.fct_train_stop",
-    "column": "arrival_delay",
-    "how": "about",
-    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/train-stop.html#arrival_delay"
    }
   ],
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/blauwnet": [
@@ -192,12 +207,6 @@
    {
     "source": "dutch-rail-mart",
     "table": "mart.dim_cause",
-    "how": "about",
-    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html"
-   },
-   {
-    "source": "dutch-rail-mart",
-    "table": "mart.dim_cause",
     "column": "cause_name_nl",
     "how": "codes",
     "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
@@ -228,15 +237,6 @@
     "how": "code",
     "code": "aanrijding",
     "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
-   }
-  ],
-  "https://mluttikh.github.io/dutch-rail-vocabulary/def/communicated-cause": [
-   {
-    "source": "dutch-rail-mart",
-    "table": "mart.fct_disruption",
-    "column": "cause_key",
-    "how": "about",
-    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/disruption.html#cause_key"
    }
   ],
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/copper-theft": [
@@ -316,15 +316,6 @@
     "page": "https://mluttikh.github.io/dutch-rail-mart/tables/train-stop.html#planned_departure"
    }
   ],
-  "https://mluttikh.github.io/dutch-rail-vocabulary/def/departure-delay": [
-   {
-    "source": "dutch-rail-mart",
-    "table": "mart.fct_train_stop",
-    "column": "departure_delay",
-    "how": "about",
-    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/train-stop.html#departure_delay"
-   }
-  ],
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/deployment-of-security-staff": [
    {
     "source": "dutch-rail-mart",
@@ -336,12 +327,6 @@
    }
   ],
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption": [
-   {
-    "source": "dutch-rail-mart",
-    "table": "mart.fct_disruption",
-    "how": "about",
-    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/disruption.html"
-   },
    {
     "source": "dutch-rail-mart",
     "table": "mart.fct_disruption_station",
@@ -369,15 +354,6 @@
     "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
    }
   ],
-  "https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption-end": [
-   {
-    "source": "dutch-rail-mart",
-    "table": "mart.fct_disruption",
-    "column": "ended_at",
-    "how": "about",
-    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/disruption.html#ended_at"
-   }
-  ],
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption-start": [
    {
     "source": "dutch-rail-mart",
@@ -385,13 +361,6 @@
     "column": "start_date_key",
     "how": "about",
     "page": "https://mluttikh.github.io/dutch-rail-mart/tables/disruption.html#start_date_key"
-   },
-   {
-    "source": "dutch-rail-mart",
-    "table": "mart.fct_disruption",
-    "column": "started_at",
-    "how": "about",
-    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/disruption.html#started_at"
    }
   ],
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/earlier-disruption": [
@@ -814,6 +783,161 @@
     "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
    }
   ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Cause": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_cause",
+    "how": "is",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Disruption": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.fct_disruption",
+    "how": "is",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/disruption.html"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Operator": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_operator",
+    "how": "is",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/operator.html"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Station": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_station",
+    "how": "is",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/station.html"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Stop": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.fct_train_stop",
+    "how": "is",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/train-stop.html"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/TrainType": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_train_type",
+    "how": "is",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/train-type.html"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/affectsStation": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.fct_disruption_station",
+    "how": "about",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/disruption-station.html"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/arrivalDelay": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.fct_train_stop",
+    "column": "arrival_delay",
+    "how": "is",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/train-stop.html#arrival_delay"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/atStation": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.fct_train_stop",
+    "column": "station_key",
+    "how": "is",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/train-stop.html#station_key"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/departureDelay": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.fct_train_stop",
+    "column": "departure_delay",
+    "how": "is",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/train-stop.html#departure_delay"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/endedAt": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.fct_disruption",
+    "column": "ended_at",
+    "how": "is",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/disruption.html#ended_at"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/hasCommunicatedCause": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.fct_disruption",
+    "column": "cause_key",
+    "how": "is",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/disruption.html#cause_key"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/hasStatisticalCause": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.fct_disruption",
+    "column": "statistical_cause_key",
+    "how": "is",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/disruption.html#statistical_cause_key"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/hasTrainType": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.fct_train_stop",
+    "column": "train_type_key",
+    "how": "is",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/train-stop.html#train_type_key"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/partOfService": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.fct_train_stop",
+    "column": "service_number",
+    "how": "is",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/train-stop.html#service_number"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/runBy": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.fct_train_stop",
+    "column": "operator_key",
+    "how": "is",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/train-stop.html#operator_key"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/startedAt": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.fct_disruption",
+    "column": "started_at",
+    "how": "is",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/disruption.html#started_at"
+   }
+  ],
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/usesVehicle": [
+   {
+    "source": "dutch-rail-mart",
+    "table": "mart.dim_train_type",
+    "column": "vehicle",
+    "how": "is",
+    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/train-type.html#vehicle"
+   }
+  ],
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/overrunning-engineering-works": [
    {
     "source": "dutch-rail-mart",
@@ -1135,14 +1259,6 @@
     "page": "https://mluttikh.github.io/dutch-rail-mart/tables/cause.html#cause_name_nl"
    }
   ],
-  "https://mluttikh.github.io/dutch-rail-vocabulary/def/station": [
-   {
-    "source": "dutch-rail-mart",
-    "table": "mart.dim_station",
-    "how": "about",
-    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/station.html"
-   }
-  ],
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/station-code": [
    {
     "source": "dutch-rail-mart",
@@ -1159,23 +1275,6 @@
     "column": "station_type",
     "how": "codes",
     "page": "https://mluttikh.github.io/dutch-rail-mart/tables/station.html#station_type"
-   }
-  ],
-  "https://mluttikh.github.io/dutch-rail-vocabulary/def/statistical-cause": [
-   {
-    "source": "dutch-rail-mart",
-    "table": "mart.fct_disruption",
-    "column": "statistical_cause_key",
-    "how": "about",
-    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/disruption.html#statistical_cause_key"
-   }
-  ],
-  "https://mluttikh.github.io/dutch-rail-vocabulary/def/stop": [
-   {
-    "source": "dutch-rail-mart",
-    "table": "mart.fct_train_stop",
-    "how": "about",
-    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/train-stop.html"
    }
   ],
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/stranded-train": [
@@ -1320,32 +1419,9 @@
    {
     "source": "dutch-rail-mart",
     "table": "mart.dim_operator",
-    "how": "about",
-    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/operator.html"
-   },
-   {
-    "source": "dutch-rail-mart",
-    "table": "mart.dim_operator",
     "column": "operator_group",
     "how": "codes",
     "page": "https://mluttikh.github.io/dutch-rail-mart/tables/operator.html#operator_group"
-   }
-  ],
-  "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-service": [
-   {
-    "source": "dutch-rail-mart",
-    "table": "mart.fct_train_stop",
-    "column": "service_number",
-    "how": "about",
-    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/train-stop.html#service_number"
-   }
-  ],
-  "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-type": [
-   {
-    "source": "dutch-rail-mart",
-    "table": "mart.dim_train_type",
-    "how": "about",
-    "page": "https://mluttikh.github.io/dutch-rail-mart/tables/train-type.html"
    }
   ],
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/tree-on-the-track": [
