@@ -3,14 +3,14 @@
 // the articles' texts; on the website only their index, and a text is read when its article is opened (design D13).
 // articles.js, with Markdown and formulas, loads when a text is read or shown.
 
-import { articlesFor, indexFrom, moduleOfArticle, nameKeys, namesToDefine, pageOf, versionsOf } from "./articleindex.js?v=9c6364e559";
-import { articleFile, isPicture } from "./backends.js?v=9c6364e559";
-import { rank } from "./find.js?v=9c6364e559";
-import { load, loaded } from "./loading.js?v=9c6364e559";
-import { go, pageHash, renderTree } from "./nav.js?v=9c6364e559";
-import { articlesHtml } from "./page.js?v=9c6364e559";
-import { B, canWrite, changed, langName, moduleTitle, O, S, V } from "./state.js?v=9c6364e559";
-import { darkTheme, h } from "./ui.js?v=9c6364e559";
+import { articlesFor, indexFrom, moduleArticlesFirst, moduleOfArticle, nameKeys, namesToDefine, pageOf, versionsOf } from "./articleindex.js?v=0a524bbcc8";
+import { articleFile, isPicture } from "./backends.js?v=0a524bbcc8";
+import { rank } from "./find.js?v=0a524bbcc8";
+import { load, loaded } from "./loading.js?v=0a524bbcc8";
+import { go, pageHash, renderTree } from "./nav.js?v=0a524bbcc8";
+import { articlesHtml } from "./page.js?v=0a524bbcc8";
+import { B, canWrite, changed, langName, moduleTitle, O, S, V } from "./state.js?v=0a524bbcc8";
+import { darkTheme, h } from "./ui.js?v=0a524bbcc8";
 
 
 export const X = { on: false, index: null, texts: new Map(), stale: {}, blobs: new Map(), loading: new Map(), former: {} };
@@ -26,15 +26,15 @@ export async function setupArticles(snapshot) {
   Object.assign(X.former, a.former || {});
   if (a.texts) {
     for (const [p, t] of Object.entries(a.texts)) X.texts.set(p, t);
-    await reindex(a.folder, a.assets || {});
-  } else X.index = indexFrom(a.index, { folder: a.folder, assets: a.assets || {}, former: X.former, lang: S.defaultLanguage });
+    await reindex(a.folder, a.assets || {}, a.tables || []);
+  } else X.index = indexFrom(a.index, { folder: a.folder, assets: a.assets || {}, former: X.former, tables: a.tables || [], lang: S.defaultLanguage });
   X.stale = a.stale || {};
 }
 
 /** The index made again from the texts (on this computer, where the editor has them all). */
-async function reindex(folder, assets) {
+async function reindex(folder, assets, tables) {
   const { indexArticles } = await load("articles");
-  X.index = indexArticles(V, O, Object.fromEntries([...X.texts].map(([p, t]) => [p, { text: t }])), { folder, assets, former: X.former });
+  X.index = indexArticles(V, O, Object.fromEntries([...X.texts].map(([p, t]) => [p, { text: t }])), { folder, assets, former: X.former, tables });
 }
 
 export const articlesOn = () => X.on;
@@ -63,7 +63,7 @@ export function loadStale() {
       X.stale = found.stale || {};
       if (found.former && Object.keys(found.former).length) {
         Object.assign(X.former, found.former);
-        await reindex(X.index.folder, X.index.assets);
+        await reindex(X.index.folder, X.index.assets, X.index.tables);
       }
       renderTree();
     } catch (e) { /* no Git: no marks */ }
@@ -126,8 +126,12 @@ function assetHref(path, pending, redraw) {
   return BUILT + pageOf(path, X.index.folder).split("/").map(encodeURIComponent).join("/");
 }
 
+/** The page of a table of the data: on its own website, or on this vocabulary's when that has an address. */
+export const dataAddress = (href) => (/^https?:/.test(href) ? href : S.siteUrl ? `${S.siteUrl.replace(/\/$/, "")}/${href}` : null);
+
 export const linkCtx = (pending, redraw) => ({
   href: hashOf, articleHref: (id) => articleHash(id), assetHref: (p) => assetHref(p, pending, redraw) || null,
+  dataHref: dataAddress,
 });
 
 let katexCss = false;
@@ -168,7 +172,7 @@ export function articleRows(module, query) {
     const hits = searchArticles(q, 200);
     return hits.length ? hits.map((a) => ({ ...row(a), sub: moduleTitle(moduleOf(a)) })) : [{ note: "No articles found." }];
   }
-  const mine = sorted(X.index.articles.filter((a) => moduleOf(a) === module));
+  const mine = moduleArticlesFirst(V, sorted(X.index.articles.filter((a) => moduleOf(a) === module)));
   const general = sorted(X.index.articles.filter((a) => !moduleOf(a)));
   const rows = mine.length ? mine.map(row) : [{ note: "No articles yet.", action: canWrite ? { label: "Write the first", href: `#newarticle=${encodeURIComponent(module)}` } : null }];
   if (general.length) rows.push({ head: "Not in a module" }, ...general.map(row));

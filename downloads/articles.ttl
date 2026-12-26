@@ -32,7 +32,7 @@
 
 <https://mluttikh.github.io/dutch-rail-vocabulary/a/disruptions/how-a-disruption-is-put-together> a schema:Article ;
     schema:about rail:disruptions ;
-    schema:abstract "Start here. What a disruption has (a start, an end, stations and causes), the nine groups of causes, and what to read next."@en ;
+    schema:abstract "What a disruption has (a start, an end, stations and causes), the nine groups of causes, and what to read next."@en ;
     schema:dateModified "2026-12-27"^^xsd:date ;
     schema:encoding [ a schema:MediaObject ;
             schema:contentUrl <https://mluttikh.github.io/dutch-rail-vocabulary/a/disruptions/how-a-disruption-is-put-together.md> ;
@@ -73,7 +73,7 @@
         rail:disruption-duration,
         rail:signal-failure ;
     schema:abstract "Broken down trains cause the most disruptions, but half of the signal failures last longer than two hours."@en ;
-    schema:dateModified "2026-12-26"^^xsd:date ;
+    schema:dateModified "2026-12-27"^^xsd:date ;
     schema:encoding [ a schema:MediaObject ;
             schema:contentUrl <https://mluttikh.github.io/dutch-rail-vocabulary/a/disruptions/often-or-long.md> ;
             schema:encodingFormat "text/markdown" ] ;
@@ -155,7 +155,7 @@
         rail:rrreis,
         rail:train-operator ;
     schema:abstract "Blauwnet and RRReis are names on trains, not companies. Who runs them, and what changed on 14 December 2025."@en ;
-    schema:dateModified "2026-12-26"^^xsd:date ;
+    schema:dateModified "2026-12-27"^^xsd:date ;
     schema:encoding [ a schema:MediaObject ;
             schema:contentUrl <https://mluttikh.github.io/dutch-rail-vocabulary/a/trains/which-brand-which-company.md> ;
             schema:encodingFormat "text/markdown" ] ;

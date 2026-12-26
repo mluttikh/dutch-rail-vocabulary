@@ -34,10 +34,7 @@ stranded between Ede-Wageningen and Arnhem[^tr]. By a quarter past ten all six w
 
 ## Leaves become a smooth layer
 
-![A yellow and white NS train between autumn trees at Zenderen. It drives in normal colours, but spreads gel on the rails.](assets/frost-slippery-rails-and-wind-1.jpg)
-
-*This train at Zenderen spreads gel on the rails, on 18 November 2021. Photo: [Rob Dammers](https://commons.wikimedia.org/wiki/File:Zenderen_NSR_SGMm_2138-2976_Sandite_rit_(51714896187).jpg),
-[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), made smaller.*
+![A yellow and white NS train between autumn trees at Zenderen. It drives in normal colours, but spreads gel on the rails.](assets/frost-slippery-rails-and-wind-1.jpg "This train at Zenderen spreads gel on the rails, on 18 November 2021. Photo: [Rob Dammers](https://commons.wikimedia.org/wiki/File:Zenderen_NSR_SGMm_2138-2976_Sandite_rit_(51714896187).jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), made smaller.")
 
 Wheels crush wet leaves into a smooth layer. Trains then brake and pull away more slowly. Against it, NS and ProRail use a gel of sand, metal grains and
 potato starch, which gives the wheels their grip back[^gel].

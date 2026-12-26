@@ -5,8 +5,9 @@
 //   applyTool(text, start, end, tool)        {text, start, end}: the text with the tool applied to the selection
 //   linkQuery(text, caret)                   {from, query} while a [[ link is being typed before the caret, else null
 //   linkChoices(V, O, index, query, limit)   [{target, name, sub, kind}]: terms first, then classes and properties,
-//                                            then articles (design D8)
+//                                            then articles (design D8), then tables of the data (all of them after data:)
 //   completeLink(text, from, caret, choice)  {text, caret}: the typed [[… replaced with [[target|Name]]
+//   pictureMarkdown(alt, ref, caption)       ![alt](ref "caption"); showsPicture(text, ref): whether a text shows it
 //   pictureTarget(articlePath, name, taken)  {path, ref}: assets/<article>-<n>.<ext> next to the article
 //   composeArticle(fm, fields, body)         the file's text: the front matter (articles.js writeFrontMatter) and body
 //   articlePathFor(folder, module, title, taken)  the path of a new article
@@ -15,7 +16,7 @@
 //   relinkText(text, from, to)               the text with each [[from]] and [[from|text]] linking to `to` instead
 //   articlesLeftOut(list, out, pictures)     {path: text | null}: a proposal without the article changes left out
 //   articlesReviewLines(list, out, reasons, {committed})  the review's lines about them
-import { curieOf, readFrontMatter, slugOf, writeFrontMatter } from "./articleindex.js?v=9c6364e559";
+import { curieOf, readFrontMatter, slugOf, writeFrontMatter } from "./articleindex.js?v=0a524bbcc8";
 
 const lineStart = (text, i) => text.lastIndexOf("\n", i - 1) + 1;
 const lineEnd = (text, i) => { const e = text.indexOf("\n", i); return e < 0 ? text.length : e; };
@@ -118,6 +119,9 @@ export function linkQuery(text, caret) {
 export function linkChoices(V, O, index, query, limit = 8) {
   const q = query.trim();
   if (!q) return [];
+  const data = /^data:/i.test(q);
+  const tables = tableChoices(index, q.replace(/^data:/i, ""), data ? limit : 3);
+  if (data) return tables;
   const out = [];
   for (const x of V.find(q, limit)) {
     const t = V.terms.get(x.key);
@@ -131,7 +135,15 @@ export function linkChoices(V, O, index, query, limit = 8) {
   const words = q.toLowerCase().split(/\s+/);
   const articles = (index ? index.articles : []).filter((a) => words.every((w) => [a.title, ...a.aliases, a.id].join(" ").toLowerCase().includes(w)));
   for (const a of articles.slice(0, 3)) out.push({ target: a.id.includes("/") ? a.id : `${a.id}.md`, name: a.title, sub: "article", kind: "article", id: a.id });
-  return out.slice(0, limit + 3);
+  return [...out.slice(0, limit + 3), ...tables];
+}
+
+/** The data's tables whose name or title has the words of `query`: linked by name, with the source when two have it. */
+function tableChoices(index, query, limit) {
+  const words = query.toLowerCase().split(/[\s_]+/).filter(Boolean);
+  const all = ((index && index.tables) || []).flatMap((s) => s.tables.map((t) => ({ s, t })));
+  return all.filter(({ t }) => words.every((w) => `${t.name} ${t.title}`.toLowerCase().includes(w))).slice(0, limit).map(({ s, t }) => ({
+    target: `data:${all.some((x) => x.s !== s && x.t.name === t.name) ? `${s.source}/` : ""}${t.name}`, name: t.title || t.name, sub: `table ${t.name}`, kind: "table" }));
 }
 
 /** The typed "[[query" (and a "]]" right after the caret) replaced with the chosen link, which shows the name as the
@@ -150,6 +162,15 @@ export function pictureExtension(name, type = "") {
   const m = /\.(png|jpe?g|gif|webp|svg)$/i.exec(name || "");
   return m ? `.${m[1].toLowerCase()}` : EXTENSIONS[type] || "";
 }
+
+/** The Markdown of a picture, with a caption below it when it has one. */
+export function pictureMarkdown(alt, ref, caption = "") {
+  const text = caption.replace(/\s+/g, " ").trim().replace(/[\\"]/g, "\\$&");
+  return `![${alt.trim().replace(/[[\]]/g, "")}](${ref}${text ? ` "${text}"` : ""})`;
+}
+
+/** Whether the article's text shows the picture `ref`. */
+export const showsPicture = (text, ref) => text.includes(`(${ref})`) || text.includes(`(${ref} `);
 
 /** Where a picture for the article at `articlePath` goes: assets/<article>-<n>.<ext> in its folder; `ref` is how
  * the article links to it. `taken`: the paths in use. */

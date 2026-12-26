@@ -23,10 +23,10 @@
 //                one termloom understands
 //
 // Pure, on the engine's graph (store.js), without the DOM.
-import { NS, compareStrings } from "./turtle.js?v=9c6364e559";
-import { classIndex, ownRules } from "./ontology.js?v=9c6364e559";
-import { Reasoner } from "./el.js?v=9c6364e559";
-import { an } from "./fields.js?v=9c6364e559";
+import { NS, compareStrings } from "./turtle.js?v=0a524bbcc8";
+import { classIndex, ownRules } from "./ontology.js?v=0a524bbcc8";
+import { Reasoner } from "./el.js?v=0a524bbcc8";
+import { an } from "./fields.js?v=0a524bbcc8";
 
 const RDF_TYPE = NS.rdf + "type";
 const OWL = (n) => NS.owl + n;

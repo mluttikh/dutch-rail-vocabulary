@@ -1,21 +1,21 @@
 // The website's entity pages, made with the editor's own page (page.js) when the site is built: termloom
 // build calls load() once with the project, then render() for the pages, a few hundred at a time (engine.py).
 
-import { neighbours as agentNeighbours, search as agentSearch } from "./agent.js?v=9c6364e559";
-import { articlesFor, curieOf, moduleOfArticle, versionsOf } from "./articleindex.js?v=9c6364e559";
-import { articleText, indexArticles, renderArticle } from "./articles.js?v=9c6364e559";
-import { beforeModel, changesBetween } from "./compare.js?v=9c6364e559";
-import { similarNames } from "./duplicates.js?v=9c6364e559";
-import { rank } from "./find.js?v=9c6364e559";
-import { BAND, edgesOf, lensLayout, lensMermaid, lensModel, lensSvgFile } from "./lens.js?v=9c6364e559";
-import { lensFigure } from "./lenspage.js?v=9c6364e559";
-import { mapData, mapTree } from "./map.js?v=9c6364e559";
-import { Vocabulary } from "./model.js?v=9c6364e559";
-import { networkData, networkGraph, networkLayout } from "./network.js?v=9c6364e559";
-import { Ontology } from "./ontology.js?v=9c6364e559";
-import { entity, entityJson, entityText, nameOf, pageHtml } from "./page.js?v=9c6364e559";
-import { toJsonLd } from "./turtle.js?v=9c6364e559";
-import { injection, withhold } from "./usage.js?v=9c6364e559";
+import { neighbours as agentNeighbours, search as agentSearch } from "./agent.js?v=0a524bbcc8";
+import { articlesFor, curieOf, moduleOfArticle, versionsOf } from "./articleindex.js?v=0a524bbcc8";
+import { articleText, indexArticles, renderArticle } from "./articles.js?v=0a524bbcc8";
+import { beforeModel, changesBetween } from "./compare.js?v=0a524bbcc8";
+import { similarNames } from "./duplicates.js?v=0a524bbcc8";
+import { rank } from "./find.js?v=0a524bbcc8";
+import { BAND, edgesOf, lensLayout, lensMermaid, lensModel, lensSvgFile } from "./lens.js?v=0a524bbcc8";
+import { lensFigure } from "./lenspage.js?v=0a524bbcc8";
+import { mapData, mapTree } from "./map.js?v=0a524bbcc8";
+import { Vocabulary } from "./model.js?v=0a524bbcc8";
+import { networkData, networkGraph, networkLayout } from "./network.js?v=0a524bbcc8";
+import { Ontology } from "./ontology.js?v=0a524bbcc8";
+import { entity, entityJson, entityText, nameOf, pageHtml } from "./page.js?v=0a524bbcc8";
+import { toJsonLd } from "./turtle.js?v=0a524bbcc8";
+import { injection, withhold } from "./usage.js?v=0a524bbcc8";
 
 let V = null, O = null, urls = {}, site = "", diff = null, provenance = [], chats = [];
 // The articles (articles.js): {index, texts: {path: text}, url: {id: "a/x.html"}, assets: {path: "a/x.png"},
@@ -233,8 +233,8 @@ const SCHEMA = () => (V.s.prefixes && V.s.prefixes.schema) || "https://schema.or
 
 /** The articles from articles.py: {folder, articles: {path: {text, data|yamlError}}, assets: {path: {size}},
  * urls: {id: "a/x.html"}, assetUrls: {path: "a/x.png"}, info: {id: {updated, stale}}}. */
-function loadArticles({ folder, articles, assets = {}, urls: pages = {}, assetUrls = {}, info = {} }) {
-  const index = indexArticles(V, O, articles, { folder, assets });
+function loadArticles({ folder, articles, assets = {}, tables = [], urls: pages = {}, assetUrls = {}, info = {} }) {
+  const index = indexArticles(V, O, articles, { folder, assets, tables });
   const texts = Object.fromEntries(Object.entries(articles).map(([path, f]) => [path, f.text]));
   return { index, texts, url: pages, assets: assetUrls, info, byId: new Map(index.articles.map((a) => [a.id, a])) };
 }
@@ -245,6 +245,8 @@ function articleLinks(root) {
     href: (k) => (urls[k] ? root + urls[k] : null),
     articleHref: (id) => (A.url[id] ? root + A.url[id] : null),
     assetHref: (path) => (A.assets[path] ? root + A.assets[path].split("/").map(encodeURIComponent).join("/") : null),
+    dataHref: (href) => (/^https?:/.test(href) ? href : root + href),
+    cardHref: (card) => root + card,
   };
 }
 

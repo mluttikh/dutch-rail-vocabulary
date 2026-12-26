@@ -49,8 +49,8 @@ the longer a disruption lasts, the more chance that its message changes.
 
 ## In the tables
 
-The table [Disruption](https://mluttikh.github.io/dutch-rail-mart/tables/disruption.html) has a column for each. Both point to the
-same table with [causes](https://mluttikh.github.io/dutch-rail-mart/tables/cause.html), so a query must choose:
+The table [[data:fct_disruption]] has a column for each. Both point to the
+same table with [[data:dim_cause|causes]], so a query must choose:
 
 ```sql
 select cause_name, count(*) as disruptions

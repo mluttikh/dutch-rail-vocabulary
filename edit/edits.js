@@ -20,11 +20,11 @@
 //
 // `term`, and the `to` of links and moves, are IRIs; `field` is an id of fields.js. The files stay the record: a list of
 // edits says how to change them, and is never kept instead. Pure, without the DOM; Python runs it in V8 (forpython.js).
-import { NS, compareStrings } from "./turtle.js?v=9c6364e559";
-import { LINK_KINDS, slugify, textsOf } from "./model.js?v=9c6364e559";
-import { handle as expertHandle, iriOf as expertIri } from "./experts.js?v=9c6364e559";
-import { setMember } from "./groups.js?v=9c6364e559";
-import { TITLES, fieldNamed, labelOf, propertyOf, withArticle } from "./fields.js?v=9c6364e559";
+import { NS, compareStrings } from "./turtle.js?v=0a524bbcc8";
+import { LINK_KINDS, slugify, textsOf } from "./model.js?v=0a524bbcc8";
+import { handle as expertHandle, iriOf as expertIri } from "./experts.js?v=0a524bbcc8";
+import { setMember } from "./groups.js?v=0a524bbcc8";
+import { TITLES, fieldNamed, labelOf, propertyOf, withArticle } from "./fields.js?v=0a524bbcc8";
 
 const RELATED = NS.skos + "related";
 const STATUS = NS.adms + "status";
