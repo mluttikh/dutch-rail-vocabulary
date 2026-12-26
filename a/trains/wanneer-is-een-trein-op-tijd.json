@@ -1,0 +1,29 @@
+{
+ "title": "Wanneer is een trein op tijd?",
+ "url": "a/trains/wanneer-is-een-trein-op-tijd.html",
+ "lang": "nl",
+ "translationOf": "trains/when-is-a-train-on-time",
+ "summary": "Waarom dezelfde treinen voor 85% of voor 95% op tijd kunnen zijn, en welke drie keuzes je maakt voordat je telt.",
+ "about": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/delay",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/arrival-delay",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/cancellation"
+ ],
+ "main": "https://mluttikh.github.io/dutch-rail-vocabulary/def/delay",
+ "links": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/arrival-delay",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/cancellation",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/delay"
+ ],
+ "mentions": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/stop",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/train",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-operator"
+ ],
+ "articles": [
+  "trains/when-is-a-train-on-time"
+ ],
+ "updated": "2026-12-26T23:33:17+01:00",
+ "stale": "",
+ "markdown": "a/trains/wanneer-is-een-trein-op-tijd.md"
+}

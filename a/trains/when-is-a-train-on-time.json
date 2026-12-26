@@ -1,0 +1,25 @@
+{
+ "title": "When is a train on time?",
+ "url": "a/trains/when-is-a-train-on-time.html",
+ "lang": "en",
+ "summary": "Why the same trains can be 85% or 95% on time, and the three choices to make before you count.",
+ "about": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/delay",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/arrival-delay",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/cancellation"
+ ],
+ "main": "https://mluttikh.github.io/dutch-rail-vocabulary/def/delay",
+ "links": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/arrival-delay",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/delay"
+ ],
+ "mentions": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/arrival",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/stop",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/train"
+ ],
+ "articles": [],
+ "updated": "2026-12-26T23:33:17+01:00",
+ "stale": "",
+ "markdown": "a/trains/when-is-a-train-on-time.md"
+}

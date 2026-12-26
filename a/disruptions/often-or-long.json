@@ -1,0 +1,30 @@
+{
+ "title": "Often or long?",
+ "url": "a/disruptions/often-or-long.html",
+ "lang": "en",
+ "summary": "Broken down trains cause the most disruptions, but half of the signal failures last longer than two hours.",
+ "about": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption-duration",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/broken-down-train",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/signal-failure"
+ ],
+ "main": "https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption-duration",
+ "links": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/broken-down-train",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/collision",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption-duration",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/points-failure",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/signal-failure",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/statistical-cause"
+ ],
+ "mentions": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/train"
+ ],
+ "articles": [],
+ "updated": "2026-12-26T23:33:17+01:00",
+ "stale": "",
+ "markdown": "a/disruptions/often-or-long.md"
+}

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; script-src &#39;self&#39; &#39;sha256-3rshZqvWS3HglxQQJ7Wo+5+AQgVrBPw82bTjU6pMw9c=&#39; &#39;sha256-Nl7LCZ/I0Tmone+95e5FzFJ4b/CgtxbcgYOIl+rjxzY=&#39; https://cdn.jsdelivr.net; style-src &#39;self&#39; &#39;unsafe-inline&#39;; img-src &#39;self&#39; data:; font-src &#39;self&#39; data:; object-src &#39;none&#39;; base-uri &#39;self&#39;; form-action &#39;self&#39;">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wanneer is een trein op tijd? · Dutch Rail Vocabulary</title>
+<link rel="stylesheet" href="../../assets/tokens.css?v=9c6364e559">
+<link rel="stylesheet" href="../../assets/style.css?v=9c6364e559">
+<script>(function () {
+  var root = document.documentElement, dark = [], locked = false;
+  root.classList.add("js");
+  for (var i = 0; i < document.styleSheets.length; i++) {
+    var sheet = document.styleSheets[i], rules;
+    try { rules = sheet.cssRules; } catch (e) { locked = locked || /(tokens|style|site|editor)\.css/.test(sheet.href); continue; }
+    for (var j = 0; j < rules.length; j++) {
+      var m = rules[j].media;
+      if (m && /prefers-color-scheme:\s*dark/.test(m.mediaText)) dark.push([m, m.mediaText]);
+    }
+  }
+  function apply() {
+    var t;
+    try { t = localStorage.getItem("termloom-theme"); } catch (e) {}
+    if (locked || (t !== "light" && t !== "dark")) t = "";
+    dark.forEach(function (d) { d[0].mediaText = t ? (t === "dark" ? "all" : "not all") : d[1]; });
+    if (t) root.setAttribute("data-theme", t); else root.removeAttribute("data-theme");
+    root.style.colorScheme = t;
+    return t;
+  }
+  window.termloomTheme = function (theme) {
+    if (theme === undefined) return apply();
+    try { if (theme) localStorage.setItem("termloom-theme", theme); else localStorage.removeItem("termloom-theme"); } catch (e) {}
+    theme = apply();
+    dispatchEvent(new Event("termloom-theme"));
+    return theme;
+  };
+  window.termloomTheme.locked = locked; /* pages opened from a file: the browser keeps their rules from scripts */
+  addEventListener("storage", function (e) {
+    if (e.key === "termloom-theme") { apply(); dispatchEvent(new Event("termloom-theme")); }
+  });
+  apply();
+})();</script><script src="../../assets/search.js?v=9c6364e559" defer></script>
+<script src="../../assets/app.js?v=9c6364e559" defer></script>
+<script type="speculationrules">{"prerender": [{"where": {"and": [{"href_matches": {"pathname": "/*.html"}}, {"not": {"href_matches": {"pathname": "/edit/*"}}}, {"not": {"href_matches": {"pathname": "/*/edit/*"}}}, {"not": {"selector_matches": "[target], [download], [rel~=nofollow]"}}]}, "eagerness": "moderate"}]}</script><link rel="alternate" type="text/markdown" href="wanneer-is-een-trein-op-tijd.md">
+<link rel="alternate" type="application/json" href="wanneer-is-een-trein-op-tijd.json">
+<link rel="stylesheet" href="../../assets/katex/katex.css?v=9c6364e559"></head>
+<body class="site" data-root="../../" data-v="9c6364e559" data-mermaid="https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.min.js" data-mermaid-sri="sha384-z0cuOi4jvuyyFKlaE/uufTDT1IuX+FasUgwIYWcQpTQbzihEruzZs4waB7YMxREO">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../../index.html">Dutch Rail Vocabulary</a>    <nav class="site-switch" aria-label="Vocabulary or data"><a href="../../index.html" aria-current="true">Vocabulary</a><a href="https://mluttikh.github.io/dutch-rail-mart/" title="Dutch rail mart">Data</a></nav><nav class="site-nav" aria-label="Sections">
+      <ul class="nav-list">
+        <li><a href="../../terms.html">Terms</a></li>
+        <li class="nav-keep"><details class="nav-menu nav-modules">
+          <summary>Modules</summary>
+          <ul class="nav-menu-list">
+<li><a href="../../m/trains.html">Trains and stations</a></li><li><a href="../../m/disruptions.html">Disruptions and causes</a></li>            <li class="nav-all"><a href="../../index.html#modules">All 2 modules, with their progress</a></li>
+          </ul>
+        </details></li>        <li><a href="../../a/index.html" aria-current="page">Articles</a></li>        <li><a href="../../recent.html">Changes</a></li>
+        <li class="nav-keep"><details class="nav-menu nav-explore">
+          <summary>Explore</summary>
+          <ul class="nav-menu-list">
+            <li class="js-only"><a href="../../map.html">Map</a></li>            <li><a href="../../data/index.html">Data sources</a></li>          </ul>
+        </details></li>      </ul>
+      <details class="nav-menu nav-more js-only" hidden>
+        <summary>More</summary>
+        <ul class="nav-menu-list nav-more-list"></ul>
+      </details>
+    </nav>
+    <div class="search js-only">
+      <input id="q" type="search" placeholder="Search terms and tables" autocomplete="off" aria-label="Search terms and tables"
+        role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="results"        data-propose="https://github.com/mluttikh/dutch-rail-vocabulary/issues/new?template=new-term.yml">
+      <div class="search-pop" hidden>
+        <div class="search-facets" hidden>
+          <select id="q-module" aria-label="Only in module"></select>
+          <select id="q-status" aria-label="Only with status"></select>
+        </div>
+        <ol id="results" class="results" role="listbox" aria-label="Search results"></ol>
+      </div>
+    </div>
+    <button type="button" class="theme-toggle js-only" data-theme-now="" hidden><span data-for=""><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>System</span><span data-for="light"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>Light</span><span data-for="dark"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>Dark</span></button>
+  </div>
+</header>
+<main class="wrap">
+<article class="article-page" lang="nl">
+<nav class="crumbs" aria-label="Where it sits"><a href="../../a/index.html">Articles</a> › <a href="../../m/trains.html">Trains and stations</a></nav>
+<p class="kind">Article · Dutch</p>
+<h1>Wanneer is een trein op tijd?</h1>
+<p class="small" lang="en">Also in English: <a href="../../a/trains/when-is-a-train-on-time.html" lang="en">When is a train on time?</a></p><p class="about-chips"><span class="label">About</span> <a class="chip" href="../../c/delay.html">Delay</a><a class="chip" href="../../c/arrival-delay.html">Arrival delay</a><a class="chip" href="../../c/cancellation.html">Cancellation</a></p><p class="meta muted small">Changed 26 December 2026 by mluttikh · explains the terms; their definitions decide</p>
+<nav class="toc" aria-label="On this page"><p class="toc-head">On this page</p><ol>
+<li class="toc-2"><a href="#keuze-1-hoeveel-minuten-is-nog-op-tijd">Keuze 1: hoeveel minuten is nog op tijd?</a></li><li class="toc-2"><a href="#keuze-2-wat-doe-je-met-treinen-die-uitvallen">Keuze 2: wat doe je met treinen die uitvallen?</a></li><li class="toc-2"><a href="#keuze-3-tel-je-treinen-of-reizigers">Keuze 3: tel je treinen of reizigers?</a></li><li class="toc-2"><a href="#de-officiele-cijfers-kregen-een-andere-grens">De officiële cijfers kregen een andere grens</a></li><li class="toc-2"><a href="#wat-je-bij-een-cijfer-schrijft">Wat je bij een cijfer schrijft</a></li></ol></nav>
+<div class="article-body">
+<p>Een <a class="term-link" href="../../c/delay.html" title="The number of minutes that a train arrives or leaves after the time in the timetable.">vertraging</a> is een aantal minuten. Of een <a class="mention" href="../../c/train.html" title="A vehicle, or several coupled together, that runs on rails.">trein</a> <em>op tijd</em> was, staat niet in de gegevens: dat bepaal je zelf
+met drie keuzes. Samen maken die het verschil tussen 85% en 95% voor dezelfde treinen.</p>
+<h2 id="keuze-1-hoeveel-minuten-is-nog-op-tijd">Keuze 1: hoeveel minuten is nog op tijd?</h2>
+<p>Geen grens is goed voor elke vraag. Dit zijn alle aankomsten van treinen in 2025, zonder de vervallen aankomsten:</p>
+<table>
+<thead>
+<tr>
+<th>Minder dan</th>
+<th style="text-align:right">Deel van de aankomsten</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3 minuten te laat</td>
+<td style="text-align:right">90,5%</td>
+</tr>
+<tr>
+<td>5 minuten te laat</td>
+<td style="text-align:right">95,2%</td>
+</tr>
+<tr>
+<td>10 minuten te laat</td>
+<td style="text-align:right">98,3%</td>
+</tr>
+<tr>
+<td>15 minuten te laat</td>
+<td style="text-align:right">99,2%</td>
+</tr>
+</tbody>
+</table>
+<p>Schrijf dus nooit &quot;95% op tijd&quot; zonder de grens erbij.</p>
+<h2 id="keuze-2-wat-doe-je-met-treinen-die-uitvallen">Keuze 2: wat doe je met treinen die uitvallen?</h2>
+<p>Bij <a class="term-link" href="../../c/cancellation.html" title="The dropping of an arrival or a departure that was in the timetable.">uitval</a> is er geen <a class="term-link" href="../../c/arrival-delay.html" title="The delay of an arrival.">aankomstvertraging</a>, want de trein kwam nooit. In 2025 gold dat voor
+5,7% van de geplande aankomsten. Met een grens van 5 minuten krijg je:</p>
+<table>
+<thead>
+<tr>
+<th>Vervallen aankomsten</th>
+<th style="text-align:right">Op tijd in 2025</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>weggelaten</td>
+<td style="text-align:right">95,2%</td>
+</tr>
+<tr>
+<td>geteld als te laat</td>
+<td style="text-align:right">89,7%</td>
+</tr>
+<tr>
+<td>per ongeluk geteld als 0 minuten vertraging</td>
+<td style="text-align:right">95,5%</td>
+</tr>
+</tbody>
+</table>
+<blockquote class="callout callout-warning">
+<p class="callout-title">Die fout is snel gemaakt</p>
+<p>De bron schrijft een vertraging van 0 bij een vervallen <a class="mention" href="../../c/stop.html" title="A station in the timetable of one train service, with the times and the platform there.">stop</a>. Neem je zomaar een gemiddelde, dan maakt elke trein die
+nooit kwam het spoor mooier dan het is.</p>
+</blockquote>
+<p>Gewoonlijk laat je ze weg, en noem je het deel dat uitviel ernaast:</p>
+<div class="math"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>op tijd</mtext><mo>=</mo><mfrac><mtext>aankomsten onder de grens</mtext><mtext>aankomsten die er waren</mtext></mfrac></mrow><annotation encoding="application/x-tex">\text{op tijd} = \frac{\text{aankomsten onder de grens}}{\text{aankomsten die er waren}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">op tijd</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0574em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">aankomsten die er waren</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">aankomsten onder de grens</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+<h2 id="keuze-3-tel-je-treinen-of-reizigers">Keuze 3: tel je treinen of reizigers?</h2>
+<p>Hierboven tellen we <em>aankomsten</em>: een volle intercity in de spits telt even zwaar als een bijna lege trein in de nacht.
+NS telt <em>reizen</em> van reizigers: het deel dat met minder dan zoveel minuten vertraging op de bestemming
+aankomt<sup class="footnote-ref"><a href="#fn-trains-wanneer-is-een-trein-op-tijd-1" id="fnref-trains-wanneer-is-een-trein-op-tijd-1">[1]</a></sup>. Dat kan veel slechter uitvallen. Door een trein die 4 minuten te laat is, mis je misschien je overstap,
+en dan ben je een half uur te laat.</p>
+<h2 id="de-officiele-cijfers-kregen-een-andere-grens">De officiële cijfers kregen een andere grens</h2>
+<table>
+<thead>
+<tr>
+<th>Jaar</th>
+<th>Grens</th>
+<th style="text-align:right">Reizen op tijd</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2024<sup class="footnote-ref"><a href="#fn-trains-wanneer-is-een-trein-op-tijd-1" id="fnref-trains-wanneer-is-een-trein-op-tijd-1:1">[1]</a></sup></td>
+<td>5 minuten</td>
+<td style="text-align:right">89,4%</td>
+</tr>
+<tr>
+<td></td>
+<td>15 minuten</td>
+<td style="text-align:right">97,1%</td>
+</tr>
+<tr>
+<td>2025<sup class="footnote-ref"><a href="#fn-trains-wanneer-is-een-trein-op-tijd-2" id="fnref-trains-wanneer-is-een-trein-op-tijd-2">[2]</a></sup></td>
+<td>3 minuten</td>
+<td style="text-align:right">85,5%</td>
+</tr>
+<tr>
+<td></td>
+<td>10 minuten</td>
+<td style="text-align:right">95,3%</td>
+</tr>
+</tbody>
+</table>
+<p>Van 89,4% naar 85,5% lijkt een slecht jaar. Dat is het niet: de grens werd strenger. Met dezelfde grens ging onze eigen
+telling van aankomsten omhoog, van 94,3% in 2024 naar 95,2% in 2025.</p>
+<blockquote class="callout callout-note">
+<p class="callout-title">Opmerking</p>
+<p>De officiële cijfers gaan over reizigers op het hoofdrailnet, waar NS rijdt. De onze gaan over de aankomsten van alle
+treinen van alle <a class="mention" href="../../c/train-operator.html" title="The company, or the brand of several companies, that runs a train service.">vervoerders</a>. Zet die twee niet in één grafiek.</p>
+</blockquote>
+<h2 id="wat-je-bij-een-cijfer-schrijft">Wat je bij een cijfer schrijft</h2>
+<ol>
+<li>De grens, in minuten.</li>
+<li>Wat je deed met treinen die uitvielen.</li>
+<li>Treinen of reizigers, en van welke vervoerders.</li>
+<li>De periode.</li>
+</ol>
+<p>Nog een beperking van deze gegevens: een vertraging van 0 kan ook een trein zijn die te vroeg was. De bron maakt daar geen
+verschil tussen.</p>
+<p>In het Engels: <a class="article-link" href="../../a/trains/when-is-a-train-on-time.html">When is a train on time?</a></p>
+<hr class="footnotes-sep">
+<section class="footnotes">
+<ol class="footnotes-list">
+<li id="fn-trains-wanneer-is-een-trein-op-tijd-1" class="footnote-item"><p>NS, <a href="https://zoek.officielebekendmakingen.nl/blg-1195009.pdf" rel="noopener noreferrer" class="external">Jaarverantwoording 2024</a>. <a href="#fnref-trains-wanneer-is-een-trein-op-tijd-1" class="footnote-backref">↩︎</a> <a href="#fnref-trains-wanneer-is-een-trein-op-tijd-1:1" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="fn-trains-wanneer-is-een-trein-op-tijd-2" class="footnote-item"><p>NS, <a href="https://zoek.officielebekendmakingen.nl/blg-1249855.pdf" rel="noopener noreferrer" class="external">Jaarverantwoording 2025</a>. <a href="#fnref-trains-wanneer-is-een-trein-op-tijd-2" class="footnote-backref">↩︎</a></p>
+</li>
+</ol>
+</section>
+
+</div>
+<p class="article-foot muted small">
+Eigen cijfers: Dutch rail mart, gemaakt van de open data van Rijden de Treinen (CC BY 4.0). · <a href="https://github.com/mluttikh/dutch-rail-vocabulary/issues/new?template=term-comment.yml&amp;title=%5Bcomment%5D+article+Wanneer+is+een+trein+op+tijd%3F&amp;concept=Article%3A+Wanneer+is+een+trein+op+tijd%3F+%28articles%2Ftrains%2Fwanneer-is-een-trein-op-tijd.md%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Fdutch-rail-vocabulary%2Fa%2Ftrains%2Fwanneer-is-een-trein-op-tijd.html&amp;version=63c7e45&amp;current=Waarom+dezelfde+treinen+voor+85%25+of+voor+95%25+op+tijd+kunnen+zijn%2C+en+welke+drie+keuzes+je+maakt+voordat+je+telt." target="_blank" rel="noopener">Ask or comment</a> · <a href="https://github.com/mluttikh/dutch-rail-vocabulary/issues/new?template=suggest-change.yml&amp;title=%5Bchange%5D+article+Wanneer+is+een+trein+op+tijd%3F&amp;concept=Article%3A+Wanneer+is+een+trein+op+tijd%3F+%28articles%2Ftrains%2Fwanneer-is-een-trein-op-tijd.md%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Fdutch-rail-vocabulary%2Fa%2Ftrains%2Fwanneer-is-een-trein-op-tijd.html&amp;version=63c7e45&amp;current=Waarom+dezelfde+treinen+voor+85%25+of+voor+95%25+op+tijd+kunnen+zijn%2C+en+welke+drie+keuzes+je+maakt+voordat+je+telt." target="_blank" rel="noopener">Suggest a change</a> · <a href="https://github.com/mluttikh/dutch-rail-vocabulary/blob/main/articles/trains/wanneer-is-een-trein-op-tijd.md">View on GitHub</a> · <a href="https://github.com/mluttikh/dutch-rail-vocabulary/commits/main/articles/trains/wanneer-is-een-trein-op-tijd.md">Change history</a> ·   <a href="wanneer-is-een-trein-op-tijd.md">Markdown</a> · <code>articles/trains/wanneer-is-een-trein-op-tijd.md</code>
+</p>
+</article>
+</main>
+<footer class="wrap foot">
+  <span>Dutch Rail Vocabulary · version 0.5.0 (63c7e45) · built 2026-12-26<br>License: <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a> · Made from <a href="https://www.rijdendetreinen.nl/en/open-data">Rijden de Treinen</a></span>
+  <div class="theme-switch js-only" role="group" aria-label="Theme">
+    <button type="button" data-theme-choice="" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>System</button><button type="button" data-theme-choice="light" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>Light</button><button type="button" data-theme-choice="dark" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>Dark</button>
+  </div>
+  <span><a href="../../feedback.html">How to give feedback</a> · <a href="../../picker.html">Use these terms in your forms</a> · made with termloom 0.19.0</span>
+</footer>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{
+ "title": "Which brand, which company?",
+ "url": "a/trains/which-brand-which-company.html",
+ "lang": "en",
+ "summary": "Blauwnet and RRReis are names on trains, not companies. Who runs them, and what changed on 14 December 2025.",
+ "about": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-operator",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/blauwnet",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/rrreis",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/runsUnderBrand"
+ ],
+ "main": "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-operator",
+ "links": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/arriva",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/blauwnet",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/db",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/eurobahn",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/keolis",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Brand",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Company",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/runsUnderBrand",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/rrreis",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-operator"
+ ],
+ "mentions": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/arriva",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/blauwnet",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/eurobahn",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/keolis",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/rrreis",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/train",
+  "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-service"
+ ],
+ "articles": [],
+ "updated": "2026-12-26T23:33:17+01:00",
+ "stale": "",
+ "markdown": "a/trains/which-brand-which-company.md"
+}

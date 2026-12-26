@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; script-src &#39;self&#39; &#39;sha256-3rshZqvWS3HglxQQJ7Wo+5+AQgVrBPw82bTjU6pMw9c=&#39; &#39;sha256-Nl7LCZ/I0Tmone+95e5FzFJ4b/CgtxbcgYOIl+rjxzY=&#39; https://cdn.jsdelivr.net; style-src &#39;self&#39; &#39;unsafe-inline&#39;; img-src &#39;self&#39; data:; font-src &#39;self&#39; data:; object-src &#39;none&#39;; base-uri &#39;self&#39;; form-action &#39;self&#39;">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Often or long? · Dutch Rail Vocabulary</title>
+<link rel="stylesheet" href="../../assets/tokens.css?v=9c6364e559">
+<link rel="stylesheet" href="../../assets/style.css?v=9c6364e559">
+<script>(function () {
+  var root = document.documentElement, dark = [], locked = false;
+  root.classList.add("js");
+  for (var i = 0; i < document.styleSheets.length; i++) {
+    var sheet = document.styleSheets[i], rules;
+    try { rules = sheet.cssRules; } catch (e) { locked = locked || /(tokens|style|site|editor)\.css/.test(sheet.href); continue; }
+    for (var j = 0; j < rules.length; j++) {
+      var m = rules[j].media;
+      if (m && /prefers-color-scheme:\s*dark/.test(m.mediaText)) dark.push([m, m.mediaText]);
+    }
+  }
+  function apply() {
+    var t;
+    try { t = localStorage.getItem("termloom-theme"); } catch (e) {}
+    if (locked || (t !== "light" && t !== "dark")) t = "";
+    dark.forEach(function (d) { d[0].mediaText = t ? (t === "dark" ? "all" : "not all") : d[1]; });
+    if (t) root.setAttribute("data-theme", t); else root.removeAttribute("data-theme");
+    root.style.colorScheme = t;
+    return t;
+  }
+  window.termloomTheme = function (theme) {
+    if (theme === undefined) return apply();
+    try { if (theme) localStorage.setItem("termloom-theme", theme); else localStorage.removeItem("termloom-theme"); } catch (e) {}
+    theme = apply();
+    dispatchEvent(new Event("termloom-theme"));
+    return theme;
+  };
+  window.termloomTheme.locked = locked; /* pages opened from a file: the browser keeps their rules from scripts */
+  addEventListener("storage", function (e) {
+    if (e.key === "termloom-theme") { apply(); dispatchEvent(new Event("termloom-theme")); }
+  });
+  apply();
+})();</script><script src="../../assets/search.js?v=9c6364e559" defer></script>
+<script src="../../assets/app.js?v=9c6364e559" defer></script>
+<script type="speculationrules">{"prerender": [{"where": {"and": [{"href_matches": {"pathname": "/*.html"}}, {"not": {"href_matches": {"pathname": "/edit/*"}}}, {"not": {"href_matches": {"pathname": "/*/edit/*"}}}, {"not": {"selector_matches": "[target], [download], [rel~=nofollow]"}}]}, "eagerness": "moderate"}]}</script><link rel="alternate" type="text/markdown" href="often-or-long.md">
+<link rel="alternate" type="application/json" href="often-or-long.json">
+</head>
+<body class="site" data-root="../../" data-v="9c6364e559" data-mermaid="https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.min.js" data-mermaid-sri="sha384-z0cuOi4jvuyyFKlaE/uufTDT1IuX+FasUgwIYWcQpTQbzihEruzZs4waB7YMxREO">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../../index.html">Dutch Rail Vocabulary</a>    <nav class="site-switch" aria-label="Vocabulary or data"><a href="../../index.html" aria-current="true">Vocabulary</a><a href="https://mluttikh.github.io/dutch-rail-mart/" title="Dutch rail mart">Data</a></nav><nav class="site-nav" aria-label="Sections">
+      <ul class="nav-list">
+        <li><a href="../../terms.html">Terms</a></li>
+        <li class="nav-keep"><details class="nav-menu nav-modules">
+          <summary>Modules</summary>
+          <ul class="nav-menu-list">
+<li><a href="../../m/trains.html">Trains and stations</a></li><li><a href="../../m/disruptions.html">Disruptions and causes</a></li>            <li class="nav-all"><a href="../../index.html#modules">All 2 modules, with their progress</a></li>
+          </ul>
+        </details></li>        <li><a href="../../a/index.html" aria-current="page">Articles</a></li>        <li><a href="../../recent.html">Changes</a></li>
+        <li class="nav-keep"><details class="nav-menu nav-explore">
+          <summary>Explore</summary>
+          <ul class="nav-menu-list">
+            <li class="js-only"><a href="../../map.html">Map</a></li>            <li><a href="../../data/index.html">Data sources</a></li>          </ul>
+        </details></li>      </ul>
+      <details class="nav-menu nav-more js-only" hidden>
+        <summary>More</summary>
+        <ul class="nav-menu-list nav-more-list"></ul>
+      </details>
+    </nav>
+    <div class="search js-only">
+      <input id="q" type="search" placeholder="Search terms and tables" autocomplete="off" aria-label="Search terms and tables"
+        role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="results"        data-propose="https://github.com/mluttikh/dutch-rail-vocabulary/issues/new?template=new-term.yml">
+      <div class="search-pop" hidden>
+        <div class="search-facets" hidden>
+          <select id="q-module" aria-label="Only in module"></select>
+          <select id="q-status" aria-label="Only with status"></select>
+        </div>
+        <ol id="results" class="results" role="listbox" aria-label="Search results"></ol>
+      </div>
+    </div>
+    <button type="button" class="theme-toggle js-only" data-theme-now="" hidden><span data-for=""><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>System</span><span data-for="light"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>Light</span><span data-for="dark"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>Dark</span></button>
+  </div>
+</header>
+<main class="wrap">
+<article class="article-page">
+<nav class="crumbs" aria-label="Where it sits"><a href="../../a/index.html">Articles</a> › <a href="../../m/disruptions.html">Disruptions and causes</a></nav>
+<p class="kind">Article</p>
+<h1>Often or long?</h1>
+<p class="about-chips"><span class="label">About</span> <a class="chip" href="../../c/disruption-duration.html">Disruption duration</a><a class="chip" href="../../c/broken-down-train.html">Broken down train</a><a class="chip" href="../../c/signal-failure.html">Signal failure</a></p><p class="meta muted small">Changed 26 December 2026 by mluttikh · explains the terms; their definitions decide</p>
+<nav class="toc" aria-label="On this page"><p class="toc-head">On this page</p><ol>
+<li class="toc-2"><a href="#why-we-don-t-give-an-average">Why we don&#39;t give an average</a></li><li class="toc-2"><a href="#what-the-duration-measures">What the duration measures</a></li><li class="toc-2"><a href="#ask-it-yourself">Ask it yourself</a></li></ol></nav>
+<div class="article-body">
+<p>What disrupts the <a class="mention" href="../../c/train.html" title="A vehicle, or several coupled together, that runs on rails.">trains</a> most? That depends on whether you ask how <em>often</em> or how <em>long</em>.</p>
+<p><img src="../../a/disruptions/assets/often-or-long-1.svg" alt="Broken down trains cause the most disruptions, 4,486 of them, and half last longer than 27 minutes. Signal failures, collisions and points failures are rarer, 665 to 963, but half last longer than about two hours." loading="lazy"></p>
+<p>Of the 12,640 <a class="mention" href="../../c/disruption.html" title="A problem on the railway that makes several trains late or cancelled, and that passengers are told about.">disruptions</a> in 2024 and 2025, more than a third had a <a class="term-link" href="../../c/broken-down-train.html" title="One or more trains have a fault, so they can&#39;t run or can&#39;t run as usual.">broken down train</a> as their
+<a class="term-link" href="../../c/statistical-cause.html" title="The most precise cause that was given during a disruption, kept for counting.">cause</a>. Half of those were over within 27 minutes. A <a class="term-link" href="../../c/signal-failure.html" title="Signals don&#39;t work, or the system behind them doesn&#39;t.">signal failure</a> is much rarer,
+but half of them lasted longer than two hours.</p>
+<table>
+<thead>
+<tr>
+<th><a class="mention" href="../../c/cause.html" title="What brought about a disruption.">Cause</a></th>
+<th style="text-align:right">How often</th>
+<th style="text-align:right">The shortest quarter, up to</th>
+<th style="text-align:right">Half, up to</th>
+<th style="text-align:right">The longest quarter, from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="term-link" href="../../c/broken-down-train.html" title="One or more trains have a fault, so they can&#39;t run or can&#39;t run as usual.">Broken down train</a></td>
+<td style="text-align:right">4,486</td>
+<td style="text-align:right">13 min</td>
+<td style="text-align:right">27 min</td>
+<td style="text-align:right">52 min</td>
+</tr>
+<tr>
+<td><a class="term-link" href="../../c/signal-failure.html" title="Signals don&#39;t work, or the system behind them doesn&#39;t.">Signal failure</a></td>
+<td style="text-align:right">963</td>
+<td style="text-align:right">60 min</td>
+<td style="text-align:right">120 min</td>
+<td style="text-align:right">195 min</td>
+</tr>
+<tr>
+<td><a class="term-link" href="../../c/collision.html" title="A train has hit a person, a vehicle, an animal or something else.">Collision</a></td>
+<td style="text-align:right">919</td>
+<td style="text-align:right">41 min</td>
+<td style="text-align:right">140 min</td>
+<td style="text-align:right">204 min</td>
+</tr>
+<tr>
+<td><a class="term-link" href="../../c/points-failure.html" title="Points can&#39;t be moved, or it isn&#39;t certain which way they are set.">Points failure</a></td>
+<td style="text-align:right">665</td>
+<td style="text-align:right">56 min</td>
+<td style="text-align:right">112 min</td>
+<td style="text-align:right">164 min</td>
+</tr>
+</tbody>
+</table>
+<h2 id="why-we-don-t-give-an-average">Why we don't give an average</h2>
+<p>The mean of a broken down train is 43 minutes, and not 27. A few disruptions last for days or weeks, and they pull the
+mean up. The median, the middle one when you put them in order, stays where most disruptions are.</p>
+<blockquote class="callout callout-tip">
+<p class="callout-title">And don&#39;t add them up</p>
+<p>Disruptions overlap. Three signal failures of two hours, at the same time, are not six hours without trains.</p>
+</blockquote>
+<h2 id="what-the-duration-measures">What the duration measures</h2>
+<p>The <a class="term-link" href="../../c/disruption-duration.html" title="The time from the start to the end of a disruption.">duration</a> runs for as long as NS showed the message about the disruption<sup class="footnote-ref"><a href="#fn-disruptions-often-or-long-1" id="fnref-disruptions-often-or-long-1">[1]</a></sup>. Trains can still
+be late after that. It also says nothing about how many passengers were hit: a <a class="term-link" href="../../c/disruption.html" title="A problem on the railway that makes several trains late or cancelled, and that passengers are told about.">disruption</a> on a quiet line at night
+counts as much as one at Utrecht in the rush hour.</p>
+<h2 id="ask-it-yourself">Ask it yourself</h2>
+<p>The figures come from the table <a href="https://mluttikh.github.io/dutch-rail-mart/tables/disruption.html" rel="noopener noreferrer" class="external">Disruption</a>, for 2024 and
+2025. Between the two years they hardly moved: a broken down train went from 26 to 28 minutes, and a signal failure
+from 120 to 121.5.</p>
+<hr class="footnotes-sep">
+<section class="footnotes">
+<ol class="footnotes-list">
+<li id="fn-disruptions-often-or-long-1" class="footnote-item"><p>Rijden de Treinen, <a href="https://www.rijdendetreinen.nl/en/statistics/explanation" rel="noopener noreferrer" class="external">how it counts</a>. <a href="#fnref-disruptions-often-or-long-1" class="footnote-backref">↩︎</a></p>
+</li>
+</ol>
+</section>
+
+</div>
+<p class="article-foot muted small">
+Own figures: Dutch rail mart, made from the open data of Rijden de Treinen (CC BY 4.0). · <a href="https://github.com/mluttikh/dutch-rail-vocabulary/issues/new?template=term-comment.yml&amp;title=%5Bcomment%5D+article+Often+or+long%3F&amp;concept=Article%3A+Often+or+long%3F+%28articles%2Fdisruptions%2Foften-or-long.md%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Fdutch-rail-vocabulary%2Fa%2Fdisruptions%2Foften-or-long.html&amp;version=63c7e45&amp;current=Broken+down+trains+cause+the+most+disruptions%2C+but+half+of+the+signal+failures+last+longer+than+two+hours." target="_blank" rel="noopener">Ask or comment</a> · <a href="https://github.com/mluttikh/dutch-rail-vocabulary/issues/new?template=suggest-change.yml&amp;title=%5Bchange%5D+article+Often+or+long%3F&amp;concept=Article%3A+Often+or+long%3F+%28articles%2Fdisruptions%2Foften-or-long.md%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Fdutch-rail-vocabulary%2Fa%2Fdisruptions%2Foften-or-long.html&amp;version=63c7e45&amp;current=Broken+down+trains+cause+the+most+disruptions%2C+but+half+of+the+signal+failures+last+longer+than+two+hours." target="_blank" rel="noopener">Suggest a change</a> · <a href="https://github.com/mluttikh/dutch-rail-vocabulary/blob/main/articles/disruptions/often-or-long.md">View on GitHub</a> · <a href="https://github.com/mluttikh/dutch-rail-vocabulary/commits/main/articles/disruptions/often-or-long.md">Change history</a> ·   <a href="often-or-long.md">Markdown</a> · <code>articles/disruptions/often-or-long.md</code>
+</p>
+</article>
+</main>
+<footer class="wrap foot">
+  <span>Dutch Rail Vocabulary · version 0.5.0 (63c7e45) · built 2026-12-26<br>License: <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a> · Made from <a href="https://www.rijdendetreinen.nl/en/open-data">Rijden de Treinen</a></span>
+  <div class="theme-switch js-only" role="group" aria-label="Theme">
+    <button type="button" data-theme-choice="" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>System</button><button type="button" data-theme-choice="light" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>Light</button><button type="button" data-theme-choice="dark" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>Dark</button>
+  </div>
+  <span><a href="../../feedback.html">How to give feedback</a> · <a href="../../picker.html">Use these terms in your forms</a> · made with termloom 0.19.0</span>
+</footer>
+</body>
+</html>

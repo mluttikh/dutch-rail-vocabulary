@@ -5,6 +5,7 @@
   "cmns-av": "https://www.omg.org/spec/Commons/AnnotationVocabulary/",
   "dcterms": "http://purl.org/dc/terms/",
   "rail": "https://mluttikh.github.io/dutch-rail-vocabulary/def/",
+  "schema": "https://schema.org/",
   "skos": "http://www.w3.org/2004/02/skos/core#"
  },
  "@graph": [
@@ -56,7 +57,15 @@
    },
    "adms:status": {
     "@id": "admsstatus:UnderDevelopment"
-   }
+   },
+   "schema:subjectOf": [
+    {
+     "@id": "https://mluttikh.github.io/dutch-rail-vocabulary/a/trains/wanneer-is-een-trein-op-tijd"
+    },
+    {
+     "@id": "https://mluttikh.github.io/dutch-rail-vocabulary/a/trains/when-is-a-train-on-time"
+    }
+   ]
   }
  ]
 }

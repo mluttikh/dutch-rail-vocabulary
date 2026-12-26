@@ -14,3 +14,7 @@ rail:arrival-delay
     skos:broader rail:delay ;
     skos:inScheme rail:trains ;
     adms:status admsstatus:UnderDevelopment .
+
+# Built: articles about it (not in the vocabulary's files)
+<https://mluttikh.github.io/dutch-rail-vocabulary/def/arrival-delay> <https://schema.org/subjectOf> <https://mluttikh.github.io/dutch-rail-vocabulary/a/trains/wanneer-is-een-trein-op-tijd> .
+<https://mluttikh.github.io/dutch-rail-vocabulary/def/arrival-delay> <https://schema.org/subjectOf> <https://mluttikh.github.io/dutch-rail-vocabulary/a/trains/when-is-a-train-on-time> .

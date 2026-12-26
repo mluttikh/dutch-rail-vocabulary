@@ -1,0 +1,1 @@
+TermloomShard("n/wr",[[168,"When is a train on time?","Punctuality","When is a train on time?","Choice 1: how many minutes still count as on time?","Choice 2: what do you do with cancelled trains?","Choice 3: do you count trains or passengers?","The official figures changed their limit","What to write beside a figure"]]);

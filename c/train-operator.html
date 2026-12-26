@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Train operator · Dutch Rail Vocabulary</title>
-<link rel="stylesheet" href="../assets/tokens.css?v=4f20e65ae8">
-<link rel="stylesheet" href="../assets/style.css?v=4f20e65ae8">
+<link rel="stylesheet" href="../assets/tokens.css?v=9c6364e559">
+<link rel="stylesheet" href="../assets/style.css?v=9c6364e559">
 <script>(function () {
   var root = document.documentElement, dark = [], locked = false;
   root.classList.add("js");
@@ -38,14 +38,14 @@
     if (e.key === "termloom-theme") { apply(); dispatchEvent(new Event("termloom-theme")); }
   });
   apply();
-})();</script><script src="../assets/search.js?v=4f20e65ae8" defer></script>
-<script src="../m/trains.tree.js" defer></script><script src="../assets/app.js?v=4f20e65ae8" defer></script>
+})();</script><script src="../assets/search.js?v=9c6364e559" defer></script>
+<script src="../m/trains.tree.js" defer></script><script src="../assets/app.js?v=9c6364e559" defer></script>
 <script type="speculationrules">{"prerender": [{"where": {"and": [{"href_matches": {"pathname": "/*.html"}}, {"not": {"href_matches": {"pathname": "/edit/*"}}}, {"not": {"href_matches": {"pathname": "/*/edit/*"}}}, {"not": {"selector_matches": "[target], [download], [rel~=nofollow]"}}]}, "eagerness": "moderate"}]}</script><link rel="alternate" type="text/turtle" href="train-operator.ttl">
 <link rel="alternate" type="application/ld+json" href="train-operator.jsonld">
 <link rel="alternate" type="application/json" href="train-operator.json">
 <link rel="alternate" type="text/markdown" href="train-operator.md">
 </head>
-<body class="site has-side" data-root="../" data-v="4f20e65ae8">
+<body class="site has-side" data-root="../" data-v="9c6364e559" data-mermaid="https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.min.js" data-mermaid-sri="sha384-z0cuOi4jvuyyFKlaE/uufTDT1IuX+FasUgwIYWcQpTQbzihEruzZs4waB7YMxREO">
 <header class="top">
   <div class="wrap top-inner">
     <a class="brand" href="../index.html">Dutch Rail Vocabulary</a>    <nav class="site-switch" aria-label="Vocabulary or data"><a href="../index.html" aria-current="true">Vocabulary</a><a href="https://mluttikh.github.io/dutch-rail-mart/" title="Dutch rail mart">Data</a></nav><nav class="site-nav" aria-label="Sections">
@@ -56,7 +56,7 @@
           <ul class="nav-menu-list">
 <li><a href="../m/trains.html" aria-current="page">Trains and stations</a></li><li><a href="../m/disruptions.html">Disruptions and causes</a></li>            <li class="nav-all"><a href="../index.html#modules">All 2 modules, with their progress</a></li>
           </ul>
-        </details></li>        <li><a href="../recent.html">Changes</a></li>
+        </details></li>        <li><a href="../a/index.html">Articles</a></li>        <li><a href="../recent.html">Changes</a></li>
         <li class="nav-keep"><details class="nav-menu nav-explore">
           <summary>Explore</summary>
           <ul class="nav-menu-list">
@@ -115,6 +115,123 @@
 
 <p class="ask muted small" id="ask"><span class="label">Ask about this term</span> <a href="https://github.com/mluttikh" rel="noopener">@mluttikh</a> (steward of Trains and stations)</p>
 </div>
+<section class="part part-articles" aria-labelledby="articles-head">
+<p class="part-head" id="articles-head">Article · not part of the definition</p>
+<div class="article-main"><h2>Which brand, which company?</h2>
+<div class="article-body"><p>Ask who runs a <a class="mention" href="../c/train.html" title="A vehicle, or several coupled together, that runs on rails.">train</a> in the Netherlands, and you may get the name of a brand. <em><a class="mention" href="../c/blauwnet.html" title="A brand for regional public transport in the east of the Netherlands. Arriva and Keolis run its trains.">Blauwnet</a></em> and <em><a class="mention" href="../c/rrreis.html" title="A brand for regional public transport in the middle and east of the Netherlands.">RRReis</a></em> are on the trains,
+but no company has that name. &quot;Blauwnet is not an operator, but a cooperation between regional
+operators&quot;, says its own website<sup class="footnote-ref"><a href="#fn-article-trains-which-brand-which-company-1" id="fnref-article-trains-which-brand-which-company-1">[1]</a></sup>.</p>
+<p>That is why a <strong class="self">train operator</strong> in this vocabulary is one of two things: a <a class="term-link" href="../o/Company.html" title="A train operator that is one company, such as NS.">company</a> or a
+<a class="term-link" href="../o/Brand.html" title="A name under which one or more companies run trains, such as Blauwnet.">brand</a>.</p>
+</div>
+<details class="article-more"><summary>Show the whole article</summary><div class="article-body"><h3 id="article-who-runs-under-which-name">Who runs under which name</h3>
+<pre class="mermaid">flowchart LR
+  K[Keolis] --&gt; B([Blauwnet])
+  A[Arriva] --&gt; B
+  K --&gt; R([RRReis])
+  A --&gt;|since 14 Dec 2025| R
+</pre>
+<table>
+<thead>
+<tr>
+<th>Brand</th>
+<th>Company</th>
+<th>Trains between</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Blauwnet</td>
+<td><a class="mention" href="../c/keolis.html" title="A company that runs regional trains and buses in the Netherlands.">Keolis</a></td>
+<td>Zwolle and Kampen, Zwolle and Enschede</td>
+</tr>
+<tr>
+<td>Blauwnet</td>
+<td><a class="mention" href="../c/arriva.html" title="A company that runs regional trains and buses in several parts of the Netherlands.">Arriva</a></td>
+<td>Zwolle and Emmen, Almelo and Hardenberg, Zutphen and Oldenzaal</td>
+</tr>
+<tr>
+<td>RRReis</td>
+<td>Keolis</td>
+<td>Amersfoort and Ede-Wageningen</td>
+</tr>
+<tr>
+<td>RRReis</td>
+<td>Arriva</td>
+<td>the Achterhoek and Rivierenland, from Arnhem, Zutphen and Apeldoorn<sup class="footnote-ref"><a href="#fn-article-trains-which-brand-which-company-2" id="fnref-article-trains-which-brand-which-company-2">[2]</a></sup></td>
+</tr>
+</tbody>
+</table>
+<p>Blauwnet's website also lists two lines into Germany, which <a class="mention" href="../c/eurobahn.html" title="A German company for regional trains, some of which cross the border to the Netherlands.">Eurobahn</a> and DB run. In the data those trains are at
+<a class="term-link" href="../c/eurobahn.html" title="A German company for regional trains, some of which cross the border to the Netherlands.">Eurobahn</a> and <a class="term-link" href="../c/db.html" title="The national railway company of Germany. Some of its regional trains cross the border.">DB</a>, and not at Blauwnet.</p>
+<h3 id="article-what-changed-on-14-december-2025">What changed on 14 December 2025</h3>
+<p>The new timetable started that day, and the source began to write other names. For a few days it even wrote numbers. These
+are <a class="mention" href="../c/train-service.html" title="One run of a train along its stops on one service date.">train services</a> in the working week before and the one after:</p>
+<table>
+<thead>
+<tr>
+<th>Name in the source</th>
+<th style="text-align:right">8 to 12 December</th>
+<th style="text-align:right">15 to 19 December</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arriva</td>
+<td style="text-align:right">5,943</td>
+<td style="text-align:right">4,908</td>
+</tr>
+<tr>
+<td>69, later <em>RRReis A</em></td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1,487</td>
+</tr>
+<tr>
+<td>Blauwnet</td>
+<td style="text-align:right">2,072</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>154, later <em>Blauwnet A</em></td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1,158</td>
+</tr>
+<tr>
+<td>155, later <em>Blauwnet K</em></td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">922</td>
+</tr>
+</tbody>
+</table>
+<p>Count by the name in the source, and Arriva seems to lose a sixth of its trains in a week, while Blauwnet disappears. Neither
+happened.</p>
+<blockquote class="callout callout-tip">
+<p class="callout-title">Compare months by group</p>
+<p>Here, <a class="term-link" href="../c/arriva.html" title="A company that runs regional trains and buses in several parts of the Netherlands.">Arriva</a> keeps its trains under the brand RRReis, <a class="term-link" href="../c/rrreis.html" title="A brand for regional public transport in the middle and east of the Netherlands.">RRReis</a> has only those of Keolis, and
+<a class="term-link" href="../c/blauwnet.html" title="A brand for regional public transport in the east of the Netherlands. Arriva and Keolis run its trains.">Blauwnet</a> stays one group. The tables have that in the column <code>operator_group</code> of
+<a href="https://mluttikh.github.io/dutch-rail-mart/tables/operator.html" rel="noopener noreferrer" class="external">Operator</a>. The name as written is in
+<code>operator_name</code>.</p>
+</blockquote>
+<h3 id="article-what-you-can-t-ask">What you can't ask</h3>
+<p><em>Which companies run under the brand Blauwnet?</em> has a good answer: <a class="term-link" href="../c/keolis.html" title="A company that runs regional trains and buses in the Netherlands.">Keolis</a> and Arriva. <em>Which company ran this
+Blauwnet train?</em> has none before 14 December 2025, because the source only wrote the brand. The relation
+<a class="term-link" href="../o/runsUnderBrand.html" title="A brand that is on trains this company runs.">runs under brand</a> says who <em>can</em> run a train, and not who did.</p>
+<p>More will change. Blauwnet says that its trains will run as RRReis when they are due for renewal<sup class="footnote-ref"><a href="#fn-article-trains-which-brand-which-company-1" id="fnref-article-trains-which-brand-which-company-1:1">[1]</a></sup>. We found no
+firm date.</p>
+<hr class="footnotes-sep">
+<section class="footnotes">
+<ol class="footnotes-list">
+<li id="fn-article-trains-which-brand-which-company-1" class="footnote-item"><p><a href="https://www.blauwnet.nl/" rel="noopener noreferrer" class="external">blauwnet.nl</a>, read on 26 December 2026. The quote is our translation. <a href="#fnref-article-trains-which-brand-which-company-1" class="footnote-backref">↩︎</a> <a href="#fnref-article-trains-which-brand-which-company-1:1" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="fn-article-trains-which-brand-which-company-2" class="footnote-item"><p>Treinreiziger.nl, <a href="https://www.treinreiziger.nl/achterhoek-rivierenland-meer-verbindingen-en-toilet-in-trein/" rel="noopener noreferrer" class="external">Achterhoek-Rivierenland</a>, 16 October 2024, in Dutch. The change of name also shows in the data. <a href="#fnref-article-trains-which-brand-which-company-2" class="footnote-backref">↩︎</a></p>
+</li>
+</ol>
+</section>
+</div></details>
+<p class="small"><a href="../a/trains/which-brand-which-company.html">Open the article as a page</a></p>
+</div>
+<h3>Mentioned in</h3><ul class="refs"><li><a href="../a/trains/wanneer-is-een-trein-op-tijd.html">Wanneer is een trein op tijd?</a></li></ul>
+</section>
 <div class="part part-ref"><p class="part-head">Reference</p>
 <h2>Other languages</h2><table class="langs"><thead><tr><th>Language</th><th>Name</th><th>Other names</th><th>Definition</th></tr></thead><tbody><tr><td>English</td><td lang="en">Train operator</td><td lang="en">railway company, railway undertaking</td><td lang="en">The company, or the brand of several companies, that runs a train service.</td></tr><tr><td>Dutch</td><td lang="nl">Vervoerder</td><td lang="nl">spoorwegonderneming, treinmaatschappij</td><td lang="nl">Het bedrijf, of het merk van meer bedrijven, dat een treinrit uitvoert.</td></tr></tbody></table>
 <details class="ref-fold history"><summary><h2>History</h2> <span class="muted small">last changed 25 December 2026</span></summary><ol class="history"><li><span class="muted small">25 December 2026</span> 115 terms for the open data about Dutch trains, in English and Dutch <span class="muted small">· mluttikh</span></li></ol><p class="muted small">Contributors: mluttikh. <a href="https://github.com/mluttikh/dutch-rail-vocabulary/commits/main/vocab/trains/train-operator.ttl">All changes</a></p></details>
@@ -155,14 +272,14 @@ rail:train-operator
     </details>
     <p class="muted small">Opens a short form on GitHub with this term already filled in. <a href="../feedback.html">How this works</a></p>
     </div>
-<p class="muted small edit-link">Maintainer? <a href="../edit/#term=train-operator">Edit this term</a></p>  </aside><script src="../assets/suggest.js?v=4f20e65ae8" defer></script></div>
+<p class="muted small edit-link">Maintainer? <a href="../edit/#term=train-operator">Edit this term</a></p>  </aside><script src="../assets/suggest.js?v=9c6364e559" defer></script></div>
 </div></main>
 <footer class="wrap foot">
   <span>Dutch Rail Vocabulary · version 0.5.0 · this page: 723862e, changed 25 December 2026<br>License: <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a> · Made from <a href="https://www.rijdendetreinen.nl/en/open-data">Rijden de Treinen</a></span>
   <div class="theme-switch js-only" role="group" aria-label="Theme">
     <button type="button" data-theme-choice="" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>System</button><button type="button" data-theme-choice="light" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>Light</button><button type="button" data-theme-choice="dark" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>Dark</button>
   </div>
-  <span><a href="../feedback.html">How to give feedback</a> · <a href="../picker.html">Use these terms in your forms</a> · made with termloom 0.18.0</span>
+  <span><a href="../feedback.html">How to give feedback</a> · <a href="../picker.html">Use these terms in your forms</a> · made with termloom 0.19.0</span>
 </footer>
 </body>
 </html>

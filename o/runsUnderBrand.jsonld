@@ -6,6 +6,7 @@
   "rail": "https://mluttikh.github.io/dutch-rail-vocabulary/def/",
   "railo": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/",
   "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+  "schema": "https://schema.org/",
   "skos": "http://www.w3.org/2004/02/skos/core#"
  },
  "@graph": [
@@ -43,6 +44,9 @@
    },
    "rdfs:range": {
     "@id": "railo:Brand"
+   },
+   "schema:subjectOf": {
+    "@id": "https://mluttikh.github.io/dutch-rail-vocabulary/a/trains/which-brand-which-company"
    }
   }
  ]

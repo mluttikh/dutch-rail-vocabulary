@@ -1,16 +1,16 @@
 // The Workspace: the Inbox (inbox.js) in fixed sections, what else waits for a decision, the checks' findings as
 // Suggestions, and Your work beside them.
 
-import { articleTodo, staleKnown } from "./articleparts.js?v=4f20e65ae8";
-import { currentRows, loadRules, projectChecks } from "./checking.js?v=4f20e65ae8";
-import { queues } from "./facets.js?v=4f20e65ae8";
-import { drawSavedViews } from "./facetsview.js?v=4f20e65ae8";
-import { asksCount, inboxItems, notInInbox, stillOpen } from "./inbox.js?v=4f20e65ae8";
-import { facetHash, pageHash, renderTree, newModule } from "./nav.js?v=4f20e65ae8";
-import { cantCheck, helpLink, whyLink } from "./parts.js?v=4f20e65ae8";
-import { recentlyOpened, recentName, viewSwitch } from "./prefs.js?v=4f20e65ae8";
-import { aimOf, B, canAddModule, checksRun, feedbackAll, lastHash, moduleTitle, O, S, V, what } from "./state.js?v=4f20e65ae8";
-import { $, day, h, toast } from "./ui.js?v=4f20e65ae8";
+import { articleTodo, staleKnown } from "./articleparts.js?v=9c6364e559";
+import { currentRows, loadRules, projectChecks } from "./checking.js?v=9c6364e559";
+import { queues } from "./facets.js?v=9c6364e559";
+import { drawSavedViews } from "./facetsview.js?v=9c6364e559";
+import { asksCount, inboxItems, notInInbox, stillOpen } from "./inbox.js?v=9c6364e559";
+import { facetHash, pageHash, renderTree, newModule } from "./nav.js?v=9c6364e559";
+import { cantCheck, helpLink, whyLink } from "./parts.js?v=9c6364e559";
+import { recentlyOpened, recentName, viewSwitch } from "./prefs.js?v=9c6364e559";
+import { aimOf, B, canAddModule, checksRun, feedbackAll, lastHash, moduleTitle, O, S, V, what } from "./state.js?v=9c6364e559";
+import { $, day, h, toast } from "./ui.js?v=9c6364e559";
 
 /** On the Workspace: the terms and classes opened last, if any. */
 function recentSection() {

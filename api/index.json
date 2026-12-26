@@ -42,7 +42,8 @@
   "downloads/rail.ttl",
   "downloads/rail.jsonld",
   "downloads/rail-shapes.ttl",
-  "downloads/rail.csv"
+  "downloads/rail.csv",
+  "downloads/articles.ttl"
  ],
  "llms": "llms.txt",
  "digest": "api/digest.json",

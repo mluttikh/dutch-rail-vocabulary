@@ -1,0 +1,1 @@
+TermloomShard("n/kr",[[202,"Wanneer is een trein op tijd?","Punctualiteit","Wanneer is een trein op tijd?","Keuze 1: hoeveel minuten is nog op tijd?","Keuze 2: wat doe je met treinen die uitvallen?","Keuze 3: tel je treinen of reizigers?","De officiële cijfers kregen een andere grens","Wat je bij een cijfer schrijft"]]);

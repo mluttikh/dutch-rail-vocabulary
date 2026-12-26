@@ -19,6 +19,7 @@ Every term, group of terms, class, property and individual has a page (HTML) and
 - [JSON-LD](https://mluttikh.github.io/dutch-rail-vocabulary/downloads/rail.jsonld): everything
 - [SHACL rules](https://mluttikh.github.io/dutch-rail-vocabulary/downloads/rail-shapes.ttl): everything
 - [Spreadsheet (CSV)](https://mluttikh.github.io/dutch-rail-vocabulary/downloads/rail.csv): everything
+- [Articles (Turtle: schema:Article, about the terms)](https://mluttikh.github.io/dutch-rail-vocabulary/downloads/articles.ttl): everything
 - [API](https://mluttikh.github.io/dutch-rail-vocabulary/api/index.json): every module, with each term's page and data (JSON)
 - [Every term in words](https://mluttikh.github.io/dutch-rail-vocabulary/llms-full.txt): names, definitions and how they connect, as text
 
@@ -33,3 +34,12 @@ Each module's approved vocabulary, compact (at most 8,000 bytes each): read the 
 
 - [Dutch rail mart](https://mluttikh.github.io/dutch-rail-vocabulary/data/dutch-rail-mart.html): dutch-rail-mart 0.4.0, 8 tables, 52 columns
 - [Where data uses each entity](https://mluttikh.github.io/dutch-rail-vocabulary/api/data.json): for each IRI, the tables, columns and codes that use it (JSON)
+
+## Articles
+
+Longer explanations of terms, in Markdown. They explain the definitions; where they differ, the term's definition and usage rules hold.
+
+- [Often or long?](https://mluttikh.github.io/dutch-rail-vocabulary/a/disruptions/often-or-long.md): Broken down trains cause the most disruptions, but half of the signal failures last longer than two hours. About Disruption duration.
+- [When is a train on time?](https://mluttikh.github.io/dutch-rail-vocabulary/a/trains/when-is-a-train-on-time.md): Why the same trains can be 85% or 95% on time, and the three choices to make before you count. About Delay.
+  - In Dutch: [Wanneer is een trein op tijd?](https://mluttikh.github.io/dutch-rail-vocabulary/a/trains/wanneer-is-een-trein-op-tijd.md)
+- [Which brand, which company?](https://mluttikh.github.io/dutch-rail-vocabulary/a/trains/which-brand-which-company.md): Blauwnet and RRReis are names on trains, not companies. Who runs them, and what changed on 14 December 2025. About Train operator.
