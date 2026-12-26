@@ -56,7 +56,7 @@ happened.
 > [!tip] Compare months by group
 > Here, [[arriva|Arriva]] keeps its trains under the brand RRReis, [[rrreis|RRReis]] has only those of Keolis, and
 > [[blauwnet|Blauwnet]] stays one group. The tables have that in the column `operator_group` of
-> [Operator](https://mluttikh.github.io/dutch-rail-mart/tables/operator.html). The name as written is in
+> [[data:dim_operator]]. The name as written is in
 > `operator_name`.
 
 ## What you can't ask

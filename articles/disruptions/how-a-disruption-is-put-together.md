@@ -1,6 +1,6 @@
 ---
 about: disruptions
-summary: Start here. What a disruption has (a start, an end, stations and causes), the nine groups of causes, and what to read next.
+summary: What a disruption has (a start, an end, stations and causes), the nine groups of causes, and what to read next.
 credit: "Own figures: Dutch rail mart, made from the open data of Rijden de Treinen (CC BY 4.0)."
 ---
 # How a disruption is put together

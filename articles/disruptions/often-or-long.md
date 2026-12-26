@@ -39,7 +39,7 @@ counts as much as one at Utrecht in the rush hour.
 
 ## Ask it yourself
 
-The figures come from the table [Disruption](https://mluttikh.github.io/dutch-rail-mart/tables/disruption.html), for 2024 and
+The figures come from the table [[data:fct_disruption]], for 2024 and
 2025. Between the two years they hardly moved: a broken down train went from 26 to 28 minutes, and a signal failure
 from 120 to 121.5.
 

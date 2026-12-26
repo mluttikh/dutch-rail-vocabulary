@@ -76,7 +76,8 @@ What went well: the editor saved a new article with its picture in one go. Formu
 
 ### The second round
 
-Found while writing four more, with termloom 0.19.0. Nothing of this is repaired yet.
+Found while writing four more, with termloom 0.19.0. T36 to T40 are repaired in termloom, in version 0.20.0, and the articles use
+it: the photo has its caption, and the links to the data are short.
 
 | | What happened | What we did here | What termloom could do |
 |---|---|---|---|
