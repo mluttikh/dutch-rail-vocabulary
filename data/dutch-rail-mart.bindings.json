@@ -24,7 +24,7 @@
   {
    "name": "rail",
    "title": "Dutch Rail Vocabulary",
-   "version": "0.4.0",
+   "version": "0.5.0",
    "site": "https://mluttikh.github.io/dutch-rail-vocabulary/"
   }
  ],
@@ -36,12 +36,7 @@
    "title": "Cause",
    "description": "Why trains were disrupted.",
    "page": "tables/cause.html",
-   "about": [
-    {
-     "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause",
-     "match": "exact"
-    }
-   ],
+   "is": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Cause",
    "columns": [
     {
      "name": "cause_key",
@@ -56,6 +51,7 @@
      "role": "natural_key",
      "description": "The cause in Dutch. This is the key, because two of the English names each stand for more than one Dutch cause.",
      "page": "tables/cause.html#cause_name_nl",
+     "is": "http://purl.org/dc/terms/type",
      "codes": "CauseCode"
     },
     {
@@ -142,12 +138,7 @@
    "title": "Operator",
    "description": "The company, or the brand of several companies, that runs a train.",
    "page": "tables/operator.html",
-   "about": [
-    {
-     "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-operator",
-     "match": "exact"
-    }
-   ],
+   "is": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Operator",
    "columns": [
     {
      "name": "operator_key",
@@ -171,6 +162,7 @@
      "role": "attribute",
      "description": "The operator under one name that stays the same, to compare months. The source has several names for one operator, most of them since 14 December 2025. Empty where we can't tell.",
      "page": "tables/operator.html#operator_group",
+     "is": "http://purl.org/dc/terms/subject",
      "codes": "OperatorCode"
     }
    ]
@@ -182,12 +174,7 @@
    "title": "Station",
    "description": "A railway station, with a new row each time its name, type or country changes. The source publishes a list every year or two, so a change is dated to the list it is in.",
    "page": "tables/station.html",
-   "about": [
-    {
-     "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/station",
-     "match": "exact"
-    }
-   ],
+   "is": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Station",
    "columns": [
     {
      "name": "station_key",
@@ -202,10 +189,11 @@
      "role": "natural_key",
      "description": "The code the railways use, as in UT for Utrecht Centraal.",
      "page": "tables/station.html#station_code",
+     "is": "http://purl.org/dc/terms/identifier",
      "about": [
       {
        "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/station-code",
-       "match": "exact"
+       "match": "close"
       }
      ]
     },
@@ -224,6 +212,7 @@
      "role": "attribute",
      "description": "Empty for a station that is in no list, only in the trains' stops.",
      "page": "tables/station.html#station_type",
+     "is": "http://purl.org/dc/terms/type",
      "codes": "StationTypeCode"
     },
     {
@@ -284,12 +273,7 @@
    "title": "Train type",
    "description": "The kind of train, including the buses that run in place of one.",
    "page": "tables/train-type.html",
-   "about": [
-    {
-     "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-type",
-     "match": "exact"
-    }
-   ],
+   "is": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/TrainType",
    "columns": [
     {
      "name": "train_type_key",
@@ -312,6 +296,7 @@
      "required": true,
      "role": "attribute",
      "page": "tables/train-type.html#vehicle",
+     "is": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/usesVehicle",
      "codes": "VehicleCode"
     }
    ]
@@ -327,12 +312,7 @@
     "disruption_number"
    ],
    "grain_statement": "one row per disruption",
-   "about": [
-    {
-     "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption",
-     "match": "exact"
-    }
-   ],
+   "is": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Disruption",
    "columns": [
     {
      "name": "start_date_key",
@@ -359,12 +339,7 @@
      "page": "tables/disruption.html#cause_key",
      "joins": "mart.dim_cause",
      "on": "cause_key",
-     "about": [
-      {
-       "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/communicated-cause",
-       "match": "exact"
-      }
-     ]
+     "is": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/hasCommunicatedCause"
     },
     {
      "name": "statistical_cause_key",
@@ -375,12 +350,7 @@
      "page": "tables/disruption.html#statistical_cause_key",
      "joins": "mart.dim_cause",
      "on": "cause_key",
-     "about": [
-      {
-       "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/statistical-cause",
-       "match": "exact"
-      }
-     ]
+     "is": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/hasStatisticalCause"
     },
     {
      "name": "disruption_number",
@@ -412,12 +382,7 @@
      "role": "degenerate_dimension",
      "description": "In Dutch local time.",
      "page": "tables/disruption.html#started_at",
-     "about": [
-      {
-       "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption-start",
-       "match": "exact"
-      }
-     ]
+     "is": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/startedAt"
     },
     {
      "name": "ended_at",
@@ -426,12 +391,7 @@
      "role": "degenerate_dimension",
      "description": "In Dutch local time.",
      "page": "tables/disruption.html#ended_at",
-     "about": [
-      {
-       "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption-end",
-       "match": "exact"
-      }
-     ]
+     "is": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/endedAt"
     },
     {
      "name": "duration",
@@ -465,7 +425,7 @@
    "grain_statement": "one row per station per disruption",
    "about": [
     {
-     "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/affected-station",
+     "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/affectsStation",
      "match": "exact"
     }
    ],
@@ -516,12 +476,7 @@
     "stop_number"
    ],
    "grain_statement": "one row per station where a train service was planned to stop",
-   "about": [
-    {
-     "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/stop",
-     "match": "exact"
-    }
-   ],
+   "is": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Stop",
    "columns": [
     {
      "name": "service_date_key",
@@ -546,7 +501,8 @@
      "role": "foreign_key",
      "page": "tables/train-stop.html#station_key",
      "joins": "mart.dim_station",
-     "on": "station_key"
+     "on": "station_key",
+     "is": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/atStation"
     },
     {
      "name": "operator_key",
@@ -555,7 +511,12 @@
      "role": "foreign_key",
      "page": "tables/train-stop.html#operator_key",
      "joins": "mart.dim_operator",
-     "on": "operator_key"
+     "on": "operator_key",
+     "is": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/runBy",
+     "of": {
+      "column": "service_number",
+      "is": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/TrainService"
+     }
     },
     {
      "name": "train_type_key",
@@ -564,7 +525,12 @@
      "role": "foreign_key",
      "page": "tables/train-stop.html#train_type_key",
      "joins": "mart.dim_train_type",
-     "on": "train_type_key"
+     "on": "train_type_key",
+     "is": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/hasTrainType",
+     "of": {
+      "column": "service_number",
+      "is": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/TrainService"
+     }
     },
     {
      "name": "stop_number",
@@ -582,12 +548,7 @@
      "role": "degenerate_dimension",
      "description": "The source's number for one train on one day. It holds a train's stops together.",
      "page": "tables/train-stop.html#service_number",
-     "about": [
-      {
-       "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-service",
-       "match": "close"
-      }
-     ]
+     "is": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/partOfService"
     },
     {
      "name": "train_number",
@@ -692,12 +653,7 @@
      "role": "measure",
      "description": "Minutes after the planned arrival, 0 for a train that is early. Empty where the train starts and where the arrival was cancelled.",
      "page": "tables/train-stop.html#arrival_delay",
-     "about": [
-      {
-       "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/arrival-delay",
-       "match": "exact"
-      }
-     ],
+     "is": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/arrivalDelay",
      "unit": "min",
      "additivity": "additive"
     },
@@ -708,12 +664,7 @@
      "role": "measure",
      "description": "Minutes after the planned departure. Empty where the train ends and where the departure was cancelled.",
      "page": "tables/train-stop.html#departure_delay",
-     "about": [
-      {
-       "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/departure-delay",
-       "match": "exact"
-      }
-     ],
+     "is": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/departureDelay",
      "unit": "min",
      "additivity": "additive"
     }
