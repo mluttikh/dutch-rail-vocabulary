@@ -48,6 +48,32 @@ found four planted mistakes. In 24 months, each of 4,798,301 train services has 
 **A trap.** *Which companies run the trains of Blauwnet?* gives Arriva and Keolis. But joined with the train services, all 490
 of that day count for both. The ontology says who *can* run them, not who did.
 
+## Articles
+
+Found while writing the first articles, with termloom 0.18.0. All but T34 are repaired in termloom, in
+version 0.19.0. The Dutch article says since then what it translates (T25), and that *spoor* is no link (T29).
+
+| | What happened | What we did here | What termloom could do |
+|---|---|---|---|
+| T23 | `[[Blauwnet]]` leads nowhere: a term and an individual have that name. So do 25 of the 135 terms, with an individual, a class or a property | Links by identifier, such as `[[blauwnet\|Blauwnet]]` | Take the term, when the other one models it |
+| T24 | `[[Station]]` leads to the class and `[[station]]` to the term, without a message | Checked each link | The same rule: the term first |
+| T25 | An article in two languages counts as two about one subject: "Merge them". The English page of *Delay* shows the Dutch one in full, and the English one as a link | A link from the Dutch article to the English one | Let an article say that it is a translation, and show the reader's language |
+| T26 | An assistant that searches gets "No article matches", because every article here is about a draft. The search for terms does say so | Nothing | The same hint |
+| T27 | `[[delay\|late]]` in a table is cut in two at the line, and the next cell is lost. No message | A backslash before the line, which works | Keep the link whole |
+| T28 | A name chosen from the editor's list becomes `[[blauwnet]]`, and shows without its capital. In one table we got *Broken down train* and *collision* | Wrote the name out | Show the name as the term has it |
+| T29 | Names in the text become links by themselves. In Dutch, "het spoor" (the railway) links to *Platform*, whose Dutch name is *Spoor* | Lived with it | A way to say "not this word" |
+| T30 | The page of the individual *Blauwnet* doesn't show the article about the term *Blauwnet* | Nothing | Show it there too |
+| T31 | A box without a title says "Note" in a Dutch article | Nothing | Use the article's language |
+| T32 | The second mention of a footnote shows as [1:1] | Nothing | Show [1] again |
+| T33 | The text for a pull request says "Changes the article" for a new one, and "No changes to the content (formatting only)" above it | Nothing | "Adds the article" |
+| T34 | Nothing says that the figures in an article are old when there is new data | The period stands with each figure | Not clear yet |
+
+In the 4 articles, 17 links were made from names in the text, and 1 was wrong. Writing one also checked the vocabulary: its usage rule "don't
+add up durations" kept a wrong sum out of *Often or long?*. And the website of Blauwnet lists two more companies than our
+definition: Eurobahn and DB, for the lines into Germany.
+
+What went well: the editor saved a new article with its picture in one go. Formulas, a diagram, tables and footnotes look right, also on a phone.
+
 ## varda
 
 These are with the others, in [dutch-rail-mart](https://github.com/mluttikh/dutch-rail-mart/blob/main/FINDINGS.md).
