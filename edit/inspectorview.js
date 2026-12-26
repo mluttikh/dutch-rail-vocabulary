@@ -1,15 +1,15 @@
 // The panel beside a term, class or individual: its checks, open feedback, proposals and history; and what a form
 // says about its changes (the version pill, Show changes).
 
-import { projectChecks } from "./checking.js?v=7d17956178";
-import { changed as changedWords, FIELDS } from "./fields.js?v=7d17956178";
-import { pageCtx, pageHash, readLink } from "./nav.js?v=7d17956178";
-import { entity, historyHtml, pageHtml, sourceHtml, statusBadge } from "./page.js?v=7d17956178";
-import { kindLine } from "./parts.js?v=7d17956178";
-import { essentials } from "./prefs.js?v=7d17956178";
-import { changesNow, officially, versionState } from "./saving.js?v=7d17956178";
-import { B, changed, editor, feedback, moduleOf, moduleTitle, O, S, V } from "./state.js?v=7d17956178";
-import { $, day, h, plainError, sameJson, wireCopy } from "./ui.js?v=7d17956178";
+import { projectChecks } from "./checking.js?v=131b55f900";
+import { changed as changedWords, FIELDS } from "./fields.js?v=131b55f900";
+import { pageCtx, pageHash, readLink } from "./nav.js?v=131b55f900";
+import { entity, historyHtml, pageHtml, sourceHtml, statusBadge } from "./page.js?v=131b55f900";
+import { kindLine, whyLink } from "./parts.js?v=131b55f900";
+import { essentials } from "./prefs.js?v=131b55f900";
+import { changesNow, officially, versionState } from "./saving.js?v=131b55f900";
+import { B, changed, editor, feedback, moduleOf, moduleTitle, O, S, V } from "./state.js?v=131b55f900";
+import { $, day, h, plainError, sameJson, wireCopy } from "./ui.js?v=131b55f900";
 
 // -- history ------------------------------------------------------------------------------------------
 
@@ -144,7 +144,7 @@ function inspectChecks(panel, v) {
     const rank = { error: 0, warning: 1, info: 2 };
     const found = r.issues.filter((i) => i.focus === v).sort((a, b) => (rank[a.severity] ?? 9) - (rank[b.severity] ?? 9));
     panel.replaceChildren(found.length
-      ? h("ul", { class: "ed-insp-list" }, found.map((i) => h("li", {}, h("span", { class: `ed-sev ${i.severity}` }, SEVERITY_WORD[i.severity] || i.severity), " ", i.message)))
+      ? h("ul", { class: "ed-insp-list" }, found.map((i) => h("li", {}, h("span", { class: `ed-sev ${i.severity}` }, SEVERITY_WORD[i.severity] || i.severity), " ", i.message, whyLink(i.rule))))
       : h("p", {}, "No problems found."),
     h("p", { class: "muted small" }, "What termloom validate finds in the files as they are now, with your saved changes. A problem with a field you are filling in is said beside the field."));
   });

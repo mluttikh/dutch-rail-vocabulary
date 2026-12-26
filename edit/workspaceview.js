@@ -1,17 +1,17 @@
 // The Workspace: the Inbox (inbox.js) in fixed sections, what else waits for a decision, the checks' findings as
 // Suggestions, and Your work beside them.
 
-import { articleTodo, staleKnown } from "./articleparts.js?v=7d17956178";
-import { currentRows, loadRules, projectChecks } from "./checking.js?v=7d17956178";
-import { queues } from "./facets.js?v=7d17956178";
-import { drawSavedViews } from "./facetsview.js?v=7d17956178";
-import { asksCount, inboxItems, notInInbox, stillOpen } from "./inbox.js?v=7d17956178";
-import { newModuleDialog } from "./moduleview.js?v=7d17956178";
-import { facetHash, pageHash, renderTree } from "./nav.js?v=7d17956178";
-import { cantCheck, helpLink } from "./parts.js?v=7d17956178";
-import { recentlyOpened, recentName, viewSwitch } from "./prefs.js?v=7d17956178";
-import { B, canAddModule, checksRun, feedbackAll, lastHash, moduleTitle, O, S, V, what } from "./state.js?v=7d17956178";
-import { $, day, h, toast } from "./ui.js?v=7d17956178";
+import { articleTodo, staleKnown } from "./articleparts.js?v=131b55f900";
+import { currentRows, loadRules, projectChecks } from "./checking.js?v=131b55f900";
+import { queues } from "./facets.js?v=131b55f900";
+import { drawSavedViews } from "./facetsview.js?v=131b55f900";
+import { asksCount, inboxItems, notInInbox, stillOpen } from "./inbox.js?v=131b55f900";
+import { newModuleDialog } from "./moduleview.js?v=131b55f900";
+import { facetHash, pageHash, renderTree } from "./nav.js?v=131b55f900";
+import { cantCheck, helpLink, whyLink } from "./parts.js?v=131b55f900";
+import { recentlyOpened, recentName, viewSwitch } from "./prefs.js?v=131b55f900";
+import { B, canAddModule, checksRun, feedbackAll, lastHash, moduleTitle, O, S, V, what } from "./state.js?v=131b55f900";
+import { $, day, h, toast } from "./ui.js?v=131b55f900";
 
 /** On the Workspace: the terms and classes opened last, if any. */
 function recentSection() {
@@ -38,7 +38,7 @@ function drawTodo(todo, byRule, saved, at) {
       ...(issues === null ? [cantCheck("The problems", "termloom validate")] : []));
     byRule.replaceChildren(rq.length ? h("details", { class: "ed-rules" }, h("summary", {}, `Problems, by kind (${rq.length})`),
       h("ul", {}, rq.map((q) => h("li", {}, h("a", { href: "#" + facetHash({ title: q.title, filters: q.filters }) }, q.title),
-        h("small", { class: "muted" }, ` · ${q.count} · ${q.severity} · ${q.hint}`))))) : "");
+        h("small", { class: "muted" }, ` · ${q.count} · ${q.severity} · ${q.hint}`), whyLink(q.filters.rule?.[0]))))) : "");
     drawSavedViews(saved, rows);
   });
 }
