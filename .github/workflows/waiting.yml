@@ -19,7 +19,7 @@ concurrency:
   group: waiting
 
 env:
-  TERMLOOM_SPEC: ${{ vars.TERMLOOM_SPEC || 'termloom~=0.16.0' }}
+  TERMLOOM_SPEC: ${{ vars.TERMLOOM_SPEC || 'termloom~=0.17.0' }}
   PIP_INDEX: ${{ vars.PIP_INDEX_URL }}
 
 jobs:

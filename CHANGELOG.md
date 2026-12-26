@@ -2,6 +2,53 @@
 
 The releases of this vocabulary, newest first (written by `termloom release prepare`).
 
+## 0.5.0 (2026-12-26)
+
+40 changes since 0.4.0: 40 new, 0 changed, 0 removed.
+
+### New
+
+- New class **Brand** (`railo:Brand`), a kind of *Train operator*: A name under which one or more companies run trains, such as Blauwnet.
+- New class **Cause** (`railo:Cause`): What brought about a disruption.
+- New class **Company** (`railo:Company`), a kind of *Train operator*: A train operator that is one company, such as NS.
+- New class **Disruption** (`railo:Disruption`): A problem on the railway that makes several trains late or cancelled, and that passengers are told about.
+- New class **Train operator** (`railo:Operator`): The company, or the brand of several companies, that runs a train service.
+- New class **Replacement service** (`railo:ReplacementService`): A train service that a bus, a taxi bus or a metro runs in place of a train.
+- New class **Station** (`railo:Station`): A place where trains stop to let passengers get on and off.
+- New class **Stop** (`railo:Stop`): A station in the timetable of one train service, with the times and the platform there.
+- New class **Train service** (`railo:TrainService`): One run of a train along its stops on one service date.
+- New class **Train type** (`railo:TrainType`): The kind of service that a train offers, by how often it stops and how far it goes.
+- New property **affects station** (`railo:affectsStation`): A station on the part of the railway where the disruption is.
+- New property **arrival delay** (`railo:arrivalDelay`): The minutes between the planned and the real arrival.
+- New property **at station** (`railo:atStation`): The station where the train service stops.
+- New property **departure delay** (`railo:departureDelay`): The minutes between the planned and the real departure.
+- New property **ended at** (`railo:endedAt`): The moment at which the disruption is over.
+- New property **has cause** (`railo:hasCause`): What brought about the disruption, whether it was told to passengers or worked out later.
+- New property **has communicated cause** (`railo:hasCommunicatedCause`): The last cause of the disruption that passengers were told.
+- New property **has statistical cause** (`railo:hasStatisticalCause`): The most precise cause given during the disruption, kept for counting.
+- New property **has train type** (`railo:hasTrainType`): The kind of service that the train offers.
+- New property **part of service** (`railo:partOfService`): The train service that the stop belongs to.
+- New property **run by** (`railo:runBy`): The company or the brand that runs the train service.
+- New property **runs under brand** (`railo:runsUnderBrand`): A brand that is on trains this company runs.
+- New property **started at** (`railo:startedAt`): The moment from which passengers are told about the disruption.
+- New property **uses vehicle** (`railo:usesVehicle`): What passengers travel in, as one of the terms below Vehicle.
+- New individual **Arriva** (`railid:arriva`): A company that runs regional trains and buses in several parts of the Netherlands.
+- New individual **Blauwnet** (`railid:blauwnet`): A brand for regional public transport in the east of the Netherlands.
+- New individual **Breng** (`railid:breng`): A brand for public transport around Arnhem and Nijmegen. It had trains between Arnhem and Doetinchem until December 2025.
+- New individual **DB** (`railid:db`): The national railway company of Germany. Some of its regional trains cross the border.
+- New individual **Eurobahn** (`railid:eurobahn`): A German company for regional trains, some of which cross the border to the Netherlands.
+- New individual **European Sleeper** (`railid:european-sleeper`): A company that runs night trains between several countries in Europe.
+- New individual **Keolis** (`railid:keolis`): A company that runs regional trains and buses in the Netherlands.
+- New individual **NMBS** (`railid:nmbs`): The national railway company of Belgium.
+- New individual **NS** (`railid:ns`): The largest passenger railway company of the Netherlands, owned by the state.
+- New individual **NS International** (`railid:ns-international`): The part of NS for trains to other countries, such as the Eurostar, ICE and EuroCity.
+- New individual **Qbuzz** (`railid:qbuzz`): A company that runs regional trains and buses in the Netherlands.
+- New individual **R-net** (`railid:r-net`): A brand for regional public transport in the Randstad and around it. NS and Qbuzz run its trains.
+- New individual **RRReis** (`railid:rrreis`): A brand for regional public transport in the middle and east of the Netherlands.
+- New individual **TCS** (`railid:tcs`): A company that runs trains between Venlo and Mönchengladbach.
+- New individual **VIAS** (`railid:vias`): A German company for regional trains, some of which cross the border to the Netherlands.
+- New individual **ZLSM** (`railid:zlsm`): A museum railway with steam trains in the south of Limburg.
+
 ## 0.4.0 (2026-12-25)
 
 17 changes since 0.3.0: 17 new, 0 changed, 0 removed.

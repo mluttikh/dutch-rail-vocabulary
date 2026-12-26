@@ -20,22 +20,22 @@ What building this vocabulary told us about its tools. T1, T2 and T8 are fixed i
 
 ## The ontology
 
-Found while adding classes, properties and individuals, with termloom 0.15.0. All of these but T15 are fixed in the version after it.
+Found while adding classes, properties and individuals, with termloom 0.15.0. All of these but T15 are fixed in 0.16.0.
 
 | | What happened | What we did here | What termloom could do |
 |---|---|---|---|
-| T11 | **Changes to individuals get lost.** After a trip through Protégé, `termloom split` ignores every individual, also a changed one. With `--allow-delete` it deletes all 16 files, though the individuals are in the file it reads | Nothing | Fixed after 0.15.0: `split` treats individuals like classes, and never ignores what has a file |
-| T12 | A trip through Protégé without any change still changes 4 files: the order in a list, and which of two classes says that they never overlap. It also prints 26 lines about what it ignored | Nothing | Fixed after 0.15.0 |
-| T13 | A class can say which term it models. An individual can't, in the form and in `add-individual` | Wrote `dcterms:subject` in the 16 files. The website then shows the term, and the tables that hold its code. But it also lists `dcterms:subject` under *Values* | Fixed after 0.15.0 |
-| T14 | The guide says to write the test cards first. Then `validate` gives errors, with a wrong reason: "termloom doesn't understand this sentence", for *Arriva is a Company*. The editor says there are 0 errors | Lived with the errors until the model was there | Fixed after 0.15.0 |
+| T11 | **Changes to individuals get lost.** After a trip through Protégé, `termloom split` ignores every individual, also a changed one. With `--allow-delete` it deletes all 16 files, though the individuals are in the file it reads | Nothing | Fixed in 0.16.0: `split` treats individuals like classes, and never ignores what has a file |
+| T12 | A trip through Protégé without any change still changes 4 files: the order in a list, and which of two classes says that they never overlap. It also prints 26 lines about what it ignored | Nothing | Fixed in 0.16.0 |
+| T13 | A class can say which term it models. An individual can't, in the form and in `add-individual` | Wrote `dcterms:subject` in the 16 files. The website then shows the term, and the tables that hold its code. But it also lists `dcterms:subject` under *Values* | Fixed in 0.16.0 |
+| T14 | The guide says to write the test cards first. Then `validate` gives errors, with a wrong reason: "termloom doesn't understand this sentence", for *Arriva is a Company*. The editor says there are 0 errors | Lived with the errors until the model was there | Fixed in 0.16.0 |
 | T15 | A rule needs its relation, the relation needs its class, and no command adds a rule to a class that exists. Commands also take a name in one language only | The editor for the rules, a script for the Dutch names | A command that changes a class |
-| T16 | `termloom reason` doesn't find the Java of Homebrew on a Mac. It takes Apple's placeholder and stops with "Unable to locate a Java Runtime" | `JAVA_HOME=/opt/homebrew/opt/openjdk` | Fixed after 0.15.0 |
-| T17 | The full reasoner finds the mistakes, but two reasons aren't in plain words: "Train operator DisjointUnionOf Brand, Company", and a sentence that stops halfway: "(has train type some." | Nothing | Fixed after 0.15.0 |
-| T18 | On *Train operator* the editor proposes to add *Company* as its broader class, because the definition begins with "The company". But *Company* is already a narrower class of it | Didn't click it | Fixed after 0.15.0 |
-| T19 | On the website, *Replacement service* "is a top class", though its definition says that it is a train service. And *Blauwnet* is "The value of, for Arriva, Keolis": the name of the relation is missing | Nothing | Fixed after 0.15.0 |
-| T20 | The page of an individual says "Your input goes straight to the people who maintain this". But `termloom triage` answers "No known term found", so the steward isn't told | Nothing | Fixed after 0.15.0 |
-| T21 | *Start from the rules* makes good checks on data from a class. But a delay of "at least 0 minutes" loses its limit and its kind of value, so a delay of -5 passed | Added both by hand in `shapes/Stop.ttl` | Fixed after 0.15.0: the limits come along, and the form shows them |
-| T22 | `termloom validate --data` finds the mistakes in rows, but in raw addresses: "Less than 1 values on <https://…/bad1>-><https://…/atStation>" | Nothing | Fixed after 0.15.0 |
+| T16 | `termloom reason` doesn't find the Java of Homebrew on a Mac. It takes Apple's placeholder and stops with "Unable to locate a Java Runtime" | `JAVA_HOME=/opt/homebrew/opt/openjdk` | Fixed in 0.16.0 |
+| T17 | The full reasoner finds the mistakes, but two reasons aren't in plain words: "Train operator DisjointUnionOf Brand, Company", and a sentence that stops halfway: "(has train type some." | Nothing | Fixed in 0.16.0 |
+| T18 | On *Train operator* the editor proposes to add *Company* as its broader class, because the definition begins with "The company". But *Company* is already a narrower class of it | Didn't click it | Fixed in 0.16.0 |
+| T19 | On the website, *Replacement service* "is a top class", though its definition says that it is a train service. And *Blauwnet* is "The value of, for Arriva, Keolis": the name of the relation is missing | Nothing | Fixed in 0.16.0 |
+| T20 | The page of an individual says "Your input goes straight to the people who maintain this". But `termloom triage` answers "No known term found", so the steward isn't told | Nothing | Fixed in 0.16.0 |
+| T21 | *Start from the rules* makes good checks on data from a class. But a delay of "at least 0 minutes" loses its limit and its kind of value, so a delay of -5 passed | Added both by hand in `shapes/Stop.ttl` | Fixed in 0.16.0: the limits come along, and the form shows them |
+| T22 | `termloom validate --data` finds the mistakes in rows, but in raw addresses: "Less than 1 values on <https://…/bad1>-><https://…/atStation>" | Nothing | Fixed in 0.16.0 |
 
 What went well: termloom answered all three questions about operators without a query, all 11 test cards hold, and four
 planted mistakes were found. Two of them only by the full reasoner, because they need "or" and "either ... or".
