@@ -52,7 +52,9 @@
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Operator"
  ],
  "subclasses": [],
+ "follows": [],
  "disjoint": [],
+ "inheritedDisjoint": [],
  "disjointSiblings": [],
  "rules": [],
  "inheritedRules": [],

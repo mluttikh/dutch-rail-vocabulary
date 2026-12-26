@@ -51,7 +51,9 @@
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Brand",
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Company"
  ],
+ "follows": [],
  "disjoint": [],
+ "inheritedDisjoint": [],
  "disjointSiblings": [],
  "rules": [],
  "inheritedRules": [],

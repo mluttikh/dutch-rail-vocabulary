@@ -43,7 +43,16 @@
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/TrainService"
  ],
  "subclasses": [],
+ "follows": [],
  "disjoint": [],
+ "inheritedDisjoint": [
+  {
+   "from": "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/TrainService",
+   "disjoint": [
+    "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Stop"
+   ]
+  }
+ ],
  "disjointSiblings": [],
  "rules": [],
  "inheritedRules": [

@@ -41,9 +41,11 @@
  "subclasses": [
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/ReplacementService"
  ],
+ "follows": [],
  "disjoint": [
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Stop"
  ],
+ "inheritedDisjoint": [],
  "disjointSiblings": [],
  "rules": [
   [

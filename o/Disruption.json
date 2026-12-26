@@ -39,9 +39,11 @@
  ],
  "superclasses": [],
  "subclasses": [],
+ "follows": [],
  "disjoint": [
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Cause"
  ],
+ "inheritedDisjoint": [],
  "disjointSiblings": [],
  "rules": [
   [
