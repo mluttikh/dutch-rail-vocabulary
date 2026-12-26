@@ -16,8 +16,8 @@ rail:ontology
     dcterms:source <https://www.rijdendetreinen.nl/en/open-data> ;
     dcterms:description "What the words in the open data about Dutch trains mean: stations, trains, delays, disruptions and their causes."@en ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-    owl:versionIRI railo:0.4.0 ;
-    owl:versionInfo "0.4.0" .
+    owl:versionIRI railo:0.5.0 ;
+    owl:versionInfo "0.5.0" .
 
 rail:disruptions
     a skos:ConceptScheme ;
@@ -43,7 +43,7 @@ Disruptions on the Dutch railways that passengers were told about, and their cau
         rail:disruption-start,
         rail:statistical-cause ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-    owl:versionInfo "0.4.0" .
+    owl:versionInfo "0.5.0" .
 
 rail:trains
     a skos:ConceptScheme ;
@@ -80,7 +80,7 @@ Passenger trains in the Netherlands and what became of them: stations, train ser
         rail:train-type,
         rail:vehicle ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-    owl:versionInfo "0.4.0" .
+    owl:versionInfo "0.5.0" .
 
 rail:accident-cause
     a skos:Concept ;
