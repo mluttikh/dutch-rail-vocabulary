@@ -56,16 +56,16 @@ $$
 
 Hierboven tellen we *aankomsten*: een volle intercity in de spits telt even zwaar als een bijna lege trein in de nacht.
 NS telt *reizen* van reizigers: het deel dat met minder dan zoveel minuten vertraging op de bestemming
-aankomt[^ns2024]. Dat kan veel slechter uitvallen. Door een trein die 4 minuten te laat is, mis je misschien je overstap,
+aankomt[@jaarverantwoording-2024]. Dat kan veel slechter uitvallen. Door een trein die 4 minuten te laat is, mis je misschien je overstap,
 en dan ben je een half uur te laat.
 
 ## De officiële cijfers kregen een andere grens
 
 | Jaar | Grens | Reizen op tijd |
 |---|---|---:|
-| 2024[^ns2024] | 5 minuten | 89,4% |
+| 2024[@jaarverantwoording-2024] | 5 minuten | 89,4% |
 | | 15 minuten | 97,1% |
-| 2025[^ns2025] | 3 minuten | 85,5% |
+| 2025[@jaarverantwoording-2025] | 3 minuten | 85,5% |
 | | 10 minuten | 95,3% |
 
 Van 89,4% naar 85,5% lijkt een slecht jaar. Dat is het niet: de grens werd strenger. Met dezelfde grens ging onze eigen
@@ -86,6 +86,3 @@ Nog een beperking van deze gegevens: een vertraging van 0 kan ook een trein zijn
 verschil tussen.
 
 In het Engels: [[When is a train on time?]]
-
-[^ns2024]: NS, [Jaarverantwoording 2024](https://zoek.officielebekendmakingen.nl/blg-1195009.pdf).
-[^ns2025]: NS, [Jaarverantwoording 2025](https://zoek.officielebekendmakingen.nl/blg-1249855.pdf).

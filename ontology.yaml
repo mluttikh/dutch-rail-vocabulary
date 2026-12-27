@@ -75,3 +75,7 @@ data:
   - name: dutch-rail-mart
     title: Dutch rail mart
     manifest: https://mluttikh.github.io/dutch-rail-mart/bindings.json
+
+# termloom may visit the pages of the sources, when somebody asks for it (termloom sources --check).
+lookups:
+  sources: true

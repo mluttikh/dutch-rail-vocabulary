@@ -69,7 +69,4 @@ The statistical cause is only as good as the messages were. If *an earlier disru
 happened 34 times. And 548 disruptions have a [[technical-investigation|technical investigation]] as their cause, which says that somebody went to look, but not
 what they found.
 
-The website that keeps these messages, Rijden de Treinen, describes both causes[^data] and how it counts them[^how].
-
-[^data]: Rijden de Treinen, [the columns of the disruption files](https://www.rijdendetreinen.nl/en/open-data/disruptions).
-[^how]: Rijden de Treinen, [how it counts](https://www.rijdendetreinen.nl/en/statistics/explanation).
+The website that keeps these messages, Rijden de Treinen, describes both causes[@disruption-files] and how it counts them[@disruption-statistics].

@@ -11,7 +11,7 @@ rail:statistical-cause
         "Statistische oorzaak"@nl ;
     skos:definition "The most precise cause that was given during a disruption, kept for counting."@en,
         "De meest precieze oorzaak die tijdens een verstoring is gegeven, bewaard om mee te tellen."@nl ;
-    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/disruptions> ;
+    dcterms:source <https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/disruption-files> ;
     cmns-av:usageNote "Count by this cause, because the communicated cause sometimes ends as something general, such as an earlier disruption."@en ;
     skos:related rail:cause ;
     skos:topConceptOf rail:disruptions ;

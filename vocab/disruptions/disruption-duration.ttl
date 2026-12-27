@@ -11,7 +11,7 @@ rail:disruption-duration
         "Duur van een verstoring"@nl ;
     skos:definition "The time from the start to the end of a disruption."@en,
         "De tijd van het begin tot het einde van een verstoring."@nl ;
-    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/disruptions> ;
+    dcterms:source <https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/disruption-files> ;
     cmns-av:usageNote "Don't add up durations to get a length of time, because disruptions overlap."@en,
         "Use the median for a typical duration, because a few disruptions last for weeks."@en ;
     skos:topConceptOf rail:disruptions ;

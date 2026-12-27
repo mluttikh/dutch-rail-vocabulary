@@ -10,7 +10,7 @@ rail:departure
         "Vertrek"@nl ;
     skos:definition "The moment a train service leaves a stop. The last stop of a train service has no departure."@en,
         "Het moment waarop een treinrit een stop verlaat. De laatste stop van een treinrit heeft geen vertrek."@nl ;
-    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/train-archive> ;
+    dcterms:source <https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/train-archive> ;
     skos:related rail:departure-delay,
         rail:stop ;
     skos:topConceptOf rail:trains ;

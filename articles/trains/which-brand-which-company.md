@@ -68,5 +68,5 @@ Blauwnet train?* has none before 14 December 2025, because the source only wrote
 More will change. Blauwnet says that its trains will run as RRReis when they are due for renewal[^blauwnet]. We found no
 firm date.
 
-[^blauwnet]: [blauwnet.nl](https://www.blauwnet.nl/), read on 26 December 2026. The quote is our translation.
-[^achterhoek]: Treinreiziger.nl, [Achterhoek-Rivierenland](https://www.treinreiziger.nl/achterhoek-rivierenland-meer-verbindingen-en-toilet-in-trein/), 16 October 2024, in Dutch. The change of name also shows in the data.
+[^blauwnet]: [@blauwnet]. The quote is our translation.
+[^achterhoek]: [@achterhoek-rivierenland]. The change of name also shows in the data.
