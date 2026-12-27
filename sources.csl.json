@@ -1,0 +1,185 @@
+[
+ {
+  "id": "achterhoek-rivierenland",
+  "type": "article-newspaper",
+  "title": "Achterhoek-Rivierenland",
+  "genre": "news article",
+  "publisher": "Treinreiziger.nl",
+  "language": "nl",
+  "URL": "https://www.treinreiziger.nl/achterhoek-rivierenland-meer-verbindingen-en-toilet-in-trein/",
+  "issued": {
+   "date-parts": [
+    [
+     2024,
+     10,
+     16
+    ]
+   ]
+  },
+  "custom": {
+   "kind": "article"
+  }
+ },
+ {
+  "id": "blauwnet",
+  "type": "webpage",
+  "title": "Blauwnet – openbaar vervoer Overijssel",
+  "genre": "web page",
+  "language": "nl",
+  "URL": "https://www.blauwnet.nl/",
+  "accessed": {
+   "date-parts": [
+    [
+     2026,
+     12,
+     26
+    ]
+   ]
+  },
+  "custom": {
+   "kind": "webpage"
+  }
+ },
+ {
+  "id": "disruption-files",
+  "type": "dataset",
+  "title": "Open data about train disruptions",
+  "genre": "data set",
+  "publisher": "Rijden de Treinen",
+  "URL": "https://www.rijdendetreinen.nl/en/open-data/disruptions",
+  "custom": {
+   "kind": "dataset"
+  }
+ },
+ {
+  "id": "disruption-statistics",
+  "type": "webpage",
+  "title": "How are disruption statistics calculated?",
+  "genre": "web page",
+  "publisher": "Rijden de Treinen",
+  "URL": "https://www.rijdendetreinen.nl/en/statistics/explanation",
+  "custom": {
+   "kind": "webpage"
+  }
+ },
+ {
+  "id": "first-winter-weather",
+  "type": "article-newspaper",
+  "title": "Winterweer verstoort treinverkeer voor eerste keer in najaar",
+  "genre": "news article",
+  "publisher": "Treinreiziger.nl",
+  "language": "nl",
+  "URL": "https://www.treinreiziger.nl/winterweer-verstoort-treinverkeer-voor-eerste-keer-in-najaar/",
+  "issued": {
+   "date-parts": [
+    [
+     2025,
+     11,
+     20
+    ]
+   ]
+  },
+  "custom": {
+   "kind": "article"
+  }
+ },
+ {
+  "id": "frost-around-utrecht",
+  "type": "article-newspaper",
+  "title": "Treinen gestrand door rijp op bovenleiding bij Utrecht",
+  "genre": "news article",
+  "publisher": "Hart van Nederland",
+  "language": "nl",
+  "URL": "https://www.hartvannederland.nl/advies-en-tips/reizen/artikelen/utrecht-treinverkeer-rondom-utrecht-verstoord-door-rijp-aan-bovenleiding",
+  "issued": {
+   "date-parts": [
+    [
+     2025,
+     11,
+     20
+    ]
+   ]
+  },
+  "custom": {
+   "kind": "article"
+  }
+ },
+ {
+  "id": "jaarverantwoording-2024",
+  "type": "report",
+  "title": "Jaarverantwoording 2024",
+  "genre": "annual report",
+  "publisher": "NS",
+  "language": "nl",
+  "URL": "https://zoek.officielebekendmakingen.nl/blg-1195009.pdf",
+  "custom": {
+   "kind": "report"
+  }
+ },
+ {
+  "id": "jaarverantwoording-2025",
+  "type": "report",
+  "title": "Jaarverantwoording 2025",
+  "genre": "annual report",
+  "publisher": "NS",
+  "language": "nl",
+  "URL": "https://zoek.officielebekendmakingen.nl/blg-1249855.pdf",
+  "custom": {
+   "kind": "report"
+  }
+ },
+ {
+  "id": "more-gel-trains",
+  "type": "article-newspaper",
+  "title": "Meer geltreinen om gladde sporen te bestrijden",
+  "genre": "news article",
+  "publisher": "Treinreiziger.nl",
+  "language": "nl",
+  "URL": "https://www.treinreiziger.nl/meer-geltreinen-om-gladde-sporen-bestrijden/",
+  "issued": {
+   "date-parts": [
+    [
+     2017,
+     9,
+     29
+    ]
+   ]
+  },
+  "custom": {
+   "kind": "article"
+  }
+ },
+ {
+  "id": "stations-list",
+  "type": "dataset",
+  "title": "Open data about railway stations",
+  "genre": "data set",
+  "publisher": "Rijden de Treinen",
+  "URL": "https://www.rijdendetreinen.nl/en/open-data/stations",
+  "custom": {
+   "kind": "dataset"
+  }
+ },
+ {
+  "id": "train-archive",
+  "type": "dataset",
+  "title": "Open data about train services",
+  "genre": "data set",
+  "publisher": "Rijden de Treinen",
+  "URL": "https://www.rijdendetreinen.nl/en/open-data/train-archive",
+  "custom": {
+   "kind": "dataset"
+  }
+ },
+ {
+  "id": "winter-rail-calamities",
+  "type": "webpage",
+  "title": "Winter rail calamities",
+  "genre": "web page",
+  "publisher": "NS International",
+  "URL": "https://www.nsinternational.com/en/questions-and-answers/snow-and-ice-on-tracks",
+  "custom": {
+   "kind": "webpage"
+  }
+ }
+]

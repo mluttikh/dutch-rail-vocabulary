@@ -33,7 +33,7 @@ mean up. The median, the middle one when you put them in order, stays where most
 
 ## What the duration measures
 
-The [[disruption-duration|duration]] runs for as long as NS showed the message about the disruption[^how]. Trains can still
+The [[disruption-duration|duration]] runs for as long as NS showed the message about the disruption[@disruption-statistics]. Trains can still
 be late after that. It also says nothing about how many passengers were hit: a [[disruption]] on a quiet line at night
 counts as much as one at Utrecht in the rush hour.
 
@@ -42,5 +42,3 @@ counts as much as one at Utrecht in the rush hour.
 The figures come from the table [[data:fct_disruption]], for 2024 and
 2025. Between the two years they hardly moved: a broken down train went from 26 to 28 minutes, and a signal failure
 from 120 to 121.5.
-
-[^how]: Rijden de Treinen, [how it counts](https://www.rijdendetreinen.nl/en/statistics/explanation).

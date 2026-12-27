@@ -7,4 +7,4 @@ A station where only local trains stop, and that isn't meant for changing trains
 - Local train station is a kind of Station type.
 - Code: stoptreinstation (Station type codes).
 - Example: 's-Hertogenbosch Oost.
-- Source: https://www.rijdendetreinen.nl/en/open-data/stations.
+- Source: Open data about railway stations, Rijden de Treinen, data set.

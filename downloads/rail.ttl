@@ -7,6 +7,7 @@
 @prefix railid: <https://mluttikh.github.io/dutch-rail-vocabulary/id/> .
 @prefix railo: <https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
@@ -104,7 +105,7 @@ rail:affected-station
         "Getroffen station"@nl ;
     skos:definition "A station on the part of the railway where a disruption is."@en,
         "Een station op het deel van het spoor waar een verstoring is."@nl ;
-    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/disruptions> ;
+    dcterms:source <https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/disruption-files> ;
     skos:topConceptOf rail:disruptions ;
     skos:inScheme rail:disruptions ;
     adms:status admsstatus:UnderDevelopment .
@@ -150,7 +151,7 @@ rail:arrival
         "Aankomst"@nl ;
     skos:definition "The moment a train service comes to a stand at a stop. The first stop of a train service has no arrival."@en,
         "Het moment waarop een treinrit bij een stop tot stilstand komt. De eerste stop van een treinrit heeft geen aankomst."@nl ;
-    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/train-archive> ;
+    dcterms:source <https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/train-archive> ;
     skos:related rail:arrival-delay,
         rail:stop ;
     skos:topConceptOf rail:trains ;
@@ -163,7 +164,7 @@ rail:arrival-delay
         "Aankomstvertraging"@nl ;
     skos:definition "The delay of an arrival."@en,
         "De vertraging van een aankomst."@nl ;
-    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/train-archive> ;
+    dcterms:source <https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/train-archive> ;
     skos:broader rail:delay ;
     skos:inScheme rail:trains ;
     adms:status admsstatus:UnderDevelopment .
@@ -225,7 +226,7 @@ rail:cancellation
         "opgeheven stop"@nl ;
     skos:definition "The dropping of an arrival or a departure that was in the timetable."@en,
         "Het vervallen van een aankomst of vertrek dat in de dienstregeling stond."@nl ;
-    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/train-archive> ;
+    dcterms:source <https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/train-archive> ;
     cmns-av:usageNote "Say whether you count stops or whole train services, because a train service can be cancelled for a part of its stops."@en ;
     skos:related rail:delay,
         rail:stop ;
@@ -243,7 +244,7 @@ rail:cause
         "verstoringsoorzaak"@nl ;
     skos:definition "What brought about a disruption."@en,
         "Wat een verstoring heeft veroorzaakt."@nl ;
-    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/disruptions> ;
+    dcterms:source <https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/disruption-files> ;
     skos:narrower rail:accident-cause,
         rail:external-cause,
         rail:infrastructure-cause,
@@ -300,7 +301,7 @@ rail:communicated-cause
         "Gemelde oorzaak"@nl ;
     skos:definition "The last cause of a disruption that passengers were told."@en,
         "De laatste oorzaak van een verstoring die aan reizigers is gemeld."@nl ;
-    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/disruptions> ;
+    dcterms:source <https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/disruption-files> ;
     skos:related rail:cause,
         rail:statistical-cause ;
     skos:topConceptOf rail:disruptions ;
@@ -392,7 +393,7 @@ rail:delay
     skos:altLabel "lateness"@en ;
     skos:definition "The number of minutes that a train arrives or leaves after the time in the timetable."@en,
         "Het aantal minuten dat een trein later aankomt of vertrekt dan in de dienstregeling staat."@nl ;
-    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/train-archive> ;
+    dcterms:source <https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/train-archive> ;
     cmns-av:usageNote "Leave out cancelled stops before you count or take an average, because the source gives them a delay of 0."@en,
         "Say from how many minutes on you call a train late, because no single number is right for every question."@en ;
     skos:narrower rail:arrival-delay,
@@ -407,7 +408,7 @@ rail:departure
         "Vertrek"@nl ;
     skos:definition "The moment a train service leaves a stop. The last stop of a train service has no departure."@en,
         "Het moment waarop een treinrit een stop verlaat. De laatste stop van een treinrit heeft geen vertrek."@nl ;
-    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/train-archive> ;
+    dcterms:source <https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/train-archive> ;
     skos:related rail:departure-delay,
         rail:stop ;
     skos:topConceptOf rail:trains ;
@@ -420,7 +421,7 @@ rail:departure-delay
         "Vertrekvertraging"@nl ;
     skos:definition "The delay of a departure."@en,
         "De vertraging van een vertrek."@nl ;
-    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/train-archive> ;
+    dcterms:source <https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/train-archive> ;
     skos:broader rail:delay ;
     skos:inScheme rail:trains ;
     adms:status admsstatus:UnderDevelopment .
@@ -446,7 +447,7 @@ rail:disruption
         "treinstoring"@nl ;
     skos:definition "A problem on the railway that makes several trains late or cancelled, and that passengers are told about."@en,
         "Een probleem op het spoor waardoor meer treinen vertraagd zijn of uitvallen, en dat aan reizigers wordt gemeld."@nl ;
-    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/disruptions> ;
+    dcterms:source <https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/disruption-files> ;
     cmns-av:usageNote "Don't compare the number of disruptions before and after 2017, because NS then began to announce many more short ones."@en,
         "Don't look for a disruption behind every late train, because NS only announces one when several trains are affected."@en ;
     skos:related rail:affected-station,
@@ -462,7 +463,7 @@ rail:disruption-duration
         "Duur van een verstoring"@nl ;
     skos:definition "The time from the start to the end of a disruption."@en,
         "De tijd van het begin tot het einde van een verstoring."@nl ;
-    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/disruptions> ;
+    dcterms:source <https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/disruption-files> ;
     cmns-av:usageNote "Don't add up durations to get a length of time, because disruptions overlap."@en,
         "Use the median for a typical duration, because a few disruptions last for weeks."@en ;
     skos:topConceptOf rail:disruptions ;
@@ -607,7 +608,7 @@ rail:event-station
         "facultatief station"@nl ;
     skos:definition "A station where trains only stop for special events, such as a football match."@en,
         "Een station waar treinen alleen bij bijzondere gelegenheden stoppen, zoals een voetbalwedstrijd."@nl ;
-    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/stations> ;
+    dcterms:source <https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/stations-list> ;
     skos:broader rail:station-type ;
     skos:inScheme rail:trains ;
     adms:status admsstatus:UnderDevelopment ;
@@ -673,7 +674,7 @@ rail:fast-train-junction
     skos:altLabel "knooppunt sneltreinstation"@nl ;
     skos:definition "A station where fast trains stop, but no intercity trains, and passengers are meant to change trains."@en,
         "Een station waar sneltreinen stoppen, maar geen intercity's, en dat als overstapstation is bedoeld."@nl ;
-    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/stations> ;
+    dcterms:source <https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/stations-list> ;
     skos:broader rail:station-type ;
     skos:inScheme rail:trains ;
     adms:status admsstatus:UnderDevelopment ;
@@ -685,7 +686,7 @@ rail:fast-train-station
         "Sneltreinstation"@nl ;
     skos:definition "A station where fast trains stop, but no intercity trains, and that isn't meant for changing trains."@en,
         "Een station waar sneltreinen stoppen, maar geen intercity's, en dat niet als overstapstation is bedoeld."@nl ;
-    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/stations> ;
+    dcterms:source <https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/stations-list> ;
     skos:broader rail:station-type ;
     skos:inScheme rail:trains ;
     adms:status admsstatus:UnderDevelopment ;
@@ -787,7 +788,7 @@ rail:intercity-junction
     skos:altLabel "knooppunt intercitystation"@nl ;
     skos:definition "A station where intercity trains stop and passengers are meant to change trains."@en,
         "Een station waar intercity's stoppen en dat als overstapstation is bedoeld."@nl ;
-    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/stations> ;
+    dcterms:source <https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/stations-list> ;
     skos:example "'s-Hertogenbosch."@en ;
     skos:broader rail:station-type ;
     skos:inScheme rail:trains ;
@@ -800,7 +801,7 @@ rail:intercity-station
         "Intercitystation"@nl ;
     skos:definition "A station where intercity trains stop, but that isn't meant for changing trains."@en,
         "Een station waar intercity's stoppen, maar dat niet als overstapstation is bedoeld."@nl ;
-    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/stations> ;
+    dcterms:source <https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/stations-list> ;
     skos:broader rail:station-type ;
     skos:inScheme rail:trains ;
     adms:status admsstatus:UnderDevelopment ;
@@ -894,7 +895,7 @@ rail:local-train-junction
     skos:altLabel "knooppunt stoptreinstation"@nl ;
     skos:definition "A station where only local trains stop and passengers are meant to change trains."@en,
         "Een station waar alleen stoptreinen stoppen en dat als overstapstation is bedoeld."@nl ;
-    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/stations> ;
+    dcterms:source <https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/stations-list> ;
     skos:broader rail:station-type ;
     skos:inScheme rail:trains ;
     adms:status admsstatus:UnderDevelopment ;
@@ -906,7 +907,7 @@ rail:local-train-station
         "Stoptreinstation"@nl ;
     skos:definition "A station where only local trains stop, and that isn't meant for changing trains."@en,
         "Een station waar alleen stoptreinen stoppen en dat niet als overstapstation is bedoeld."@nl ;
-    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/stations> ;
+    dcterms:source <https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/stations-list> ;
     skos:example "'s-Hertogenbosch Oost."@en ;
     skos:broader rail:station-type ;
     skos:inScheme rail:trains ;
@@ -947,7 +948,7 @@ rail:mega-station
         "Megastation"@nl ;
     skos:definition "A station of the largest class, where many intercity and local trains meet."@en,
         "Een station van de grootste klasse, waar veel intercity's en stoptreinen samenkomen."@nl ;
-    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/stations> ;
+    dcterms:source <https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/stations-list> ;
     skos:broader rail:station-type ;
     skos:inScheme rail:trains ;
     adms:status admsstatus:UnderDevelopment ;
@@ -1454,7 +1455,7 @@ rail:platform
         "perron"@nl ;
     skos:definition "The numbered place at a station where a train service stops."@en,
         "De genummerde plaats op een station waar een treinrit stopt."@nl ;
-    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/train-archive> ;
+    dcterms:source <https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/train-archive> ;
     skos:example "Platform 5b."@en ;
     skos:related rail:station ;
     skos:topConceptOf rail:trains ;
@@ -1664,7 +1665,7 @@ rail:service-date
     skos:altLabel "schedule date"@en ;
     skos:definition "The day in the timetable to which a train service belongs. It stays the same when the train runs past midnight."@en,
         "De dag in de dienstregeling waarbij een treinrit hoort. Die blijft gelijk als de trein na middernacht doorrijdt."@nl ;
-    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/train-archive> ;
+    dcterms:source <https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/train-archive> ;
     skos:example "A train that leaves at 23:59 on 31 July and arrives on 1 August has the service date 31 July."@en ;
     skos:related rail:train-service ;
     skos:topConceptOf rail:trains ;
@@ -1755,6 +1756,112 @@ rail:snow
     adms:status admsstatus:UnderDevelopment ;
     skos:notation "de sneeuw"^^rail:cause-codes .
 
+<https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/achterhoek-rivierenland>
+    a dcterms:BibliographicResource ;
+    dcterms:title "Achterhoek-Rivierenland" ;
+    dcterms:bibliographicCitation "Achterhoek-Rivierenland, Treinreiziger.nl, news article, 16 October 2024" ;
+    dcterms:date "2024-10-16" ;
+    dcterms:language "nl" ;
+    dcterms:publisher "Treinreiziger.nl" ;
+    dcterms:type "news article" ;
+    schema:url <https://www.treinreiziger.nl/achterhoek-rivierenland-meer-verbindingen-en-toilet-in-trein/> .
+
+<https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/blauwnet>
+    a dcterms:BibliographicResource ;
+    dcterms:title "Blauwnet – openbaar vervoer Overijssel" ;
+    dcterms:bibliographicCitation "Blauwnet – openbaar vervoer Overijssel, read 26 December 2026" ;
+    dcterms:language "nl" ;
+    dcterms:type "web page" ;
+    schema:url <https://www.blauwnet.nl/> .
+
+<https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/disruption-files>
+    a dcterms:BibliographicResource ;
+    dcterms:title "Open data about train disruptions" ;
+    dcterms:bibliographicCitation "Open data about train disruptions, Rijden de Treinen, data set" ;
+    dcterms:publisher "Rijden de Treinen" ;
+    dcterms:type "data set" ;
+    schema:url <https://www.rijdendetreinen.nl/en/open-data/disruptions> .
+
+<https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/disruption-statistics>
+    a dcterms:BibliographicResource ;
+    dcterms:title "How are disruption statistics calculated?" ;
+    dcterms:bibliographicCitation "How are disruption statistics calculated?, Rijden de Treinen" ;
+    dcterms:publisher "Rijden de Treinen" ;
+    dcterms:type "web page" ;
+    schema:url <https://www.rijdendetreinen.nl/en/statistics/explanation> .
+
+<https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/first-winter-weather>
+    a dcterms:BibliographicResource ;
+    dcterms:title "Winterweer verstoort treinverkeer voor eerste keer in najaar" ;
+    dcterms:bibliographicCitation "Winterweer verstoort treinverkeer voor eerste keer in najaar, Treinreiziger.nl, news article, 20 November 2025" ;
+    dcterms:date "2025-11-20" ;
+    dcterms:language "nl" ;
+    dcterms:publisher "Treinreiziger.nl" ;
+    dcterms:type "news article" ;
+    schema:url <https://www.treinreiziger.nl/winterweer-verstoort-treinverkeer-voor-eerste-keer-in-najaar/> .
+
+<https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/frost-around-utrecht>
+    a dcterms:BibliographicResource ;
+    dcterms:title "Treinen gestrand door rijp op bovenleiding bij Utrecht" ;
+    dcterms:bibliographicCitation "Treinen gestrand door rijp op bovenleiding bij Utrecht, Hart van Nederland, news article, 20 November 2025" ;
+    dcterms:date "2025-11-20" ;
+    dcterms:language "nl" ;
+    dcterms:publisher "Hart van Nederland" ;
+    dcterms:type "news article" ;
+    schema:url <https://www.hartvannederland.nl/advies-en-tips/reizen/artikelen/utrecht-treinverkeer-rondom-utrecht-verstoord-door-rijp-aan-bovenleiding> .
+
+<https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/jaarverantwoording-2024>
+    a dcterms:BibliographicResource ;
+    dcterms:title "Jaarverantwoording 2024" ;
+    dcterms:bibliographicCitation "Jaarverantwoording 2024, NS, annual report" ;
+    dcterms:language "nl" ;
+    dcterms:publisher "NS" ;
+    dcterms:type "annual report" ;
+    schema:url <https://zoek.officielebekendmakingen.nl/blg-1195009.pdf> .
+
+<https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/jaarverantwoording-2025>
+    a dcterms:BibliographicResource ;
+    dcterms:title "Jaarverantwoording 2025" ;
+    dcterms:bibliographicCitation "Jaarverantwoording 2025, NS, annual report" ;
+    dcterms:language "nl" ;
+    dcterms:publisher "NS" ;
+    dcterms:type "annual report" ;
+    schema:url <https://zoek.officielebekendmakingen.nl/blg-1249855.pdf> .
+
+<https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/more-gel-trains>
+    a dcterms:BibliographicResource ;
+    dcterms:title "Meer geltreinen om gladde sporen te bestrijden" ;
+    dcterms:bibliographicCitation "Meer geltreinen om gladde sporen te bestrijden, Treinreiziger.nl, news article, 29 September 2017" ;
+    dcterms:date "2017-09-29" ;
+    dcterms:language "nl" ;
+    dcterms:publisher "Treinreiziger.nl" ;
+    dcterms:type "news article" ;
+    schema:url <https://www.treinreiziger.nl/meer-geltreinen-om-gladde-sporen-bestrijden/> .
+
+<https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/stations-list>
+    a dcterms:BibliographicResource ;
+    dcterms:title "Open data about railway stations" ;
+    dcterms:bibliographicCitation "Open data about railway stations, Rijden de Treinen, data set" ;
+    dcterms:publisher "Rijden de Treinen" ;
+    dcterms:type "data set" ;
+    schema:url <https://www.rijdendetreinen.nl/en/open-data/stations> .
+
+<https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/train-archive>
+    a dcterms:BibliographicResource ;
+    dcterms:title "Open data about train services" ;
+    dcterms:bibliographicCitation "Open data about train services, Rijden de Treinen, data set" ;
+    dcterms:publisher "Rijden de Treinen" ;
+    dcterms:type "data set" ;
+    schema:url <https://www.rijdendetreinen.nl/en/open-data/train-archive> .
+
+<https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/winter-rail-calamities>
+    a dcterms:BibliographicResource ;
+    dcterms:title "Winter rail calamities" ;
+    dcterms:bibliographicCitation "Winter rail calamities, NS International" ;
+    dcterms:publisher "NS International" ;
+    dcterms:type "web page" ;
+    schema:url <https://www.nsinternational.com/en/questions-and-answers/snow-and-ice-on-tracks> .
+
 rail:staff-cause
     a skos:Concept ;
     skos:prefLabel "Staff cause"@en,
@@ -1808,7 +1915,7 @@ rail:station-code
         "stationsafkorting"@nl ;
     skos:definition "The short code that the Dutch railways use for a station."@en,
         "De korte code die de Nederlandse spoorwegen voor een station gebruiken."@nl ;
-    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/stations> ;
+    dcterms:source <https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/stations-list> ;
     cmns-av:usageNote "Look at the date too when you compare years, because a code can pass to another station."@en ;
     skos:example "UT for Utrecht Centraal, RTD for Rotterdam Centraal."@en ;
     skos:related rail:station ;
@@ -1824,7 +1931,7 @@ rail:station-type
         "stationscategorie"@nl ;
     skos:definition "The class of a station, by the kinds of train that stop there and whether passengers are meant to change trains."@en,
         "De klasse van een station, naar het soort treinen dat er stopt en of het als overstapstation bedoeld is."@nl ;
-    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/stations> ;
+    dcterms:source <https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/stations-list> ;
     skos:narrower rail:event-station,
         rail:fast-train-junction,
         rail:fast-train-station,
@@ -1851,7 +1958,7 @@ rail:statistical-cause
         "Statistische oorzaak"@nl ;
     skos:definition "The most precise cause that was given during a disruption, kept for counting."@en,
         "De meest precieze oorzaak die tijdens een verstoring is gegeven, bewaard om mee te tellen."@nl ;
-    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/disruptions> ;
+    dcterms:source <https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/disruption-files> ;
     cmns-av:usageNote "Count by this cause, because the communicated cause sometimes ends as something general, such as an earlier disruption."@en ;
     skos:related rail:cause ;
     skos:topConceptOf rail:disruptions ;
@@ -1867,7 +1974,7 @@ rail:stop
         "halte van een treinrit"@nl ;
     skos:definition "A station in the timetable of one train service, with the times and the platform there."@en,
         "Een station in de dienstregeling van één treinrit, met de tijden en het spoor daar."@nl ;
-    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/train-archive> ;
+    dcterms:source <https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/train-archive> ;
     skos:related rail:platform,
         rail:station,
         rail:train-service ;
@@ -2038,7 +2145,7 @@ rail:train-number
     skos:altLabel "ritnummer"@nl ;
     skos:definition "The number that the railways and passengers use for a train on one day."@en,
         "Het nummer waarmee de spoorwegen en reizigers een trein op één dag aanduiden."@nl ;
-    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/train-archive> ;
+    dcterms:source <https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/train-archive> ;
     cmns-av:usageNote "Use the train service to count or follow trains, because its train number can change along the way."@en ;
     skos:related rail:train-service ;
     skos:topConceptOf rail:trains ;
@@ -2055,7 +2162,7 @@ rail:train-operator
         "treinmaatschappij"@nl ;
     skos:definition "The company, or the brand of several companies, that runs a train service."@en,
         "Het bedrijf, of het merk van meer bedrijven, dat een treinrit uitvoert."@nl ;
-    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/train-archive> ;
+    dcterms:source <https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/train-archive> ;
     skos:example "NS, Arriva."@en ;
     skos:narrower rail:arriva,
         rail:blauwnet,
@@ -2086,7 +2193,7 @@ rail:train-service
         "rit"@nl ;
     skos:definition "One run of a train along its stops on one service date."@en,
         "Eén rit van een trein langs zijn stops op één dienstdatum."@nl ;
-    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/train-archive> ;
+    dcterms:source <https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/train-archive> ;
     cmns-av:usageNote "Count train services, not train numbers, for the number of trains, because a train can change its number along the way."@en ;
     skos:example "The Sprinter from Den Haag Centraal that leaves at 7:02 on 23 October 2025."@en ;
     skos:related rail:stop,
@@ -2104,7 +2211,7 @@ rail:train-type
         "treintype"@nl ;
     skos:definition "The kind of service that a train offers, by how often it stops and how far it goes."@en,
         "Het soort vervoer dat een trein biedt, naar hoe vaak hij stopt en hoe ver hij gaat."@nl ;
-    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/train-archive> ;
+    dcterms:source <https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/train-archive> ;
     skos:example "Sprinter, Intercity, Nightjet."@en ;
     skos:related rail:train-service ;
     skos:topConceptOf rail:trains ;

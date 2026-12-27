@@ -1,0 +1,13 @@
+[
+ {
+  "id": "stations-list",
+  "type": "dataset",
+  "title": "Open data about railway stations",
+  "genre": "data set",
+  "publisher": "Rijden de Treinen",
+  "URL": "https://www.rijdendetreinen.nl/en/open-data/stations",
+  "custom": {
+   "kind": "dataset"
+  }
+ }
+]

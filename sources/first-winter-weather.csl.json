@@ -1,0 +1,23 @@
+[
+ {
+  "id": "first-winter-weather",
+  "type": "article-newspaper",
+  "title": "Winterweer verstoort treinverkeer voor eerste keer in najaar",
+  "genre": "news article",
+  "publisher": "Treinreiziger.nl",
+  "language": "nl",
+  "URL": "https://www.treinreiziger.nl/winterweer-verstoort-treinverkeer-voor-eerste-keer-in-najaar/",
+  "issued": {
+   "date-parts": [
+    [
+     2025,
+     11,
+     20
+    ]
+   ]
+  },
+  "custom": {
+   "kind": "article"
+  }
+ }
+]

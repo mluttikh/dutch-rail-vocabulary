@@ -16,6 +16,8 @@
 //                                          fix: {from, to}, a link target to change (relinkText in articleedit.js)
 //   updateArticle(V, O, index, path, text) reads one article again after a save (text null: it was deleted)
 //   draftArticle(V, O, index, path, text, assets)  {article, issues, index} of a text being written; changes nothing
+//   diagramNames(text), queryNames(text)   the names in a Mermaid diagram, and the columns and tables in a query, that
+//                                          may be old: only one that Git knows (opts.former) is reported
 //   checkProjectArticles(payload)          for `termloom validate` (articles.py): loads the project, then the above
 //
 // Safety: articles come from pull requests and are served from the same origin as the editor, which keeps a GitHub
@@ -25,14 +27,16 @@
 
 import { articleId, articleKey, cmp, curieOf, decode, dirOf, folderOf, isArticlePath, joinPath, KEYS,
   kindOf, lookups, LOOKUPS, namedEntity, nameKey, nameOf, names, NO_MATCH, PICTURE_WARN, PICTURES, readFrontMatter,
-  resolveLink, shownName, slugOf, slugPart, splitLink, stem } from "./articleindex.js?v=0a524bbcc8";
-import { katex } from "./katex.js?v=0a524bbcc8";
-import { markdownit } from "./markdownit.js?v=0a524bbcc8";
-import { mdfootnote } from "./mdfootnote.js?v=0a524bbcc8";
-import { mentionsIn } from "./mentions.js?v=0a524bbcc8";
-import { Vocabulary } from "./model.js?v=0a524bbcc8";
-import { Ontology } from "./ontology.js?v=0a524bbcc8";
-import { injection } from "./usage.js?v=0a524bbcc8";
+  resolveLink, shownName, slugOf, slugPart, splitLink, stem } from "./articleindex.js?v=ee42179532";
+import { katex } from "./katex.js?v=ee42179532";
+import { embedded, fillLive, liveHtml, livePart, partsOf } from "./live.js?v=ee42179532";
+import { markdownit } from "./markdownit.js?v=ee42179532";
+import { mdfootnote } from "./mdfootnote.js?v=ee42179532";
+import { mentionsIn } from "./mentions.js?v=ee42179532";
+import { Vocabulary } from "./model.js?v=ee42179532";
+import { Ontology } from "./ontology.js?v=ee42179532";
+import { citation, citationText, readRefs, replacementFor, shortName, sourceBase, sourceByKey, sourceRead } from "./sourcefiles.js?v=ee42179532";
+import { injection } from "./usage.js?v=ee42179532";
 
 const ERROR = "error", WARNING = "warning", INFO = "info";
 const ORDER = { error: 0, warning: 1, info: 2 };
@@ -71,12 +75,40 @@ function formerOf(V, O, index, target) {
   const hash = target.indexOf("#");
   const t = (hash < 0 ? target : target.slice(0, hash)).trim();
   const x = (index.former || {})[t.toLowerCase()];
+  const article = x && x.article && lookups(index).byId.has(x.article.toLowerCase()) ? index.articles.find((a) => a.id === x.article) : null;
+  if (article) { // by its title now, when that names it alone and can stand in a link
+    const named = !/[[\]|#]/.test(article.title) && !namedEntity(V, O, article.title) && (articleKey(index, article.title) || {}).id === article.id;
+    return { key: "", name: `the article "${article.title}"`, until: x.until || "", to: (named ? article.title : article.id) + (hash < 0 ? "" : target.slice(hash)) };
+  }
   if (!x || !kindOf(V, O, x.key) || kindOf(V, O, x.key) === "external") return null;
   const name = nameOf(V, O, x.key);
   // In a sentence, "pallet ring" becomes "pallet collar", not "Pallet collar"; names like "EUR-pallet" stay as they are.
   const cased = /^\p{Ll}/u.test(t) && /^\p{Lu}[^\p{Lu}]*$/u.test(name) ? name[0].toLowerCase() + name.slice(1) : name;
   const to = (nameKey(V, O, name) === x.key ? cased : curieOf(V, x.key)) + (hash < 0 ? "" : target.slice(hash));
   return { key: x.key, name, until: x.until || "", to };
+}
+
+/** The texts in a Mermaid diagram that may be names: of its boxes, arrows and participants. What is between brackets,
+ * quotes, bars and arrows, each line on its own; other text comes along, which does no harm (nothing had that name). */
+export function diagramNames(text) {
+  return [...new Set(String(text).split(DIAGRAM_BREAK).map((s) => s.replace(/^.*\sas\s+/, "").trim()).filter(looksLikeName))];
+}
+const DIAGRAM_BREAK = /<br\s*\/?>|[[\](){}|";:\n<>]|-{2,}|={2,}|-\.|\.-/i;
+
+/** The names in an SQL query that may be columns or tables: its words outside texts and comments, without functions and
+ * the names the query gives itself. */
+export function queryNames(text) {
+  const sql = String(text).replace(/--[^\n]*|\/\*[\s\S]*?\*\/|'(?:[^']|'')*'/g, " ");
+  const own = new Set([...sql.matchAll(/\bas\s+"?(\w+)|\b(\w+)"?\s+as\s*\(/gi)].map((m) => (m[1] || m[2]).toLowerCase()));
+  return [...new Set([...sql.matchAll(/[A-Za-z_]\w*(?!\w*\s*\()/g)].map((m) => m[0]))].filter((w) => !own.has(w.toLowerCase()));
+}
+
+/** The names of the data's tables (with and without their schema) and columns, in lower case. */
+function dataNames(index) {
+  if (index._dataNames) return index._dataNames;
+  const all = new Set((index.tables || []).flatMap((s) => s.tables.flatMap((t) => [t.name, t.name.split(".").pop(), ...t.name.split("."), ...t.columns.map((c) => c.name)])).map((n) => n.toLowerCase()));
+  Object.defineProperty(index, "_dataNames", { value: all, enumerable: false });
+  return all;
 }
 
 /** Whether a phrase could be the name of a term: some letters, at most five words, not a sentence. */
@@ -256,6 +288,23 @@ function captionRule(state) {
   state.tokens = out;
 }
 
+/** The live parts (live.js): a ```termloom block, and ![[a term or table]] on a line of its own. */
+function liveRule(state) {
+  const env = state.env;
+  if (!env || !env.V) return;
+  const out = [], t = state.tokens;
+  const add = (p, from) => { const x = new state.Token("live", "", 0); x.block = true; x.level = from.level; x.map = from.map; x.meta = p; out.push(x); };
+  for (let i = 0; i < t.length; i++) {
+    if (t[i].type === "fence" && /^termloom$/i.test((t[i].info || "").trim().split(/\s+/)[0])) { for (const p of partsOf(t[i].content)) add(p, t[i]); continue; }
+    const kids = t[i].type === "paragraph_open" && t[i + 1].type === "inline" ? t[i + 1].children || [] : [];
+    const p = kids.length === 1 && kids[0].type === "wikilink" && kids[0].meta.embed ? embedded(env.V, env.O, env.index, kids[0].meta.target) : null;
+    if (!p) { out.push(t[i]); continue; }
+    add(p, t[i]);
+    i += 2; // the inline and paragraph_close
+  }
+  state.tokens = out;
+}
+
 /** Names of terms in the text that aren't linked become links, the first time each one appears (env.mentions). */
 function mentionRule(state) {
   const env = state.env;
@@ -295,6 +344,68 @@ function mentionRule(state) {
   }
 }
 
+/** The project's sources in a text (sourcefiles.js): [@iso-445, clause 4.2], or several, [@a, p. 1; @b]. Anything else that begins
+ * with [@ stays text. sourceNotes makes footnotes of them. */
+function sourceRule(state, silent) {
+  const { src, pos } = state;
+  if (src[pos] !== "[" || !/[@\s]/.test(src[pos + 1] || "")) return false;
+  const m = /^\[((?:[^[\]\\]|\\.)*)\](?!\(|\[[^@^])/.exec(src.slice(pos, state.posMax));
+  const refs = m && readRefs(m[1].replace(/\\([[\]\\])/g, "$1"));
+  if (!refs) return false;
+  if (!silent) state.push("source_ref", "", 0).meta = { refs };
+  state.pos += m[0].length;
+  return true;
+}
+
+/** Each [@source] in the text becomes a footnote that names the source; the same source and place again, the same footnote. One
+ * that is in a footnote already stays there. The footnotes are numbered as they come in the text. */
+function sourceNotes(state) {
+  const env = state.env, inNotes = [], inText = [];
+  let depth = 0;
+  for (const t of state.tokens) {
+    if (t.type === "footnote_reference_open") depth++;
+    if (t.type === "inline") (depth ? inNotes : inText).push(t);
+    if (t.type === "footnote_reference_close") depth--;
+  }
+  if (!inText.some((t) => t.children.some((c) => c.type === "source_ref"))) return;
+  const old = ((env.footnotes ||= {}).list ||= []), list = [], ids = new Map(); // of a footnote as it was, or of a source and place
+  const at = (key, note) => { if (!ids.has(key)) { ids.set(key, list.length); list.push(note()); } return ids.get(key); };
+  const number = (children) => {
+    for (const c of children) {
+      if (c.type === "footnote_ref") c.meta = { ...c.meta, id: at(c.meta.id, () => old[c.meta.id]) };
+    }
+  };
+  for (const t of inText) {
+    t.children = t.children.map((c, i, all) => {
+      if (c.type === "footnote_ref") number([c]);
+      if (c.type !== "source_ref") return c;
+      if (all[i - 1]?.type === "text") all[i - 1].content = all[i - 1].content.trimEnd(); // its number goes against the word
+      const id = at(JSON.stringify(c.meta.refs), () => ({ content: "", count: 0, tokens: [c] }));
+      const ref = new state.Token("footnote_ref", "", 0);
+      ref.meta = { id, subId: list[id].count++ };
+      return ref;
+    });
+  }
+  for (let i = 0; i < list.length; i++) if (list[i].tokens) number(list[i].tokens);
+  for (const t of inNotes) number(t.children);
+  env.footnotes.list = list;
+}
+
+/** What a footnote says of a source: its line, with a link to its page (or, without one, to where it can be read), and the place. */
+function sourceHtml({ key, place }, env) {
+  const record = sourceByKey(env.V.s, key);
+  if (!record) return `<span class="broken-link" title="${esc(`Not found: sources/${key}.md`)}">@${esc(key)}</span>${place ? `, ${esc(place)}` : ""}`;
+  const { before, title, after } = citation(record, env.lang || env.V.s.defaultLanguage);
+  const href = (env.ctx.href && env.ctx.href(sourceBase(env.V.s) + key)) || sourceRead(record);
+  const name = href ? `<a class="source-link" href="${esc(href)}">${esc(title)}</a>` : `<cite class="source-link">${esc(title)}</cite>`;
+  return `${before ? `${esc(before)}, ` : ""}${name}${after ? `, ${esc(after)}` : ""}${place && record.data.access !== "restricted" ? `, ${esc(place)}` : ""}`;
+}
+/** The same in words. */
+function sourceSays({ key, place }, V) {
+  const record = sourceByKey(V.s, key);
+  return [record ? citationText(record, V.s.defaultLanguage) : `@${key}`, record && record.data.access === "restricted" ? "" : place].filter(Boolean).join(", ");
+}
+
 function headingText(tokens, i) {
   return (tokens[i + 1] && tokens[i + 1].children || []).map((c) => (c.type === "wikilink" ? (c.meta.text || c.meta.target) : c.content || "")).join("");
 }
@@ -309,14 +420,17 @@ function md() {
     const u = String(url).trim();
     return SAFE_LINK.test(u) || !/^[a-z][a-z0-9+.-]*:/i.test(u.replace(/[\u0000- ]/g, ""));
   };
+  m.core.ruler.after("inline", "source_notes", sourceNotes); // before the footnotes go to the end
   m.inline.ruler.before("link", "wikilink", wikilinkRule);
+  m.inline.ruler.after("wikilink", "source", sourceRule);
   m.inline.ruler.after("escape", "math_inline", mathInlineRule);
   m.block.ruler.before("fence", "math_block", mathBlockRule, { alt: ["paragraph", "reference", "blockquote", "list"] });
   m.core.ruler.before("block", "hide_bars", hideBars);
   m.core.ruler.after("block", "show_bars", showBars);
   m.core.ruler.after("inline", "callouts", calloutRule);
   m.core.ruler.after("callouts", "captions", captionRule);
-  m.core.ruler.after("captions", "mentions", mentionRule);
+  m.core.ruler.after("captions", "live", liveRule);
+  m.core.ruler.after("live", "mentions", mentionRule);
   const r = m.renderer.rules;
   const fence = r.fence;
   r.fence = (tokens, i, options, env, self) => {
@@ -328,21 +442,29 @@ function md() {
     return fence(tokens, i, options, env, self);
   };
   r.footnote_caption = (tokens, i) => `[${Number(tokens[i].meta.id) + 1}]`; // the same number each time it is referred to
+  r.source_ref = (tokens, i, options, env) => tokens[i].meta.refs.map((x) => sourceHtml(x, env)).join("; ") + (tokens.length === 1 ? "." : "");
   r.math_inline = (tokens, i, options, env) => formula(tokens[i].content, tokens[i].meta.display, env);
   r.math_block = (tokens, i, options, env) => `<div class="math">${formula(tokens[i].content, true, env)}</div>\n`;
   r.wikilink = (tokens, i, options, env) => wikilinkHtml(tokens[i].meta, env);
+  r.live = (tokens, i, options, env) => {
+    const ctx = env.ctx, live = livePart(env.V, env.O, env.index, tokens[i].meta);
+    env.live = (env.live || 0) + 1;
+    return liveHtml(env.V, env.O, live, { lang: env.lang, link: (k, name) => termLink(env, k, name, "term-link"), dataHref: ctx.dataHref,
+      href: ctx.href || (() => null), id: `${env.idPrefix || ""}live-${env.live}`, shows: (env.shows ||= new Set()) });
+  };
   r.mention = (tokens, i, options, env) => termLink(env, tokens[i].meta.key, tokens[i].content, "mention");
   r.blockquote_open = (tokens, i) => {
     const c = tokens[i].meta && tokens[i].meta.callout;
-    if (!c) return "<blockquote>\n";
-    return `<blockquote class="callout callout-${esc(c)}">\n<p class="callout-title">${esc(tokens[i].meta.title)}</p>\n`;
+    const part = partAttr(tokens[i]);
+    if (!c) return `<blockquote${part}>\n`;
+    return `<blockquote${part} class="callout callout-${esc(c)}">\n<p class="callout-title">${esc(tokens[i].meta.title)}</p>\n`;
   };
   r.heading_open = (tokens, i, options, env) => {
     const text = headingText(tokens, i);
     let id = (env.idPrefix || "") + (slugPart(text) || "section");
     if (env.ids) { let n = 1; const base = id; while (env.ids.has(id)) id = `${base}-${++n}`; env.ids.add(id); }
     if (env.out) env.out.toc.push({ level: Number(tokens[i].tag.slice(1)), text, id });
-    return `<${tokens[i].tag} id="${esc(id)}">`;
+    return `<${tokens[i].tag} id="${esc(id)}"${partAttr(tokens[i])}>`;
   };
   r.link_open = (tokens, i, options, env, self) => {
     const tok = tokens[i];
@@ -464,6 +586,20 @@ function norm(v) {
   return Array.isArray(v) ? JSON.stringify(v.map(String)) : String(v);
 }
 
+/** Adds a paragraph of a footnote to {text, links: [{url, text}], refs: [{key, place}]}. */
+function readFootnote(note, children) {
+  let link = null;
+  if (note.text) note.text += " ";
+  for (const c of children) {
+    if (c.type === "source_ref") note.refs.push(...c.meta.refs);
+    if (c.type === "link_open") note.links.push(link = { url: c.attrGet("href") || "", text: "" });
+    else if (c.type === "link_close") link = null;
+    const said = c.type === "source_ref" ? c.meta.refs.map((x) => `@${x.key}${x.place ? `, ${x.place}` : ""}`).join("; ") : c.type === "wikilink" ? c.meta.text || c.meta.target : /break$/.test(c.type) ? " " : c.type === "image" ? textOf(c.children) : c.content || "";
+    note.text += said;
+    if (link) link.text += said;
+  }
+}
+
 /** One article read: front matter, title, links and the rest of what the index needs; its problems. */
 function readArticle(V, O, index, path, file) {
   const fm = readFrontMatter(file.text);
@@ -484,12 +620,21 @@ function readArticle(V, O, index, path, file) {
   const env = { V, O, index, article: { path }, ctx: {}, lang, main: "", linked: new Set(), mentions: new Set(), unlinked: unlinkedWords(data.unlinked) };
   const tokens = md().parse(fm.body, env);
   let h1 = "", first = "";
-  const wikilinks = [], links = [], images = [], headings = [], prose = [], code = [], math = [], bold = [];
+  const labels = new Set(), columns = new Set(); // names in diagrams, and in queries and `code`
+  const wikilinks = [], links = [], images = [], headings = [], prose = [], code = [], math = [], bold = [], live = [];
+  const footnotes = []; // those the text refers to: their words, and the links in them (sources.js)
+  let note = null;
   for (let i = 0; i < tokens.length; i++) {
     const t = tokens[i];
+    if (t.type === "footnote_open") footnotes.push(note = { text: "", links: [], refs: [] });
+    if (t.type === "footnote_close") note = null;
+    if (note && t.type === "inline") readFootnote(note, t.children || []);
     if (t.type === "heading_open") { const text = headingText(tokens, i); headings.push(text); if (t.tag === "h1" && !h1) h1 = text; }
     if (t.type === "paragraph_open" && !first && tokens[i + 1] && tokens[i + 1].type === "inline" && !(i > 0 && tokens[i - 1].type === "blockquote_open")) first = textOf(tokens[i + 1].children).trim();
     if (t.type === "fence" || t.type === "code_block") code.push(t.content);
+    if (t.type === "fence" && /^mermaid\b/i.test((t.info || "").trim())) for (const n of diagramNames(t.content)) labels.add(n);
+    if (t.type === "fence" && /^(sql|duckdb|postgres(ql)?)\b/i.test((t.info || "").trim())) for (const n of queryNames(t.content)) columns.add(n);
+    if (t.type === "live") live.push(t.meta);
     if (t.type === "math_block") math.push({ tex: t.content, display: true });
     if (t.type !== "inline") continue;
     let strong = null; // the text of a **bold** phrase being read; null when it holds a link or a known name
@@ -500,7 +645,10 @@ function readArticle(V, O, index, path, file) {
       if (c.type === "wikilink") (c.meta.embed ? images : wikilinks).push(c.meta.embed ? { embed: true, ref: c.meta.target, alt: c.meta.text } : c.meta);
       else if (c.type === "link_open") links.push(c.attrGet("href") || "");
       else if (c.type === "image") images.push({ ref: c.attrGet("src") || "", alt: textOf(c.children), caption: (c.meta && c.meta.caption) || c.attrGet("title") || "" });
-      else if (c.type === "code_inline") code.push(c.content);
+      else if (c.type === "code_inline") {
+        code.push(c.content);
+        if (/^\w+([._]\w+)+$/.test(c.content)) for (const n of c.content.split(".")) columns.add(n);
+      }
       else if (c.type === "math_inline") math.push({ tex: c.content, display: c.meta.display });
       else if (c.type === "text" || c.type === "mention") prose.push(c.content);
     }
@@ -513,10 +661,10 @@ function readArticle(V, O, index, path, file) {
     id, path, slug: slugOf(id), title, lang,
     aboutText: list(data.about), about: [], main: "", translates: String(list(data.translates)[0] || "").replace(/^\[\[|\]\]$/g, "").trim(), translationOf: "",
     summary: cut(String(data.summary || "").trim() || first, SUMMARY),
-    aliases: list(data.aliases), checked: data.checked ? String(data.checked) : "", credit: data.credit ? String(data.credit) : "",
-    headings, links: [], articleLinks: [], mentions: [...env.mentions].sort(), assets: [],
+    aliases: list(data.aliases), checked: data.checked ? String(data.checked) : "", checkedBy: data.checked && data.checked_by ? String(data.checked_by).trim() : "", credit: data.credit ? String(data.credit) : "",
+    headings, footnotes, links: [], articleLinks: [], mentions: [...env.mentions].sort(), assets: [],
     stats: { math: math.length, mermaid: tokens.filter((t) => t.type === "fence" && /^mermaid\b/i.test((t.info || "").trim())).length },
-    problems, _parts: { wikilinks, links, images, prose: prose.join(""), code, math, bold, summary: String(data.summary || "") },
+    problems, _parts: { labels, columns, wikilinks, links, images, prose: prose.join(""), code, math, bold, live, summary: String(data.summary || "") },
   };
 }
 
@@ -566,8 +714,10 @@ function resolveArticle(V, O, index, a) {
   }
   a.main = a.about[0] || "";
   const unknown = new Map(); // lower case -> {name, link}: names it uses that name nothing (namesToDefine)
+  const ask = new Set(); // names that name nothing now: articles.py asks Git what had them
   for (const w of p.wikilinks) {
     const r = resolveLink(V, O, index, w.target);
+    if (r.problem === NO_MATCH) ask.add(w.target.split("#")[0].trim().toLowerCase());
     const was = r.problem === NO_MATCH ? formerOf(V, O, index, w.target) : null;
     if (was) { // a name it had: not a name to define, but a link to change
       say(WARNING, "article-link", `The link [[${w.target}]] ${r.problem}: ${was.name} was called that ${was.until ? `until ${was.until}` : "before the latest change"}. Did you mean [[${was.to}]]?`,
@@ -578,6 +728,16 @@ function resolveArticle(V, O, index, a) {
     if (r.problem) say(WARNING, "article-link", `The link [[${w.target}]] ${r.problem}.`);
     else if (r.key) linked.add(r.key);
     else if (r.kind === "article" && !a.articleLinks.includes(r.id)) a.articleLinks.push(r.id);
+  }
+  for (const x of p.live) {
+    if (!x.problem && resolveLink(V, O, index, x.target).kind === "article") continue; // ![[another article]]: a link
+    const part = livePart(V, O, index, x);
+    if (part.key) linked.add(part.key);
+    if (!part.problem) continue;
+    if (part.missing) ask.add(x.target.split("#")[0].trim().toLowerCase());
+    const was = part.missing ? formerOf(V, O, index, x.target) : null;
+    say(WARNING, "article-live", was && was.key ? `${part.problem} ${was.name} was called that ${was.until ? `until ${was.until}` : "before the latest change"}. Did you mean [[${was.to}]]?` : part.problem,
+      was && was.key ? was.key : "", was && was.key ? { from: x.target, to: was.to } : null);
   }
   for (const href of p.links) {
     const h = href.trim();
@@ -604,6 +764,31 @@ function resolveArticle(V, O, index, a) {
     const size = (index.assets[found.path] || {}).size || 0;
     if (size > PICTURE_WARN) say(WARNING, "article-picture", `The picture ${img.ref} is ${(size / 1048576).toFixed(1)} MB: make it smaller than 1 MB, so the page stays quick.`);
   }
+  for (const name of p.labels) {
+    const low = name.toLowerCase();
+    if (names(V, O).byName.has(low) || articleKey(index, name)) continue;
+    ask.add(low);
+    const was = formerOf(V, O, index, name);
+    if (was && was.key) {
+      const now = nameOf(V, O, was.key), to = /^\p{Ll}/u.test(name) && /^\p{Lu}[^\p{Lu}]*$/u.test(now) ? now[0].toLowerCase() + now.slice(1) : now;
+      say(WARNING, "article-old-name", `A diagram says "${name}". That was a name of ${now}${was.until ? ` until ${was.until}` : " before the latest change"}.`, was.key,
+        /^[\p{L}\p{N} ,.'’-]+$/u.test(to) ? { from: name, to, diagram: true } : null);
+    }
+  }
+  if ((index.tables || []).length) for (const name of p.columns) {
+    const low = name.toLowerCase();
+    if (dataNames(index).has(low)) continue;
+    ask.add(`data:${low}`);
+    const was = (index.former || {})[`data:${low}`];
+    if (was) say(WARNING, "article-old-name", `It uses ${name}, ${was.table ? "a table" : `a column of ${was.where}`} that the data had ${was.until ? `until ${was.until}` : "before the latest change"}. Look up what it is called now, and correct the query or the text.`);
+  }
+  const sources = new Set(a.footnotes.flatMap((n) => n.refs.map((x) => x.key)));
+  for (const key of sources) {
+    const record = sourceByKey(V.s, key), next = record && replacementFor(V.s, record, a.path);
+    if (next && !sources.has(next.key)) say(WARNING, "source-replaced", `It rests on ${shortName(record)}, and ${shortName(next)} came in its place. Does it still hold?`);
+    if (!record) say(WARNING, "source-unknown", `It names the source @${key}, and there is no sources/${key}.md.`);
+  }
+  if (ask.size) a.ask = [...ask].sort(); else delete a.ask;
   a.links = [...linked].sort();
   for (const b of p.bold) {
     const name = b.trim().replace(/[.,:;!?]+$/, "");
@@ -706,10 +891,11 @@ export function checkArticles(V, O, index) {
 
 // -- rendering ------------------------------------------------------------------------------------------------------
 
-/** The article `id` (its file's `text`) as HTML for a page: {html, lead, rest, toc: [{level, text, id}], math, mermaid}.
+/** The article `id` (its file's `text`) as HTML for a page: {html, lead, rest, toc: [{level, text, id}], math, mermaid,
+ * shows: the entities in its live parts}.
  * ctx: {href(key) the page of a term, class or module, articleHref(id), assetHref(path), self (the key of the page it is
  * on: not linked)}; what has no address is shown as text. Formulas are rendered here (KaTeX); diagrams are left for Mermaid in the browser (pre.mermaid). For an
- * article inside another page (a term's): ctx.dropTitle leaves out a first # heading, ctx.shift moves headings down
+ * article inside another page (a term's): ctx.sections adds `sections`, its text for the search; ctx.parts numbers the blocks a reader can change (data-part) and adds `parts`, their Markdown; ctx.dropTitle leaves out a first # heading, ctx.shift moves headings down
  * (1: # becomes h2) and ctx.idPrefix starts their ids; `lead` is the HTML before the second section, `rest` the
  * remainder, to fold. */
 export function renderArticle(V, O, index, id, text, ctx = {}) {
@@ -725,12 +911,73 @@ export function renderArticle(V, O, index, id, text, ctx = {}) {
   if (ctx.shift) {
     for (const t of tokens) if (t.type === "heading_open" || t.type === "heading_close") t.tag = `h${Math.min(6, Number(t.tag.slice(1)) + ctx.shift)}`;
   }
+  const parts = ctx.parts ? partsOfText(tokens, fm.body) : null;
   // The lead: up to the second heading at the top (the first, when the text comes before any heading).
   const heads = tokens.map((t, i) => (t.type === "heading_open" && t.level === 0 ? i : -1)).filter((i) => i >= 0);
   const cut = heads.length ? (heads[0] > 0 ? heads[0] : heads[1] ?? tokens.length) : tokens.length;
   const lead = m.renderer.render(tokens.slice(0, cut), m.options, env);
   const rest = cut < tokens.length ? m.renderer.render(tokens.slice(cut), m.options, env) : "";
-  return { html: lead + rest, lead, rest, toc: out.toc, math: out.math, mermaid: out.mermaid };
+  return { html: lead + rest, lead, rest, toc: out.toc, math: out.math, mermaid: out.mermaid, shows: [...(env.shows || [])],
+    ...(parts ? { parts } : {}), ...(ctx.sections ? { sections: sectionsOf(tokens, env, out.toc) } : {}) };
+}
+
+/** A source's text (Markdown, as an article's) as HTML for its page. */
+export function renderNote(V, O, index, text, ctx = {}) {
+  const env = { V, O, index, article: { path: "", id: "" }, ctx, lang: V.s.defaultLanguage, main: "", linked: new Set(), mentions: new Set(), ids: new Set(), unlinked: new Set(), docId: "note", idPrefix: "note-" };
+  return md().render(text, env);
+}
+
+/** What a reader can change on the article's page: the blocks of the text itself, not a picture, diagram or live part. */
+const PARTS = new Set(["paragraph_open", "heading_open", "bullet_list_open", "ordered_list_open", "table_open", "blockquote_open"]);
+const partAttr = (t) => (t.attrGet("data-part") ? ` data-part="${esc(t.attrGet("data-part"))}"` : "");
+
+/** Numbers those blocks (data-part), and gives their Markdown as it is in the file: [text]. */
+function partsOfText(tokens, body) {
+  const lines = body.split("\n"), out = [];
+  for (const [i, t] of tokens.entries()) {
+    if (t.level !== 0 || !t.map || !PARTS.has(t.type)) continue;
+    const kids = t.type === "paragraph_open" ? tokens[i + 1].children || [] : [];
+    if (kids.length && kids.every((c) => c.type === "image" || (c.type === "wikilink" && c.meta.embed))) continue; // a picture on its own
+    t.attrSet("data-part", String(out.length));
+    const own = lines.slice(t.map[0], t.map[1]);
+    while (own.length && !own[own.length - 1].trim()) own.pop();
+    out.push(own.join("\n"));
+  }
+  return out;
+}
+
+const TAGS = /<[^>]*>/g;
+const ENTITIES = { "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#39;": "'" };
+
+/** The words a reader sees in an inline token's children, for the website's search: links as they are shown, pictures
+ * by their text (a caption is a text of its own); without formulas and footnote numbers. */
+function shownText(children, env) {
+  return (children || []).map((c) => {
+    if (c.type === "text" || c.type === "mention" || c.type === "code_inline") return c.content;
+    if (c.type === "softbreak" || c.type === "hardbreak") return " ";
+    if (c.type === "source_ref") return c.meta.refs.map((x) => sourceSays(x, env.V)).join("; ");
+    if (c.type === "image") return ` ${textOf(c.children)} `;
+    if (c.type !== "wikilink") return "";
+    if (c.meta.embed) return /^\d+(x\d+)?$/.test(c.meta.text || "") ? "" : ` ${c.meta.text || ""} `;
+    return wikilinkHtml(c.meta, env).replace(TAGS, "").replace(/&(amp|lt|gt|quot|#39);/g, (m) => ENTITIES[m]);
+  }).join("");
+}
+
+/** The text of a rendered article by section, for the website's search: [{h: heading, a: its id on the page, t: text}],
+ * the text before the first heading first. toc: the headings as they were rendered. Without code and diagrams. */
+function sectionsOf(tokens, env, toc) {
+  const out = [{ h: "", a: "", t: "" }];
+  let heading = 0;
+  for (let i = 0; i < tokens.length; i++) {
+    const t = tokens[i];
+    if (t.type === "heading_open") {
+      const { text, id } = toc[heading++];
+      out.push({ h: text, a: id, t: "" });
+      i++; // its text is the heading
+    } else if (t.type === "inline") out[out.length - 1].t += shownText(t.children, env) + " ";
+    else if (t.type === "td_close" || t.type === "th_close") out[out.length - 1].t += "· ";
+  }
+  return out.map((s) => ({ ...s, t: s.t.replace(/\s+/g, " ").replace(/(· )+/g, "· ").replace(/[ ·]+$/, "").trim() })).filter((s) => s.h || s.t);
 }
 
 // ![alt](address "title"): the address may have ( ) in it, the title goes on to its quote
@@ -739,15 +986,32 @@ const PICTURE_LINK = /!\[([^\]]*)\]\(\s*(?:<[^>\n]*>|(?:[^\s()]|\([^\s()]*\))*)(
 // -- for AI ---------------------------------------------------------------------------------------------------------
 
 /** The article as Markdown for an AI assistant: its title as a heading, links to terms as "Name (prefix:id)", links to
- * articles as their title, pictures as their alt text; formulas stay LaTeX and diagrams Mermaid. {title, text}. */
-export function articleText(V, O, index, id, text) {
+ * articles as their title, live parts filled in, pictures as their alt text; formulas stay LaTeX and diagrams Mermaid. {title, text}.
+ * `links`: ordinary Markdown for other tools instead: a link to a term goes to its IRI, one to an article or a picture to its
+ * path in the project, as /articles/shipping/pallets.md, and pictures stay. */
+export function articleText(V, O, index, id, text, { links = false } = {}) {
   const article = index.articles.find((a) => a.id === id);
   if (!article) return null;
-  const body = readFrontMatter(text).body;
+  const body = fillLive(V, O, index, readFrontMatter(text).body, article.lang);
   const out = [];
   let fence = "";
-  const read = (text) => text
-      .replace(/!\[\[([^[\]\n|]+)(?:\|([^[\]\n]*))?\]\]/g, (m, ref, alt) => (alt && !/^\d+(x\d+)?$/.test(alt) ? `[Picture: ${alt}]` : "[Picture]"))
+  const sources = (text) => text.replace(/(?<!`)\[(\s*@(?:[^[\]\\\n]|\\.)*)\](?![[(`])/g, (m, inner) => {
+    const refs = readRefs(inner);
+    return refs && refs.some((x) => sourceByKey(V.s, x.key)) ? `(source: ${refs.map((x) => sourceSays(x, V)).join("; ")})` : m;
+  });
+  const read = (text) => (links ? asLinks(sources(text)) : asWords(sources(text)));
+  const asLinks = (text) => text.replace(/(!?)\[\[([^[\]\n]+)\]\]/g, (m, embed, inner) => {
+    const { target, text: shown } = splitLink(inner);
+    const picture = embed ? assetPath(index, article.path, target, { embed: true }) : {};
+    if (picture.path) return `![${/^\d+(x\d+)?$/.test(shown || "") ? "" : shown || ""}](/${encodeURI(picture.path)})`;
+    const r = resolveLink(V, O, index, target);
+    if (r.key) return `[${shown || shownName(V, O, r.key, target)}](${r.key})`;
+    const other = r.kind === "article" && index.articles.find((a) => a.id === r.id);
+    if (other) return `[${shown || other.title}](/${encodeURI(other.path)})`;
+    return r.kind === "table" ? `${shown || r.title} (${r.column ? "column" : "table"} ${r.name})` : shown || target;
+  });
+  const asWords = (text) => text
+      .replace(/!\[\[([^[\]\n|]+)(?:\|([^[\]\n]*))?\]\]/g, (m, ref, alt) => (resolveLink(V, O, index, ref).kind ? m.slice(1) : alt && !/^\d+(x\d+)?$/.test(alt) ? `[Picture: ${alt}]` : "[Picture]"))
       .replace(PICTURE_LINK, (m, alt, title) => {
         const caption = (title || "").slice(1, -1).replace(/\\(["'])/g, "$1");
         return alt || caption ? `[Picture: ${[alt, caption].filter(Boolean).join(". ")}]` : "[Picture]";

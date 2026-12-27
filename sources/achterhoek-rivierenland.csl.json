@@ -1,0 +1,23 @@
+[
+ {
+  "id": "achterhoek-rivierenland",
+  "type": "article-newspaper",
+  "title": "Achterhoek-Rivierenland",
+  "genre": "news article",
+  "publisher": "Treinreiziger.nl",
+  "language": "nl",
+  "URL": "https://www.treinreiziger.nl/achterhoek-rivierenland-meer-verbindingen-en-toilet-in-trein/",
+  "issued": {
+   "date-parts": [
+    [
+     2024,
+     10,
+     16
+    ]
+   ]
+  },
+  "custom": {
+   "kind": "article"
+  }
+ }
+]

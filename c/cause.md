@@ -9,4 +9,4 @@ What brought about a disruption.
 - It is related to Communicated cause, Disruption and Statistical cause.
 - In the ontology it is the class Cause.
 - Also called: cause of disruption, disruption cause.
-- Source: https://www.rijdendetreinen.nl/en/open-data/disruptions.
+- Source: Open data about train disruptions, Rijden de Treinen, data set.

@@ -6,4 +6,4 @@ A station of the largest class, where many intercity and local trains meet.
 
 - Mega station is a kind of Station type.
 - Code: megastation (Station type codes).
-- Source: https://www.rijdendetreinen.nl/en/open-data/stations.
+- Source: Open data about railway stations, Rijden de Treinen, data set.

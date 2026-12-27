@@ -8,4 +8,4 @@ A station in the timetable of one train service, with the times and the platform
 - It is related to Arrival, Cancellation, Departure, Platform, Station and Train service.
 - In the ontology it is the class Stop.
 - Also called: scheduled stop, train stop.
-- Source: https://www.rijdendetreinen.nl/en/open-data/train-archive.
+- Source: Open data about train services, Rijden de Treinen, data set.

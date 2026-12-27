@@ -10,4 +10,4 @@ The number of minutes that a train arrives or leaves after the time in the timet
 - Also called: lateness.
 - Usage: Leave out cancelled stops before you count or take an average, because the source gives them a delay of 0.
 - Usage: Say from how many minutes on you call a train late, because no single number is right for every question.
-- Source: https://www.rijdendetreinen.nl/en/open-data/train-archive.
+- Source: Open data about train services, Rijden de Treinen, data set.

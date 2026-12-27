@@ -1,0 +1,21 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@graph": [
+    {
+      "@id": "https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/more-gel-trains",
+      "@type": "dcterms:BibliographicResource",
+      "dcterms:bibliographicCitation": "Meer geltreinen om gladde sporen te bestrijden, Treinreiziger.nl, news article, 29 September 2017",
+      "dcterms:date": "2017-09-29",
+      "dcterms:language": "nl",
+      "dcterms:publisher": "Treinreiziger.nl",
+      "dcterms:title": "Meer geltreinen om gladde sporen te bestrijden",
+      "dcterms:type": "news article",
+      "schema:url": {
+        "@id": "https://www.treinreiziger.nl/meer-geltreinen-om-gladde-sporen-bestrijden/"
+      }
+    }
+  ]
+}

@@ -8,4 +8,4 @@ The dropping of an arrival or a departure that was in the timetable.
 - It is related to Delay and Stop.
 - Also called: cancelled stop.
 - Usage: Say whether you count stops or whole train services, because a train service can be cancelled for a part of its stops.
-- Source: https://www.rijdendetreinen.nl/en/open-data/train-archive.
+- Source: Open data about train services, Rijden de Treinen, data set.

@@ -1,0 +1,12 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix schema: <https://schema.org/> .
+
+<https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/first-winter-weather>
+    a dcterms:BibliographicResource ;
+    dcterms:title "Winterweer verstoort treinverkeer voor eerste keer in najaar" ;
+    dcterms:bibliographicCitation "Winterweer verstoort treinverkeer voor eerste keer in najaar, Treinreiziger.nl, news article, 20 November 2025" ;
+    dcterms:date "2025-11-20" ;
+    dcterms:language "nl" ;
+    dcterms:publisher "Treinreiziger.nl" ;
+    dcterms:type "news article" ;
+    schema:url <https://www.treinreiziger.nl/winterweer-verstoort-treinverkeer-voor-eerste-keer-in-najaar/> .

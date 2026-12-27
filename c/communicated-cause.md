@@ -6,4 +6,4 @@ The last cause of a disruption that passengers were told.
 
 - Communicated cause is a top term of Disruptions and causes.
 - It is related to Cause and Statistical cause.
-- Source: https://www.rijdendetreinen.nl/en/open-data/disruptions.
+- Source: Open data about train disruptions, Rijden de Treinen, data set.

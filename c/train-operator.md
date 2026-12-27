@@ -10,4 +10,4 @@ The company, or the brand of several companies, that runs a train service.
 - In the ontology it is the class Train operator.
 - Also called: railway company, railway undertaking.
 - Example: NS, Arriva.
-- Source: https://www.rijdendetreinen.nl/en/open-data/train-archive.
+- Source: Open data about train services, Rijden de Treinen, data set.

@@ -10,7 +10,7 @@ rail:communicated-cause
         "Gemelde oorzaak"@nl ;
     skos:definition "The last cause of a disruption that passengers were told."@en,
         "De laatste oorzaak van een verstoring die aan reizigers is gemeld."@nl ;
-    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/disruptions> ;
+    dcterms:source <https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/disruption-files> ;
     skos:related rail:cause,
         rail:statistical-cause ;
     skos:topConceptOf rail:disruptions ;

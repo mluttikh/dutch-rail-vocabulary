@@ -1,0 +1,1 @@
+TermloomShard("t/mi",{"middle":[1,26],"midnight":[32,33,34],"million":[32],"min":[0,25,38],"minder":[20,22],"minuten":[19,20,21,22,23,24],"minutes":[0,1,3,4,5,9,10,11,12,13,14,27,31,36],"mis":[22],"miss":[12],"misschien":[22],"mistake":[11]});

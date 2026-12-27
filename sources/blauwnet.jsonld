@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@graph": [
+    {
+      "@id": "https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/blauwnet",
+      "@type": "dcterms:BibliographicResource",
+      "dcterms:bibliographicCitation": "Blauwnet – openbaar vervoer Overijssel, read 26 December 2026",
+      "dcterms:language": "nl",
+      "dcterms:title": "Blauwnet – openbaar vervoer Overijssel",
+      "dcterms:type": "web page",
+      "schema:url": {
+        "@id": "https://www.blauwnet.nl/"
+      }
+    }
+  ]
+}

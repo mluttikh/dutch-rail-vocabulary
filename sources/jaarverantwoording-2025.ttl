@@ -1,0 +1,11 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix schema: <https://schema.org/> .
+
+<https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/jaarverantwoording-2025>
+    a dcterms:BibliographicResource ;
+    dcterms:title "Jaarverantwoording 2025" ;
+    dcterms:bibliographicCitation "Jaarverantwoording 2025, NS, annual report" ;
+    dcterms:language "nl" ;
+    dcterms:publisher "NS" ;
+    dcterms:type "annual report" ;
+    schema:url <https://zoek.officielebekendmakingen.nl/blg-1249855.pdf> .

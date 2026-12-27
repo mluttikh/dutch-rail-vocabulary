@@ -9,4 +9,4 @@ The short code that the Dutch railways use for a station.
 - Also called: station abbreviation.
 - Usage: Look at the date too when you compare years, because a code can pass to another station.
 - Example: UT for Utrecht Centraal, RTD for Rotterdam Centraal.
-- Source: https://www.rijdendetreinen.nl/en/open-data/stations.
+- Source: Open data about railway stations, Rijden de Treinen, data set.

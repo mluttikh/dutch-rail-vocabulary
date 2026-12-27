@@ -37,7 +37,12 @@
  "history": {},
  "sources": [
   {
-   "url": "https://www.rijdendetreinen.nl/en/open-data/stations"
+   "url": "https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/stations-list",
+   "title": "Open data about railway stations",
+   "line": "Open data about railway stations, Rijden de Treinen, data set",
+   "place": "",
+   "read": "https://www.rijdendetreinen.nl/en/open-data/stations",
+   "words": "@stations-list"
   }
  ],
  "status": "draft",

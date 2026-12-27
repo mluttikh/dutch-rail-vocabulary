@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@graph": [
+    {
+      "@id": "https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/train-archive",
+      "@type": "dcterms:BibliographicResource",
+      "dcterms:bibliographicCitation": "Open data about train services, Rijden de Treinen, data set",
+      "dcterms:publisher": "Rijden de Treinen",
+      "dcterms:title": "Open data about train services",
+      "dcterms:type": "data set",
+      "schema:url": {
+        "@id": "https://www.rijdendetreinen.nl/en/open-data/train-archive"
+      }
+    }
+  ]
+}

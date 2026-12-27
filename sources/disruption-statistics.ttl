@@ -1,0 +1,10 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix schema: <https://schema.org/> .
+
+<https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/disruption-statistics>
+    a dcterms:BibliographicResource ;
+    dcterms:title "How are disruption statistics calculated?" ;
+    dcterms:bibliographicCitation "How are disruption statistics calculated?, Rijden de Treinen" ;
+    dcterms:publisher "Rijden de Treinen" ;
+    dcterms:type "web page" ;
+    schema:url <https://www.rijdendetreinen.nl/en/statistics/explanation> .

@@ -6,4 +6,4 @@ A station on the part of the railway where a disruption is.
 
 - Affected station is a top term of Disruptions and causes.
 - It is related to Disruption.
-- Source: https://www.rijdendetreinen.nl/en/open-data/disruptions.
+- Source: Open data about train disruptions, Rijden de Treinen, data set.

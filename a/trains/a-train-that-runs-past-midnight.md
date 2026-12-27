@@ -57,6 +57,4 @@ A change of number is rarer: 80,000 train services, or 2 in 100.
 | How busy is a station between midnight and one? | the time at the stop |
 | Which trains did a disruption hit? | the time at the stop |
 
-You find both in the table [[data:fct_train_stop]]. Rijden de Treinen gives the same rule for its own files[^rdt].
-
-[^rdt]: Rijden de Treinen, [train archive](https://www.rijdendetreinen.nl/en/open-data/train-archive), under *Service date*.
+You find both in the table [[data:fct_train_stop]]. Rijden de Treinen gives the same rule for its own files[@train-archive, under Service date].

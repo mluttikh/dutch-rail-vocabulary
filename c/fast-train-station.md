@@ -6,4 +6,4 @@ A station where fast trains stop, but no intercity trains, and that isn't meant 
 
 - Fast train station is a kind of Station type.
 - Code: sneltreinstation (Station type codes).
-- Source: https://www.rijdendetreinen.nl/en/open-data/stations.
+- Source: Open data about railway stations, Rijden de Treinen, data set.

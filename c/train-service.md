@@ -10,5 +10,5 @@ One run of a train along its stops on one service date.
 - Also called: train run.
 - Usage: Count train services, not train numbers, for the number of trains, because a train can change its number along the way.
 - Example: The Sprinter from Den Haag Centraal that leaves at 7:02 on 23 October 2025.
-- Source: https://www.rijdendetreinen.nl/en/open-data/train-archive.
+- Source: Open data about train services, Rijden de Treinen, data set.
 - Not to be confused with: Train number.

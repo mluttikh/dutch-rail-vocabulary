@@ -9,4 +9,4 @@ The kind of service that a train offers, by how often it stops and how far it go
 - In the ontology it is the class Train type.
 - Also called: kind of train, service type.
 - Example: Sprinter, Intercity, Nightjet.
-- Source: https://www.rijdendetreinen.nl/en/open-data/train-archive.
+- Source: Open data about train services, Rijden de Treinen, data set.

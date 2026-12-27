@@ -7,20 +7,23 @@
 //   loadRest(names)   load these too, one after another, while nothing else happens
 
 const PARTS = {
-  article: () => import("./articleview.js?v=0a524bbcc8"),
-  articles: () => import("./articles.js?v=0a524bbcc8"), // Markdown and formulas
-  board: () => import("./boardview.js?v=0a524bbcc8"),
-  mapping: () => import("./mappingview.js?v=0a524bbcc8"),
-  module: () => import("./moduleview.js?v=0a524bbcc8"), // a module's page, and making a new one
-  ontology: () => import("./ontologyview.js?v=0a524bbcc8"),
-  quickadd: () => import("./quickaddview.js?v=0a524bbcc8"), // opened by nav.js addTerm
-  review: () => import("./reviewroomview.js?v=0a524bbcc8"),
-  rules: () => import("./termrulesview.js?v=0a524bbcc8"),
-  settings: () => import("./settingsview.js?v=0a524bbcc8"),
-  sheet: () => import("./sheet.js?v=0a524bbcc8"),
-  table: () => import("./tableview.js?v=0a524bbcc8"),
-  term: () => import("./termview.js?v=0a524bbcc8"),
-  workbook: () => import("./workbook.js?v=0a524bbcc8"),
+  article: () => import("./articleview.js?v=ee42179532"),
+  articles: () => import("./articles.js?v=ee42179532"), // Markdown and formulas
+  board: () => import("./boardview.js?v=ee42179532"),
+  mapping: () => import("./mappingview.js?v=ee42179532"),
+  module: () => import("./moduleview.js?v=ee42179532"), // a module's page, and making a new one
+  ontology: () => import("./ontologyview.js?v=ee42179532"),
+  quickadd: () => import("./quickaddview.js?v=ee42179532"), // opened by nav.js addTerm
+  replaced: () => import("./replacedview.js?v=ee42179532"), // what still rests on a source that was replaced
+  review: () => import("./reviewroomview.js?v=ee42179532"),
+  rules: () => import("./termrulesview.js?v=ee42179532"),
+  settings: () => import("./settingsview.js?v=ee42179532"),
+  sheet: () => import("./sheet.js?v=ee42179532"),
+  source: () => import("./sourceview.js?v=ee42179532"), // the project's sources: the list, and the form of one
+  suggestion: () => import("./suggestionview.js?v=ee42179532"), // a reader's suggestion, to accept or decline
+  table: () => import("./tableview.js?v=ee42179532"),
+  term: () => import("./termview.js?v=ee42179532"),
+  workbook: () => import("./workbook.js?v=ee42179532"),
 };
 /** @typedef {typeof PARTS} Parts */
 

@@ -1,0 +1,1 @@
+TermloomShard("t/we",{"weather":[25,29,38,40],"website":[8,15,16],"week":[17],"weeks":[1],"weg":[21],"weggelaten":[21],"weighs":[12],"welke":[24],"went":[3,8,13,33,37],"werd":[23],"were":[0,2,4,5,8,26,27,32,34],"wet":[27]});

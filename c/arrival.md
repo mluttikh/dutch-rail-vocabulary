@@ -6,4 +6,4 @@ The moment a train service comes to a stand at a stop. The first stop of a train
 
 - Arrival is a top term of Trains and stations.
 - It is related to Arrival delay and Stop.
-- Source: https://www.rijdendetreinen.nl/en/open-data/train-archive.
+- Source: Open data about train services, Rijden de Treinen, data set.

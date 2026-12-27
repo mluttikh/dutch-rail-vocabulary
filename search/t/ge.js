@@ -1,0 +1,1 @@
+TermloomShard("t/ge",{"geen":[20,21,24],"gegevens":[19,24],"gel":[27],"geltreinen":[29],"gemiddelde":[21],"geplande":[21],"germany":[16],"gestrand":[29],"get":[11,15],"geteld":[21],"gewoonlijk":[21]});

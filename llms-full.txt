@@ -58,7 +58,7 @@ A station on the part of the railway where a disruption is.
 
 - Affected station is a top term of Disruptions and causes.
 - It is related to Disruption.
-- Source: https://www.rijdendetreinen.nl/en/open-data/disruptions.
+- Source: Open data about train disruptions, Rijden de Treinen, data set.
 
 ## Amended timetable for bad weather
 
@@ -97,7 +97,7 @@ The moment a train service comes to a stand at a stop. The first stop of a train
 
 - Arrival is a top term of Trains and stations.
 - It is related to Arrival delay and Stop.
-- Source: https://www.rijdendetreinen.nl/en/open-data/train-archive.
+- Source: Open data about train services, Rijden de Treinen, data set.
 
 ## Arrival delay
 
@@ -107,7 +107,7 @@ The delay of an arrival.
 
 - Arrival delay is a kind of Delay.
 - It is related to Arrival.
-- Source: https://www.rijdendetreinen.nl/en/open-data/train-archive.
+- Source: Open data about train services, Rijden de Treinen, data set.
 
 ## Blauwnet
 
@@ -157,7 +157,7 @@ The dropping of an arrival or a departure that was in the timetable.
 - It is related to Delay and Stop.
 - Also called: cancelled stop.
 - Usage: Say whether you count stops or whole train services, because a train service can be cancelled for a part of its stops.
-- Source: https://www.rijdendetreinen.nl/en/open-data/train-archive.
+- Source: Open data about train services, Rijden de Treinen, data set.
 
 ## Cause
 
@@ -170,7 +170,7 @@ What brought about a disruption.
 - It is related to Communicated cause, Disruption and Statistical cause.
 - In the ontology it is the class Cause.
 - Also called: cause of disruption, disruption cause.
-- Source: https://www.rijdendetreinen.nl/en/open-data/disruptions.
+- Source: Open data about train disruptions, Rijden de Treinen, data set.
 
 ## Cause not yet known
 
@@ -199,7 +199,7 @@ The last cause of a disruption that passengers were told.
 
 - Communicated cause is a top term of Disruptions and causes.
 - It is related to Cause and Statistical cause.
-- Source: https://www.rijdendetreinen.nl/en/open-data/disruptions.
+- Source: Open data about train disruptions, Rijden de Treinen, data set.
 
 ## Copper theft
 
@@ -270,7 +270,7 @@ The number of minutes that a train arrives or leaves after the time in the timet
 - Also called: lateness.
 - Usage: Leave out cancelled stops before you count or take an average, because the source gives them a delay of 0.
 - Usage: Say from how many minutes on you call a train late, because no single number is right for every question.
-- Source: https://www.rijdendetreinen.nl/en/open-data/train-archive.
+- Source: Open data about train services, Rijden de Treinen, data set.
 
 ## Departure
 
@@ -280,7 +280,7 @@ The moment a train service leaves a stop. The last stop of a train service has n
 
 - Departure is a top term of Trains and stations.
 - It is related to Departure delay and Stop.
-- Source: https://www.rijdendetreinen.nl/en/open-data/train-archive.
+- Source: Open data about train services, Rijden de Treinen, data set.
 
 ## Departure delay
 
@@ -290,7 +290,7 @@ The delay of a departure.
 
 - Departure delay is a kind of Delay.
 - It is related to Departure.
-- Source: https://www.rijdendetreinen.nl/en/open-data/train-archive.
+- Source: Open data about train services, Rijden de Treinen, data set.
 
 ## Deployment of security staff
 
@@ -313,7 +313,7 @@ A problem on the railway that makes several trains late or cancelled, and that p
 - Also called: service disruption, train disruption.
 - Usage: Don't compare the number of disruptions before and after 2017, because NS then began to announce many more short ones.
 - Usage: Don't look for a disruption behind every late train, because NS only announces one when several trains are affected.
-- Source: https://www.rijdendetreinen.nl/en/open-data/disruptions.
+- Source: Open data about train disruptions, Rijden de Treinen, data set.
 
 ## Disruption duration
 
@@ -325,7 +325,7 @@ The time from the start to the end of a disruption.
 - It is related to Disruption.
 - Usage: Don't add up durations to get a length of time, because disruptions overlap.
 - Usage: Use the median for a typical duration, because a few disruptions last for weeks.
-- Source: https://www.rijdendetreinen.nl/en/open-data/disruptions.
+- Source: Open data about train disruptions, Rijden de Treinen, data set.
 
 ## Disruption elsewhere
 
@@ -441,7 +441,7 @@ A station where trains only stop for special events, such as a football match.
 - Event station is a kind of Station type.
 - Also called: station for special events.
 - Code: facultatiefStation (Station type codes).
-- Source: https://www.rijdendetreinen.nl/en/open-data/stations.
+- Source: Open data about railway stations, Rijden de Treinen, data set.
 
 ## Excessive delay
 
@@ -480,7 +480,7 @@ A station where fast trains stop, but no intercity trains, and passengers are me
 
 - Fast train junction is a kind of Station type.
 - Code: knooppuntSneltreinstation (Station type codes).
-- Source: https://www.rijdendetreinen.nl/en/open-data/stations.
+- Source: Open data about railway stations, Rijden de Treinen, data set.
 
 ## Fast train station
 
@@ -490,7 +490,7 @@ A station where fast trains stop, but no intercity trains, and that isn't meant 
 
 - Fast train station is a kind of Station type.
 - Code: sneltreinstation (Station type codes).
-- Source: https://www.rijdendetreinen.nl/en/open-data/stations.
+- Source: Open data about railway stations, Rijden de Treinen, data set.
 
 ## Fire alarm
 
@@ -559,7 +559,7 @@ A station where intercity trains stop and passengers are meant to change trains.
 - Intercity junction is a kind of Station type.
 - Code: knooppuntIntercitystation (Station type codes).
 - Example: 's-Hertogenbosch.
-- Source: https://www.rijdendetreinen.nl/en/open-data/stations.
+- Source: Open data about railway stations, Rijden de Treinen, data set.
 
 ## Intercity station
 
@@ -569,7 +569,7 @@ A station where intercity trains stop, but that isn't meant for changing trains.
 
 - Intercity station is a kind of Station type.
 - Code: intercitystation (Station type codes).
-- Source: https://www.rijdendetreinen.nl/en/open-data/stations.
+- Source: Open data about railway stations, Rijden de Treinen, data set.
 
 ## Keolis
 
@@ -645,7 +645,7 @@ A station where only local trains stop and passengers are meant to change trains
 
 - Local train junction is a kind of Station type.
 - Code: knooppuntStoptreinstation (Station type codes).
-- Source: https://www.rijdendetreinen.nl/en/open-data/stations.
+- Source: Open data about railway stations, Rijden de Treinen, data set.
 
 ## Local train station
 
@@ -656,7 +656,7 @@ A station where only local trains stop, and that isn't meant for changing trains
 - Local train station is a kind of Station type.
 - Code: stoptreinstation (Station type codes).
 - Example: 's-Hertogenbosch Oost.
-- Source: https://www.rijdendetreinen.nl/en/open-data/stations.
+- Source: Open data about railway stations, Rijden de Treinen, data set.
 
 ## Logistical cause
 
@@ -685,7 +685,7 @@ A station of the largest class, where many intercity and local trains meet.
 
 - Mega station is a kind of Station type.
 - Code: megastation (Station type codes).
-- Source: https://www.rijdendetreinen.nl/en/open-data/stations.
+- Source: Open data about railway stations, Rijden de Treinen, data set.
 
 ## Metro
 
@@ -803,7 +803,7 @@ The numbered place at a station where a train service stops.
 - It is related to Station and Stop.
 - Also called: platform number, track.
 - Example: Platform 5b.
-- Source: https://www.rijdendetreinen.nl/en/open-data/train-archive.
+- Source: Open data about train services, Rijden de Treinen, data set.
 
 ## Points failure
 
@@ -968,7 +968,7 @@ The day in the timetable to which a train service belongs. It stays the same whe
 - It is related to Train service.
 - Also called: schedule date.
 - Example: A train that leaves at 23:59 on 31 July and arrives on 1 August has the service date 31 July.
-- Source: https://www.rijdendetreinen.nl/en/open-data/train-archive.
+- Source: Open data about train services, Rijden de Treinen, data set.
 
 ## Shortage of train traffic controllers
 
@@ -1079,7 +1079,7 @@ The short code that the Dutch railways use for a station.
 - Also called: station abbreviation.
 - Usage: Look at the date too when you compare years, because a code can pass to another station.
 - Example: UT for Utrecht Centraal, RTD for Rotterdam Centraal.
-- Source: https://www.rijdendetreinen.nl/en/open-data/stations.
+- Source: Open data about railway stations, Rijden de Treinen, data set.
 
 ## Station type
 
@@ -1091,7 +1091,7 @@ The class of a station, by the kinds of train that stop there and whether passen
 - It has 8 narrower terms: Event station, Fast train junction, Fast train station, Intercity junction, Intercity station, Local train junction and 2 more.
 - It is related to Station.
 - Also called: station category.
-- Source: https://www.rijdendetreinen.nl/en/open-data/stations.
+- Source: Open data about railway stations, Rijden de Treinen, data set.
 
 ## Statistical cause
 
@@ -1102,7 +1102,7 @@ The most precise cause that was given during a disruption, kept for counting.
 - Statistical cause is a top term of Disruptions and causes.
 - It is related to Cause and Communicated cause.
 - Usage: Count by this cause, because the communicated cause sometimes ends as something general, such as an earlier disruption.
-- Source: https://www.rijdendetreinen.nl/en/open-data/disruptions.
+- Source: Open data about train disruptions, Rijden de Treinen, data set.
 
 ## Stop
 
@@ -1114,7 +1114,7 @@ A station in the timetable of one train service, with the times and the platform
 - It is related to Arrival, Cancellation, Departure, Platform, Station and Train service.
 - In the ontology it is the class Stop.
 - Also called: scheduled stop, train stop.
-- Source: https://www.rijdendetreinen.nl/en/open-data/train-archive.
+- Source: Open data about train services, Rijden de Treinen, data set.
 
 ## Stranded train
 
@@ -1248,7 +1248,7 @@ The number that the railways and passengers use for a train on one day.
 - Train number is a top term of Trains and stations.
 - It is related to Train service.
 - Usage: Use the train service to count or follow trains, because its train number can change along the way.
-- Source: https://www.rijdendetreinen.nl/en/open-data/train-archive.
+- Source: Open data about train services, Rijden de Treinen, data set.
 - Not to be confused with: Train service.
 
 ## Train operator
@@ -1263,7 +1263,7 @@ The company, or the brand of several companies, that runs a train service.
 - In the ontology it is the class Train operator.
 - Also called: railway company, railway undertaking.
 - Example: NS, Arriva.
-- Source: https://www.rijdendetreinen.nl/en/open-data/train-archive.
+- Source: Open data about train services, Rijden de Treinen, data set.
 
 ## Train service
 
@@ -1277,7 +1277,7 @@ One run of a train along its stops on one service date.
 - Also called: train run.
 - Usage: Count train services, not train numbers, for the number of trains, because a train can change its number along the way.
 - Example: The Sprinter from Den Haag Centraal that leaves at 7:02 on 23 October 2025.
-- Source: https://www.rijdendetreinen.nl/en/open-data/train-archive.
+- Source: Open data about train services, Rijden de Treinen, data set.
 - Not to be confused with: Train number.
 
 ## Train type
@@ -1291,7 +1291,7 @@ The kind of service that a train offers, by how often it stops and how far it go
 - In the ontology it is the class Train type.
 - Also called: kind of train, service type.
 - Example: Sprinter, Intercity, Nightjet.
-- Source: https://www.rijdendetreinen.nl/en/open-data/train-archive.
+- Source: Open data about train services, Rijden de Treinen, data set.
 
 ## Tree on the track
 

@@ -52,16 +52,16 @@ $$
 
 Everything above counts *arrivals*: a full intercity in the rush hour weighs as much as a nearly empty train at
 night. NS counts *journeys* of passengers: the share that arrives at its destination with less than so many
-minutes of delay[^ns2024]. That can be much worse. A train that is 4 minutes late may make you miss a connection, and
+minutes of delay[@jaarverantwoording-2024]. That can be much worse. A train that is 4 minutes late may make you miss a connection, and
 then you are half an hour late.
 
 ## The official figures changed their limit
 
 | Year | Limits | Journeys on time |
 |---|---|---:|
-| 2024[^ns2024] | 5 minutes | 89.4% |
+| 2024[@jaarverantwoording-2024] | 5 minutes | 89.4% |
 | | 15 minutes | 97.1% |
-| 2025[^ns2025] | 3 minutes | 85.5% |
+| 2025[@jaarverantwoording-2025] | 3 minutes | 85.5% |
 | | 10 minutes | 95.3% |
 
 From 89.4% to 85.5% looks like a bad year. It isn't: the limit became stricter. With the same limit, our own count
@@ -79,6 +79,3 @@ of arrivals went up, from 94.3% in 2024 to 95.2% in 2025.
 4. The period.
 
 A last limit of this data: a delay of 0 can also be a train that was early. The source doesn't tell the two apart.
-
-[^ns2024]: NS, [Jaarverantwoording 2024](https://zoek.officielebekendmakingen.nl/blg-1195009.pdf), in Dutch.
-[^ns2025]: NS, [Jaarverantwoording 2025](https://zoek.officielebekendmakingen.nl/blg-1249855.pdf), in Dutch.

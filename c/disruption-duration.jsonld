@@ -33,7 +33,7 @@
     }
    ],
    "dcterms:source": {
-    "@id": "https://www.rijdendetreinen.nl/en/open-data/disruptions"
+    "@id": "https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/disruption-files"
    },
    "cmns-av:usageNote": [
     {

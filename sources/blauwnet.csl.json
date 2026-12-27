@@ -1,0 +1,22 @@
+[
+ {
+  "id": "blauwnet",
+  "type": "webpage",
+  "title": "Blauwnet – openbaar vervoer Overijssel",
+  "genre": "web page",
+  "language": "nl",
+  "URL": "https://www.blauwnet.nl/",
+  "accessed": {
+   "date-parts": [
+    [
+     2026,
+     12,
+     26
+    ]
+   ]
+  },
+  "custom": {
+   "kind": "webpage"
+  }
+ }
+]

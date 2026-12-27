@@ -6,4 +6,4 @@ The delay of an arrival.
 
 - Arrival delay is a kind of Delay.
 - It is related to Arrival.
-- Source: https://www.rijdendetreinen.nl/en/open-data/train-archive.
+- Source: Open data about train services, Rijden de Treinen, data set.

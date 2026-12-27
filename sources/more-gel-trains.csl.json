@@ -1,0 +1,23 @@
+[
+ {
+  "id": "more-gel-trains",
+  "type": "article-newspaper",
+  "title": "Meer geltreinen om gladde sporen te bestrijden",
+  "genre": "news article",
+  "publisher": "Treinreiziger.nl",
+  "language": "nl",
+  "URL": "https://www.treinreiziger.nl/meer-geltreinen-om-gladde-sporen-bestrijden/",
+  "issued": {
+   "date-parts": [
+    [
+     2017,
+     9,
+     29
+    ]
+   ]
+  },
+  "custom": {
+   "kind": "article"
+  }
+ }
+]

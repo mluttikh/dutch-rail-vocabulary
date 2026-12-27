@@ -35,7 +35,7 @@
     }
    ],
    "dcterms:source": {
-    "@id": "https://www.rijdendetreinen.nl/en/open-data/stations"
+    "@id": "https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/stations-list"
    },
    "skos:example": {
     "@value": "'s-Hertogenbosch.",

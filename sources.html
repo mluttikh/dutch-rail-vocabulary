@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sources · Dutch Rail Vocabulary</title>
+<link rel="stylesheet" href="assets/tokens.css?v=ee42179532">
+<link rel="stylesheet" href="assets/style.css?v=ee42179532">
+<script>(function () {
+  var root = document.documentElement, dark = [], locked = false;
+  root.classList.add("js");
+  for (var i = 0; i < document.styleSheets.length; i++) {
+    var sheet = document.styleSheets[i], rules;
+    try { rules = sheet.cssRules; } catch (e) { locked = locked || /(tokens|style|site|editor)\.css/.test(sheet.href); continue; }
+    for (var j = 0; j < rules.length; j++) {
+      var m = rules[j].media;
+      if (m && /prefers-color-scheme:\s*dark/.test(m.mediaText)) dark.push([m, m.mediaText]);
+    }
+  }
+  function apply() {
+    var t;
+    try { t = localStorage.getItem("termloom-theme"); } catch (e) {}
+    if (locked || (t !== "light" && t !== "dark")) t = "";
+    dark.forEach(function (d) { d[0].mediaText = t ? (t === "dark" ? "all" : "not all") : d[1]; });
+    if (t) root.setAttribute("data-theme", t); else root.removeAttribute("data-theme");
+    root.style.colorScheme = t;
+    return t;
+  }
+  window.termloomTheme = function (theme) {
+    if (theme === undefined) return apply();
+    try { if (theme) localStorage.setItem("termloom-theme", theme); else localStorage.removeItem("termloom-theme"); } catch (e) {}
+    theme = apply();
+    dispatchEvent(new Event("termloom-theme"));
+    return theme;
+  };
+  window.termloomTheme.locked = locked; /* pages opened from a file: the browser keeps their rules from scripts */
+  addEventListener("storage", function (e) {
+    if (e.key === "termloom-theme") { apply(); dispatchEvent(new Event("termloom-theme")); }
+  });
+  apply();
+})();</script><script src="assets/search.js?v=ee42179532" defer></script>
+<script src="assets/app.js?v=ee42179532" defer></script>
+<script type="speculationrules">{"prerender": [{"where": {"and": [{"href_matches": {"pathname": "/*.html"}}, {"not": {"href_matches": {"pathname": "/edit/*"}}}, {"not": {"href_matches": {"pathname": "/*/edit/*"}}}, {"not": {"selector_matches": "[target], [download], [rel~=nofollow]"}}]}, "eagerness": "moderate"}]}</script><link rel="alternate" type="application/atom+xml" title="Changes · Dutch Rail Vocabulary" href="feed.xml">
+</head>
+<body class="site" data-root="" data-v="ee42179532" data-mermaid="https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.min.js" data-mermaid-sri="sha384-z0cuOi4jvuyyFKlaE/uufTDT1IuX+FasUgwIYWcQpTQbzihEruzZs4waB7YMxREO">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="index.html">Dutch Rail Vocabulary</a>    <nav class="site-switch" aria-label="Vocabulary or data"><a href="index.html" aria-current="true">Vocabulary</a><a href="https://mluttikh.github.io/dutch-rail-mart/" title="Dutch rail mart">Data</a></nav><nav class="site-nav" aria-label="Sections">
+      <ul class="nav-list">
+        <li><a href="terms.html">Terms</a></li>
+        <li class="nav-keep"><details class="nav-menu nav-modules">
+          <summary>Modules</summary>
+          <ul class="nav-menu-list">
+<li><a href="m/trains.html">Trains and stations</a></li><li><a href="m/disruptions.html">Disruptions and causes</a></li>            <li class="nav-all"><a href="index.html#modules">All 2 modules, with their progress</a></li>
+          </ul>
+        </details></li>        <li><a href="a/index.html">Articles</a></li>        <li><a href="recent.html">Changes</a></li>
+        <li class="nav-keep"><details class="nav-menu nav-explore">
+          <summary aria-current="page">Explore</summary>
+          <ul class="nav-menu-list">
+            <li class="js-only"><a href="map.html">Map</a></li>            <li><a href="sources.html" aria-current="page">Sources</a></li>            <li><a href="data/index.html">Data sources</a></li>          </ul>
+        </details></li>      </ul>
+      <details class="nav-menu nav-more js-only" hidden>
+        <summary>More</summary>
+        <ul class="nav-menu-list nav-more-list"></ul>
+      </details>
+    </nav>
+    <div class="search js-only">
+      <input id="q" type="search" placeholder="Search this website" autocomplete="off" aria-label="Search terms, articles and tables"
+        role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="results"        data-propose="https://github.com/mluttikh/dutch-rail-vocabulary/issues/new?template=new-term.yml" data-ask="https://github.com/mluttikh/dutch-rail-vocabulary/issues/new?template=term-comment.yml">
+      <div class="search-pop" hidden>
+        <div class="search-facets" hidden>
+          <select id="q-module" aria-label="Only in module"></select>
+          <select id="q-status" aria-label="Only with status"></select>
+        </div>
+        <ol id="results" class="results" role="listbox" aria-label="Search results"></ol>
+      </div>
+    </div>
+    <button type="button" class="theme-toggle js-only" data-theme-now="" hidden><span data-for=""><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>System</span><span data-for="light"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>Light</span><span data-for="dark"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>Dark</span></button>
+  </div>
+</header>
+<main class="wrap">
+<nav class="crumbs"><a href="index.html">Home</a> › Sources</nav>
+<h1>Sources</h1>
+<p class="lead">What this vocabulary rests on: 13 sources, with the terms and articles that name them. When a source changes, this is what to read again.</p>
+<ul class="source-list">
+<li>
+  <h2><a href="https://www.rijdendetreinen.nl/en/open-data" rel="noopener">Rijden de Treinen</a> <span class="muted small">rijdendetreinen.nl</span></h2>
+  <p>The whole vocabulary was made from it.</p>  
+  
+
+</li>
+<li>
+  <h2><a href="sources/train-archive.html">Open data about train services</a> <span class="muted small">rijdendetreinen.nl</span></h2>
+<p class="muted small">Rijden de Treinen, data set</p>    
+  <details><summary>13 definitions</summary><p><a href="c/arrival.html">Arrival</a>, <a href="c/arrival-delay.html">Arrival delay</a>, <a href="c/cancellation.html">Cancellation</a>, <a href="c/delay.html">Delay</a>, <a href="c/departure.html">Departure</a>, <a href="c/departure-delay.html">Departure delay</a>, <a href="c/platform.html">Platform</a>, <a href="c/service-date.html">Service date</a>, <a href="c/stop.html">Stop</a>, <a href="c/train-number.html">Train number</a>, <a href="c/train-operator.html">Train operator</a>, <a href="c/train-service.html">Train service</a>, <a href="c/train-type.html">Train type</a></p></details>
+
+<p>1 article:</p>
+  <ul><li><a href="a/trains/a-train-that-runs-past-midnight.html">A train that runs past midnight</a><br><span class="muted small">under Service date</span></li></ul>
+</li>
+<li>
+  <h2><a href="sources/stations-list.html">Open data about railway stations</a> <span class="muted small">rijdendetreinen.nl</span></h2>
+<p class="muted small">Rijden de Treinen, data set</p>    
+  <p>10 definitions: <a href="c/event-station.html">Event station</a>, <a href="c/fast-train-junction.html">Fast train junction</a>, <a href="c/fast-train-station.html">Fast train station</a>, <a href="c/intercity-junction.html">Intercity junction</a>, <a href="c/intercity-station.html">Intercity station</a>, <a href="c/local-train-junction.html">Local train junction</a>, <a href="c/local-train-station.html">Local train station</a>, <a href="c/mega-station.html">Mega station</a>, <a href="c/station-code.html">Station code</a>, <a href="c/station-type.html">Station type</a></p>
+
+</li>
+<li>
+  <h2><a href="sources/disruption-files.html">Open data about train disruptions</a> <span class="muted small">rijdendetreinen.nl</span></h2>
+<p class="muted small">Rijden de Treinen, data set</p>    
+  <p>6 definitions: <a href="c/affected-station.html">Affected station</a>, <a href="c/cause.html">Cause</a>, <a href="c/communicated-cause.html">Communicated cause</a>, <a href="c/disruption.html">Disruption</a>, <a href="c/disruption-duration.html">Disruption duration</a>, <a href="c/statistical-cause.html">Statistical cause</a></p>
+<p>1 article:</p>
+  <ul><li><a href="a/disruptions/which-cause-counts.html">Which cause counts?</a></li></ul>
+</li>
+<li>
+  <h2><a href="sources/disruption-statistics.html">How are disruption statistics calculated?</a> <span class="muted small">rijdendetreinen.nl</span></h2>
+<p class="muted small">Rijden de Treinen</p>    
+  
+<p>3 articles:</p>
+  <ul><li><a href="a/disruptions/frost-slippery-rails-and-wind.html">Frost, slippery rails and wind</a></li><li><a href="a/disruptions/often-or-long.html">Often or long?</a></li><li><a href="a/disruptions/which-cause-counts.html">Which cause counts?</a></li></ul>
+</li>
+<li>
+  <h2><a href="sources/jaarverantwoording-2024.html">Jaarverantwoording 2024</a> <span class="muted small">zoek.officielebekendmakingen.nl</span></h2>
+<p class="muted small">NS, annual report, in Dutch</p>    
+  
+<p>2 articles:</p>
+  <ul><li><a href="a/trains/wanneer-is-een-trein-op-tijd.html" lang="nl">Wanneer is een trein op tijd?</a></li><li><a href="a/trains/when-is-a-train-on-time.html">When is a train on time?</a></li></ul>
+</li>
+<li>
+  <h2><a href="sources/jaarverantwoording-2025.html">Jaarverantwoording 2025</a> <span class="muted small">zoek.officielebekendmakingen.nl</span></h2>
+<p class="muted small">NS, annual report, in Dutch</p>    
+  
+<p>2 articles:</p>
+  <ul><li><a href="a/trains/wanneer-is-een-trein-op-tijd.html" lang="nl">Wanneer is een trein op tijd?</a></li><li><a href="a/trains/when-is-a-train-on-time.html">When is a train on time?</a></li></ul>
+</li>
+<li>
+  <h2><a href="sources/achterhoek-rivierenland.html">Achterhoek-Rivierenland</a> <span class="muted small">treinreiziger.nl</span></h2>
+<p class="muted small">Treinreiziger.nl, news article, 16 October 2024, in Dutch</p>    
+  
+<p>1 article:</p>
+  <ul><li><a href="a/trains/which-brand-which-company.html">Which brand, which company?</a></li></ul>
+</li>
+<li>
+  <h2><a href="sources/blauwnet.html">Blauwnet – openbaar vervoer Overijssel</a> <span class="muted small">blauwnet.nl</span></h2>
+<p class="muted small">read 26 December 2026, in Dutch</p>    
+  
+<p>1 article:</p>
+  <ul><li><a href="a/trains/which-brand-which-company.html">Which brand, which company?</a></li></ul>
+</li>
+<li>
+  <h2><a href="sources/more-gel-trains.html">Meer geltreinen om gladde sporen te bestrijden</a> <span class="muted small">treinreiziger.nl</span></h2>
+<p class="muted small">Treinreiziger.nl, news article, 29 September 2017, in Dutch</p>    
+  
+<p>1 article:</p>
+  <ul><li><a href="a/disruptions/frost-slippery-rails-and-wind.html">Frost, slippery rails and wind</a></li></ul>
+</li>
+<li>
+  <h2><a href="sources/frost-around-utrecht.html">Treinen gestrand door rijp op bovenleiding bij Utrecht</a> <span class="muted small">hartvannederland.nl</span></h2>
+<p class="muted small">Hart van Nederland, news article, 20 November 2025, in Dutch</p>    
+  
+<p>1 article:</p>
+  <ul><li><a href="a/disruptions/frost-slippery-rails-and-wind.html">Frost, slippery rails and wind</a></li></ul>
+</li>
+<li>
+  <h2><a href="sources/winter-rail-calamities.html">Winter rail calamities</a> <span class="muted small">nsinternational.com</span></h2>
+<p class="muted small">NS International</p>    
+  
+<p>1 article:</p>
+  <ul><li><a href="a/disruptions/frost-slippery-rails-and-wind.html">Frost, slippery rails and wind</a></li></ul>
+</li>
+<li>
+  <h2><a href="sources/first-winter-weather.html">Winterweer verstoort treinverkeer voor eerste keer in najaar</a> <span class="muted small">treinreiziger.nl</span></h2>
+<p class="muted small">Treinreiziger.nl, news article, 20 November 2025, in Dutch</p>    
+  
+<p>1 article:</p>
+  <ul><li><a href="a/disruptions/frost-slippery-rails-and-wind.html">Frost, slippery rails and wind</a></li></ul>
+</li>
+</ul>
+<p class="muted">Use the 12 sources that have a page here in your own work: <a href="sources.csl.json" download>CSL JSON</a> for Zotero, Pandoc and Quarto, or <a href="sources.bib" download>BibTeX</a> for LaTeX. CSL JSON keeps more.</p></main>
+<footer class="wrap foot">
+  <span>Dutch Rail Vocabulary · version 0.5.0 (f7a0e4d) · built 2026-12-27<br>License: <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a> · Made from <a href="https://www.rijdendetreinen.nl/en/open-data">Rijden de Treinen</a></span>
+  <div class="theme-switch js-only" role="group" aria-label="Theme">
+    <button type="button" data-theme-choice="" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>System</button><button type="button" data-theme-choice="light" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>Light</button><button type="button" data-theme-choice="dark" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>Dark</button>
+  </div>
+  <span><a href="feedback.html">How to give feedback</a> · <a href="picker.html">Use these terms in your forms</a> · made with termloom 0.21.0</span>
+</footer>
+</body>
+</html>

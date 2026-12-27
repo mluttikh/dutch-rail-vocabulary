@@ -1,0 +1,1 @@
+TermloomShard("t/be",{"became":[13,31],"because":[11,18,39],"become":[27],"before":[17,18,26,32],"began":[17,26],"behind":[29],"being":[31],"belong":[32],"belongs":[31,37],"ben":[22],"bepaal":[19],"beperking":[24],"beside":[11,14],"bestemming":[22],"bestrijden":[29],"better":[11],"between":[3,4,9,15,16,26,27,34,36]});

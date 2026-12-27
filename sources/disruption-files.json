@@ -1,0 +1,8 @@
+{
+ "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/disruption-files",
+ "key": "disruption-files",
+ "type": "dataset",
+ "title": "Open data about train disruptions",
+ "publisher": "Rijden de Treinen",
+ "url": "https://www.rijdendetreinen.nl/en/open-data/disruptions"
+}

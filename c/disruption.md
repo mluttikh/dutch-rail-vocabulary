@@ -10,4 +10,4 @@ A problem on the railway that makes several trains late or cancelled, and that p
 - Also called: service disruption, train disruption.
 - Usage: Don't compare the number of disruptions before and after 2017, because NS then began to announce many more short ones.
 - Usage: Don't look for a disruption behind every late train, because NS only announces one when several trains are affected.
-- Source: https://www.rijdendetreinen.nl/en/open-data/disruptions.
+- Source: Open data about train disruptions, Rijden de Treinen, data set.

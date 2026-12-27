@@ -29,11 +29,11 @@
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/arrival",
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/cause",
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/disruption",
-  "https://mluttikh.github.io/dutch-rail-vocabulary/def/ns-international",
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/train"
  ],
  "articles": [],
- "updated": "2026-12-27T00:47:00+01:00",
+ "updated": "2026-12-27T22:14:13+01:00",
  "stale": "",
+ "checked": "not yet",
  "markdown": "a/disruptions/frost-slippery-rails-and-wind.md"
 }

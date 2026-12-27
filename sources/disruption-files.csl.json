@@ -1,0 +1,13 @@
+[
+ {
+  "id": "disruption-files",
+  "type": "dataset",
+  "title": "Open data about train disruptions",
+  "genre": "data set",
+  "publisher": "Rijden de Treinen",
+  "URL": "https://www.rijdendetreinen.nl/en/open-data/disruptions",
+  "custom": {
+   "kind": "dataset"
+  }
+ }
+]

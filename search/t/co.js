@@ -1,0 +1,1 @@
+TermloomShard("t/co",{"collision":[0,38],"collisions":[0,6],"colours":[27],"column":[7,17],"come":[3],"comes":[26],"common":[6,40],"communicated":[4,6,7],"companies":[18],"company":[15,16,18],"compares":[40],"comparing":[33],"connection":[12],"cooperation":[15],"count":[6,10,12,13,17,33],"counted":[11],"counting":[4,33],"country":[26],"counts":[2,8,12,28,36,40]});

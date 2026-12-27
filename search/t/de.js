@@ -1,0 +1,1 @@
+TermloomShard("t/de",{"december":[17,18],"decide":[9],"deed":[24],"deel":[20,21,22],"delay":[9,11,12,14],"delays":[39],"departure":[31],"depends":[0],"describes":[8],"destination":[12],"deze":[24],"dezelfde":[19,23]});

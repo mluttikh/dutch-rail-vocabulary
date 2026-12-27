@@ -8,4 +8,4 @@ The time from the start to the end of a disruption.
 - It is related to Disruption.
 - Usage: Don't add up durations to get a length of time, because disruptions overlap.
 - Usage: Use the median for a typical duration, because a few disruptions last for weeks.
-- Source: https://www.rijdendetreinen.nl/en/open-data/disruptions.
+- Source: Open data about train disruptions, Rijden de Treinen, data set.

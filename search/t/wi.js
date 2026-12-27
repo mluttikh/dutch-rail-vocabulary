@@ -1,0 +1,1 @@
+TermloomShard("t/wi",{"will":[18],"wind":[28,40],"winds":[25],"winter":[25,29],"winterweer":[29],"wire":[26],"wires":[25,29,36],"with":[7,9,11,12,13,14,26,27,33],"within":[0],"without":[1,10,11,29,32]});

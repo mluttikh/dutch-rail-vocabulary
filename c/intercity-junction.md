@@ -7,4 +7,4 @@ A station where intercity trains stop and passengers are meant to change trains.
 - Intercity junction is a kind of Station type.
 - Code: knooppuntIntercitystation (Station type codes).
 - Example: 's-Hertogenbosch.
-- Source: https://www.rijdendetreinen.nl/en/open-data/stations.
+- Source: Open data about railway stations, Rijden de Treinen, data set.

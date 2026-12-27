@@ -1,28 +1,52 @@
 // The screens of articles (design: reports/Articles design.html, part 3): the list of a module's articles, the article
 // screen (what it is about and its other front matter as fields, the text with a toolbar and a live preview, [[
-// completion, pictures by paste or drop, its problems, "Still correct"), and an article's changes in the Review room.
+// completion, pictures by paste or drop, its problems, "I checked this"), and an article's changes in the Review room.
 // The text is plain Markdown; the preview is articles.js renderArticle, as on the website, so they can't differ.
 // What other screens show of articles is in articleparts.js.
 
-import { applyTool, articlePathFor, completeLink, composeArticle, fieldsOf, linkChoices, linkQuery, newArticleText,
-  pictureExtension, pictureMarkdown, pictureTarget, relinkText, showsPicture, textDiff, TOOLS } from "./articleedit.js?v=0a524bbcc8";
-import { curieOf, indexFrom, moduleArticlesFirst, namesToDefine, pageOf, PICTURE_LIMIT, PICTURE_WARN, resolveLink } from "./articleindex.js?v=0a524bbcc8";
-import { articleHash, byId, drawDiagrams, hashOf, linkCtx, moduleOf, needKatex, sorted, staleKnown, textOf,
-  X } from "./articleparts.js?v=0a524bbcc8";
-import { draftArticle, renderArticle, svgProblem, updateArticle } from "./articles.js?v=0a524bbcc8";
-import { blobSha, ConflictError } from "./backends.js?v=0a524bbcc8";
-import { caretPoint } from "./caret.js?v=0a524bbcc8";
-import { go, renderTree } from "./nav.js?v=0a524bbcc8";
-import { closeButton, dialog, moreMenu, whyLink } from "./parts.js?v=0a524bbcc8";
-import { refreshChanges } from "./saving.js?v=0a524bbcc8";
-import { B, canWrite, changed, langName, moduleTitle, O, S, setState, V } from "./state.js?v=0a524bbcc8";
-import { $, failed, h, MOD, notice, toast } from "./ui.js?v=0a524bbcc8";
+import { applyTool, articlePathFor, completeLink, completeSource, composeArticle, fieldsOf, insertBlock, insertSource, linkChoices, linkQuery, liveChoices, liveText, newArticleText,
+  pictureExtension, pictureMarkdown, pictureTarget, relinkText, renameInDiagrams, showsPicture, sourceQuery, textDiff, TOOLS } from "./articleedit.js?v=ee42179532";
+import { curieOf, indexFrom, moduleArticlesFirst, namesToDefine, pageOf, PICTURE_LIMIT, PICTURE_WARN, resolveLink } from "./articleindex.js?v=ee42179532";
+import { articleHash, byId, drawDiagrams, hashOf, linkCtx, loadStale, moduleOf, needKatex, sorted, staleKnown, textOf,
+  X } from "./articleparts.js?v=ee42179532";
+import { draftArticle, renderArticle, svgProblem, updateArticle } from "./articles.js?v=ee42179532";
+import { blobSha, ConflictError } from "./backends.js?v=ee42179532";
+import { caretPoint } from "./caret.js?v=ee42179532";
+import { go, renderTree } from "./nav.js?v=ee42179532";
+import { closeButton, dialog, moreMenu, whyLink } from "./parts.js?v=ee42179532";
+import { wordDiff } from "./reviewroom.js?v=ee42179532";
+import { load } from "./loading.js?v=ee42179532";
+import { refreshChanges } from "./saving.js?v=ee42179532";
+import { findSources } from "./sourceedit.js?v=ee42179532";
+import { sourceName } from "./sourcefiles.js?v=ee42179532";
+import { B, canWrite, changed, langName, moduleTitle, O, S, setState, V } from "./state.js?v=ee42179532";
+import { $, day, failed, h, MOD, notice, toast } from "./ui.js?v=ee42179532";
 
 const VIEW_KEY = "termloom.editor.articleView";
 const GUIDE = "https://mluttikh.github.io/termloom/guides/stewards/articles/";
 const siteRoot = () => S.siteUrl || "../"; // for links to the published website
 const entityName = (key) => (V.terms.has(key) ? V.label(key) : O.items.has(key) ? O.name(key)
   : ((S.modules || []).find((m) => S.baseIri + m.id === key) || {}).title || key);
+
+/** Now, for `checked`: today's date, with the time when it was checked today already (`was`), so that it changes. */
+function checkedNow(was) {
+  const d = new Date(), two = (n) => String(n).padStart(2, "0");
+  const day = `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`;
+  return String(was || "").startsWith(day) ? `${day}T${two(d.getHours())}:${two(d.getMinutes())}` : day;
+}
+
+/** Who checked an article and when, in words: the same line as on its page (article.html). */
+function checkedLine(checked, by, edited) {
+  if (!checked) return "Not checked yet.";
+  const when = day(checked);
+  return `Checked${by ? ` by ${by}` : ""} ${/^(to|yester)day$/.test(when) ? when : `on ${when || checked}`}.${edited ? ` Since then the text ${edited}.` : ""}`;
+}
+
+/** What changed in the terms an article explains: each text before and after, one change marked by word. */
+const whatChanged = (list) => h("div", { class: "ed-art-changes" }, list.map((c) => h("div", {}, h("strong", {}, `${c.name}: ${c.field}`),
+  c.was.length === 1 && c.now.length === 1 ? h("p", { class: "ed-diff" }, wordDiff(c.was[0], c.now[0]).map((x) => (x.op === "same" ? x.text
+    : h(x.op, { title: x.op === "del" ? "Taken out" : "Put in" }, x.text))))
+    : [...c.was.map((t) => h("p", { class: "ed-diff" }, h("del", { title: "Taken out" }, t))), ...c.now.map((t) => h("p", { class: "ed-diff" }, h("ins", { title: "Put in" }, t)))])));
 
 /** Changes the text area's text to `text` with [start, end] selected, as typing would: the browser's Undo takes it
  * back. Only the part that differs is replaced. */
@@ -72,19 +96,25 @@ export function renderArticles(moduleId) {
 export function renderArticleTodo() {
   renderTree();
   const stale = sorted(X.index.articles.filter((a) => X.stale[a.id]));
+  const edited = sorted(X.index.articles.filter((a) => X.edited[a.id]));
+  const never = sorted(X.index.articles.filter((a) => !a.checked));
   const names = namesToDefine(X.index);
   const byId = (id) => X.index.articles.find((a) => a.id === id);
   const articleLinks = (ids) => ids.flatMap((id, i) => [i ? ", " : "", h("a", { href: articleHash(id) }, byId(id).title)]);
   $("#ed-content").replaceChildren(
     h("p", { class: "ed-crumbs" }, h("a", { href: "#workspace" }, "Workspace")),
     h("h1", {}, "Articles to look at"),
-    h("p", { class: "ed-sub" }, "What the articles need: a check after a term they explain changed, and the names they use that the vocabulary doesn't have. ",
+    h("p", { class: "ed-sub" }, "What the articles need: a check after a term they explain or their own text changed, and the names they use that the vocabulary doesn't have. ",
       h("a", { href: GUIDE + "#may-be-out-of-date", target: "_blank", rel: "noopener" }, "How this works")),
     h("h2", {}, `May be out of date (${stale.length})`),
     stale.length ? h("ul", { class: "ed-article-list" }, stale.map((a) => h("li", {},
       h("a", { href: articleHash(a.id) }, h("strong", {}, a.title)), h("p", { class: "muted small" }, X.stale[a.id]))))
-      : h("p", { class: "muted" }, "None: every article was written or checked after the last change to the terms it explains."),
-    h("p", { class: "muted small" }, "Open one, read it against the terms, and click Still correct when it holds; or change it."),
+      : h("p", { class: "muted" }, "None: the terms that the articles explain mean the same as when each article was written or last checked."),
+    h("p", { class: "muted small" }, "Open one, read it against the terms, change what no longer holds, and click I checked this.",
+      stale.length && S.github ? [" Or ask somebody who knows the subject: ", h("a", { href: `${siteRoot()}check-articles.html`, target: "_blank", rel: "noopener" }, "the website asks it one article at a time"), ", also on a phone."] : ""),
+    ...(edited.length ? [h("h2", {}, `The text changed since the check (${edited.length})`),
+      h("ul", { class: "ed-article-list" }, edited.map((a) => h("li", {}, h("a", { href: articleHash(a.id) }, h("strong", {}, a.title)),
+        h("p", { class: "muted small" }, checkedLine(a.checked, a.checkedBy, X.edited[a.id])))))] : []),
     h("h2", {}, `Names that aren't terms (${names.length})`),
     ...(names.length ? [
       h("p", { class: "muted small" }, "Written as a [[link]] that leads nowhere, or in bold in more than one article. When the vocabulary needs the term, add it; when it has it under another name, add that name as a synonym or link the term in the article."),
@@ -94,7 +124,10 @@ export function renderArticleTodo() {
           h("p", { class: "small" }, `In ${n.articles.length === 1 ? "" : n.articles.length + " articles: "}`, ...articleLinks(n.articles)),
           canWrite && mod ? h("a", { class: "ed-btn small", href: `#new=${encodeURIComponent(mod)}&name=${encodeURIComponent(n.name)}` }, "Add as a term…") : null);
       }))]
-      : [h("p", { class: "muted" }, "None: the articles use the vocabulary's names.")]));
+      : [h("p", { class: "muted" }, "None: the articles use the vocabulary's names.")]),
+    ...(never.length ? [h("details", { class: "ed-art-never" }, h("summary", {}, `Never checked (${never.length})`),
+      h("p", { class: "muted small" }, "Nobody said yet that they read these and that they hold. That is no problem by itself."),
+      h("ul", { class: "ed-article-list" }, never.map((a) => h("li", {}, h("a", { href: articleHash(a.id) }, a.title)))))] : []));
 }
 
 // -- a new article --------------------------------------------------------------------------------------------------
@@ -260,12 +293,12 @@ function articleScreen({ path, text, isNew, module }) {
   const tool = (name) => {
     const t = TOOLS[name];
     return h("button", { type: "button", class: `ed-tool ed-tool-${name}`, title: t.keys ? `${t.title} (${MOD}${t.keys})` : t.title, disabled: ro,
-      onmousedown: (e) => e.preventDefault(), onclick: () => (name === "picture" ? pickFile() : use(name)) }, t.label);
+      onmousedown: (e) => e.preventDefault(), onclick: () => (name === "picture" ? pickFile() : name === "live" ? addLive() : name === "source" ? addSource() : use(name)) }, t.label);
   };
   const toolbar = ro ? null : h("div", { class: "ed-art-toolbar", role: "toolbar", "aria-label": "Formatting" },
     ...["bold", "italic", "heading"].map(tool), h("span", { class: "ed-tool-gap" }),
-    ...["term", "link", "list", "numbered"].map(tool), h("span", { class: "ed-tool-gap" }),
-    ...["picture", "formula", "diagram", "callout", "table"].map(tool));
+    ...["term", "link", "source", "list", "numbered"].map(tool), h("span", { class: "ed-tool-gap" }),
+    ...["picture", "formula", "diagram", "callout", "table"].map(tool), h("span", { class: "ed-tool-gap" }), tool("live"));
   function use(name) {
     const r = applyTool(area.value, area.selectionStart, area.selectionEnd, name);
     replaceText(area, r.text, r.start, r.end);
@@ -273,12 +306,17 @@ function articleScreen({ path, text, isNew, module }) {
     if (name === "term") complete();
   }
 
-  // [[ completion: terms first, then classes and properties, then articles.
+  // [[ completion: terms first, then classes and properties, then articles. [@ completes a source.
   const menu = h("ul", { class: "ed-suggest ed-art-complete", role: "listbox", hidden: true });
   let choices = [], active = 0, query = null;
   function complete() {
     query = ro ? null : linkQuery(area.value, area.selectionStart);
     choices = query && query.query.trim() ? linkChoices(V, O, X.index, query.query, 8) : [];
+    const named = ro || query ? null : sourceQuery(area.value, area.selectionStart);
+    if (named) {
+      query = named;
+      choices = findSources(S.sourceFiles || [], named.query).filter((r) => r.key !== named.query).map((r) => ({ name: sourceName(r), sub: `@${r.key}`, source: r.key }));
+    }
     active = 0;
     if (!choices.length) { menu.hidden = true; return; }
     menu.replaceChildren(...choices.map((c, n) => h("li", { role: "option", class: n === active ? "active" : null,
@@ -293,7 +331,7 @@ function articleScreen({ path, text, isNew, module }) {
     }
   }
   function choose(c) {
-    const r = completeLink(area.value, query.from, area.selectionStart, c);
+    const r = c.source ? completeSource(area.value, query.from, area.selectionStart, c.source) : completeLink(area.value, query.from, area.selectionStart, c);
     menu.hidden = true;
     replaceText(area, r.text, r.caret, r.caret);
     dirty();
@@ -319,6 +357,66 @@ function articleScreen({ path, text, isNew, module }) {
       if (name) { e.preventDefault(); e.stopPropagation(); use(name); }
     }
   });
+
+  // A live part (live.js): which one, then of what.
+  function addLive() {
+    const start = area.selectionStart, end = area.selectionEnd;
+    const part = h("select", { class: "ed-input", onchange: () => { word.value = ""; show(); word.focus(); } },
+      [["definition", "The definition of a term, class or property"], ["list", "The narrower terms of a term, or the members of a group"],
+        ["connections", "The Connections picture"], ...((X.index.tables || []).some((s) => s.tables.length) ? [["columns", "The columns of a table"]] : [])]
+        .map(([v, label]) => h("option", { value: v }, label)));
+    const word = h("input", { class: "ed-input", type: "search", autocomplete: "off", placeholder: "Type a name", oninput: () => show() });
+    const found = h("ul", { class: "ed-live-found" });
+    const insert = (c) => {
+      $("#ed-dialog").close();
+      const r = insertBlock(area.value, start, end, liveText(part.value, c.target));
+      replaceText(area, r.text, r.start, r.end);
+      dirty();
+    };
+    const show = () => {
+      const list = word.value.trim() || part.value === "columns" ? liveChoices(V, O, X.index, part.value, word.value) : [];
+      found.replaceChildren(...(list.length ? list.map((c) => h("li", {}, h("button", { type: "button", class: "ed-btn", onclick: () => insert(c) }, c.name, h("small", {}, ` ${c.sub}`))))
+        : word.value.trim() ? [h("li", { class: "muted" }, part.value === "list" ? "Nothing with a list has that name." : "Nothing has that name.")] : []));
+    };
+    dialog(h("form", { onsubmit: (e) => { e.preventDefault(); found.querySelector("button")?.click(); } },
+      h("h2", {}, "Show something from the vocabulary"),
+      h("p", { class: "ed-hint" }, "The article always shows it as it is now, so there is no copy to keep up to date."),
+      h("label", { class: "ed-field" }, h("span", {}, "What to show"), part),
+      h("label", { class: "ed-field" }, h("span", {}, "Of what"), word),
+      found, h("div", { class: "ed-actions" }, closeButton())));
+    show();
+    word.focus();
+  }
+
+  // A source of the project, with the place in it; one that isn't there yet can be made here.
+  function addSource() {
+    const end = area.selectionEnd, files = S.sourceFiles || [];
+    let place = "";
+    const insert = (key) => {
+      const r = insertSource(area.value, end, key, place);
+      if (!r) { wrong.textContent = "A place can't have [ or ] in it, or end with a comma."; wrong.hidden = false; return; }
+      $("#ed-dialog").close();
+      replaceText(area, r.text, r.start, r.end);
+      dirty();
+    };
+    const wrong = h("p", { class: "ed-field-msg error", role: "alert", hidden: true });
+    const word = h("input", { class: "ed-input", type: "search", name: "source", autocomplete: "off", placeholder: "Type a part of its title or number", oninput: () => show() });
+    const where = h("input", { class: "ed-input", name: "place", autocomplete: "off", placeholder: "page 12, clause 3.1, step 3", oninput: () => { place = where.value.trim(); wrong.hidden = true; } });
+    const found = h("ul", { class: "ed-live-found" });
+    const show = () => {
+      const typed = word.value.trim();
+      found.replaceChildren(...findSources(files, typed, 20).map((r) => h("li", {}, h("button", { type: "button", class: "ed-btn", onclick: () => insert(r.key) }, sourceName(r), h("small", {}, ` @${r.key}`)))),
+        h("li", {}, h("button", { type: "button", class: "ed-btn ed-create", onclick: () => load("source").then((x) => x.quickSource(typed.replace(/^@/, ""), insert), (e) => failed("Could not open the panel", e)) }, typed ? `+ New source "${typed.replace(/^@/, "")}"` : "+ New source")));
+    };
+    dialog(h("form", { onsubmit: (e) => { e.preventDefault(); found.querySelector("button")?.click(); } },
+      h("h2", {}, "Name a source"),
+      h("p", { class: "ed-hint" }, "It becomes a footnote with what readers need to find it."),
+      h("label", { class: "ed-field" }, h("span", {}, "Place in it"), h("span", { class: "ed-hint" }, "If you know it: a page, a clause, a minute."), where),
+      h("label", { class: "ed-field" }, h("span", {}, "Source"), word),
+      found, wrong, h("div", { class: "ed-actions" }, closeButton())));
+    show();
+    word.focus();
+  }
 
   // Pictures: pasted, dropped or chosen; their text for people who can't see them is asked first.
   const fileInput = h("input", { type: "file", accept: "image/png,image/jpeg,image/gif,image/webp,image/svg+xml", hidden: true,
@@ -397,12 +495,12 @@ function articleScreen({ path, text, isNew, module }) {
     const list = d.issues;
     problems.replaceChildren(...(list.length ? [h("p", { class: "small" }, list.length === 1 ? "1 problem:" : `${list.length} problems:`),
       h("ul", {}, list.map((i) => h("li", { class: `ed-field-msg ${i.severity}` }, i.message.replace(/^Article "[^"]*": /, ""), whyLink(i.rule),
-        i.fix && !ro ? [" ", h("button", { type: "button", class: "ed-btn small", onclick: () => relink(i.fix) }, `Link [[${i.fix.to}]]`)] : null)))] : []));
+        i.fix && !ro ? [" ", h("button", { type: "button", class: "ed-btn small", onclick: () => relink(i.fix) }, i.fix.diagram ? `Change to "${i.fix.to}"` : `Link [[${i.fix.to}]]`)] : null)))] : []));
   }
 
-  /** A link by a name the term no longer has: every such link in the text gets the target it has now. */
-  function relink({ from, to }) {
-    area.value = relinkText(area.value, from, to);
+  /** A link by a name the term or article no longer has, or that name in a diagram: all of them get the one it has now. */
+  function relink({ from, to, diagram = false }) {
+    area.value = (diagram ? renameInDiagrams : relinkText)(area.value, from, to);
     dirty();
     draw();
   }
@@ -410,34 +508,41 @@ function articleScreen({ path, text, isNew, module }) {
   // Saving: the text and the pictures it shows, in one commit.
   const saveBtn = h("button", { class: "ed-btn primary", type: "button", onclick: () => save() }, isNew ? "Save the article" : "Save");
   state.saveBtn = saveBtn;
-  async function save({ message = "", checked = "" } = {}) {
+  async function save({ message = "", check = false } = {}) {
     if (ro) return;
-    if (checked) fields.checked = checked;
+    const said = { checked: fields.checked, checked_by: fields.checked_by };
+    if (check) { fields.checked = checkedNow(fields.checked); fields.checked_by = by; }
     const now = textNow();
-    if (!now.trim()) return notice("Write something first.", true);
-    if (!B) return go("signin");
+    if (!now.trim() || !B) {
+      Object.assign(fields, said);
+      return B ? notice("Write something first.", true) : go("signin");
+    }
     const pictures = [...pending].filter(([, x]) => showsPicture(now, x.ref)); // those it still shows
     saveBtn.disabled = true;
     saveBtn.textContent = "Saving…";
     try {
       const changes = [{ path, text: now, sha: original !== null ? await blobSha(original) : null },
         ...pictures.map(([p, x]) => ({ path: p, base64: x.base64, sha: null }))];
-      const title = titleNow();
+      const title = titleNow(), before = (byId(id) || {}).title;
       await B.commit(changes, message || `${isNew ? "Add" : "Change"} the article "${title}"`);
       X.texts.set(path, now);
       for (const [p, x] of pictures) { X.index.assets[p] = { size: x.size, text: x.text }; X.blobs.set(p, x.url); }
       updateArticle(V, O, X.index, path, now);
-      if (checked) delete X.stale[id];
+      if (before && before !== title) loadStale(); // links by its old title say what it is called now
+      if (check) { delete X.stale[id]; delete X.staleChanges[id]; delete X.edited[id]; }
+      else if (fields.checked && original !== null && fieldsOf(original).body.trim() !== fieldsOf(now).body.trim()) X.edited[id] = "changed just now";
       original = now;
       state.dirty = false;
       pending.clear();
-      toast(isNew ? `Saved the article "${title}".` : checked ? "Marked as still correct." : "Saved.");
+      toast(isNew ? `Saved the article "${title}".` : check ? `Saved: ${checkedLine(fields.checked, fields.checked_by, "")}` : X.stale[id] ? "Saved. It still says \"May be out of date\": click I checked this once it holds."
+        : X.edited[id] ? "Saved. The text changed since it was checked: click I checked this when you have read all of it." : "Saved.");
       const wasNew = isNew;
       isNew = false;
       await refreshChanges();
       if (wasNew) go(`article=${encodeURIComponent(id)}`);
       else { status.textContent = `Saved ${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`; drawStale(); }
     } catch (e) {
+      Object.assign(fields, said);
       e instanceof ConflictError ? notice("This article was changed elsewhere in the meantime. Reload the editor; copy your text first if you want to keep it.", true) : failed("Could not save", e);
     } finally {
       saveBtn.disabled = false;
@@ -445,15 +550,23 @@ function articleScreen({ path, text, isNew, module }) {
     }
   }
 
-  // May be out of date: why, and "Still correct" to say it was checked.
+  // Who checked it and when, why it may be out of date, and "I checked this".
+  let by = ""; // who that is, as the backend knows them
+  const checkBtn = h("button", { class: "ed-btn small", type: "button", title: "Saves the article with your name and today's date: you read it, and it holds. The text needn't change.",
+    onclick: async () => {
+      checkBtn.disabled = true;
+      try { by ||= B ? await B.me().catch(() => "") : ""; await save({ check: true, message: `Check the article "${titleNow()}"` }); }
+      finally { checkBtn.disabled = false; }
+    } }, "I checked this");
   const staleBox = h("div");
   function drawStale() {
     const why = X.stale[id];
-    staleBox.replaceChildren(...(why ? [h("div", { class: "notice warn small ed-art-stale" }, `May be out of date: ${why}. `,
-      ro ? "" : h("button", { class: "ed-btn", type: "button", title: "Sets checked to today's date: the mark goes until the next change",
-        onclick: () => save({ checked: new Date().toISOString().slice(0, 10), message: `Check the article "${titleNow()}": still correct` }) }, "Still correct"))] : []));
+    if (isNew) return staleBox.replaceChildren();
+    staleBox.replaceChildren(h("p", { class: "ed-art-check small muted" }, checkedLine(fields.checked, fields.checked_by, X.edited[id]), " ", ro ? "" : checkBtn), ...(why ? [h("div", { class: "notice warn small ed-art-stale" }, `May be out of date: ${why}.`),
+      ...((X.staleChanges[id] || []).length ? [whatChanged(X.staleChanges[id])] : [])] : []));
   }
   drawStale();
+  staleKnown().then(drawStale); // opened by its address: Git answers later
 
   const a = byId(id);
   const siteHref = a && !isNew ? siteRoot() + pageOf(path, X.index.folder) : "";

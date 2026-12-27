@@ -6,4 +6,4 @@ The delay of a departure.
 
 - Departure delay is a kind of Delay.
 - It is related to Departure.
-- Source: https://www.rijdendetreinen.nl/en/open-data/train-archive.
+- Source: Open data about train services, Rijden de Treinen, data set.

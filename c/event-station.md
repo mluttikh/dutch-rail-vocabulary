@@ -7,4 +7,4 @@ A station where trains only stop for special events, such as a football match.
 - Event station is a kind of Station type.
 - Also called: station for special events.
 - Code: facultatiefStation (Station type codes).
-- Source: https://www.rijdendetreinen.nl/en/open-data/stations.
+- Source: Open data about railway stations, Rijden de Treinen, data set.

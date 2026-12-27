@@ -20,8 +20,10 @@
 //   namesToDefine(index)                   names articles use that aren't in the vocabulary (unresolved [[links]],
 //                                          **bold** names in more than one article), for the steward's to-do list
 
+import { NS } from "./turtle.js?v=ee42179532";
+
 /** Front-matter keys termloom knows, in the order it writes them; any other key is kept as it was. */
-export const KEYS = ["title", "about", "lang", "translates", "summary", "checked", "aliases", "unlinked", "credit"];
+export const KEYS = ["title", "about", "lang", "translates", "summary", "checked", "checked_by", "aliases", "unlinked", "credit"];
 const LISTS = new Set(["about", "aliases", "unlinked"]);
 export const PICTURES = [".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg"];
 export const PICTURE_WARN = 1024 * 1024; // bytes: a picture over 1 MB makes pages slow
@@ -273,6 +275,25 @@ export function entityKey(V, O, text) {
   return null;
 }
 
+const MEANING = [["name", [NS.skos + "prefLabel", NS.rdfs + "label"]], ["definition", [NS.skos + "definition"]],
+  ["usage rule", [NS.cmnsav + "usageNote"]], ["scope note", [NS.skos + "scopeNote"]], ["broader", [NS.skos + "broader", NS.rdfs + "subClassOf", NS.rdfs + "subPropertyOf"]],
+  ["domain", [NS.rdfs + "domain"]], ["range", [NS.rdfs + "range"]]];
+const THINGS = new Set(["broader", "domain", "range"]);
+
+/** Which parts of an entity's meaning differ between two graphs, in words: what makes the articles about it "may be out
+ * of date" (model/articles.py out_of_date). Its name counts in the main language only; "facts" are its relations of the
+ * project's own (in `ns`), "status" is being retired. */
+export function meaningChanges(before, after, key, lang, ns = "") {
+  const s = { t: "iri", v: key };
+  const texts = (g, field, preds) => preds.flatMap((p) => g.objects(s, p)).filter((o) => (THINGS.has(field) ? o.t === "iri" : o.t === "lit"))
+    .filter((o) => field !== "name" || !o.lang || o.lang === lang).map((o) => `${o.lang || ""} ${o.v}`).sort().join("\n");
+  const facts = (g) => g.about(s).filter((t) => t[1].v.startsWith(ns)).map((t) => `${t[1].v} ${t[2].v}`).sort().join("\n");
+  const retired = (g) => g.objects(s, NS.adms + "status").some((o) => /\/(Deprecated|Withdrawn)$/.test(o.v))
+    || g.objects(s, NS.owl + "deprecated").some((o) => o.v === "true");
+  return [...MEANING.filter(([field, preds]) => texts(before, field, preds) !== texts(after, field, preds)).map(([field]) => field),
+    ...(ns && facts(before) !== facts(after) ? ["facts"] : []), ...(retired(before) !== retired(after) ? ["status"] : [])];
+}
+
 /** The index's lookups of articles, made once per index. */
 export const LOOKUPS = new WeakMap();
 
@@ -332,6 +353,8 @@ const DATA_LINK = /^data:/i;
 
 /** The table or column that [[data:…]] names: a table by its name (with or without its schema) or its title, in any
  * spelling ("fct_train_stop", "train-stop", "Train stop"), then .column; source/ before it says which data source.
+ * In one source an exact name goes before a title. Between sources nothing does: a source that is added later must not
+ * change what an article shows, so a name that fits tables of two sources is a problem.
  * {kind: "table", source, table, column, name, title, href, card} or {problem}. index.tables: data.py for_articles.
  * @returns {any} */
 function tableOf(index, text) {
@@ -339,14 +362,17 @@ function tableOf(index, text) {
   if (!all.length) return { problem: "names a table, but the project has no data source to look in" };
   const slash = text.indexOf("/");
   const source = slash > 0 ? all.find((s) => s.source === text.slice(0, slash).trim()) : null;
+  if (slash > 0 && !source) return { problem: `names a data source that the project doesn't have (it has ${all.map((s) => s.source).join(", ")})` };
   const rest = source ? text.slice(slash + 1).trim() : text;
   const from = source ? [source] : all;
   const find = (name) => {
     const want = slugPart(name);
     if (!want) return [];
-    const hits = from.flatMap((s) => s.tables.filter((t) => [t.name, t.name.split(".").pop(), t.title].some((x) => slugPart(x || "") === want)).map((t) => ({ s, t })));
-    const exact = hits.filter((x) => x.t.name === name);
-    return exact.length === 1 ? exact : hits;
+    return from.flatMap((s) => {
+      const hits = s.tables.filter((t) => [t.name, t.name.split(".").pop(), t.title].some((x) => slugPart(x || "") === want));
+      const exact = hits.filter((t) => t.name === name);
+      return (exact.length === 1 ? exact : hits).map((t) => ({ s, t }));
+    });
   };
   let hits = find(rest), column = "";
   const dot = rest.lastIndexOf(".");

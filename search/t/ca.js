@@ -1,0 +1,1 @@
+TermloomShard("t/ca",{"calamities":[29],"calculated":[3,8,29],"calendar":[31,33],"came":[11],"can":[2,7,8,12,14,18,27,37],"cancelled":[10,11,14,27],"carry":[33],"cause":[0,4,5,6,7,8,25,28,29,36,38,40],"caused":[27,29],"causes":[4,6,7,8,38,40]});

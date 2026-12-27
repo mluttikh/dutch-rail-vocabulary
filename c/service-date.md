@@ -8,4 +8,4 @@ The day in the timetable to which a train service belongs. It stays the same whe
 - It is related to Train service.
 - Also called: schedule date.
 - Example: A train that leaves at 23:59 on 31 July and arrives on 1 August has the service date 31 July.
-- Source: https://www.rijdendetreinen.nl/en/open-data/train-archive.
+- Source: Open data about train services, Rijden de Treinen, data set.

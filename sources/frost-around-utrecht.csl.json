@@ -1,0 +1,23 @@
+[
+ {
+  "id": "frost-around-utrecht",
+  "type": "article-newspaper",
+  "title": "Treinen gestrand door rijp op bovenleiding bij Utrecht",
+  "genre": "news article",
+  "publisher": "Hart van Nederland",
+  "language": "nl",
+  "URL": "https://www.hartvannederland.nl/advies-en-tips/reizen/artikelen/utrecht-treinverkeer-rondom-utrecht-verstoord-door-rijp-aan-bovenleiding",
+  "issued": {
+   "date-parts": [
+    [
+     2025,
+     11,
+     20
+    ]
+   ]
+  },
+  "custom": {
+   "kind": "article"
+  }
+ }
+]
