@@ -94,6 +94,31 @@ In these 4 articles, 21 links were made from names in the text, and 1 was wrong 
 What went well: links to relations and to other articles, also with a question mark or a comma in the title. The page of each subject shows its
 article, also when it has four. The page of a relation does so too.
 
+### When the vocabulary changes
+
+The eight articles were true when we wrote them. To see whether they stay so, we made 30 changes, each in its own copy of this vocabulary,
+with termloom 0.20.0: a definition, a name, an identifier, a term that retires or goes away, a table with another name. T42 to T45
+and T50 are repaired in termloom, and will be in the version after 0.20.0.
+
+| | What happened | What termloom could do |
+|---|---|---|
+| T42 | `termloom rename` of a relation (*has statistical cause*) didn't change the article about it | Change it, as for a term |
+| T43 | *May be out of date* went away without a check: after one corrected word, after `termloom rename`, after the editor's own button *Link [[…]]*, and when a branch was merged late | Take it away only when somebody says that the article still holds |
+| T44 | The mark said that the definition of *Delay* changed, but not what it was and what it is now | Show both texts |
+| T45 | While you change a term, nothing said which articles explain it. You saw it in the pull request, or not at all | Say it on the form |
+| T46 | Some changes make an article wrong without a message: *Tree on the track* moves to the weather causes, there is a tenth group of causes, another range for a relation, Arriva no longer runs under Blauwnet | Name the articles that only link to a term in the pull request |
+| T47 | An article got another title. The links to it lead nowhere, and the message doesn't say what it is called now, as it does for a term | Say it |
+| T48 | A comma more in a definition marks two articles | Nothing: a check is one click |
+| T49 | A new month of data goes unnoticed (this is T34). With December 2025 added, 28 of 42 figures that we counted again are different. The file that the data sends doesn't say which months it has | The data says its period, and an article up to which month its figures go |
+| T50 | An article opened by its address in the editor didn't show the mark | Show it when Git has answered |
+
+T41 is still there: `statistical_cause_key` got another name, and nothing said that the query in *Which cause counts?* no longer works.
+
+What went well: a change of a name, definition, usage rule or place marked the articles about that term, on the website, in the editor and in
+the text for the pull request. A term that retired or was deleted gave a message for every article that links to it. Another synonym
+gave none, and neither did a change that was taken back. Most figures name their period, so new data makes them old and not wrong. We
+didn't try it in a real pull request on GitHub.
+
 ## varda
 
 These are with the others, in [dutch-rail-mart](https://github.com/mluttikh/dutch-rail-mart/blob/main/FINDINGS.md).
