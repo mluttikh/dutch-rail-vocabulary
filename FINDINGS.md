@@ -97,8 +97,8 @@ article, also when it has four. The page of a relation does so too.
 ### When the vocabulary changes
 
 The eight articles were true when we wrote them. To see whether they stay so, we made 30 changes, each in its own copy of this vocabulary,
-with termloom 0.20.0: a definition, a name, an identifier, a term that retires or goes away, a table with another name. T42 to T45
-and T50 are repaired in termloom, and will be in the version after 0.20.0.
+with termloom 0.20.0: a definition, a name, an identifier, a term that retires or goes away, a table with another name. All but T48
+and T49 are repaired in termloom, and will be in the version after 0.20.0.
 
 | | What happened | What termloom could do |
 |---|---|---|
@@ -112,7 +112,8 @@ and T50 are repaired in termloom, and will be in the version after 0.20.0.
 | T49 | A new month of data goes unnoticed (this is T34). With December 2025 added, 28 of 42 figures that we counted again are different. The file that the data sends doesn't say which months it has | The data says its period, and an article up to which month its figures go |
 | T50 | An article opened by its address in the editor didn't show the mark | Show it when Git has answered |
 
-T41 is still there: `statistical_cause_key` got another name, and nothing said that the query in *Which cause counts?* no longer works.
+T41 came back here: `statistical_cause_key` got another name, and nothing said that the query in *Which cause counts?* no longer works. That is
+repaired too: `validate` finds old names in diagrams and queries in the history of the vocabulary and the data.
 
 What went well: a change of a name, definition, usage rule or place marked the articles about that term, on the website, in the editor and in
 the text for the pull request. A term that retired or was deleted gave a message for every article that links to it. Another synonym
