@@ -98,7 +98,7 @@ article, also when it has four. The page of a relation does so too.
 
 The eight articles were true when we wrote them. To see whether they stay so, we made 30 changes, each in its own copy of this vocabulary,
 with termloom 0.20.0: a definition, a name, an identifier, a term that retires or goes away, a table with another name. All but T48
-and T49 are repaired in termloom, and will be in the version after 0.20.0.
+and T49 are repaired in termloom, in version 0.21.0.
 
 | | What happened | What termloom could do |
 |---|---|---|
@@ -119,6 +119,17 @@ What went well: a change of a name, definition, usage rule or place marked the a
 the text for the pull request. A term that retired or was deleted gave a message for every article that links to it. Another synonym
 gave none, and neither did a change that was taken back. Most figures name their period, so new data makes them old and not wrong. We
 didn't try it in a real pull request on GitHub.
+
+### Sources with a file of their own
+
+With termloom 0.21.0, `termloom sources --all --write` found that 29 terms and 7 articles name the same 12 sources, and gave each a file in `sources/`.
+We tried it first in a copy. All three findings are repaired in 0.21.0.
+
+| # | What happened | What helps |
+| --- | --- | --- |
+| T51 | The Dutch translation of *When is a train on time?* got the mark *May be out of date*: only the way the English article names its sources was different | Compare what an article says, without its sources |
+| T52 | A date became harder to read: *2025-11-20*, and it was *20 November 2025* | Write it out |
+| T53 | A source got the words of the link as its title, *How it counts*. The page is called *How are disruption statistics calculated?* | `termloom sources --check --titles` takes over the title of the page |
 
 ## varda
 
