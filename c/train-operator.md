@@ -2,7 +2,7 @@
 
 Term in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/train-operator.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/train-operator>
 
-The company, or the brand of several companies, that runs a train service.
+Who runs a train service according to the travel information: a company, or a brand that companies use together.
 
 - Train operator is a top term of Trains and stations.
 - It has 16 narrower terms: Arriva, Blauwnet, Breng, DB, Eurobahn, European Sleeper and 10 more.

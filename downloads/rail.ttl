@@ -21,8 +21,8 @@ rail:ontology
     dcterms:source <https://www.rijdendetreinen.nl/en/open-data> ;
     dcterms:description "What the words in the open data about Dutch trains mean: stations, trains, delays, disruptions and their causes."@en ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-    owl:versionIRI railo:0.5.0 ;
-    owl:versionInfo "0.5.0" .
+    owl:versionIRI railo:0.6.0 ;
+    owl:versionInfo "0.6.0" .
 
 rail:disruptions
     a skos:ConceptScheme ;
@@ -48,7 +48,7 @@ Disruptions on the Dutch railways that passengers were told about, and their cau
         rail:disruption-start,
         rail:statistical-cause ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-    owl:versionInfo "0.5.0" .
+    owl:versionInfo "0.6.0" .
 
 rail:trains
     a skos:ConceptScheme ;
@@ -85,7 +85,7 @@ Passenger trains in the Netherlands and what became of them: stations, train ser
         rail:train-type,
         rail:vehicle ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-    owl:versionInfo "0.5.0" .
+    owl:versionInfo "0.6.0" .
 
 rail:accident-cause
     a skos:Concept ;
@@ -1121,8 +1121,8 @@ railo:Operator
     a owl:Class ;
     rdfs:label "Train operator"@en,
         "Vervoerder"@nl ;
-    skos:definition "The company, or the brand of several companies, that runs a train service."@en,
-        "Het bedrijf, of het merk van meer bedrijven, dat een treinrit uitvoert."@nl ;
+    skos:definition "Who runs a train service according to the travel information: a company, or a brand that companies use together."@en,
+        "Wie volgens de reisinformatie een treinrit uitvoert: een bedrijf, of een merk dat bedrijven samen gebruiken."@nl ;
     adms:status admsstatus:UnderDevelopment ;
     dcterms:subject rail:train-operator ;
     owl:disjointUnionOf ( railo:Company railo:Brand ) ;
@@ -1171,8 +1171,8 @@ railo:Station
     a owl:Class ;
     rdfs:label "Station"@en,
         "Station"@nl ;
-    skos:definition "A place where trains stop to let passengers get on and off."@en,
-        "Een plaats waar treinen stoppen om reizigers te laten in- en uitstappen."@nl ;
+    skos:definition "A facility on the railway, with one or more platforms, where passengers get on and off trains."@en,
+        "Een voorziening aan het spoor, met een of meer perrons, waar reizigers in en uit treinen stappen."@nl ;
     adms:status admsstatus:UnderDevelopment ;
     dcterms:subject rail:station ;
     rdfs:isDefinedBy rail:trains .
@@ -1181,8 +1181,8 @@ railo:Stop
     a owl:Class ;
     rdfs:label "Stop"@en,
         "Stop"@nl ;
-    skos:definition "A station in the timetable of one train service, with the times and the platform there."@en,
-        "Een station in de dienstregeling van één treinrit, met de tijden en het spoor daar."@nl ;
+    skos:definition "One planned call of a train service at a station, with the times and the platform there."@en,
+        "Eén geplande halte van een treinrit op een station, met de tijden en het spoor daar."@nl ;
     rdfs:subClassOf [
         a owl:Restriction ;
         owl:onClass railo:Station ;
@@ -1814,8 +1814,8 @@ rail:station
     skos:altLabel "railway station"@en,
         "spoorwegstation"@nl,
         "treinstation"@nl ;
-    skos:definition "A place where trains stop to let passengers get on and off."@en,
-        "Een plaats waar treinen stoppen om reizigers te laten in- en uitstappen."@nl ;
+    skos:definition "A facility on the railway, with one or more platforms, where passengers get on and off trains."@en,
+        "Een voorziening aan het spoor, met een of meer perrons, waar reizigers in en uit treinen stappen."@nl ;
     skos:example "Utrecht Centraal, with the code UT."@en ;
     skos:related rail:stop ;
     skos:topConceptOf rail:trains ;
@@ -1894,8 +1894,8 @@ rail:stop
     skos:altLabel "scheduled stop"@en,
         "train stop"@en,
         "halte van een treinrit"@nl ;
-    skos:definition "A station in the timetable of one train service, with the times and the platform there."@en,
-        "Een station in de dienstregeling van één treinrit, met de tijden en het spoor daar."@nl ;
+    skos:definition "One planned call of a train service at a station, with the times and the platform there."@en,
+        "Eén geplande halte van een treinrit op een station, met de tijden en het spoor daar."@nl ;
     dcterms:source <https://www.rijdendetreinen.nl/en/open-data/train-archive> ;
     skos:related rail:platform,
         rail:station,
@@ -2084,8 +2084,8 @@ rail:train-operator
         "railway undertaking"@en,
         "spoorwegonderneming"@nl,
         "treinmaatschappij"@nl ;
-    skos:definition "The company, or the brand of several companies, that runs a train service."@en,
-        "Het bedrijf, of het merk van meer bedrijven, dat een treinrit uitvoert."@nl ;
+    skos:definition "Who runs a train service according to the travel information: a company, or a brand that companies use together."@en,
+        "Wie volgens de reisinformatie een treinrit uitvoert: een bedrijf, of een merk dat bedrijven samen gebruiken."@nl ;
     dcterms:source <https://www.rijdendetreinen.nl/en/open-data/train-archive> ;
     skos:example "NS, Arriva."@en ;
     skos:narrower rail:arriva,

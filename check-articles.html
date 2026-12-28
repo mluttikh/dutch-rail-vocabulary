@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; script-src &#39;self&#39; &#39;sha256-3rshZqvWS3HglxQQJ7Wo+5+AQgVrBPw82bTjU6pMw9c=&#39; &#39;sha256-Nl7LCZ/I0Tmone+95e5FzFJ4b/CgtxbcgYOIl+rjxzY=&#39; https://cdn.jsdelivr.net; style-src &#39;self&#39; &#39;unsafe-inline&#39;; img-src &#39;self&#39; data:; font-src &#39;self&#39; data:; object-src &#39;none&#39;; base-uri &#39;self&#39;; form-action &#39;self&#39;">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does this still hold? · Dutch Rail Vocabulary</title>
+<link rel="stylesheet" href="assets/tokens.css?v=743f851c5c">
+<link rel="stylesheet" href="assets/style.css?v=743f851c5c">
+<script>(function () {
+  var root = document.documentElement, dark = [], locked = false;
+  root.classList.add("js");
+  for (var i = 0; i < document.styleSheets.length; i++) {
+    var sheet = document.styleSheets[i], rules;
+    try { rules = sheet.cssRules; } catch (e) { locked = locked || /(tokens|style|site|editor)\.css/.test(sheet.href); continue; }
+    for (var j = 0; j < rules.length; j++) {
+      var m = rules[j].media;
+      if (m && /prefers-color-scheme:\s*dark/.test(m.mediaText)) dark.push([m, m.mediaText]);
+    }
+  }
+  function apply() {
+    var t;
+    try { t = localStorage.getItem("termloom-theme"); } catch (e) {}
+    if (locked || (t !== "light" && t !== "dark")) t = "";
+    dark.forEach(function (d) { d[0].mediaText = t ? (t === "dark" ? "all" : "not all") : d[1]; });
+    if (t) root.setAttribute("data-theme", t); else root.removeAttribute("data-theme");
+    root.style.colorScheme = t;
+    return t;
+  }
+  window.termloomTheme = function (theme) {
+    if (theme === undefined) return apply();
+    try { if (theme) localStorage.setItem("termloom-theme", theme); else localStorage.removeItem("termloom-theme"); } catch (e) {}
+    theme = apply();
+    dispatchEvent(new Event("termloom-theme"));
+    return theme;
+  };
+  window.termloomTheme.locked = locked; /* pages opened from a file: the browser keeps their rules from scripts */
+  addEventListener("storage", function (e) {
+    if (e.key === "termloom-theme") { apply(); dispatchEvent(new Event("termloom-theme")); }
+  });
+  apply();
+})();</script><script src="assets/search.js?v=743f851c5c" defer></script>
+<script src="assets/app.js?v=743f851c5c" defer></script>
+<script type="speculationrules">{"prerender": [{"where": {"and": [{"href_matches": {"pathname": "/*.html"}}, {"not": {"href_matches": {"pathname": "/edit/*"}}}, {"not": {"href_matches": {"pathname": "/*/edit/*"}}}, {"not": {"selector_matches": "[target], [download], [rel~=nofollow]"}}]}, "eagerness": "moderate"}]}</script><link rel="alternate" type="application/atom+xml" title="Changes · Dutch Rail Vocabulary" href="feed.xml">
+<meta name="robots" content="noindex">
+</head>
+<body class="site" data-root="" data-v="743f851c5c" data-mermaid="https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.min.js" data-mermaid-sri="sha384-z0cuOi4jvuyyFKlaE/uufTDT1IuX+FasUgwIYWcQpTQbzihEruzZs4waB7YMxREO">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="index.html">Dutch Rail Vocabulary</a>    <nav class="site-switch" aria-label="Vocabulary or data"><a href="index.html" aria-current="true">Vocabulary</a><a href="https://mluttikh.github.io/dutch-rail-mart/" title="Dutch rail mart">Data</a></nav><nav class="site-nav" aria-label="Sections">
+      <ul class="nav-list">
+        <li><a href="terms.html">Terms</a></li>
+        <li class="nav-keep"><details class="nav-menu nav-modules">
+          <summary>Modules</summary>
+          <ul class="nav-menu-list">
+<li><a href="m/trains.html">Trains and stations</a></li><li><a href="m/disruptions.html">Disruptions and causes</a></li>            <li class="nav-all"><a href="index.html#modules">All 2 modules, with their progress</a></li>
+          </ul>
+        </details></li>        <li><a href="a/index.html" aria-current="page">Articles</a></li>        <li><a href="recent.html">Changes</a></li>
+        <li class="nav-keep"><details class="nav-menu nav-explore">
+          <summary>Explore</summary>
+          <ul class="nav-menu-list">
+            <li class="js-only"><a href="map.html">Map</a></li>            <li><a href="sources.html">Sources</a></li>            <li><a href="data/index.html">Data sources</a></li>          </ul>
+        </details></li>      </ul>
+      <details class="nav-menu nav-more js-only" hidden>
+        <summary>More</summary>
+        <ul class="nav-menu-list nav-more-list"></ul>
+      </details>
+    </nav>
+    <div class="search js-only">
+      <input id="q" type="search" placeholder="Search this website" autocomplete="off" aria-label="Search terms, articles and tables"
+        role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="results"        data-propose="https://github.com/mluttikh/dutch-rail-vocabulary/issues/new?template=new-term.yml" data-ask="https://github.com/mluttikh/dutch-rail-vocabulary/issues/new?template=term-comment.yml">
+      <div class="search-pop" hidden>
+        <div class="search-facets" hidden>
+          <select id="q-module" aria-label="Only in module"></select>
+          <select id="q-status" aria-label="Only with status"></select>
+        </div>
+        <ol id="results" class="results" role="listbox" aria-label="Search results"></ol>
+      </div>
+    </div>
+    <button type="button" class="theme-toggle js-only" data-theme-now="" hidden><span data-for=""><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>System</span><span data-for="light"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>Light</span><span data-for="dark"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>Dark</span></button>
+  </div>
+</header>
+<main class="wrap">
+<nav class="crumbs"><a href="index.html">Home</a> › <a href="a/index.html">Articles</a></nav>
+<h1>Does this still hold?</h1>
+<p class="lead">Terms changed after these articles were written or last checked. You know the subject: is what they say still right?</p>
+<p class="muted small">You need a GitHub account. <em>Yes</em> opens a form there with everything filled in. Don't know? Then leave it to somebody else.</p>
+<ol class="rv-list ck-list">
+<li class="rv-item ck-card" id="trains/a-train-that-runs-past-midnight" data-check="1b2299e7dd49">
+  <h2><a href="a/trains/a-train-that-runs-past-midnight.html">A train that runs past midnight</a></h2>
+  <h3>What changed</h3>
+<div class="ck-change"><p><strong>Stop: definition</strong></p>
+<p><span class="label">Was</span> <del>A station in the timetable of one train service, with the times and the platform there.</del></p><p><span class="label">Was</span> <del>Een station in de dienstregeling van één treinrit, met de tijden en het spoor daar.</del></p><p><span class="label">Now</span> <ins>Eén geplande halte van een treinrit op een station, met de tijden en het spoor daar.</ins></p><p><span class="label">Now</span> <ins>One planned call of a train service at a station, with the times and the platform there.</ins></p></div><h3>What the article says</h3>
+  <div class="article-body ck-says"><table>
+<thead>
+<tr>
+<th><a class="term-link" href="c/stop.html" title="One planned call of a train service at a station, with the times and the platform there.">Stop</a></th>
+<th style="text-align:right">Arrives</th>
+<th style="text-align:right">Leaves</th>
+<th style="text-align:right">Minutes late</th>
+<th style="text-align:right"><a class="term-link" href="c/train-number.html" title="The number that the railways and passengers use for a train on one day.">Train number</a></th>
+<th>On the calendar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rotterdam Centraal</td>
+<td style="text-align:right"></td>
+<td style="text-align:right">23:50</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">2889</td>
+<td>Friday 31 October</td>
+</tr>
+<tr>
+<td>Rotterdam Alexander</td>
+<td style="text-align:right">23:58</td>
+<td style="text-align:right">23:58</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">2889</td>
+<td>Friday 31 October</td>
+</tr>
+<tr>
+<td>Gouda</td>
+<td style="text-align:right">0:08</td>
+<td style="text-align:right">0:09</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">2889</td>
+<td>Saturday 1 November</td>
+</tr>
+<tr>
+<td>Utrecht Centraal</td>
+<td style="text-align:right">0:27</td>
+<td style="text-align:right">0:37</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1791</td>
+<td>Saturday 1 November</td>
+</tr>
+<tr>
+<td>Amersfoort Centraal</td>
+<td style="text-align:right">0:50</td>
+<td style="text-align:right"></td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1791</td>
+<td>Saturday 1 November</td>
+</tr>
+</tbody>
+</table><p>The times are those of the timetable. The minutes late are at <a class="mention" href="c/departure.html" title="The moment a train service leaves a stop. The last stop of a train service has no departure.">departure</a>, and for the last stop at <a class="mention" href="c/arrival.html" title="The moment a train service comes to a stand at a stop. The first stop of a train service has no arrival.">arrival</a>.</p><ol>
+<li><strong>It has one <a class="term-link" href="c/service-date.html" title="The day in the timetable to which a train service belongs. It stays the same when the train runs past midnight.">service date</a>: 31 October.</strong> That is the day in the timetable it belongs to, at every stop. So it is a train of
+October, also in Amersfoort at ten to one.</li>
+<li><strong>Being late changes nothing.</strong> At Rotterdam Alexander it should have left at 23:58. It left at 0:06, when it was already
+November. Its service date stayed the same.</li>
+<li><strong>It has two train numbers.</strong> 2889 became 1791 at Utrecht. It is still one <a class="term-link" href="c/train-service.html" title="One run of a train along its stops on one service date.">train service</a>: the same run goes on to
+Amersfoort.</li>
+</ol></div>
+<p class="muted small">3 more passages in the article use Stop.</p>  <p class="rv-q">Does the article still hold? <a class="small" href="a/trains/a-train-that-runs-past-midnight.html">Read all of it</a></p>
+  <div class="rv-buttons">
+    <a class="btn primary" href="https://github.com/mluttikh/dutch-rail-vocabulary/issues/new?template=suggest-change.yml&amp;title=%5Bchange%5D+article+A+train+that+runs+past+midnight&amp;concept=Article%3A+A+train+that+runs+past+midnight+%28articles%2Ftrains%2Fa-train-that-runs-past-midnight.md%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Fdutch-rail-vocabulary%2Fa%2Ftrains%2Fa-train-that-runs-past-midnight.html&amp;version=62db79b&amp;current=The%20definition%20of%20Stop%20changed%20on%2028%20Dec%202026.%0A%0AStop%2C%20definition%2C%20now%3A%20E%C3%A9n%20geplande%20halte%20van%20een%20treinrit%20op%20een%20station%2C%20met%20de%20tijden%20en%20het%20spoor%20daar.%3B%20One%20planned%20call%20of%20a%20train%20service%20at%20a%20station%2C%20with%20the%20times%20and%20the%20platform%20there.&amp;field=An+article+still+holds&amp;proposed=The+article+still+holds.%0A%0Aseen%3A+1b2299e7dd49" target="_blank" rel="noopener" data-check-yes>Yes</a>
+    <a class="btn" href="a/trains/a-train-that-runs-past-midnight.html#improve">No, correct it</a>
+    <button type="button" class="btn js-only" data-check-skip>I don't know</button>
+  </div>
+  <p class="ck-said muted small" role="status"></p>
+</li>
+<li class="rv-item ck-card" id="trains/which-brand-which-company" data-check="7bf0058a68a8">
+  <h2><a href="a/trains/which-brand-which-company.html">Which brand, which company?</a></h2>
+  <h3>What changed</h3>
+<div class="ck-change"><p><strong>Train operator: definition</strong></p>
+<p><span class="label">Was</span> <del>Het bedrijf, of het merk van meer bedrijven, dat een treinrit uitvoert.</del></p><p><span class="label">Was</span> <del>The company, or the brand of several companies, that runs a train service.</del></p><p><span class="label">Now</span> <ins>Who runs a train service according to the travel information: a company, or a brand that companies use together.</ins></p><p><span class="label">Now</span> <ins>Wie volgens de reisinformatie een treinrit uitvoert: een bedrijf, of een merk dat bedrijven samen gebruiken.</ins></p></div><h3>What the article says</h3>
+  <div class="article-body ck-says"><p>That is why a <a class="term-link" href="c/train-operator.html" title="Who runs a train service according to the travel information: a company, or a brand that companies use together.">train operator</a> in this vocabulary is one of two things: a <a class="term-link" href="o/Company.html" title="A train operator that is one company, such as NS.">company</a> or a
+<a class="term-link" href="o/Brand.html" title="A name under which one or more companies run trains, such as Blauwnet.">brand</a>.</p></div>
+  <p class="rv-q">Does the article still hold? <a class="small" href="a/trains/which-brand-which-company.html">Read all of it</a></p>
+  <div class="rv-buttons">
+    <a class="btn primary" href="https://github.com/mluttikh/dutch-rail-vocabulary/issues/new?template=suggest-change.yml&amp;title=%5Bchange%5D+article+Which+brand%2C+which+company%3F&amp;concept=Article%3A+Which+brand%2C+which+company%3F+%28articles%2Ftrains%2Fwhich-brand-which-company.md%29&amp;page=https%3A%2F%2Fmluttikh.github.io%2Fdutch-rail-vocabulary%2Fa%2Ftrains%2Fwhich-brand-which-company.html&amp;version=62db79b&amp;current=The%20definition%20of%20Train%20operator%20changed%20on%2028%20Dec%202026.%0A%0ATrain%20operator%2C%20definition%2C%20now%3A%20Who%20runs%20a%20train%20service%20according%20to%20the%20travel%20information%3A%20a%20company%2C%20or%20a%20brand%20that%20companies%20use%20together.%3B%20Wie%20volgens%20de%20reisinformatie%20een%20treinrit%20uitvoert%3A%20een%20bedrijf%2C%20of%20een%20merk%20dat%20bedrijven%20samen%20gebruiken.&amp;field=An+article+still+holds&amp;proposed=The+article+still+holds.%0A%0Aseen%3A+7bf0058a68a8" target="_blank" rel="noopener" data-check-yes>Yes</a>
+    <a class="btn" href="a/trains/which-brand-which-company.html#improve">No, correct it</a>
+    <button type="button" class="btn js-only" data-check-skip>I don't know</button>
+  </div>
+  <p class="ck-said muted small" role="status"></p>
+</li>
+</ol>
+<p class="muted small">Your answer is public, with your name. A maintainer accepts it, and then the article says that you checked it.</p>
+</main>
+<footer class="wrap foot">
+  <span>Dutch Rail Vocabulary · version 0.6.0 (62db79b) · built 2026-12-28<br>License: <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a> · Made from <a href="https://www.rijdendetreinen.nl/en/open-data">Rijden de Treinen</a></span>
+  <div class="theme-switch js-only" role="group" aria-label="Theme">
+    <button type="button" data-theme-choice="" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>System</button><button type="button" data-theme-choice="light" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>Light</button><button type="button" data-theme-choice="dark" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>Dark</button>
+  </div>
+  <span><a href="feedback.html">How to give feedback</a> · <a href="picker.html">Use these terms in your forms</a> · made with termloom 0.22.0</span>
+</footer>
+</body>
+</html>

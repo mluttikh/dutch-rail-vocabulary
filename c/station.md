@@ -2,7 +2,7 @@
 
 Term in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-vocabulary/c/station.html. IRI: <https://mluttikh.github.io/dutch-rail-vocabulary/def/station>
 
-A place where trains stop to let passengers get on and off.
+A facility on the railway, with one or more platforms, where passengers get on and off trains.
 
 - Station is a top term of Trains and stations.
 - It is related to Platform, Station code, Station type, Stop and Train line.

@@ -11,8 +11,8 @@ railo:Operator
     a owl:Class ;
     rdfs:label "Train operator"@en,
         "Vervoerder"@nl ;
-    skos:definition "The company, or the brand of several companies, that runs a train service."@en,
-        "Het bedrijf, of het merk van meer bedrijven, dat een treinrit uitvoert."@nl ;
+    skos:definition "Who runs a train service according to the travel information: a company, or a brand that companies use together."@en,
+        "Wie volgens de reisinformatie een treinrit uitvoert: een bedrijf, of een merk dat bedrijven samen gebruiken."@nl ;
     adms:status admsstatus:UnderDevelopment ;
     dcterms:subject rail:train-operator ;
     owl:disjointUnionOf ( railo:Company railo:Brand ) ;

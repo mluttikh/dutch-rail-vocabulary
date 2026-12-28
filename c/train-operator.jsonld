@@ -43,11 +43,11 @@
    ],
    "skos:definition": [
     {
-     "@value": "The company, or the brand of several companies, that runs a train service.",
+     "@value": "Who runs a train service according to the travel information: a company, or a brand that companies use together.",
      "@language": "en"
     },
     {
-     "@value": "Het bedrijf, of het merk van meer bedrijven, dat een treinrit uitvoert.",
+     "@value": "Wie volgens de reisinformatie een treinrit uitvoert: een bedrijf, of een merk dat bedrijven samen gebruiken.",
      "@language": "nl"
     }
    ],

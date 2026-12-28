@@ -35,11 +35,11 @@
    ],
    "skos:definition": [
     {
-     "@value": "A place where trains stop to let passengers get on and off.",
+     "@value": "A facility on the railway, with one or more platforms, where passengers get on and off trains.",
      "@language": "en"
     },
     {
-     "@value": "Een plaats waar treinen stoppen om reizigers te laten in- en uitstappen.",
+     "@value": "Een voorziening aan het spoor, met een of meer perrons, waar reizigers in en uit treinen stappen.",
      "@language": "nl"
     }
    ],

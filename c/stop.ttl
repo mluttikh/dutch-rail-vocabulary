@@ -14,8 +14,8 @@ rail:stop
     skos:altLabel "scheduled stop"@en,
         "train stop"@en,
         "halte van een treinrit"@nl ;
-    skos:definition "A station in the timetable of one train service, with the times and the platform there."@en,
-        "Een station in de dienstregeling van één treinrit, met de tijden en het spoor daar."@nl ;
+    skos:definition "One planned call of a train service at a station, with the times and the platform there."@en,
+        "Eén geplande halte van een treinrit op een station, met de tijden en het spoor daar."@nl ;
     dcterms:source <https://www.rijdendetreinen.nl/en/open-data/train-archive> ;
     skos:related rail:platform,
         rail:station,

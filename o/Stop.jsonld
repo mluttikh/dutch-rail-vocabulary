@@ -26,11 +26,11 @@
    ],
    "skos:definition": [
     {
-     "@value": "A station in the timetable of one train service, with the times and the platform there.",
+     "@value": "One planned call of a train service at a station, with the times and the platform there.",
      "@language": "en"
     },
     {
-     "@value": "Een station in de dienstregeling van één treinrit, met de tijden en het spoor daar.",
+     "@value": "Eén geplande halte van een treinrit op een station, met de tijden en het spoor daar.",
      "@language": "nl"
     }
    ],

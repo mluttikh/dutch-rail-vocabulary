@@ -10,8 +10,8 @@ rail:station
     skos:altLabel "railway station"@en,
         "spoorwegstation"@nl,
         "treinstation"@nl ;
-    skos:definition "A place where trains stop to let passengers get on and off."@en,
-        "Een plaats waar treinen stoppen om reizigers te laten in- en uitstappen."@nl ;
+    skos:definition "A facility on the railway, with one or more platforms, where passengers get on and off trains."@en,
+        "Een voorziening aan het spoor, met een of meer perrons, waar reizigers in en uit treinen stappen."@nl ;
     skos:example "Utrecht Centraal, with the code UT."@en ;
     skos:related rail:stop ;
     skos:topConceptOf rail:trains ;

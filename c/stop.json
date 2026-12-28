@@ -14,8 +14,8 @@
   "nl": "Stop"
  },
  "definitions": {
-  "en": "A station in the timetable of one train service, with the times and the platform there.",
-  "nl": "Een station in de dienstregeling van één treinrit, met de tijden en het spoor daar."
+  "en": "One planned call of a train service at a station, with the times and the platform there.",
+  "nl": "Eén geplande halte van een treinrit op een station, met de tijden en het spoor daar."
  },
  "synonyms": {
   "en": [
