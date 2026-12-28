@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Station type · Dutch Rail Vocabulary</title>
-<link rel="stylesheet" href="../assets/tokens.css?v=f07fd0cc66">
-<link rel="stylesheet" href="../assets/style.css?v=f07fd0cc66">
+<link rel="stylesheet" href="../assets/tokens.css?v=743f851c5c">
+<link rel="stylesheet" href="../assets/style.css?v=743f851c5c">
 <script>(function () {
   var root = document.documentElement, dark = [], locked = false;
   root.classList.add("js");
@@ -38,15 +38,15 @@
     if (e.key === "termloom-theme") { apply(); dispatchEvent(new Event("termloom-theme")); }
   });
   apply();
-})();</script><script src="../assets/search.js?v=f07fd0cc66" defer></script>
-<script src="../m/trains.tree.js" defer></script><script src="../assets/app.js?v=f07fd0cc66" defer></script>
+})();</script><script src="../assets/search.js?v=743f851c5c" defer></script>
+<script src="../m/trains.tree.js" defer></script><script src="../assets/app.js?v=743f851c5c" defer></script>
 <script type="speculationrules">{"prerender": [{"where": {"and": [{"href_matches": {"pathname": "/*.html"}}, {"not": {"href_matches": {"pathname": "/edit/*"}}}, {"not": {"href_matches": {"pathname": "/*/edit/*"}}}, {"not": {"selector_matches": "[target], [download], [rel~=nofollow]"}}]}, "eagerness": "moderate"}]}</script><link rel="alternate" type="application/atom+xml" title="Changes · Dutch Rail Vocabulary" href="../feed.xml">
 <link rel="alternate" type="text/turtle" href="station-type.ttl">
 <link rel="alternate" type="application/ld+json" href="station-type.jsonld">
 <link rel="alternate" type="application/json" href="station-type.json">
 <link rel="alternate" type="text/markdown" href="station-type.md">
 </head>
-<body class="site has-side" data-root="../" data-v="f07fd0cc66" data-mermaid="https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.min.js" data-mermaid-sri="sha384-z0cuOi4jvuyyFKlaE/uufTDT1IuX+FasUgwIYWcQpTQbzihEruzZs4waB7YMxREO">
+<body class="site has-side" data-root="../" data-v="743f851c5c" data-mermaid="https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.min.js" data-mermaid-sri="sha384-z0cuOi4jvuyyFKlaE/uufTDT1IuX+FasUgwIYWcQpTQbzihEruzZs4waB7YMxREO">
 <header class="top">
   <div class="wrap top-inner">
     <a class="brand" href="../index.html">Dutch Rail Vocabulary</a>    <nav class="site-switch" aria-label="Vocabulary or data"><a href="../index.html" aria-current="true">Vocabulary</a><a href="https://mluttikh.github.io/dutch-rail-mart/" title="Dutch rail mart">Data</a></nav><nav class="site-nav" aria-label="Sections">
@@ -118,8 +118,11 @@
 <details class="ref-fold history"><summary><h2>History</h2> <span class="muted small">last changed 27 December 2026</span></summary><ol class="history"><li><span class="muted small">27 December 2026</span> Sources with a file of their own: 12 sources that 29 terms and 7 articles name <span class="muted small">· mluttikh</span></li><li><span class="muted small">25 December 2026</span> 115 terms for the open data about Dutch trains, in English and Dutch <span class="muted small">· mluttikh</span></li></ol><p class="muted small">Contributors: mluttikh. <a href="https://github.com/mluttikh/dutch-rail-vocabulary/commits/main/vocab/trains/station-type.ttl">All changes</a></p></details>
 <details class="expert"><summary>Technical details</summary><p><span class="label">Identifier</span> <code class="iri">https://mluttikh.github.io/dutch-rail-vocabulary/def/station-type</code> <button type="button" class="copy js-only" data-copy="https://mluttikh.github.io/dutch-rail-vocabulary/def/station-type">Copy</button></p><p><span class="label">Short form</span> <code>rail:station-type</code> · <span class="label">File</span> <code>vocab/trains/station-type.ttl</code></p><div class="copy-box"><pre class="source" tabindex="0"><code>@prefix adms: &lt;http://www.w3.org/ns/adms#&gt; .
 @prefix admsstatus: &lt;http://purl.org/adms/status/&gt; .
+@prefix dc: &lt;http://purl.org/dc/elements/1.1/&gt; .
+@prefix dcmitype: &lt;http://purl.org/dc/dcmitype/&gt; .
 @prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
 @prefix rail: &lt;https://mluttikh.github.io/dutch-rail-vocabulary/def/&gt; .
+@prefix schema: &lt;https://schema.org/&gt; .
 @prefix skos: &lt;http://www.w3.org/2004/02/skos/core#&gt; .
 
 rail:station-type
@@ -130,11 +133,21 @@ rail:station-type
         &quot;stationscategorie&quot;@nl ;
     skos:definition &quot;The class of a station, by the kinds of train that stop there and whether passengers are meant to change trains.&quot;@en,
         &quot;De klasse van een station, naar het soort treinen dat er stopt en of het als overstapstation bedoeld is.&quot;@nl ;
-    dcterms:source &lt;https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/stations-list&gt; ;
+    dcterms:source &lt;https://www.rijdendetreinen.nl/en/open-data/stations&gt; ;
     skos:related rail:station ;
     skos:topConceptOf rail:trains ;
     skos:inScheme rail:trains ;
-    adms:status admsstatus:UnderDevelopment .
+    adms:status admsstatus:UnderDevelopment ;
+    dc:source &quot;Open data about railway stations, Rijden de Treinen, data set&quot; .
+
+&lt;https://www.rijdendetreinen.nl/en/open-data/stations&gt;
+    a dcmitype:Dataset,
+        dcterms:BibliographicResource ;
+    dcterms:title &quot;Open data about railway stations&quot;@en ;
+    dcterms:bibliographicCitation &quot;Open data about railway stations, Rijden de Treinen, data set&quot; ;
+    dcterms:publisher &quot;Rijden de Treinen&quot; ;
+    dcterms:type &quot;data set&quot; ;
+    schema:url &lt;https://www.rijdendetreinen.nl/en/open-data/stations&gt; .
 </code></pre><button type="button" class="copy-icon js-only" title="Copy the file" aria-label="Copy the file"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></button><span class="copy-said" role="status"></span></div></details>
 </div></article>
   </div>  <aside class="feedback" aria-labelledby="fb-title">
@@ -150,14 +163,14 @@ rail:station-type
     </details>
     <p class="muted small">Opens a short form on GitHub with this term already filled in. <a href="../feedback.html">How this works</a></p>
     </div>
-<p class="muted small edit-link">Maintainer? <a href="../edit/#term=station-type">Edit this term</a></p>  </aside><script src="../assets/suggest.js?v=f07fd0cc66" defer></script></div>
+<p class="muted small edit-link">Maintainer? <a href="../edit/#term=station-type">Edit this term</a></p>  </aside><script src="../assets/suggest.js?v=743f851c5c" defer></script></div>
 </div></main>
 <footer class="wrap foot">
   <span>Dutch Rail Vocabulary · version 0.5.0 · this page: c362656, changed 27 December 2026<br>License: <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a> · Made from <a href="https://www.rijdendetreinen.nl/en/open-data">Rijden de Treinen</a></span>
   <div class="theme-switch js-only" role="group" aria-label="Theme">
     <button type="button" data-theme-choice="" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>System</button><button type="button" data-theme-choice="light" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>Light</button><button type="button" data-theme-choice="dark" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>Dark</button>
   </div>
-  <span><a href="../feedback.html">How to give feedback</a> · <a href="../picker.html">Use these terms in your forms</a> · made with termloom 0.21.1</span>
+  <span><a href="../feedback.html">How to give feedback</a> · <a href="../picker.html">Use these terms in your forms</a> · made with termloom 0.22.0</span>
 </footer>
 </body>
 </html>

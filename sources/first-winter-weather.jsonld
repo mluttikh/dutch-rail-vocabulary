@@ -1,18 +1,28 @@
 {
   "@context": {
     "dcterms": "http://purl.org/dc/terms/",
+    "foaf": "http://xmlns.com/foaf/0.1/",
     "schema": "https://schema.org/"
   },
   "@graph": [
     {
-      "@id": "https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/first-winter-weather",
-      "@type": "dcterms:BibliographicResource",
-      "dcterms:bibliographicCitation": "Winterweer verstoort treinverkeer voor eerste keer in najaar, Treinreiziger.nl, news article, 20 November 2025",
+      "@id": "https://www.treinreiziger.nl/winterweer-verstoort-treinverkeer-voor-eerste-keer-in-najaar/",
+      "@type": [
+        "dcterms:BibliographicResource",
+        "foaf:Document"
+      ],
+      "dcterms:bibliographicCitation": "Winterweer verstoort treinverkeer voor eerste keer in najaar, Treinreiziger.nl, news article, 20 November 2025, in Dutch",
       "dcterms:date": "2025-11-20",
       "dcterms:language": "nl",
       "dcterms:publisher": "Treinreiziger.nl",
-      "dcterms:title": "Winterweer verstoort treinverkeer voor eerste keer in najaar",
-      "dcterms:type": "news article",
+      "dcterms:title": {
+        "@value": "Winterweer verstoort treinverkeer voor eerste keer in najaar",
+        "@language": "nl"
+      },
+      "dcterms:type": [
+        "article",
+        "news article"
+      ],
       "schema:url": {
         "@id": "https://www.treinreiziger.nl/winterweer-verstoort-treinverkeer-voor-eerste-keer-in-najaar/"
       }

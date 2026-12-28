@@ -1,8 +1,11 @@
 @prefix adms: <http://www.w3.org/ns/adms#> .
 @prefix admsstatus: <http://purl.org/adms/status/> .
 @prefix cmns-av: <https://www.omg.org/spec/Commons/AnnotationVocabulary/> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcmitype: <http://purl.org/dc/dcmitype/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix schema: <https://schema.org/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 
 rail:disruption
@@ -15,7 +18,7 @@ rail:disruption
         "treinstoring"@nl ;
     skos:definition "A problem on the railway that makes several trains late or cancelled, and that passengers are told about."@en,
         "Een probleem op het spoor waardoor meer treinen vertraagd zijn of uitvallen, en dat aan reizigers wordt gemeld."@nl ;
-    dcterms:source <https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/disruption-files> ;
+    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/disruptions> ;
     cmns-av:usageNote "Don't compare the number of disruptions before and after 2017, because NS then began to announce many more short ones."@en,
         "Don't look for a disruption behind every late train, because NS only announces one when several trains are affected."@en ;
     skos:related rail:affected-station,
@@ -23,4 +26,14 @@ rail:disruption
         rail:disruption-duration ;
     skos:topConceptOf rail:disruptions ;
     skos:inScheme rail:disruptions ;
-    adms:status admsstatus:UnderDevelopment .
+    adms:status admsstatus:UnderDevelopment ;
+    dc:source "Open data about train disruptions, Rijden de Treinen, data set" .
+
+<https://www.rijdendetreinen.nl/en/open-data/disruptions>
+    a dcmitype:Dataset,
+        dcterms:BibliographicResource ;
+    dcterms:title "Open data about train disruptions"@en ;
+    dcterms:bibliographicCitation "Open data about train disruptions, Rijden de Treinen, data set" ;
+    dcterms:publisher "Rijden de Treinen" ;
+    dcterms:type "data set" ;
+    schema:url <https://www.rijdendetreinen.nl/en/open-data/disruptions> .

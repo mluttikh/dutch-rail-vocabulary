@@ -1,9 +1,11 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix schema: <https://schema.org/> .
 
-<https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/winter-rail-calamities>
-    a dcterms:BibliographicResource ;
-    dcterms:title "Winter rail calamities" ;
+<https://www.nsinternational.com/en/questions-and-answers/snow-and-ice-on-tracks>
+    a dcterms:BibliographicResource,
+        foaf:Document ;
+    dcterms:title "Winter rail calamities"@en ;
     dcterms:bibliographicCitation "Winter rail calamities, NS International" ;
     dcterms:publisher "NS International" ;
     dcterms:type "web page" ;

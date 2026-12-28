@@ -3,6 +3,8 @@
   "adms": "http://www.w3.org/ns/adms#",
   "admsstatus": "http://purl.org/adms/status/",
   "cmns-av": "https://www.omg.org/spec/Commons/AnnotationVocabulary/",
+  "dc": "http://purl.org/dc/elements/1.1/",
+  "dcmitype": "http://purl.org/dc/dcmitype/",
   "dcterms": "http://purl.org/dc/terms/",
   "rail": "https://mluttikh.github.io/dutch-rail-vocabulary/def/",
   "schema": "https://schema.org/",
@@ -43,8 +45,9 @@
     }
    ],
    "dcterms:source": {
-    "@id": "https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/train-archive"
+    "@id": "https://www.rijdendetreinen.nl/en/open-data/train-archive"
    },
+   "dc:source": "Open data about train services, Rijden de Treinen, data set",
    "cmns-av:usageNote": {
     "@value": "Say whether you count stops or whole train services, because a train service can be cancelled for a part of its stops.",
     "@language": "en"
@@ -74,6 +77,23 @@
      "@id": "https://mluttikh.github.io/dutch-rail-vocabulary/a/trains/when-is-a-train-on-time"
     }
    ]
+  },
+  {
+   "@id": "https://www.rijdendetreinen.nl/en/open-data/train-archive",
+   "@type": [
+    "dcterms:BibliographicResource",
+    "dcmitype:Dataset"
+   ],
+   "dcterms:bibliographicCitation": "Open data about train services, Rijden de Treinen, data set",
+   "dcterms:title": {
+    "@value": "Open data about train services",
+    "@language": "en"
+   },
+   "dcterms:type": "data set",
+   "dcterms:publisher": "Rijden de Treinen",
+   "schema:url": {
+    "@id": "https://www.rijdendetreinen.nl/en/open-data/train-archive"
+   }
   }
  ]
 }

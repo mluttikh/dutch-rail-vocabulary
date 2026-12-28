@@ -1,7 +1,10 @@
 @prefix adms: <http://www.w3.org/ns/adms#> .
 @prefix admsstatus: <http://purl.org/adms/status/> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcmitype: <http://purl.org/dc/dcmitype/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix schema: <https://schema.org/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 
 rail:arrival-delay
@@ -10,10 +13,20 @@ rail:arrival-delay
         "Aankomstvertraging"@nl ;
     skos:definition "The delay of an arrival."@en,
         "De vertraging van een aankomst."@nl ;
-    dcterms:source <https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/train-archive> ;
+    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/train-archive> ;
     skos:broader rail:delay ;
     skos:inScheme rail:trains ;
-    adms:status admsstatus:UnderDevelopment .
+    adms:status admsstatus:UnderDevelopment ;
+    dc:source "Open data about train services, Rijden de Treinen, data set" .
+
+<https://www.rijdendetreinen.nl/en/open-data/train-archive>
+    a dcmitype:Dataset,
+        dcterms:BibliographicResource ;
+    dcterms:title "Open data about train services"@en ;
+    dcterms:bibliographicCitation "Open data about train services, Rijden de Treinen, data set" ;
+    dcterms:publisher "Rijden de Treinen" ;
+    dcterms:type "data set" ;
+    schema:url <https://www.rijdendetreinen.nl/en/open-data/train-archive> .
 
 # Built: articles about it (not in the vocabulary's files)
 <https://mluttikh.github.io/dutch-rail-vocabulary/def/arrival-delay> <https://schema.org/subjectOf> <https://mluttikh.github.io/dutch-rail-vocabulary/a/trains/wanneer-is-een-trein-op-tijd> .

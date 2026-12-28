@@ -1,18 +1,28 @@
 {
   "@context": {
     "dcterms": "http://purl.org/dc/terms/",
+    "foaf": "http://xmlns.com/foaf/0.1/",
     "schema": "https://schema.org/"
   },
   "@graph": [
     {
-      "@id": "https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/frost-around-utrecht",
-      "@type": "dcterms:BibliographicResource",
-      "dcterms:bibliographicCitation": "Treinen gestrand door rijp op bovenleiding bij Utrecht, Hart van Nederland, news article, 20 November 2025",
+      "@id": "https://www.hartvannederland.nl/advies-en-tips/reizen/artikelen/utrecht-treinverkeer-rondom-utrecht-verstoord-door-rijp-aan-bovenleiding",
+      "@type": [
+        "dcterms:BibliographicResource",
+        "foaf:Document"
+      ],
+      "dcterms:bibliographicCitation": "Treinen gestrand door rijp op bovenleiding bij Utrecht, Hart van Nederland, news article, 20 November 2025, in Dutch",
       "dcterms:date": "2025-11-20",
       "dcterms:language": "nl",
       "dcterms:publisher": "Hart van Nederland",
-      "dcterms:title": "Treinen gestrand door rijp op bovenleiding bij Utrecht",
-      "dcterms:type": "news article",
+      "dcterms:title": {
+        "@value": "Treinen gestrand door rijp op bovenleiding bij Utrecht",
+        "@language": "nl"
+      },
+      "dcterms:type": [
+        "article",
+        "news article"
+      ],
       "schema:url": {
         "@id": "https://www.hartvannederland.nl/advies-en-tips/reizen/artikelen/utrecht-treinverkeer-rondom-utrecht-verstoord-door-rijp-aan-bovenleiding"
       }

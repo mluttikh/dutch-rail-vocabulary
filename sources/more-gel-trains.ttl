@@ -1,12 +1,15 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix schema: <https://schema.org/> .
 
-<https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/more-gel-trains>
-    a dcterms:BibliographicResource ;
-    dcterms:title "Meer geltreinen om gladde sporen te bestrijden" ;
-    dcterms:bibliographicCitation "Meer geltreinen om gladde sporen te bestrijden, Treinreiziger.nl, news article, 29 September 2017" ;
+<https://www.treinreiziger.nl/meer-geltreinen-om-gladde-sporen-bestrijden/>
+    a dcterms:BibliographicResource,
+        foaf:Document ;
+    dcterms:title "Meer geltreinen om gladde sporen te bestrijden"@nl ;
+    dcterms:bibliographicCitation "Meer geltreinen om gladde sporen te bestrijden, Treinreiziger.nl, news article, 29 September 2017, in Dutch" ;
     dcterms:date "2017-09-29" ;
     dcterms:language "nl" ;
     dcterms:publisher "Treinreiziger.nl" ;
-    dcterms:type "news article" ;
+    dcterms:type "article",
+        "news article" ;
     schema:url <https://www.treinreiziger.nl/meer-geltreinen-om-gladde-sporen-bestrijden/> .

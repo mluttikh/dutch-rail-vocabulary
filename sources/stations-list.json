@@ -1,5 +1,5 @@
 {
- "iri": "https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/stations-list",
+ "iri": "https://www.rijdendetreinen.nl/en/open-data/stations",
  "key": "stations-list",
  "type": "dataset",
  "title": "Open data about railway stations",

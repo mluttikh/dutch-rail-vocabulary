@@ -34,12 +34,11 @@
  "history": {},
  "sources": [
   {
-   "url": "https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/disruption-files",
+   "url": "https://www.rijdendetreinen.nl/en/open-data/disruptions",
    "title": "Open data about train disruptions",
    "line": "Open data about train disruptions, Rijden de Treinen, data set",
    "place": "",
-   "read": "https://www.rijdendetreinen.nl/en/open-data/disruptions",
-   "words": "@disruption-files"
+   "read": "https://www.rijdendetreinen.nl/en/open-data/disruptions"
   }
  ],
  "status": "draft",

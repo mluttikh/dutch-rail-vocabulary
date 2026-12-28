@@ -1,15 +1,22 @@
 {
   "@context": {
     "dcterms": "http://purl.org/dc/terms/",
+    "foaf": "http://xmlns.com/foaf/0.1/",
     "schema": "https://schema.org/"
   },
   "@graph": [
     {
-      "@id": "https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/disruption-statistics",
-      "@type": "dcterms:BibliographicResource",
+      "@id": "https://www.rijdendetreinen.nl/en/statistics/explanation",
+      "@type": [
+        "dcterms:BibliographicResource",
+        "foaf:Document"
+      ],
       "dcterms:bibliographicCitation": "How are disruption statistics calculated?, Rijden de Treinen",
       "dcterms:publisher": "Rijden de Treinen",
-      "dcterms:title": "How are disruption statistics calculated?",
+      "dcterms:title": {
+        "@value": "How are disruption statistics calculated?",
+        "@language": "en"
+      },
       "dcterms:type": "web page",
       "schema:url": {
         "@id": "https://www.rijdendetreinen.nl/en/statistics/explanation"

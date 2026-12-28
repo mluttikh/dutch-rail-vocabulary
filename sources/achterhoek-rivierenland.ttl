@@ -1,12 +1,15 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix schema: <https://schema.org/> .
 
-<https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/achterhoek-rivierenland>
-    a dcterms:BibliographicResource ;
-    dcterms:title "Achterhoek-Rivierenland" ;
-    dcterms:bibliographicCitation "Achterhoek-Rivierenland, Treinreiziger.nl, news article, 16 October 2024" ;
+<https://www.treinreiziger.nl/achterhoek-rivierenland-meer-verbindingen-en-toilet-in-trein/>
+    a dcterms:BibliographicResource,
+        foaf:Document ;
+    dcterms:title "Achterhoek-Rivierenland"@nl ;
+    dcterms:bibliographicCitation "Achterhoek-Rivierenland, Treinreiziger.nl, news article, 16 October 2024, in Dutch" ;
     dcterms:date "2024-10-16" ;
     dcterms:language "nl" ;
     dcterms:publisher "Treinreiziger.nl" ;
-    dcterms:type "news article" ;
+    dcterms:type "article",
+        "news article" ;
     schema:url <https://www.treinreiziger.nl/achterhoek-rivierenland-meer-verbindingen-en-toilet-in-trein/> .

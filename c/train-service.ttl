@@ -1,8 +1,11 @@
 @prefix adms: <http://www.w3.org/ns/adms#> .
 @prefix admsstatus: <http://purl.org/adms/status/> .
 @prefix cmns-av: <https://www.omg.org/spec/Commons/AnnotationVocabulary/> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcmitype: <http://purl.org/dc/dcmitype/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix rail: <https://mluttikh.github.io/dutch-rail-vocabulary/def/> .
+@prefix schema: <https://schema.org/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 
 rail:train-service
@@ -13,14 +16,24 @@ rail:train-service
         "rit"@nl ;
     skos:definition "One run of a train along its stops on one service date."@en,
         "Eén rit van een trein langs zijn stops op één dienstdatum."@nl ;
-    dcterms:source <https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/train-archive> ;
+    dcterms:source <https://www.rijdendetreinen.nl/en/open-data/train-archive> ;
     cmns-av:usageNote "Count train services, not train numbers, for the number of trains, because a train can change its number along the way."@en ;
     skos:example "The Sprinter from Den Haag Centraal that leaves at 7:02 on 23 October 2025."@en ;
     skos:related rail:stop,
         rail:train-number ;
     skos:topConceptOf rail:trains ;
     skos:inScheme rail:trains ;
-    adms:status admsstatus:UnderDevelopment .
+    adms:status admsstatus:UnderDevelopment ;
+    dc:source "Open data about train services, Rijden de Treinen, data set" .
+
+<https://www.rijdendetreinen.nl/en/open-data/train-archive>
+    a dcmitype:Dataset,
+        dcterms:BibliographicResource ;
+    dcterms:title "Open data about train services"@en ;
+    dcterms:bibliographicCitation "Open data about train services, Rijden de Treinen, data set" ;
+    dcterms:publisher "Rijden de Treinen" ;
+    dcterms:type "data set" ;
+    schema:url <https://www.rijdendetreinen.nl/en/open-data/train-archive> .
 
 # Built: articles about it (not in the vocabulary's files)
 <https://mluttikh.github.io/dutch-rail-vocabulary/def/train-service> <https://schema.org/subjectOf> <https://mluttikh.github.io/dutch-rail-vocabulary/a/trains/a-train-that-runs-past-midnight> .

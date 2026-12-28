@@ -1,12 +1,15 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix schema: <https://schema.org/> .
 
-<https://mluttikh.github.io/dutch-rail-vocabulary/def/sources/frost-around-utrecht>
-    a dcterms:BibliographicResource ;
-    dcterms:title "Treinen gestrand door rijp op bovenleiding bij Utrecht" ;
-    dcterms:bibliographicCitation "Treinen gestrand door rijp op bovenleiding bij Utrecht, Hart van Nederland, news article, 20 November 2025" ;
+<https://www.hartvannederland.nl/advies-en-tips/reizen/artikelen/utrecht-treinverkeer-rondom-utrecht-verstoord-door-rijp-aan-bovenleiding>
+    a dcterms:BibliographicResource,
+        foaf:Document ;
+    dcterms:title "Treinen gestrand door rijp op bovenleiding bij Utrecht"@nl ;
+    dcterms:bibliographicCitation "Treinen gestrand door rijp op bovenleiding bij Utrecht, Hart van Nederland, news article, 20 November 2025, in Dutch" ;
     dcterms:date "2025-11-20" ;
     dcterms:language "nl" ;
     dcterms:publisher "Hart van Nederland" ;
-    dcterms:type "news article" ;
+    dcterms:type "article",
+        "news article" ;
     schema:url <https://www.hartvannederland.nl/advies-en-tips/reizen/artikelen/utrecht-treinverkeer-rondom-utrecht-verstoord-door-rijp-aan-bovenleiding> .
