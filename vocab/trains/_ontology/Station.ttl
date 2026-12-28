@@ -11,8 +11,8 @@ railo:Station
     a owl:Class ;
     rdfs:label "Station"@en,
         "Station"@nl ;
-    skos:definition "A place where trains stop to let passengers get on and off."@en,
-        "Een plaats waar treinen stoppen om reizigers te laten in- en uitstappen."@nl ;
+    skos:definition "A facility on the railway, with one or more platforms, where passengers get on and off trains."@en,
+        "Een voorziening aan het spoor, met een of meer perrons, waar reizigers in en uit treinen stappen."@nl ;
     adms:status admsstatus:UnderDevelopment ;
     dcterms:subject rail:station ;
     rdfs:isDefinedBy rail:trains .

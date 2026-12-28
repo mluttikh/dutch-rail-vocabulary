@@ -2,6 +2,53 @@
 
 The releases of this vocabulary, newest first (written by `termloom release prepare`).
 
+## 0.6.0 (2026-12-28)
+
+**Three definitions are more exact.** A *Stop* is now what one train does at a station, and no longer a kind of station. A *Station* is the facility with its
+platforms, not only the place. A *Train operator* is who runs the train according to the travel information, because a brand such as Blauwnet is a name, and can't run a train itself.
+The identifiers and the rules are the same, so data that uses them stays right.
+
+Also new since 0.5.0: articles about delays, disruptions and causes, and a page for each source. That is why the source of many terms changed below: it is
+the same source, now with a page of its own.
+
+33 changes since 0.5.0: 0 new, 33 changed, 0 removed.
+
+### Changed
+
+- **Affected station** (`rail:affected-station`): the source changed from *https://www.rijdendetreinen.nl/en/open-data/disruptions* to *rail:sources/disruption-files*.
+- **Arrival** (`rail:arrival`): the source changed from *https://www.rijdendetreinen.nl/en/open-data/train-archive* to *rail:sources/train-archive*.
+- **Arrival delay** (`rail:arrival-delay`): the source changed from *https://www.rijdendetreinen.nl/en/open-data/train-archive* to *rail:sources/train-archive*.
+- **Cancellation** (`rail:cancellation`): the source changed from *https://www.rijdendetreinen.nl/en/open-data/train-archive* to *rail:sources/train-archive*.
+- **Cause** (`rail:cause`): the source changed from *https://www.rijdendetreinen.nl/en/open-data/disruptions* to *rail:sources/disruption-files*.
+- **Communicated cause** (`rail:communicated-cause`): the source changed from *https://www.rijdendetreinen.nl/en/open-data/disruptions* to *rail:sources/disruption-files*.
+- **Delay** (`rail:delay`): the source changed from *https://www.rijdendetreinen.nl/en/open-data/train-archive* to *rail:sources/train-archive*.
+- **Departure** (`rail:departure`): the source changed from *https://www.rijdendetreinen.nl/en/open-data/train-archive* to *rail:sources/train-archive*.
+- **Departure delay** (`rail:departure-delay`): the source changed from *https://www.rijdendetreinen.nl/en/open-data/train-archive* to *rail:sources/train-archive*.
+- **Disruption** (`rail:disruption`): the source changed from *https://www.rijdendetreinen.nl/en/open-data/disruptions* to *rail:sources/disruption-files*.
+- **Disruption duration** (`rail:disruption-duration`): the source changed from *https://www.rijdendetreinen.nl/en/open-data/disruptions* to *rail:sources/disruption-files*.
+- **Event station** (`rail:event-station`): the source changed from *https://www.rijdendetreinen.nl/en/open-data/stations* to *rail:sources/stations-list*.
+- **Fast train junction** (`rail:fast-train-junction`): the source changed from *https://www.rijdendetreinen.nl/en/open-data/stations* to *rail:sources/stations-list*.
+- **Fast train station** (`rail:fast-train-station`): the source changed from *https://www.rijdendetreinen.nl/en/open-data/stations* to *rail:sources/stations-list*.
+- **Intercity junction** (`rail:intercity-junction`): the source changed from *https://www.rijdendetreinen.nl/en/open-data/stations* to *rail:sources/stations-list*.
+- **Intercity station** (`rail:intercity-station`): the source changed from *https://www.rijdendetreinen.nl/en/open-data/stations* to *rail:sources/stations-list*.
+- **Local train junction** (`rail:local-train-junction`): the source changed from *https://www.rijdendetreinen.nl/en/open-data/stations* to *rail:sources/stations-list*.
+- **Local train station** (`rail:local-train-station`): the source changed from *https://www.rijdendetreinen.nl/en/open-data/stations* to *rail:sources/stations-list*.
+- **Mega station** (`rail:mega-station`): the source changed from *https://www.rijdendetreinen.nl/en/open-data/stations* to *rail:sources/stations-list*.
+- **Train operator** (`railo:Operator`): added the definitions "Who runs a train service according to the travel information: a company, or a brand that companies use together." (en), "Wie volgens de reisinformatie een treinrit uitvoert: een bedrijf, of een merk dat bedrijven samen gebruiken." (nl) and removed the definitions "Het bedrijf, of het merk van meer bedrijven, dat een treinrit uitvoert." (nl), "The company, or the brand of several companies, that runs a train service." (en).
+- **Station** (`railo:Station`): added the definitions "A facility on the railway, with one or more platforms, where passengers get on and off trains." (en), "Een voorziening aan het spoor, met een of meer perrons, waar reizigers in en uit treinen stappen." (nl) and removed the definitions "A place where trains stop to let passengers get on and off." (en), "Een plaats waar treinen stoppen om reizigers te laten in- en uitstappen." (nl).
+- **Stop** (`railo:Stop`): added the definitions "Eén geplande halte van een treinrit op een station, met de tijden en het spoor daar." (nl), "One planned call of a train service at a station, with the times and the platform there." (en) and removed the definitions "A station in the timetable of one train service, with the times and the platform there." (en), "Een station in de dienstregeling van één treinrit, met de tijden en het spoor daar." (nl).
+- **Platform** (`rail:platform`): the source changed from *https://www.rijdendetreinen.nl/en/open-data/train-archive* to *rail:sources/train-archive*.
+- **Service date** (`rail:service-date`): the source changed from *https://www.rijdendetreinen.nl/en/open-data/train-archive* to *rail:sources/train-archive*.
+- **Station** (`rail:station`): added the definitions "A facility on the railway, with one or more platforms, where passengers get on and off trains." (en), "Een voorziening aan het spoor, met een of meer perrons, waar reizigers in en uit treinen stappen." (nl) and removed the definitions "A place where trains stop to let passengers get on and off." (en), "Een plaats waar treinen stoppen om reizigers te laten in- en uitstappen." (nl).
+- **Station code** (`rail:station-code`): the source changed from *https://www.rijdendetreinen.nl/en/open-data/stations* to *rail:sources/stations-list*.
+- **Station type** (`rail:station-type`): the source changed from *https://www.rijdendetreinen.nl/en/open-data/stations* to *rail:sources/stations-list*.
+- **Statistical cause** (`rail:statistical-cause`): the source changed from *https://www.rijdendetreinen.nl/en/open-data/disruptions* to *rail:sources/disruption-files*.
+- **Stop** (`rail:stop`): added the definitions "Eén geplande halte van een treinrit op een station, met de tijden en het spoor daar." (nl), "One planned call of a train service at a station, with the times and the platform there." (en) and removed the definitions "A station in the timetable of one train service, with the times and the platform there." (en), "Een station in de dienstregeling van één treinrit, met de tijden en het spoor daar." (nl); the source changed from *https://www.rijdendetreinen.nl/en/open-data/train-archive* to *rail:sources/train-archive*.
+- **Train number** (`rail:train-number`): the source changed from *https://www.rijdendetreinen.nl/en/open-data/train-archive* to *rail:sources/train-archive*.
+- **Train operator** (`rail:train-operator`): added the definitions "Who runs a train service according to the travel information: a company, or a brand that companies use together." (en), "Wie volgens de reisinformatie een treinrit uitvoert: een bedrijf, of een merk dat bedrijven samen gebruiken." (nl) and removed the definitions "Het bedrijf, of het merk van meer bedrijven, dat een treinrit uitvoert." (nl), "The company, or the brand of several companies, that runs a train service." (en); the source changed from *https://www.rijdendetreinen.nl/en/open-data/train-archive* to *rail:sources/train-archive*.
+- **Train service** (`rail:train-service`): the source changed from *https://www.rijdendetreinen.nl/en/open-data/train-archive* to *rail:sources/train-archive*.
+- **Train type** (`rail:train-type`): the source changed from *https://www.rijdendetreinen.nl/en/open-data/train-archive* to *rail:sources/train-archive*.
+
 ## 0.5.0 (2026-12-26)
 
 40 changes since 0.4.0: 40 new, 0 changed, 0 removed.
