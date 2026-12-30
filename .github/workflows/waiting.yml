@@ -19,7 +19,7 @@ concurrency:
   group: waiting
 
 env:
-  TERMLOOM_SPEC: ${{ vars.TERMLOOM_SPEC || 'termloom~=0.22.0' }}
+  TERMLOOM_SPEC: ${{ vars.TERMLOOM_SPEC || 'termloom~=0.25.0' }}
   PIP_INDEX: ${{ vars.PIP_INDEX_URL }}
 
 jobs:
@@ -41,4 +41,4 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          termloom waiting --escalate --format markdown | tee -a "$GITHUB_STEP_SUMMARY"
+          termloom github waiting --escalate --format markdown | tee -a "$GITHUB_STEP_SUMMARY"

@@ -27,7 +27,7 @@ github:
   host: github.com # github.com, <company>.ghe.com, or the address of your GitHub Enterprise Server
 
 site:
-  url: "https://mluttikh.github.io/dutch-rail-vocabulary/"   # address of the published site; 'termloom setup-github' fills it in
+  url: "https://mluttikh.github.io/dutch-rail-vocabulary/"   # address of the published site; 'termloom github setup' fills it in
   # branch:  the gh-pages branch holds the site and a preview of every pull request (default)
   # actions: GitHub's own Pages deployment, official site only, for organisations whose rules
   #          don't allow workflows to update any branch
@@ -76,6 +76,6 @@ data:
     title: Dutch rail mart
     manifest: https://mluttikh.github.io/dutch-rail-mart/bindings.json
 
-# termloom may visit the pages of the sources, when somebody asks for it (termloom sources --check).
+# termloom may visit the pages of the sources, when somebody asks for it (termloom source check).
 lookups:
   sources: true

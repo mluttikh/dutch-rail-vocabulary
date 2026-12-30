@@ -39,7 +39,7 @@ env:
   #   PIP_INDEX_URL          internal package index (Artifactory, Nexus, ...)
   #   TERMLOOM_RUNS_ON       runner as JSON, e.g. ["self-hosted", "linux"]
   #   TERMLOOM_SETUP_PYTHON  "false" on runners that already have Python 3.11+
-  TERMLOOM_SPEC: ${{ vars.TERMLOOM_SPEC || 'termloom~=0.22.0' }}
+  TERMLOOM_SPEC: ${{ vars.TERMLOOM_SPEC || 'termloom~=0.25.0' }}
   PIP_INDEX: ${{ vars.PIP_INDEX_URL }}
 
 jobs:
@@ -78,4 +78,4 @@ jobs:
         if: always()
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: termloom provenance yield --format markdown | tee -a "$GITHUB_STEP_SUMMARY"
+        run: termloom ai record yield --format markdown | tee -a "$GITHUB_STEP_SUMMARY"

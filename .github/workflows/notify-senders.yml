@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 env:
-  TERMLOOM_SPEC: ${{ vars.TERMLOOM_SPEC || 'termloom~=0.22.0' }}
+  TERMLOOM_SPEC: ${{ vars.TERMLOOM_SPEC || 'termloom~=0.25.0' }}
   PIP_INDEX: ${{ vars.PIP_INDEX_URL }}
 
 jobs:
@@ -40,4 +40,4 @@ jobs:
       - name: Tell the sender
         env:
           TERMLOOM_NOTIFY_SECRET: ${{ secrets.TERMLOOM_NOTIFY_SECRET }}
-        run: termloom notify
+        run: termloom ci notify
