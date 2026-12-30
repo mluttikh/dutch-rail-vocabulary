@@ -38,6 +38,14 @@
    "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-operator"
   ]
  ],
+ "things": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/id/blauwnet"
+ ],
+ "thingTypes": {
+  "https://mluttikh.github.io/dutch-rail-vocabulary/id/blauwnet": [
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Brand"
+  ]
+ },
  "broader": [
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-operator"
  ],
@@ -51,6 +59,7 @@
  ],
  "mappings": [],
  "classes": [],
+ "valueOf": [],
  "notConfusedWith": [],
  "mentionedIn": [
   {
@@ -79,6 +88,10 @@
   {
    "aspect": "is",
    "text": "Blauwnet is a kind of Train operator."
+  },
+  {
+   "aspect": "is",
+   "text": "It is the word for one particular thing: Blauwnet, a Brand."
   }
  ]
 }

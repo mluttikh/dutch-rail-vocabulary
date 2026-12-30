@@ -1,1 +1,1 @@
-TermloomShard("d/de",{"dealing":[190],"december":[18,19,189,213],"delay":[82,106],"departure":[55,71,106,107,226],"describes":[184],"dezelfde":[203]});
+TermloomShard("d/de",{"dealing":[167],"december":[11,166,190],"delay":[63,85],"departure":[38,52,85,86,203],"describes":[161],"dezelfde":[180]});

@@ -1,1 +1,1 @@
-TermloomShard("n/af",[[104,"affects station","treft station"],[110,"Affected station","Getroffen station"],[131,"Disruption station","mart.fct_disruption_station","affects station"],[220,"mart.fct_disruption.affected_lines","affected_lines","Train line","line"]]);
+TermloomShard("n/af",[[83,"affects station","treft station"],[89,"Affected station","Getroffen station"],[108,"Disruption station","mart.fct_disruption_station","affects station"],[197,"mart.fct_disruption.affected_lines","affected_lines","Train line","line"]]);

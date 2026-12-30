@@ -1,1 +1,1 @@
-TermloomShard("d/bl",{"blauwnet":[17,189]});
+TermloomShard("d/bl",{"blauwnet":[10,166]});

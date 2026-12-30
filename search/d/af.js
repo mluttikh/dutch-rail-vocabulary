@@ -1,1 +1,1 @@
-TermloomShard("d/af",{"affect":[151],"affected":[131],"affects":[88,147,163,181],"after":[23,217,226]});
+TermloomShard("d/af",{"affect":[128],"affected":[108],"affects":[69,124,140,158],"after":[14,194,203]});

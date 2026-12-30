@@ -49,6 +49,8 @@
  "replacements": [],
  "why": "",
  "paths": [],
+ "things": [],
+ "thingTypes": {},
  "broader": [],
  "narrower": [
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/event-station",
@@ -66,6 +68,7 @@
  "codes": [],
  "mappings": [],
  "classes": [],
+ "valueOf": [],
  "notConfusedWith": [],
  "mentionedIn": [],
  "memberOf": [],

@@ -1,18 +1,18 @@
-// Give the sources that the project already uses a file of their own (`termloom sources`, collect_sources.py): the web
+// Give the sources that the project already uses a file of their own (`termloom source collect`, collect_sources.py): the web
 // addresses and titles that terms and footnotes repeat. It reads only what the project says; it doesn't go to a website. What it can't be
 // sure of (what kind of thing it is, a title that nobody wrote) it marks in the file, and a footnote that says more than it
 // understands keeps those words. An article changes only when its text for readers, apart from the footnotes, stays the same.
-import { indexArticles, renderArticle } from "./articles.js?v=743f851c5c";
-import { readFrontMatter } from "./articleindex.js?v=743f851c5c";
-import { Draft } from "./edits.js?v=743f851c5c";
-import { Vocabulary } from "./model.js?v=743f851c5c";
-import { Ontology } from "./ontology.js?v=743f851c5c";
-import { shortUrl } from "./page.js?v=743f851c5c";
-import { INSIDE } from "./sourcechecks.js?v=743f851c5c";
-import { GUESSED, newKey, UNNAMED, yaml } from "./sourceedit.js?v=743f851c5c";
-import { LANGUAGES, one, sourceBase, sourceIri } from "./sourcefiles.js?v=743f851c5c";
-import { sameAddress, sourcesOf } from "./sources.js?v=743f851c5c";
-import { NS, iri } from "./turtle.js?v=743f851c5c";
+import { indexArticles, renderArticle } from "./articles.js?v=97a96f13b1";
+import { readFrontMatter } from "./articleindex.js?v=97a96f13b1";
+import { Draft } from "./edits.js?v=97a96f13b1";
+import { Vocabulary } from "./model.js?v=97a96f13b1";
+import { Ontology } from "./ontology.js?v=97a96f13b1";
+import { shortUrl } from "./page.js?v=97a96f13b1";
+import { INSIDE } from "./sourcechecks.js?v=97a96f13b1";
+import { GUESSED, newKey, UNNAMED, yaml } from "./sourceedit.js?v=97a96f13b1";
+import { LANGUAGES, one, sourceBase, sourceIri } from "./sourcefiles.js?v=97a96f13b1";
+import { sameAddress, sourcesOf } from "./sources.js?v=97a96f13b1";
+import { NS, iri } from "./turtle.js?v=97a96f13b1";
 
 const RELATIONS = [NS.dcterms + "source", NS.cmnsav + "directSource"];
 const WEB = /^https?:\/\/[^\s/]/i;
@@ -187,7 +187,7 @@ export function collect({ settings, files, sourceFiles = [], articles = {}, fold
   const wanted = Object.entries(pick);
   for (const [key, name] of wanted) {
     const x = fresh.find((s) => s.key === key);
-    if (!x) problems.push(sourceFiles.some((s) => s.key === key) || [...found.values()].some((s) => s.key === key) ? `The source '${key}' has a file already.` : `There is no '${key}' in the list. Run 'termloom sources --all' to see every name.`);
+    if (!x) problems.push(sourceFiles.some((s) => s.key === key) || [...found.values()].some((s) => s.key === key) ? `The source '${key}' has a file already.` : `There is no '${key}' in the list. Run 'termloom source collect --all' to see every name.`);
     else if (name && !/^[A-Za-z0-9][A-Za-z0-9_-]*$/.test(name)) problems.push(`'${name}' can't be a name: use only letters without accents, digits, - and _.`);
     else if (name && [...sourceFiles, ...fresh.filter((s) => s !== x && !(s.key in pick && pick[s.key]))].some((s) => s.key.toLowerCase() === name.toLowerCase())) problems.push(`There is already a source '${name}'.`);
   }

@@ -1,1 +1,1 @@
-TermloomShard("d/sy",{"system":[98,101]});
+TermloomShard("d/sy",{"system":[78,81]});

@@ -1,1 +1,1 @@
-TermloomShard("d/mi",{"middle":[35,36],"midnight":[76,230],"minutes":[23,83,107,194,217,226]});
+TermloomShard("d/mi",{"middle":[22],"midnight":[57,207],"minutes":[14,64,86,171,194,203]});

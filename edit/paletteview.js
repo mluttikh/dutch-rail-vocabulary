@@ -1,20 +1,20 @@
 // The command palette (find or do), the keyboard shortcuts and the tips that teach them.
 
-import { articleHits } from "./articleparts.js?v=743f851c5c";
-import { askDelete, askDeprecate, askMerge, askMoveBranch, askRename, askReplace } from "./bulkview.js?v=743f851c5c";
-import { currentRows } from "./checking.js?v=743f851c5c";
-import { filterRows, queryOrder, readView } from "./facets.js?v=743f851c5c";
-import { rank, reason } from "./find.js?v=743f851c5c";
-import { openTab } from "./inspectorview.js?v=743f851c5c";
-import { addTerm, facetHash, go, inForm, itemHref, pageHash, readingKey, showChanges, termUrl, newModule } from "./nav.js?v=743f851c5c";
-import { closeButton, dialog } from "./parts.js?v=743f851c5c";
-import { compact, essentials, recentlyOpened, recentName, setDensity, setView, whatsHidden } from "./prefs.js?v=743f851c5c";
-import { saveOpen } from "./saving.js?v=743f851c5c";
-import { downloadSheet } from "./sheetview.js?v=743f851c5c";
-import { openSidebar } from "./sidebar.js?v=743f851c5c";
+import { articleHits } from "./articleparts.js?v=97a96f13b1";
+import { askDelete, askDeprecate, askMerge, askMoveBranch, askRename, askReplace } from "./bulkview.js?v=97a96f13b1";
+import { currentRows } from "./checking.js?v=97a96f13b1";
+import { filterRows, queryOrder, readView } from "./facets.js?v=97a96f13b1";
+import { rank, reason } from "./find.js?v=97a96f13b1";
+import { openTab } from "./inspectorview.js?v=97a96f13b1";
+import { addTerm, facetHash, go, inForm, itemHref, pageHash, readingKey, showChanges, termUrl, newModule } from "./nav.js?v=97a96f13b1";
+import { closeButton, dialog } from "./parts.js?v=97a96f13b1";
+import { compact, essentials, recentlyOpened, recentName, setDensity, setView, whatsHidden } from "./prefs.js?v=97a96f13b1";
+import { saveOpen } from "./saving.js?v=97a96f13b1";
+import { load } from "./loading.js?v=97a96f13b1";
+import { openSidebar } from "./sidebar.js?v=97a96f13b1";
 import { aimOf, B, canAddModule, canWrite, editor, hasOntology, module, moduleTitle, O, patterns, S, side, V, views,
-  what } from "./state.js?v=743f851c5c";
-import { $, h, MAC, markActive, MOD } from "./ui.js?v=743f851c5c";
+  what } from "./state.js?v=97a96f13b1";
+import { $, failed, h, MAC, markActive, MOD } from "./ui.js?v=97a96f13b1";
 
 // -- command palette and keyboard shortcuts --------------------------------------------------------------
 
@@ -89,7 +89,7 @@ function actions() {
   add(`${title}: board`, () => go(`board=${module}`), "", true, { also: "kanban status columns" });
   add(`${title}: match with other vocabularies`, () => go(`mapping=${module}`), "", true, { also: "mapping map link align exact close skos", rare: true });
   add(`${title}: find and replace…`, () => askReplace(module), "", canWrite, { also: "rename search bulk change", rare: true });
-  add(`${title}: download for Excel`, () => downloadSheet(module), "", true, { also: "export xlsx spreadsheet save", rare: true });
+  add(`${title}: download for Excel`, () => load("sheets").then((x) => x.downloadSheet(module), (e) => failed("Could not make the sheet", e)), "", true, { also: "export xlsx spreadsheet save", rare: true });
   add(`${title}: import a spreadsheet…`, () => { go(`module=${module}`); setTimeout(() => $("#ed-content .ed-sheet input[type=file]")?.click(), 50); }, "", canWrite, { also: "upload xlsx csv excel load", rare: true });
   add(`${title}: ontology`, () => go(`onto=${module}`), "", hasOntology(module), { also: "classes properties owl" });
   add(`${title}: map of the classes`, () => go(`graph=${module}`), "", hasOntology(module), { also: "graph diagram picture", rare: true });

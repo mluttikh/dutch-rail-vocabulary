@@ -86,6 +86,7 @@ Term in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-
 A company that runs regional trains and buses in several parts of the Netherlands.
 
 - Arriva is a kind of Train operator.
+- It is the word for one particular thing: Arriva, a Company.
 - Code: Arriva (Operators).
 - Scope: Includes its trains under the brand RRReis, since 14 December 2025. Its trains under the brand Blauwnet are at Blauwnet, because until that day the source doesn't say whose those are.
 
@@ -116,6 +117,7 @@ Term in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-
 A brand for regional public transport in the east of the Netherlands. Arriva and Keolis run its trains.
 
 - Blauwnet is a kind of Train operator.
+- It is the word for one particular thing: Blauwnet, a Brand.
 - Code: Blauwnet (Operators).
 
 ## Breng
@@ -125,6 +127,7 @@ Term in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-
 A brand for public transport around Arnhem and Nijmegen. It had trains between Arnhem and Doetinchem until December 2025.
 
 - Breng is a kind of Train operator.
+- It is the word for one particular thing: Breng, a Brand.
 - Code: Breng (Operators).
 - Scope: Arriva runs these trains since 14 December 2025.
 
@@ -226,6 +229,7 @@ Term in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-
 The national railway company of Germany. Some of its regional trains cross the border.
 
 - DB is a kind of Train operator.
+- It is the word for one particular thing: DB, a Company.
 - Also called: Deutsche Bahn.
 - Code: DB (Operators).
 
@@ -412,6 +416,7 @@ Term in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-
 A German company for regional trains, some of which cross the border to the Netherlands.
 
 - Eurobahn is a kind of Train operator.
+- It is the word for one particular thing: Eurobahn, a Company.
 - Code: Eurobahn (Operators).
 
 ## European Sleeper
@@ -421,6 +426,7 @@ Term in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-
 A company that runs night trains between several countries in Europe.
 
 - European Sleeper is a kind of Train operator.
+- It is the word for one particular thing: European Sleeper, a Company.
 - Code: European Sleeper (Operators).
 
 ## Event
@@ -578,6 +584,7 @@ Term in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-
 A company that runs regional trains and buses in the Netherlands.
 
 - Keolis is a kind of Train operator.
+- It is the word for one particular thing: Keolis, a Company.
 - Code: Keolis (Operators).
 - Scope: Only its buses in place of trains. Its trains are at Blauwnet and RRReis, the brands they run under.
 
@@ -722,6 +729,7 @@ Term in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-
 The national railway company of Belgium.
 
 - NMBS is a kind of Train operator.
+- It is the word for one particular thing: NMBS, a Company.
 - Also called: Belgian Railways, SNCB.
 - Code: NMBS (Operators).
 
@@ -732,6 +740,7 @@ Term in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-
 The largest passenger railway company of the Netherlands, owned by the state.
 
 - NS is a kind of Train operator.
+- It is the word for one particular thing: NS, a Company.
 - Also called: Dutch Railways.
 - Code: NS (Operators).
 
@@ -742,6 +751,7 @@ Term in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-
 The part of NS for trains to other countries, such as the Eurostar, ICE and EuroCity.
 
 - NS International is a kind of Train operator.
+- It is the word for one particular thing: NS International, a Company.
 - Code: NS International (Operators).
 
 ## Object in the overhead wires
@@ -859,6 +869,7 @@ Term in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-
 A company that runs regional trains and buses in the Netherlands.
 
 - Qbuzz is a kind of Train operator.
+- It is the word for one particular thing: Qbuzz, a Company.
 - Code: Qbuzz (Operators).
 - Scope: Only its buses in place of trains. Its trains are at R-net, the brand they run under.
 
@@ -869,6 +880,7 @@ Term in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-
 A brand for regional public transport in the Randstad and around it. NS and Qbuzz run its trains.
 
 - R-net is a kind of Train operator.
+- It is the word for one particular thing: R-net, a Brand.
 - Code: R-net (Operators).
 
 ## Railway bridge damaged by an accident
@@ -935,6 +947,7 @@ Term in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-
 A brand for regional public transport in the middle and east of the Netherlands.
 
 - RRReis is a kind of Train operator.
+- It is the word for one particular thing: RRReis, a Brand.
 - Code: RRReis (Operators).
 - Scope: Only the trains of Keolis between Amersfoort and Ede-Wageningen. Those of Arriva got the same brand on 14 December 2025 and are at Arriva, so that numbers from before and after that day can be compared.
 
@@ -1197,6 +1210,7 @@ Term in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-
 A company that runs trains between Venlo and Mönchengladbach.
 
 - TCS is a kind of Train operator.
+- It is the word for one particular thing: TCS, a Company.
 - Code: TCS (Operators).
 
 ## Technical investigation
@@ -1349,6 +1363,7 @@ Term in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-
 A German company for regional trains, some of which cross the border to the Netherlands.
 
 - VIAS is a kind of Train operator.
+- It is the word for one particular thing: VIAS, a Company.
 - Code: VIAS (Operators).
 
 ## Weather cause
@@ -1388,6 +1403,7 @@ Term in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-
 A museum railway with steam trains in the south of Limburg.
 
 - ZLSM is a kind of Train operator.
+- It is the word for one particular thing: ZLSM, a Company.
 - Code: ZLSM (Operators).
 
 ## Brand

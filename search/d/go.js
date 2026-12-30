@@ -1,1 +1,1 @@
-TermloomShard("d/go",{"goes":[66,68]});
+TermloomShard("d/go",{"goes":[48]});

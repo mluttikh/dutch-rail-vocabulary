@@ -39,6 +39,8 @@
    "https://mluttikh.github.io/dutch-rail-vocabulary/def/works-cause"
   ]
  ],
+ "things": [],
+ "thingTypes": {},
  "broader": [
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/works-cause"
  ],
@@ -54,6 +56,7 @@
  ],
  "mappings": [],
  "classes": [],
+ "valueOf": [],
  "notConfusedWith": [],
  "mentionedIn": [],
  "memberOf": [],

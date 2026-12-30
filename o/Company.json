@@ -47,6 +47,8 @@
    "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Operator"
   ]
  ],
+ "things": [],
+ "thingTypes": {},
  "terms": [],
  "superclasses": [
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Operator"
@@ -59,6 +61,8 @@
  "rules": [],
  "inheritedRules": [],
  "equivalent": [],
+ "valuesUnder": [],
+ "values": 0,
  "divisions": [],
  "keys": [],
  "properties": [

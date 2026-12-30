@@ -40,6 +40,8 @@
    "https://mluttikh.github.io/dutch-rail-vocabulary/def/strike"
   ]
  ],
+ "things": [],
+ "thingTypes": {},
  "broader": [
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/strike"
  ],
@@ -53,6 +55,7 @@
  ],
  "mappings": [],
  "classes": [],
+ "valueOf": [],
  "notConfusedWith": [],
  "mentionedIn": [],
  "memberOf": [],

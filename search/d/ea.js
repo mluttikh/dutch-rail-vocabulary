@@ -1,1 +1,1 @@
-TermloomShard("d/ea",{"each":[42,191],"earlier":[240],"early":[217],"east":[35,36,45,46]});
+TermloomShard("d/ea",{"each":[28,168],"earlier":[217],"early":[194],"east":[22,30]});

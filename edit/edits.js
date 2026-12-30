@@ -20,12 +20,13 @@
 //
 // `term`, and the `to` of links and moves, are IRIs; `field` is an id of fields.js. The files stay the record: a list of
 // edits says how to change them, and is never kept instead. Pure, without the DOM; Python runs it in V8 (forpython.js).
-import { NS, compareStrings } from "./turtle.js?v=743f851c5c";
-import { LINK_KINDS, slugify, textsOf } from "./model.js?v=743f851c5c";
-import { handle as expertHandle, iriOf as expertIri } from "./experts.js?v=743f851c5c";
-import { setMember } from "./groups.js?v=743f851c5c";
-import { typedSource } from "./sourcefiles.js?v=743f851c5c";
-import { SOURCE_FIELDS, TITLES, fieldNamed, labelOf, propertyOf, withArticle } from "./fields.js?v=743f851c5c";
+import { NS, compareStrings } from "./turtle.js?v=97a96f13b1";
+import { LINK_KINDS, slugify, textsOf } from "./model.js?v=97a96f13b1";
+import { handle as expertHandle, iriOf as expertIri } from "./experts.js?v=97a96f13b1";
+import { followTerms } from "./follow.js?v=97a96f13b1";
+import { setMember } from "./groups.js?v=97a96f13b1";
+import { typedSource } from "./sourcefiles.js?v=97a96f13b1";
+import { SOURCE_FIELDS, TITLES, fieldNamed, labelOf, propertyOf, withArticle } from "./fields.js?v=97a96f13b1";
 
 const RELATED = NS.skos + "related";
 const STATUS = NS.adms + "status";
@@ -75,7 +76,7 @@ export class Draft {
     if (prefixes) this.prefixes.set(path, prefixes);
   }
 
-  /** The changes, for the files whose text changed. */
+  /** The changes, for the files whose text changed, and the classes that have the definition of a term in them (follow.js). */
   changes() {
     const out = [];
     for (const [path, triples] of this.files) {
@@ -83,7 +84,7 @@ export class Draft {
       const text = triples.length ? this.V.write(triples, this.prefixes.get(path)) : null;
       if (text !== (before ? before.text : null)) out.push({ path, text });
     }
-    return out;
+    return followTerms(this.V, out);
   }
 }
 
@@ -295,12 +296,13 @@ export class Edits {
     const id = edit.id || slugify(edit.name);
     const [twin] = [...V.termIds.get(id.toLowerCase())];
     if (twin) throw new EditError(`There is already a term with the identifier '${V.terms.get(twin).id}'. Is it the same term?`);
+    if (V.s.modules.some((m) => m.id === id)) throw new EditError(`There is a module with the identifier '${id}': the term's web address would be the same. Choose another identifier.`);
     const named = !edit.id && [...V.terms.values()].find((t) => Object.values(t.labels).some((x) => same(x, edit.name)));
     if (named) throw new EditError(`There is already a term called '${edit.name}' (${curie(V, named.iri)}).`);
     const path = V.pathFor(edit.module, id);
     if (this.draft.files.has(path) || [...V.lowerPaths.get(path.toLowerCase())].length) {
       throw new EditError(`The file ${path} already exists and holds other terms, so the new term can't get its own file. `
-        + "Run 'termloom tidy' in the repository first, or add the term by hand.", false);
+        + "Run 'termloom check --only tidy --fix' in the repository first, or add the term by hand.", false);
     }
     const form = V.newForm(edit.module, edit.broader || []);
     form.iri = V.s.baseIri + id;

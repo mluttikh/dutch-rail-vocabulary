@@ -40,6 +40,14 @@
    "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-operator"
   ]
  ],
+ "things": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/id/keolis"
+ ],
+ "thingTypes": {
+  "https://mluttikh.github.io/dutch-rail-vocabulary/id/keolis": [
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Company"
+  ]
+ },
  "broader": [
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-operator"
  ],
@@ -53,6 +61,7 @@
  ],
  "mappings": [],
  "classes": [],
+ "valueOf": [],
  "notConfusedWith": [],
  "mentionedIn": [
   {
@@ -76,6 +85,10 @@
   {
    "aspect": "is",
    "text": "Keolis is a kind of Train operator."
+  },
+  {
+   "aspect": "is",
+   "text": "It is the word for one particular thing: Keolis, a Company."
   }
  ]
 }

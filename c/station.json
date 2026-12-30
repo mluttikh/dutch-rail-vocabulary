@@ -46,6 +46,8 @@
  "replacements": [],
  "why": "",
  "paths": [],
+ "things": [],
+ "thingTypes": {},
  "broader": [],
  "narrower": [],
  "related": [
@@ -77,6 +79,7 @@
  "classes": [
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Station"
  ],
+ "valueOf": [],
  "notConfusedWith": [],
  "mentionedIn": [
   {

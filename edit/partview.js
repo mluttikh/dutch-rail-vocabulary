@@ -1,19 +1,21 @@
 // One part of a term's page, edited in place from Read mode (pageview.js): its fields, with Save and Cancel beside them.
 
-import { ConflictError } from "./backends.js?v=743f851c5c";
-import { reportChecks } from "./checking.js?v=743f851c5c";
-import { chips } from "./chips.js?v=743f851c5c";
-import { TITLES } from "./fields.js?v=743f851c5c";
-import { markDirty, oldNameBox, savedForm } from "./formview.js?v=743f851c5c";
-import { Vocabulary } from "./model.js?v=743f851c5c";
-import { inForm, pageHash } from "./nav.js?v=743f851c5c";
-import { renderPage } from "./pageview.js?v=743f851c5c";
-import { refreshChanges, savedAt, savedNote, saveFirst, saveStatus } from "./saving.js?v=743f851c5c";
-import { asksForSource } from "./sourceedit.js?v=743f851c5c";
-import { SOURCES_HINT, sourceList } from "./sourcelist.js?v=743f851c5c";
-import { B, editor, isDirty, S, setState, V } from "./state.js?v=743f851c5c";
-import { $, clone, failed, h, notice, toast } from "./ui.js?v=743f851c5c";
-import { exampleList, usageRules } from "./widgets.js?v=743f851c5c";
+import { blobSha } from "./backends.js?v=97a96f13b1";
+import { followedWords } from "./follow.js?v=97a96f13b1";
+import { ConflictError } from "./backends.js?v=97a96f13b1";
+import { reportChecks } from "./checking.js?v=97a96f13b1";
+import { chips } from "./chips.js?v=97a96f13b1";
+import { TITLES } from "./fields.js?v=97a96f13b1";
+import { markDirty, oldNameBox, savedForm } from "./formview.js?v=97a96f13b1";
+import { Vocabulary } from "./model.js?v=97a96f13b1";
+import { inForm, pageHash } from "./nav.js?v=97a96f13b1";
+import { renderPage } from "./pageview.js?v=97a96f13b1";
+import { refreshChanges, savedAt, savedNote, saveFirst, saveStatus } from "./saving.js?v=97a96f13b1";
+import { asksForSource } from "./sourceedit.js?v=97a96f13b1";
+import { SOURCES_HINT, sourceList } from "./sourcelist.js?v=97a96f13b1";
+import { B, editor, isDirty, S, setState, V } from "./state.js?v=97a96f13b1";
+import { $, clone, failed, h, notice, toast } from "./ui.js?v=97a96f13b1";
+import { exampleList, usageRules } from "./widgets.js?v=97a96f13b1";
 
 /** The fields of each part, by its name (PAGE_PARTS in pageview.js). */
 const FIELDS_OF = {
@@ -78,7 +80,8 @@ async function saveInline(problemsEl, back) {
   problemsEl.replaceChildren(...errors.map((p) => h("li", { class: "error" }, p.message)));
   if (errors.length) return;
   const name = form.labels[S.defaultLanguage] || editor.id;
-  const changes = V.fileChanges(V.terms.get(form.iri), editor.file, { ...form });
+  const changes = await Promise.all(V.fileChanges(V.terms.get(form.iri), editor.file, { ...form })
+    .map(async (c) => (c.sha !== undefined ? c : { ...c, sha: await blobSha(V.files.get(c.path).text) }))); // its class's file has none
   if (changes.length === 1 && changes[0].text === editor.file.text) { editor.dirty = false; toast("Nothing to save: nothing was changed."); return back(); }
   const what = Vocabulary.describe(editor.original, form);
   editor.saving = true;
@@ -92,7 +95,7 @@ async function saveInline(problemsEl, back) {
     await refreshChanges();
     savedAt.set(form.iri, new Date());
     saveStatus(savedNote(form.iri));
-    toast(`Saved "${name}".`);
+    toast(`Saved "${name}".${followedWords(changes)}`);
     reportChecks(changes.map((c) => c.path));
     back();
     scrollTo(0, y);

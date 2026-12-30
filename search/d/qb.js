@@ -1,1 +1,1 @@
-TermloomShard("d/qb",{"qbuzz":[28,29]});
+TermloomShard("d/qb",{"qbuzz":[18]});

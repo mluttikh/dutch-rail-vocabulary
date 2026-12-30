@@ -1,1 +1,1 @@
-TermloomShard("n/qb",[[26,"Qbuzz","Qbuzz","Qbuzz"],[27,"Qbuzz","Qbuzz"]]);
+TermloomShard("n/qb",[[17,"Qbuzz","Qbuzz","Qbuzz"]]);

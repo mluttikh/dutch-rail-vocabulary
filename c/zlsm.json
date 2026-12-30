@@ -42,6 +42,14 @@
    "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-operator"
   ]
  ],
+ "things": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/id/zlsm"
+ ],
+ "thingTypes": {
+  "https://mluttikh.github.io/dutch-rail-vocabulary/id/zlsm": [
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Company"
+  ]
+ },
  "broader": [
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-operator"
  ],
@@ -55,6 +63,7 @@
  ],
  "mappings": [],
  "classes": [],
+ "valueOf": [],
  "notConfusedWith": [],
  "mentionedIn": [],
  "memberOf": [],
@@ -72,6 +81,10 @@
   {
    "aspect": "is",
    "text": "ZLSM is a kind of Train operator."
+  },
+  {
+   "aspect": "is",
+   "text": "It is the word for one particular thing: ZLSM, a Company."
   }
  ]
 }

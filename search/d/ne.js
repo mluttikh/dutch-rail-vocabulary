@@ -1,1 +1,1 @@
-TermloomShard("d/ne",{"near":[62,86,136,148,152,177],"need":[101],"needed":[126,159],"needs":[72],"netherlands":[2,3,13,14,26,27,31,32,33,34,35,36,45,46,48,49],"network":[25],"new":[42],"next":[212]});
+TermloomShard("d/ne",{"near":[44,67,113,125,129,154],"need":[81],"needed":[103,136],"needs":[53],"netherlands":[1,8,17,20,21,22,30,32],"network":[16],"new":[28],"next":[189]});

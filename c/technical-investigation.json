@@ -39,6 +39,8 @@
    "https://mluttikh.github.io/dutch-rail-vocabulary/def/unknown-cause"
   ]
  ],
+ "things": [],
+ "thingTypes": {},
  "broader": [
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/unknown-cause"
  ],
@@ -57,6 +59,7 @@
   }
  ],
  "classes": [],
+ "valueOf": [],
  "notConfusedWith": [],
  "mentionedIn": [],
  "memberOf": [],

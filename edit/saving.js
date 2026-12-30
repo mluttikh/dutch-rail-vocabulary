@@ -1,14 +1,14 @@
 // Saving, and what you changed: the save state of the open form, your changes compared with the official version, and
 // saving many files at once.
 
-import { blobSha, ConflictError } from "./backends.js?v=743f851c5c";
-import { reportChecks, statusChecks } from "./checking.js?v=743f851c5c";
-import { beforeModel, changesBetween } from "./compare.js?v=743f851c5c";
-import { renderTree, route, showChanges } from "./nav.js?v=743f851c5c";
-import { DOCS, HELP } from "./parts.js?v=743f851c5c";
-import { B, changed, editor, guideFiles, isDirty, O, S, setGuideFile, setState, splitSave, V, views, what } from "./state.js?v=743f851c5c";
-import { isGuidePath } from "./guideanswers.js?v=743f851c5c";
-import { $, failed, h, notice, toast } from "./ui.js?v=743f851c5c";
+import { blobSha, ConflictError } from "./backends.js?v=97a96f13b1";
+import { reportChecks, statusChecks } from "./checking.js?v=97a96f13b1";
+import { beforeModel, changesBetween } from "./compare.js?v=97a96f13b1";
+import { renderTree, route, showChanges } from "./nav.js?v=97a96f13b1";
+import { DOCS, HELP } from "./parts.js?v=97a96f13b1";
+import { B, changed, editor, guideFiles, isDirty, O, parked, S, setGuideFile, setState, splitSave, V, views, what } from "./state.js?v=97a96f13b1";
+import { isGuidePath } from "./guideanswers.js?v=97a96f13b1";
+import { $, failed, h, notice, toast } from "./ui.js?v=97a96f13b1";
 
 const changedPaths = () => (B ? [...changed.keys()].filter((p) => p.endsWith(".ttl")).sort() : []);
 let beforeCache = null;
@@ -67,11 +67,11 @@ export function versionState(form, path) {
   const local = B && B.kind === "local";
   if (now) {
     const what = now === "added" ? "New" : "Changed";
-    if (local) return [now === "added" ? "added" : "changed", `${what}, not committed`, "Saved in the project's files on this computer; commit and push them with Git to publish them."];
+    if (local) return [now === "added" ? "added" : "changed", `${what}, not committed`, "Saved in the project's files on this computer. Propose it with Changes."];
     if (B.pull) return ["proposal", `${what} · in review`, `Part of your proposal #${B.pull.number}, which waits for a maintainer. The website shows the published version until it is accepted.`];
     return [now === "added" ? "added" : "changed", `${what} in your changes`, "Saved in your changes, which nobody sees until you submit them. The website shows the published version."];
   }
-  return ["", local ? "As committed" : "Published", local ? "As in the project's last Git commit." : "As on the website."];
+  return ["", local ? "As committed" : "Published", local ? "As in the last version in Git." : "As on the website."];
 }
 
 /** Where your changes are, in words: the published version, a draft, or in review. No branch names. */
@@ -86,7 +86,7 @@ export function renderState() {
   let text, title;
   if (B.kind === "local") {
     text = n ? `Your files · ${n} not committed` : "Your files";
-    title = "Saved straight into the project's files on this computer. Commit and push them with Git to publish them.";
+    title = "Saved straight into the project's files on this computer. Propose them with Changes.";
   } else if (B.pull) {
     text = `In review · #${B.pull.number}`;
     title = "Your changes are waiting for a maintainer. New changes you save are added to them.";
@@ -127,11 +127,17 @@ export function savedNote(key) {
 
 /** What the open, changed form is about, for messages: "the class Shipment", "a new term". */
 export function editorSubject() {
-  if (editor.subject) return editor.subject();
-  const kind = editor.onto ? what(editor.form.kind) : "term";
-  const name = (editor.form.labels?.[S.defaultLanguage] || "").trim();
-  return editor.form.isNew ? (name ? `the new ${kind} "${name}"` : `a new ${kind}`) : `the ${kind} "${name || editor.id}"`;
+  const about = (x) => {
+    if (x.subject) return x.subject();
+    const kind = x.onto ? what(x.form.kind) : "term";
+    const name = (x.form.labels?.[S.defaultLanguage] || "").trim();
+    return x.form.isNew ? (name ? `the new ${kind} "${name}"` : `a new ${kind}`) : `the ${kind} "${name || x.id}"`;
+  };
+  return [...(editor && (editor.dirty || !parked.length) ? [editor] : []), ...parked].map(about).join(" and ");
 }
+
+/** Which of the word's views has changes: "Unsaved changes", with the views when it isn't only the open one. */
+export const unsavedWords = () => (parked.length ? `Unsaved changes in ${[...parked, ...(editor?.dirty ? [editor] : [])].map((x) => `the ${x.kind}`).sort().reverse().join(" and ")}` : "Unsaved changes");
 
 // -- the split Save (on GitHub): save, or save and submit for review ------------------------
 
@@ -178,12 +184,12 @@ export function saveButtons(saveBtn, run) {
 }
 
 /** Save what is open: a term's or class's form, or an article. */
-export const saveOpen = () => editor.save();
+export const saveOpen = () => (editor || parked[0]).save();
 
 /** An action that needs the changes saved first: say so where it is seen, and point at the Save button. */
 export function saveFirst() {
   toast(`Save or undo your changes to ${editorSubject()} first.`);
-  const btn = editor.saveBtn;
+  const btn = editor?.saveBtn;
   if (btn) {
     btn.classList.remove("ed-attention");
     void btn.offsetWidth; // restart the animation

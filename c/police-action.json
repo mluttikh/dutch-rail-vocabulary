@@ -44,6 +44,8 @@
    "https://mluttikh.github.io/dutch-rail-vocabulary/def/emergency-services-at-work"
   ]
  ],
+ "things": [],
+ "thingTypes": {},
  "broader": [
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/emergency-services-at-work"
  ],
@@ -57,6 +59,7 @@
  ],
  "mappings": [],
  "classes": [],
+ "valueOf": [],
  "notConfusedWith": [],
  "mentionedIn": [],
  "memberOf": [],

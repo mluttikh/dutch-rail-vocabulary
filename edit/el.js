@@ -1,17 +1,18 @@
 // An OWL EL reasoner, in the engine: what follows from the ontology, with the steps of why. It runs wherever
-// the engine runs (termloom validate, CI, the website build, the editor while you type), without Java.
+// the engine runs (termloom check, CI, the website build, the editor while you type), without Java.
 //
 // It saturates the classes with the completion rules of EL++ (Baader, Brandt and Lutz 2005; as ELK does):
 // kinds of, "and", "some", fixed values (hasValue, as a class of one individual), what properties are used
 // for and their values (domain and range), sub-properties, property chains and transitive properties, never
-// overlap, and the types and links of individuals. Everything else ("only", "or", "not", at most) is left
-// out, so what it finds is sound but not everything a full OWL reasoner (termloom reason: HermiT) finds.
+// overlap, the types and links of individuals, and "or" where it leads to a class (a full definition: whatever
+// is one of the parts). Everything else ("only", another "or", "not", at most) is left out, so what it finds is sound but not everything a full OWL reasoner (termloom check --only reasoner: HermiT) finds.
 //
 // Each derived fact remembers the rule and the statements it came from, so why(x, y) gives the statements
 // that make it so, in order, as sentences: the first derivation found, which is usually the shortest.
-import { classIndex } from "./ontology.js?v=743f851c5c";
-import { NS, compareStrings } from "./turtle.js?v=743f851c5c";
-import { an } from "./fields.js?v=743f851c5c";
+import { classIndex } from "./ontology.js?v=97a96f13b1";
+import { valueIndex } from "./values.js?v=97a96f13b1";
+import { NS, compareStrings } from "./turtle.js?v=97a96f13b1";
+import { an } from "./fields.js?v=97a96f13b1";
 
 const OWL = (n) => NS.owl + n;
 const RDFS = (n) => NS.rdfs + n;
@@ -168,6 +169,13 @@ export class Reasoner {
       }
       return acc;
     }
+    if ((f = g.value(x, OWL("unionOf")))) { // each part leads to it; a part that is left out only makes it find less
+      const parts = g.list(f).map((y) => this.sub(y)).filter((p) => p !== null);
+      if (!parts.length) return null;
+      const c = this.fresh(`any ${parts.join(" ")}`);
+      if (!this.keys.has(`any-done ${c}`)) { this.keys.set(`any-done ${c}`, -1); for (const p of parts) this.addTold(p, c, null); }
+      return c;
+    }
     if ((f = g.value(x, OWL("oneOf")))) { const items = g.list(f); return items.length === 1 && named(items[0]) ? this.nominal(items[0].v) : null; }
     const r = this.role(x);
     if (!r) return null;
@@ -279,6 +287,10 @@ export class Reasoner {
       if (!named(s) || SKIP_TYPES.has(o.v) || !named(o) && o.t !== "bnode") continue;
       if (named(o) && !this.ids.has(o.v) && !g.objects(o, RDF_TYPE).some((t) => named(t) && (t.v === OWL("Class") || t.v === RDFS("Class"))) && !g.objects(o, RDFS("subClassOf")).length) continue;
       this.kindOf(this.nominal(s.v), this.sup(o), ax(() => `${nm(s.v)} is ${named(o) ? an(nm(o.v)) : this.words(o)}.`, s.v));
+    }
+    // The terms that are values of a class because of where they are (values.js).
+    for (const [v, classes] of valueIndex(g).types) {
+      for (const { cls, top } of classes) if (top) this.kindOf(this.nominal(v), this.sup(node(cls)), ax(() => `${nm(v)} is ${an(nm(cls))}: it is under the term ${nm(top)}.`, v));
     }
     const kinds = new Map();
     for (const t of ["ObjectProperty", "DatatypeProperty"]) for (const s of g.subjects(RDF_TYPE, node(OWL(t)))) if (named(s)) kinds.set(s.v, t);

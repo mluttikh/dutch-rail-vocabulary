@@ -1,1 +1,1 @@
-TermloomShard("n/sw",[[97,"Points failure","Wisselstoring","switch failure","wisselstoring"]]);
+TermloomShard("n/sw",[[77,"Points failure","Wisselstoring","switch failure","wisselstoring"]]);

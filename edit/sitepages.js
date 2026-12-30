@@ -1,39 +1,41 @@
 // The website's entity pages, made with the editor's own page (page.js) when the site is built: termloom
 // build calls load() once with the project, then render() for the pages, a few hundred at a time (engine.py).
 
-import { neighbours as agentNeighbours, search as agentSearch } from "./agent.js?v=743f851c5c";
-import { articlesFor, curieOf, indexFrom, moduleOfArticle, readFrontMatter, versionsOf } from "./articleindex.js?v=743f851c5c";
-import { articleText, indexArticles, renderArticle, renderNote } from "./articles.js?v=743f851c5c";
-import { beforeModel, changesBetween } from "./compare.js?v=743f851c5c";
-import { similarNames } from "./duplicates.js?v=743f851c5c";
-import { rank } from "./find.js?v=743f851c5c";
-import { BAND, edgesOf, lensLayout, lensMermaid, lensModel, lensSvgFile } from "./lens.js?v=743f851c5c";
-import { lensFigure } from "./lenspage.js?v=743f851c5c";
-import { fillLive } from "./live.js?v=743f851c5c";
-import { mapData, mapTree } from "./map.js?v=743f851c5c";
-import { Vocabulary } from "./model.js?v=743f851c5c";
-import { networkData, networkGraph, networkLayout } from "./network.js?v=743f851c5c";
-import { Ontology } from "./ontology.js?v=743f851c5c";
-import { entity, entityJson, entityText, nameOf, pageHtml } from "./page.js?v=743f851c5c";
-import { KINDS, sourceBase, sourceByKey, sourceGenre, sourceName } from "./sourcefiles.js?v=743f851c5c";
-import { searchSources, shareSources, sourceForAgent as agentSource } from "./sourceagent.js?v=743f851c5c";
-import { outwardNames, SOURCE_PREFIXES } from "./sourceout.js?v=743f851c5c";
-import { sourcesOf } from "./sources.js?v=743f851c5c";
-import { bnode, iri, lit, NS, prefixesFor, serialize, toJsonLd } from "./turtle.js?v=743f851c5c";
-import { injection, withhold } from "./usage.js?v=743f851c5c";
+import { neighbours as agentNeighbours, search as agentSearch } from "./agent.js?v=97a96f13b1";
+import { articlesFor, curieOf, indexFrom, moduleOfArticle, readFrontMatter, versionsOf } from "./articleindex.js?v=97a96f13b1";
+import { articleText, indexArticles, renderArticle, renderNote } from "./articles.js?v=97a96f13b1";
+import { beforeModel, changesBetween } from "./compare.js?v=97a96f13b1";
+import { similarNames } from "./duplicates.js?v=97a96f13b1";
+import { rank } from "./find.js?v=97a96f13b1";
+import { BAND, edgesOf, lensLayout, lensMermaid, lensModel, lensSvgFile } from "./lens.js?v=97a96f13b1";
+import { lensFigure } from "./lenspage.js?v=97a96f13b1";
+import { fillLive } from "./live.js?v=97a96f13b1";
+import { mapData, mapTree } from "./map.js?v=97a96f13b1";
+import { Vocabulary } from "./model.js?v=97a96f13b1";
+import { networkData, networkGraph, networkLayout } from "./network.js?v=97a96f13b1";
+import { Ontology } from "./ontology.js?v=97a96f13b1";
+import { entity, entityJson, entityText, nameOf, pageHtml } from "./page.js?v=97a96f13b1";
+import { KINDS, sourceBase, sourceByKey, sourceGenre, sourceName } from "./sourcefiles.js?v=97a96f13b1";
+import { searchSources, shareSources, sourceForAgent as agentSource } from "./sourceagent.js?v=97a96f13b1";
+import { outwardNames, SOURCE_PREFIXES } from "./sourceout.js?v=97a96f13b1";
+import { addressKey, sourcesOf } from "./sources.js?v=97a96f13b1";
+import { bnode, iri, lit, NS, prefixesFor, serialize, toJsonLd } from "./turtle.js?v=97a96f13b1";
+import { injection, withhold } from "./usage.js?v=97a96f13b1";
 
 let V = null, O = null, urls = {}, site = "", diff = null, provenance = [], chats = [];
 // The articles (articles.js): {index, texts: {path: text}, url: {id: "a/x.html"}, assets: {path: "a/x.png"},
 // info: {id: {updated, stale}}}, or null when the project has none.
 let A = null;
 // The project's sources as files that leave name them (sourceout.js), by their IRI here.
-let outward = new Map();
+let outward = new Map(), outwardAt = new Map(); // by our name for it, and by its address
 
 /** Load the project: the editor's settings, its files {path: text}, the external ontologies (external.json)
  * each entity's page {key: "c/pallet.html"} and the site's address (site_url), if known. Returns the files the editor's parser can't read. */
 export function load({ settings, files, external, urls: pageUrls, site: siteUrl = "", before = {}, provenance: records = [], articles = null, chats: aiChats = [] }) {
   V = new Vocabulary(settings, files);
-  outward = new Map(outwardNames(settings).map((x) => [sourceBase(settings) + x.key, x]));
+  const names = outwardNames(settings);
+  outward = new Map(names.map((x) => [sourceBase(settings) + x.key, x]));
+  outwardAt = new Map(names.flatMap((x) => x.at.map((a) => [a, x])));
   provenance = records; // what AI drafted (provenance.py): marked on the pages while it holds
   O = new Ontology(V);
   O.setExternal(external);
@@ -95,7 +97,7 @@ function removedOf({ before, changes }) {
   return [...changes].filter(([, d]) => d === "removed").map(([key]) => ({ key, name: before.O.name(key), kind: before.V.terms.has(key) ? "term" : before.O.items.get(key)?.kind }));
 }
 
-// -- for termloom mcp (agent.js): the same entities and pages, asked for one at a time ---------------
+// -- for termloom ai serve (agent.js): the same entities and pages, asked for one at a time ---------------
 
 /** The entities matching `text` (agent.js search), each with its name and its definition in the main language. */
 export function search({ text, kinds, statuses, module, limit }) {
@@ -164,6 +166,7 @@ export function unload() {
   provenance = [];
   urls = {};
   outward = new Map();
+  outwardAt = new Map();
 }
 
 /**
@@ -208,13 +211,13 @@ export function render({ pages }) {
     const d = entity(V, O, p.key, { provenance });
     if (!d) return null;
     const file = V.files.get(d.path);
-    const left = file ? leaving(file.triples) : null, prefixes = { ...V.s.prefixes, ...(file?.prefixes || {}) };
+    const left = file ? withFoundation(file.triples, leaving(file.triples)) : null, prefixes = { ...V.s.prefixes, ...(file?.prefixes || {}) };
     if (left) for (const [k, ns] of Object.entries(SOURCE_PREFIXES)) if (!Object.values(prefixes).includes(ns)) prefixes[k] ||= ns;
     const data = left ? serialize(left, prefixesFor(prefixes), V.s.languages || []) : file?.text || "";
     const seen = new Set(); // what its picture shows: its siblings too; and its article's live parts (deps)
     const section = articleSection(p.key, seen);
     const html = pageHtml(d, {
-      V, O, href, words: true,
+      V, O, href, words: true, views: true,
       home: { href: "../index.html", label: "Home" },
       moduleHref: (m) => `../m/${m.id}.html${d.kind === "term" || d.kind === "group" ? "" : "#classes"}`,
       history: p.history || [], historyMore: p.repo ? p.repo.history : "",
@@ -225,13 +228,14 @@ export function render({ pages }) {
     });
     const page = urls[p.key] || "";
     const about = subjectOf(p.key); // the articles about it, as schema:subjectOf (only with the site's address)
+    const focus = (d.things || []).map((k) => [iri(d.key), iri(FOCUS), iri(k)]); // the one thing it is the word for (ontology.py focus)
     return {
       html,
       math: section ? section.math : 0,
       mermaid: section ? section.mermaid : 0,
-      ttl: data + (about.length ? `\n# Built: articles about it (not in the vocabulary's files)\n${about.map(statement).join("\n")}\n` : ""),
+      ttl: data + (focus.length ? `\n# Built: the thing itself (its own file has the link to this term)\n${focus.map(statement).join("\n")}\n` : "") + (about.length ? `\n# Built: articles about it (not in the vocabulary's files)\n${about.map(statement).join("\n")}\n` : ""),
       json: JSON.stringify(entityJson(d, { V, O, page, sourceName: (x) => outward.get(x.split("#")[0])?.iri }), null, 1) + "\n",
-      jsonld: JSON.stringify(toJsonLd([...(left || file?.triples || []), ...about], { ...prefixes, schema: SCHEMA() }), null, 1) + "\n",
+      jsonld: JSON.stringify(toJsonLd([...(left || file?.triples || []), ...focus, ...about], { ...prefixes, ...(focus.length ? { foaf: SOURCE_PREFIXES.foaf } : {}), schema: SCHEMA() }), null, 1) + "\n",
       text: entityText(d, { V, O, page: page && site + page }),
       deps: dependencies(d, seen),
     };
@@ -239,6 +243,7 @@ export function render({ pages }) {
 }
 
 const statement = ([s, p, o]) => `<${s.v}> <${p.v}> ${o.t === "iri" ? `<${o.v}>` : JSON.stringify(o.v)} .`;
+const FOCUS = SOURCE_PREFIXES.foaf + "focus";
 const QUOTED = NS.cmnsav + "directSource";
 /** A file's triples as they leave the project: its sources by their own address and in words, and what they are. The same as Outward in
  * source_graph.py; null when it names none. */
@@ -248,13 +253,14 @@ function leaving(triples) {
   for (const t of triples) {
     const [s, p, o] = t, source = p.v === NS.dcterms + "source" || p.v === QUOTED, end = p.v === QUOTED ? " (quoted)" : "";
     const [own, place = ""] = o.t === "iri" ? o.v.split(/#(.*)/s) : [""];
-    if (!(source && o.t === "lit") && !outward.has(own)) { out.push(t); continue; }
+    const plain = source && o.t === "iri" && !outward.has(own) ? outwardAt.get(addressKey(o.v)) : null; // the address of one, not its name here
+    if (!(source && o.t === "lit") && !outward.has(own) && !plain) { out.push(t); continue; }
     changed = true;
     const inWords = (v, lang = "") => out.push([s, iri(SOURCE_PREFIXES.dc + "source"), lit(v, lang)]);
     if (o.t === "lit") { inWords(o.v + end, o.lang); continue; }
-    const x = outward.get(own), words = x.words;
+    const x = plain || outward.get(own), words = x.words;
     if (x.iri) { out.push([s, p, iri(x.iri)]); todo.push(x); }
-    if (source) inWords(x.iri ? [words, spaced(place)].filter(Boolean).join(", ") + end : words);
+    if (source) inWords(x.iri ? [words, plain ? "" : spaced(place)].filter(Boolean).join(", ") + end : words);
   }
   const seen = new Set();
   const say = (node, says) => {
@@ -272,6 +278,24 @@ function leaving(triples) {
     if (next?.iri) { out.push([iri(x.iri), iri(NS.dcterms + "isReplacedBy"), iri(next.iri)]); todo.push(next); }
   }
   return changed ? out : null;
+}
+/** With the names of the foundation's classes that a file refers to, and of those above them (foundation_out.py does so for the
+ * downloads). `left`: the triples as they leave, or null when they are the file's own; so is the result. */
+function withFoundation(triples, left) {
+  const seen = new Set(), out = [];
+  const todo = triples.flatMap((t) => t.filter((x) => x.t === "iri").map((x) => x.v)).filter((v) => O.inFoundation(v));
+  for (const v of todo) { // it grows while we read it
+    if (seen.has(v)) continue;
+    seen.add(v);
+    const e = O.external.get(v), property = e.kind !== "class";
+    out.push([iri(v), iri(NS.rdf + "type"), iri(NS.owl + (property ? `${e.kind[0].toUpperCase()}${e.kind.slice(1)}Property` : "Class"))],
+      [iri(v), iri(NS.rdfs + "label"), lit(e.label, "en")]);
+    for (const p of e.parents) {
+      out.push([iri(v), iri(NS.rdfs + (property ? "subPropertyOf" : "subClassOf")), iri(p)]);
+      if (O.inFoundation(p)) todo.push(p);
+    }
+  }
+  return out.length ? [...(left || triples), ...out] : left;
 }
 function spaced(place) {
   try { place = decodeURIComponent(place); } catch { /* a % that is only a % */ }
@@ -372,7 +396,7 @@ export function articlePages({ ids }) {
   });
 }
 
-// -- articles for agents (termloom mcp, context packs) -----------------------------------------------------------------
+// -- articles for agents (termloom ai serve, context packs) -----------------------------------------------------------------
 //
 // An agent gets an article's text only when it asks for that article (get_article); otherwise its title, summary and
 // what it is about. Served are the articles whose main subject is served (approved, or without a status; drafts when

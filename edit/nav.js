@@ -1,9 +1,9 @@
 // Where things are in the editor: the address of each page, and going there. app.js draws the page for an address.
 
-import { sourceAt } from "./sourcefiles.js?v=743f851c5c";
-import { load } from "./loading.js?v=743f851c5c";
-import { B, canWrite, editor, O, S, setState, V } from "./state.js?v=743f851c5c";
-import { failed, h, toast } from "./ui.js?v=743f851c5c";
+import { sourceAt } from "./sourcefiles.js?v=97a96f13b1";
+import { load } from "./loading.js?v=97a96f13b1";
+import { B, canWrite, editor, O, S, setState, V } from "./state.js?v=97a96f13b1";
+import { failed, h, toast } from "./ui.js?v=97a96f13b1";
 
 // What app.js draws with, so that a screen can ask for it without importing app.js or the other screens.
 /** @type {{page: () => void, tree: () => void, changes: () => void, addTerm: (options: object) => void}} */
@@ -16,7 +16,7 @@ export const renderTree = () => draw.tree();
 /** Open Your changes. */
 export const showChanges = () => draw.changes();
 /** Open the panel that adds a term (quickaddview.js). */
-export const addTerm = (options) => draw.addTerm(options);
+export const addTerm = (options) => (S.modules.length ? draw.addTerm(options) : go("start=words"));
 
 /** Whether this person may change the vocabulary. If not, it shows how they could: without a sign-in, the sign-in
  * page; signed in without the right to change it, a message. Every way to start adding something asks it first, so

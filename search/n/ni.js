@@ -1,1 +1,1 @@
-TermloomShard("n/ni",[[212,"How a disruption is put together","How a disruption is put together","One disruption, from start to end","One problem can be several disruptions","The nine groups of causes","What isn't in it","Read on"]]);
+TermloomShard("n/ni",[[189,"How a disruption is put together","How a disruption is put together","One disruption, from start to end","One problem can be several disruptions","The nine groups of causes","What isn't in it","Read on"]]);

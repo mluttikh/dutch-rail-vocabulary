@@ -5,4 +5,5 @@ Term in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-
 A company that runs trains between Venlo and Mönchengladbach.
 
 - TCS is a kind of Train operator.
+- It is the word for one particular thing: TCS, a Company.
 - Code: TCS (Operators).

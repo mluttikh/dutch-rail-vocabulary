@@ -44,6 +44,8 @@
    "https://mluttikh.github.io/dutch-rail-vocabulary/def/signal-and-points-failure"
   ]
  ],
+ "things": [],
+ "thingTypes": {},
  "broader": [
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/signal-and-points-failure"
  ],
@@ -57,6 +59,7 @@
  ],
  "mappings": [],
  "classes": [],
+ "valueOf": [],
  "notConfusedWith": [],
  "mentionedIn": [],
  "memberOf": [],

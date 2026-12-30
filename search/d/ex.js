@@ -1,1 +1,1 @@
-TermloomShard("d/ex",{"example":[99,165,235,237],"exclusive":[174],"expected":[182,216],"extra":[24]});
+TermloomShard("d/ex",{"example":[79,142,212,214],"exclusive":[151],"expected":[159,193],"extra":[15]});

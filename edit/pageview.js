@@ -1,23 +1,22 @@
 // Read mode: a term, class or individual as on the website (page.js), with a pencil on the parts that can be edited in
 // place.
 
-import { articleSection, fillArticleSection, writeAction } from "./articleparts.js?v=743f851c5c";
-import { termActions } from "./bulkview.js?v=743f851c5c";
-import { usedBy, usesOf } from "./datause.js?v=743f851c5c";
-import { pictureSaving } from "./facetsview.js?v=743f851c5c";
-import { dataPlaces } from "./formview.js?v=743f851c5c";
-import { askDeleteGroup } from "./groupview.js?v=743f851c5c";
-import { renderInspector } from "./inspectorview.js?v=743f851c5c";
-import { BAND } from "./lens.js?v=743f851c5c";
-import { lensView } from "./lensview.js?v=743f851c5c";
-import { load } from "./loading.js?v=743f851c5c";
-import { go, inForm, pageCtx, pageHash, renderTree, setReading, termUrl } from "./nav.js?v=743f851c5c";
-import { entity, pageHtml } from "./page.js?v=743f851c5c";
-import { copyLink, moreMenu } from "./parts.js?v=743f851c5c";
-import { picturesOnRequest, remember, slowWay } from "./prefs.js?v=743f851c5c";
-import { changesNow } from "./saving.js?v=743f851c5c";
-import { B, canWrite, changed, dataUse, O, provenance, S, setState, V } from "./state.js?v=743f851c5c";
-import { $, failed, h, icon, toast, wireCopy } from "./ui.js?v=743f851c5c";
+import { articleSection, fillArticleSection, writeAction } from "./articleparts.js?v=97a96f13b1";
+import { termActions } from "./bulkview.js?v=97a96f13b1";
+import { usedBy, usesOf } from "./datause.js?v=97a96f13b1";
+import { pictureSaving } from "./facetsview.js?v=97a96f13b1";
+import { dataPlaces } from "./formview.js?v=97a96f13b1";
+import { renderInspector } from "./inspectorview.js?v=97a96f13b1";
+import { BAND } from "./lens.js?v=97a96f13b1";
+import { lensView } from "./lensview.js?v=97a96f13b1";
+import { load } from "./loading.js?v=97a96f13b1";
+import { go, inForm, pageCtx, pageHash, renderTree, setReading, termUrl } from "./nav.js?v=97a96f13b1";
+import { entity, pageHtml } from "./page.js?v=97a96f13b1";
+import { copyLink, moreMenu } from "./parts.js?v=97a96f13b1";
+import { picturesOnRequest, remember, slowWay } from "./prefs.js?v=97a96f13b1";
+import { changesNow } from "./saving.js?v=97a96f13b1";
+import { B, canWrite, changed, dataUse, O, provenance, S, setState, V } from "./state.js?v=97a96f13b1";
+import { $, failed, h, icon, toast, wireCopy } from "./ui.js?v=97a96f13b1";
 
 /** Read mode: the entity page (page.js), as the website shows it, built from the files as they are now,
  * with this editor's own additions: Edit, the open feedback and the history of the file. */
@@ -32,7 +31,7 @@ export function renderPage(v) {
   const inData = usesOf(dataUse, v);
   const article = h("div", { class: "ed-page" });
   article.innerHTML = pageHtml(d, {
-    ...pageCtx(),
+    ...pageCtx(), views: true,
     moduleHref: (m) => `#${kind === "term" || kind === "group" ? "module" : "onto"}=${encodeURIComponent(m.id)}`,
     history: null, file: d.path, source: V.files.get(d.path)?.text || "",
     slots: { connections: '<div class="lens-slot"></div>', inData: inData.length ? '<div class="ed-in-data"></div>' : "" },
@@ -52,7 +51,7 @@ export function renderPage(v) {
   const bar = h("div", { class: "ed-page-bar" },
     editable ? h("button", { class: "ed-btn primary", type: "button", title: "Edit (E)", onclick: (e) => { slowWay(e, "edit"); go(`${pageHash(v)}&edit`); } }, icon("pencil"), "Edit") : null,
     moreMenu(kind === "term" && editable ? [writeAction(v), ...termActions(v, (run) => inForm(v, run))]
-      : kind === "group" ? [editable ? { label: "Delete group…", run: () => askDeleteGroup(v) } : null, { label: "Copy link", run: copyLink }]
+      : kind === "group" ? [editable ? { label: "Delete group…", run: () => load("group").then((x) => x.askDeleteGroup(v), (e) => failed("Could not delete the group", e)) } : null, { label: "Copy link", run: copyLink }]
       : [editable ? writeAction(v) : null, { label: "Copy link", run: copyLink }]),
     h("a", { href: site, target: "_blank", rel: "noopener", class: "small" }, "View on the website", icon("external-link", { end: true })),
     !canWrite && !B ? h("span", { class: "muted small" }, ["Viewing only. ", h("a", { href: "#signin" }, "Sign in"), " to make changes."]) : null);

@@ -46,6 +46,8 @@
    "https://mluttikh.github.io/dutch-rail-vocabulary/def/delay"
   ]
  ],
+ "things": [],
+ "thingTypes": {},
  "broader": [
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/delay"
  ],
@@ -56,6 +58,7 @@
  "codes": [],
  "mappings": [],
  "classes": [],
+ "valueOf": [],
  "notConfusedWith": [],
  "mentionedIn": [],
  "memberOf": [],

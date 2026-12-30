@@ -43,6 +43,8 @@
  "replacements": [],
  "why": "",
  "paths": [],
+ "things": [],
+ "thingTypes": {},
  "terms": [
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-operator"
  ],
@@ -58,6 +60,8 @@
  "rules": [],
  "inheritedRules": [],
  "equivalent": [],
+ "valuesUnder": [],
+ "values": 0,
  "divisions": [
   [
    "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Company",

@@ -87,6 +87,10 @@ Passenger trains in the Netherlands and what became of them: stations, train ser
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     owl:versionInfo "0.6.0" .
 
+foaf:focus
+    a owl:ObjectProperty ;
+    rdfs:label "focus"@en .
+
 rail:accident-cause
     a skos:Concept ;
     skos:prefLabel "Accident cause"@en,
@@ -148,7 +152,8 @@ rail:arriva
     skos:broader rail:train-operator ;
     skos:inScheme rail:trains ;
     adms:status admsstatus:UnderDevelopment ;
-    skos:notation "Arriva"^^rail:operator-codes .
+    skos:notation "Arriva"^^rail:operator-codes ;
+    foaf:focus railid:arriva .
 
 rail:arrival
     a skos:Concept ;
@@ -185,7 +190,8 @@ rail:blauwnet
     skos:broader rail:train-operator ;
     skos:inScheme rail:trains ;
     adms:status admsstatus:UnderDevelopment ;
-    skos:notation "Blauwnet"^^rail:operator-codes .
+    skos:notation "Blauwnet"^^rail:operator-codes ;
+    foaf:focus railid:blauwnet .
 
 rail:breng
     a skos:Concept ;
@@ -197,7 +203,8 @@ rail:breng
     skos:broader rail:train-operator ;
     skos:inScheme rail:trains ;
     adms:status admsstatus:UnderDevelopment ;
-    skos:notation "Breng"^^rail:operator-codes .
+    skos:notation "Breng"^^rail:operator-codes ;
+    foaf:focus railid:breng .
 
 rail:broken-down-train
     a skos:Concept ;
@@ -355,7 +362,8 @@ rail:db
     skos:broader rail:train-operator ;
     skos:inScheme rail:trains ;
     adms:status admsstatus:UnderDevelopment ;
-    skos:notation "DB"^^rail:operator-codes .
+    skos:notation "DB"^^rail:operator-codes ;
+    foaf:focus railid:db .
 
 rail:defective-points
     a skos:Concept ;
@@ -591,7 +599,8 @@ rail:eurobahn
     skos:broader rail:train-operator ;
     skos:inScheme rail:trains ;
     adms:status admsstatus:UnderDevelopment ;
-    skos:notation "Eurobahn"^^rail:operator-codes .
+    skos:notation "Eurobahn"^^rail:operator-codes ;
+    foaf:focus railid:eurobahn .
 
 rail:european-sleeper
     a skos:Concept ;
@@ -602,7 +611,8 @@ rail:european-sleeper
     skos:broader rail:train-operator ;
     skos:inScheme rail:trains ;
     adms:status admsstatus:UnderDevelopment ;
-    skos:notation "European Sleeper"^^rail:operator-codes .
+    skos:notation "European Sleeper"^^rail:operator-codes ;
+    foaf:focus railid:european-sleeper .
 
 rail:event
     a skos:Concept ;
@@ -837,7 +847,8 @@ rail:keolis
     skos:broader rail:train-operator ;
     skos:inScheme rail:trains ;
     adms:status admsstatus:UnderDevelopment ;
-    skos:notation "Keolis"^^rail:operator-codes .
+    skos:notation "Keolis"^^rail:operator-codes ;
+    foaf:focus railid:keolis .
 
 rail:large-crowds
     a skos:Concept ;
@@ -1022,7 +1033,8 @@ rail:nmbs
     skos:broader rail:train-operator ;
     skos:inScheme rail:trains ;
     adms:status admsstatus:UnderDevelopment ;
-    skos:notation "NMBS"^^rail:operator-codes .
+    skos:notation "NMBS"^^rail:operator-codes ;
+    foaf:focus railid:nmbs .
 
 rail:ns
     a skos:Concept ;
@@ -1035,7 +1047,8 @@ rail:ns
     skos:broader rail:train-operator ;
     skos:inScheme rail:trains ;
     adms:status admsstatus:UnderDevelopment ;
-    skos:notation "NS"^^rail:operator-codes .
+    skos:notation "NS"^^rail:operator-codes ;
+    foaf:focus railid:ns .
 
 rail:ns-international
     a skos:Concept ;
@@ -1046,7 +1059,8 @@ rail:ns-international
     skos:broader rail:train-operator ;
     skos:inScheme rail:trains ;
     adms:status admsstatus:UnderDevelopment ;
-    skos:notation "NS International"^^rail:operator-codes .
+    skos:notation "NS International"^^rail:operator-codes ;
+    foaf:focus railid:ns-international .
 
 rail:object-in-the-overhead-wires
     a skos:Concept ;
@@ -1556,7 +1570,8 @@ rail:qbuzz
     skos:broader rail:train-operator ;
     skos:inScheme rail:trains ;
     adms:status admsstatus:UnderDevelopment ;
-    skos:notation "Qbuzz"^^rail:operator-codes .
+    skos:notation "Qbuzz"^^rail:operator-codes ;
+    foaf:focus railid:qbuzz .
 
 rail:r-net
     a skos:Concept ;
@@ -1567,7 +1582,8 @@ rail:r-net
     skos:broader rail:train-operator ;
     skos:inScheme rail:trains ;
     adms:status admsstatus:UnderDevelopment ;
-    skos:notation "R-net"^^rail:operator-codes .
+    skos:notation "R-net"^^rail:operator-codes ;
+    foaf:focus railid:r-net .
 
 rail:railway-bridge-damaged-by-accident
     a skos:Concept ;
@@ -1656,7 +1672,8 @@ rail:rrreis
     skos:broader rail:train-operator ;
     skos:inScheme rail:trains ;
     adms:status admsstatus:UnderDevelopment ;
-    skos:notation "RRReis"^^rail:operator-codes .
+    skos:notation "RRReis"^^rail:operator-codes ;
+    foaf:focus railid:rrreis .
 
 rail:rubbish-on-the-track
     a skos:Concept ;
@@ -2009,7 +2026,8 @@ rail:tcs
     skos:broader rail:train-operator ;
     skos:inScheme rail:trains ;
     adms:status admsstatus:UnderDevelopment ;
-    skos:notation "TCS"^^rail:operator-codes .
+    skos:notation "TCS"^^rail:operator-codes ;
+    foaf:focus railid:tcs .
 
 rail:technical-investigation
     a skos:Concept ;
@@ -2226,7 +2244,8 @@ rail:vias
     skos:broader rail:train-operator ;
     skos:inScheme rail:trains ;
     adms:status admsstatus:UnderDevelopment ;
-    skos:notation "VIAS"^^rail:operator-codes .
+    skos:notation "VIAS"^^rail:operator-codes ;
+    foaf:focus railid:vias .
 
 rail:weather-cause
     a skos:Concept ;
@@ -2287,7 +2306,8 @@ rail:zlsm
     skos:broader rail:train-operator ;
     skos:inScheme rail:trains ;
     adms:status admsstatus:UnderDevelopment ;
-    skos:notation "ZLSM"^^rail:operator-codes .
+    skos:notation "ZLSM"^^rail:operator-codes ;
+    foaf:focus railid:zlsm .
 
 railid:arriva
     a owl:NamedIndividual,

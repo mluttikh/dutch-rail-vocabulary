@@ -1,4 +1,4 @@
-// Sources from a list that somebody has already, CSL JSON or BibTeX, such as an export from Zotero (`termloom sources --from`,
+// Sources from a list that somebody has already, CSL JSON or BibTeX, such as an export from Zotero (`termloom source import`,
 // import_sources.py), or from an RDF file that describes them, such as what termloom exports (sourceout.js). It is copied once: a source that the project has already stays as it is. What the list says is text of others:
 // a person reads the files before they are published, and personal notes in it are left out.
 //
@@ -6,17 +6,17 @@
 //   readDescribed([{node, says}])         the same from RDF, says as in sourceout.js
 //   plan({text | described, sourceFiles, pick})
 //                                         what it would make: {sources, there, skipped, left, changes, created, problems}
-import { address, names, readBibtex, words } from "./bibtex.js?v=743f851c5c";
-import { INSIDE } from "./sourcechecks.js?v=743f851c5c";
-import { guessKind } from "./sourcecollect.js?v=743f851c5c";
-import { GUESSED, KEY, newKey, writeSource } from "./sourceedit.js?v=743f851c5c";
-import { KINDS, LANGUAGES, one, sourceName } from "./sourcefiles.js?v=743f851c5c";
-import { OWN, TYPES } from "./sourcelists.js?v=743f851c5c";
-import { PLAIN_FIELDS } from "./sourceout.js?v=743f851c5c";
-import { CSL, dateOf, isbnRight, organisation, plain } from "./sourcelookup.js?v=743f851c5c";
-import { sameAddress } from "./sources.js?v=743f851c5c";
-import { NS } from "./turtle.js?v=743f851c5c";
-import { injection } from "./usage.js?v=743f851c5c";
+import { address, names, readBibtex, words } from "./bibtex.js?v=97a96f13b1";
+import { INSIDE } from "./sourcechecks.js?v=97a96f13b1";
+import { guessKind } from "./sourcecollect.js?v=97a96f13b1";
+import { GUESSED, KEY, newKey, writeSource } from "./sourceedit.js?v=97a96f13b1";
+import { KINDS, LANGUAGES, one, sourceName } from "./sourcefiles.js?v=97a96f13b1";
+import { OWN, TYPES } from "./sourcelists.js?v=97a96f13b1";
+import { PLAIN_FIELDS } from "./sourceout.js?v=97a96f13b1";
+import { CSL, dateOf, isbnRight, organisation, plain } from "./sourcelookup.js?v=97a96f13b1";
+import { sameAddress } from "./sources.js?v=97a96f13b1";
+import { NS } from "./turtle.js?v=97a96f13b1";
+import { injection } from "./usage.js?v=97a96f13b1";
 
 const two = (n) => String(n).padStart(2, "0");
 const tidy = (data) => Object.fromEntries(Object.entries(data).filter(([, v]) => v && v.length));

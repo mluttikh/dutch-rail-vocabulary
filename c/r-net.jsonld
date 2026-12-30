@@ -2,7 +2,9 @@
  "@context": {
   "adms": "http://www.w3.org/ns/adms#",
   "admsstatus": "http://purl.org/adms/status/",
+  "foaf": "http://xmlns.com/foaf/0.1/",
   "rail": "https://mluttikh.github.io/dutch-rail-vocabulary/def/",
+  "railid": "https://mluttikh.github.io/dutch-rail-vocabulary/id/",
   "skos": "http://www.w3.org/2004/02/skos/core#"
  },
  "@graph": [
@@ -41,6 +43,9 @@
    "skos:notation": {
     "@value": "R-net",
     "@type": "rail:operator-codes"
+   },
+   "foaf:focus": {
+    "@id": "railid:r-net"
    }
   }
  ]

@@ -1,1 +1,1 @@
-TermloomShard("d/ku",{"kunnen":[203]});
+TermloomShard("d/ku",{"kunnen":[180]});

@@ -38,6 +38,8 @@
    "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/TrainService"
   ]
  ],
+ "things": [],
+ "thingTypes": {},
  "terms": [],
  "superclasses": [
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/TrainService"
@@ -116,6 +118,8 @@
    ")))"
   ]
  ],
+ "valuesUnder": [],
+ "values": 0,
  "divisions": [],
  "keys": [],
  "properties": [],

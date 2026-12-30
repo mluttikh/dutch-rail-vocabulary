@@ -48,6 +48,8 @@
    "https://mluttikh.github.io/dutch-rail-vocabulary/def/external-cause"
   ]
  ],
+ "things": [],
+ "thingTypes": {},
  "broader": [
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/external-cause"
  ],
@@ -65,6 +67,7 @@
  ],
  "mappings": [],
  "classes": [],
+ "valueOf": [],
  "notConfusedWith": [],
  "mentionedIn": [],
  "memberOf": [],

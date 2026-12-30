@@ -55,6 +55,8 @@
  "replacements": [],
  "why": "",
  "paths": [],
+ "things": [],
+ "thingTypes": {},
  "broader": [],
  "narrower": [
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/arriva",
@@ -82,6 +84,7 @@
  "classes": [
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Operator"
  ],
+ "valueOf": [],
  "notConfusedWith": [],
  "mentionedIn": [],
  "memberOf": [],

@@ -40,6 +40,14 @@
    "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-operator"
   ]
  ],
+ "things": [
+  "https://mluttikh.github.io/dutch-rail-vocabulary/id/arriva"
+ ],
+ "thingTypes": {
+  "https://mluttikh.github.io/dutch-rail-vocabulary/id/arriva": [
+   "https://mluttikh.github.io/dutch-rail-vocabulary/def/ontology/Company"
+  ]
+ },
  "broader": [
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/train-operator"
  ],
@@ -53,6 +61,7 @@
  ],
  "mappings": [],
  "classes": [],
+ "valueOf": [],
  "notConfusedWith": [],
  "mentionedIn": [
   {
@@ -81,6 +90,10 @@
   {
    "aspect": "is",
    "text": "Arriva is a kind of Train operator."
+  },
+  {
+   "aspect": "is",
+   "text": "It is the word for one particular thing: Arriva, a Company."
   }
  ]
 }

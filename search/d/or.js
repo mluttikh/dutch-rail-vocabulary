@@ -1,1 +1,1 @@
-TermloomShard("d/or",{"organised":[24]});
+TermloomShard("d/or",{"organised":[15]});

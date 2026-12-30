@@ -1,1 +1,1 @@
-TermloomShard("d/cr",{"cross":[0,1,13,14,48,49],"crossing":[158,218,231]});
+TermloomShard("d/cr",{"cross":[0,8,32],"crossing":[135,195,208]});

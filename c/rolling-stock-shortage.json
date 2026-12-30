@@ -46,6 +46,8 @@
    "https://mluttikh.github.io/dutch-rail-vocabulary/def/rolling-stock-cause"
   ]
  ],
+ "things": [],
+ "thingTypes": {},
  "broader": [
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/rolling-stock-cause"
  ],
@@ -59,6 +61,7 @@
  ],
  "mappings": [],
  "classes": [],
+ "valueOf": [],
  "notConfusedWith": [],
  "mentionedIn": [],
  "memberOf": [],

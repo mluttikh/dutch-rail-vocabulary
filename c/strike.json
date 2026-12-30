@@ -39,6 +39,8 @@
    "https://mluttikh.github.io/dutch-rail-vocabulary/def/staff-cause"
   ]
  ],
+ "things": [],
+ "thingTypes": {},
  "broader": [
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/staff-cause"
  ],
@@ -61,6 +63,7 @@
   }
  ],
  "classes": [],
+ "valueOf": [],
  "notConfusedWith": [],
  "mentionedIn": [],
  "memberOf": [],

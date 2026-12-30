@@ -1,11 +1,11 @@
 // The round trip of a module's terms through a spreadsheet: download, change, import. The sheet (sheet.js) and its files
 // (workbook.js) load when they are used.
 
-import { load } from "./loading.js?v=743f851c5c";
-import { busy, download } from "./parts.js?v=743f851c5c";
-import { commitAll, saveFirst } from "./saving.js?v=743f851c5c";
-import { B, canWrite, isDirty, S, V } from "./state.js?v=743f851c5c";
-import { $, failed, h, icon, notice } from "./ui.js?v=743f851c5c";
+import { load } from "./loading.js?v=97a96f13b1";
+import { busy, download } from "./parts.js?v=97a96f13b1";
+import { commitAll, saveFirst } from "./saving.js?v=97a96f13b1";
+import { B, canWrite, isDirty, S, V } from "./state.js?v=97a96f13b1";
+import { $, failed, h, icon, notice } from "./ui.js?v=97a96f13b1";
 
 
 /** Download a module's terms as a sheet.
@@ -62,7 +62,7 @@ async function importSheet(moduleId, file) {
     parts.push(h("p", {}, `${what[0].toUpperCase()}${what.slice(1)}:`), list(plan.items.map(sentence)),
       h("p", { class: "small muted" }, B.kind === "github"
         ? "This is saved as one change in your draft. Submit your changes for review when you're done; reviewers see each term's changes."
-        : "The terms' files in your project folder are changed. Commit them on a branch and open a pull request, as usual."),
+        : "The terms' files in your project folder are changed. Propose them with Changes when you're done."),
       h("div", { class: "ed-actions" }, apply, close));
   }
   dlg.replaceChildren(...parts);

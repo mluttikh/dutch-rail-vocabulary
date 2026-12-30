@@ -14,3 +14,6 @@ rail:breng
     skos:inScheme rail:trains ;
     adms:status admsstatus:UnderDevelopment ;
     skos:notation "Breng"^^rail:operator-codes .
+
+# Built: the thing itself (its own file has the link to this term)
+<https://mluttikh.github.io/dutch-rail-vocabulary/def/breng> <http://xmlns.com/foaf/0.1/focus> <https://mluttikh.github.io/dutch-rail-vocabulary/id/breng> .

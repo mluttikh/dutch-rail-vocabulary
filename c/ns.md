@@ -5,5 +5,6 @@ Term in Trains and stations, draft. Page: https://mluttikh.github.io/dutch-rail-
 The largest passenger railway company of the Netherlands, owned by the state.
 
 - NS is a kind of Train operator.
+- It is the word for one particular thing: NS, a Company.
 - Also called: Dutch Railways.
 - Code: NS (Operators).

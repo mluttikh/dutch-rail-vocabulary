@@ -43,6 +43,8 @@
    "https://mluttikh.github.io/dutch-rail-vocabulary/def/infrastructure-cause"
   ]
  ],
+ "things": [],
+ "thingTypes": {},
  "broader": [
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/infrastructure-cause"
  ],
@@ -61,6 +63,7 @@
   }
  ],
  "classes": [],
+ "valueOf": [],
  "notConfusedWith": [],
  "mentionedIn": [],
  "memberOf": [],

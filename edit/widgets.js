@@ -1,17 +1,18 @@
 // The parts forms are made of: chips, lists of texts, sources, notes, examples and the picker of terms or classes.
 
-import { oneSided, whereWords } from "./contrasts.js?v=743f851c5c";
-import { fieldNamed, TITLES } from "./fields.js?v=743f851c5c";
-import { markDirty } from "./formview.js?v=743f851c5c";
-import { peek } from "./inspectorview.js?v=743f851c5c";
-import { LINK_KINDS, textsOf } from "./model.js?v=743f851c5c";
-import { addTerm, itemHref } from "./nav.js?v=743f851c5c";
-import { KIND_NAMES } from "./ontology.js?v=743f851c5c";
-import { termTexts } from "./page.js?v=743f851c5c";
-import { canWrite, editor, langName, moduleTitle, O, S, V } from "./state.js?v=743f851c5c";
-import { NS } from "./turtle.js?v=743f851c5c";
-import { h, markActive } from "./ui.js?v=743f851c5c";
-import { length, LIMITS } from "./usage.js?v=743f851c5c";
+import { classesOfValue } from "./values.js?v=97a96f13b1";
+import { oneSided, whereWords } from "./contrasts.js?v=97a96f13b1";
+import { fieldNamed, TITLES } from "./fields.js?v=97a96f13b1";
+import { markDirty } from "./formview.js?v=97a96f13b1";
+import { peek } from "./inspectorview.js?v=97a96f13b1";
+import { LINK_KINDS, textsOf } from "./model.js?v=97a96f13b1";
+import { addTerm, itemHref } from "./nav.js?v=97a96f13b1";
+import { KIND_NAMES } from "./ontology.js?v=97a96f13b1";
+import { termTexts } from "./page.js?v=97a96f13b1";
+import { canWrite, editor, langName, moduleTitle, O, S, V } from "./state.js?v=97a96f13b1";
+import { NS } from "./turtle.js?v=97a96f13b1";
+import { h, markActive } from "./ui.js?v=97a96f13b1";
+import { length, LIMITS } from "./usage.js?v=97a96f13b1";
 
 /** The usage rules of a term in one language: one text each, with its length, and patterns to start from. */
 const USAGE_PATTERNS = [
@@ -174,7 +175,7 @@ const KEPT_NAMES = {
   [NS.skos + "prefLabel"]: "Name", [NS.skos + "altLabel"]: "Other name", [NS.skos + "hiddenLabel"]: "Search-only name",
   [NS.skos + "definition"]: "Definition", [NS.skos + "scopeNote"]: "Scope note", [NS.skos + "example"]: "Example",
   [NS.skos + "note"]: "Note", [NS.skos + "historyNote"]: "History note", [NS.skos + "editorialNote"]: "Note for editors",
-  [NS.cmnsav + "usageNote"]: "Usage rule", [NS.dcterms + "source"]: "Source", [NS.cmnsav + "directSource"]: "Quoted from", [NS.dcat + "contactPoint"]: "Expert",
+  [NS.cmnsav + "usageNote"]: "Usage rule", [NS.dcterms + "source"]: "Source", [NS.cmnsav + "directSource"]: "Quoted from", [NS.cmnsav + "adaptedFrom"]: "Definition adapted from", [NS.dcat + "contactPoint"]: "Expert",
   [NS.skos + "broader"]: "Broader term", [NS.skos + "related"]: "Related term", [NS.skos + "topConceptOf"]: "Top term of",
   [NS.adms + "status"]: "Status", [NS.owl + "deprecated"]: "Deprecated", [NS.dcterms + "isReplacedBy"]: "Replaced by",
   [NS.skos + "notation"]: "Code", [NS.rdfs + "seeAlso"]: "See also",
@@ -254,8 +255,24 @@ export function picker(form, key, { single = false, ro = false, source = SOURCES
     menu.hidden = true;
     markActive(input, menu, -1);
   }
+  const row = (i, ...parts) => h("li", { role: "option", class: i === CREATE ? "ed-create" : null, onmousedown: (e) => { e.preventDefault(); pick(i); } }, ...parts);
+  const option = (i) => row(i, source.label(i), h("small", {}, source.sub(i) || ""),
+    ...(source.about ? source.about(i) : []).map((line) => h("small", { class: "ed-suggest-about" }, line)));
+  /** Nothing chosen or typed yet, and the project has a foundation: offer where to start in it. */
+  const starting = () => !ro && !input.value.trim() && !values().length && source.starts?.().length;
+  function showStarts() {
+    hits = source.starts();
+    active = -1; // Enter in an empty field chooses nothing
+    menu.replaceChildren(...source.startRows(option));
+    menu.classList.add("ed-suggest-starts");
+    menu.hidden = false;
+    menu.scrollTop = 0;
+    markActive(input, menu, active);
+  }
   function suggest() {
     const self = own !== null ? own : editor ? editor.form.iri || (editor.onto ? S.ontologyNs : S.baseIri) + editor.id : "";
+    if (starting()) return showStarts();
+    menu.classList.remove("ed-suggest-starts");
     hits = source.find(input.value).filter((i) => (repeat || i !== self) && (repeat || !values().includes(i)));
     // A term that doesn't exist yet can be made from here, in a short panel, and is linked at once.
     const typed = input.value.trim();
@@ -263,20 +280,25 @@ export function picker(form, key, { single = false, ro = false, source = SOURCES
       && !hits.some((i) => V.label(i).toLowerCase() === typed.toLowerCase());
     if (creatable) hits = [...hits, CREATE];
     active = 0;
-    menu.replaceChildren(...hits.map((i, n) => h("li", { role: "option", class: [n === active ? "active" : "", i === CREATE ? "ed-create" : ""].join(" ").trim() || null,
-      onmousedown: (e) => { e.preventDefault(); pick(i); } },
-      i === CREATE ? [`+ Add "${typed}"`, h("small", {}, `as a new term in ${moduleTitle(editor.form.module)}`)] : [source.label(i), h("small", {}, source.sub(i) || "")])));
-    menu.hidden = !hits.length;
+    menu.replaceChildren(...hits.map((i) => (i === CREATE ? row(i, `+ Add "${typed}"`, h("small", {}, `as a new term in ${moduleTitle(editor.form.module)}`)) : option(i))));
+    // With a foundation there is a lot to search in, so say when nothing fits, and that this is fine.
+    const nothing = !hits.length && typed.length > 1 && source.starts?.().length && !source.expand(typed);
+    if (nothing) menu.append(source.nothing(typed));
+    menu.hidden = !hits.length && !nothing;
     markActive(input, menu, active);
   }
   input.addEventListener("input", suggest);
-  input.addEventListener("blur", () => setTimeout(closeMenu, 100));
+  input.addEventListener("focus", () => { if (starting()) suggest(); });
+  input.addEventListener("click", () => { if (menu.hidden && starting()) suggest(); });
+  input.addEventListener("blur", () => setTimeout(() => { if (document.activeElement !== input) closeMenu(); }, 100)); // not when it has come back
   input.addEventListener("keydown", (e) => {
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      if (menu.hidden && starting()) suggest();
       if (!hits.length) return;
       e.preventDefault();
-      active = (active + (e.key === "ArrowDown" ? 1 : hits.length - 1)) % hits.length;
+      active = e.key === "ArrowDown" ? (active + 1) % hits.length : (active > 0 ? active : hits.length) - 1;
       markActive(input, menu, active);
+      menu.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: "nearest" });
     } else if (e.key === "Enter") {
       e.preventDefault();
       if (hits[active]) pick(hits[active]);
@@ -291,6 +313,7 @@ export function picker(form, key, { single = false, ro = false, source = SOURCES
       source.href(i) ? h("a", { href: source.href(i), title: terms ? "Have a look beside the form; with Ctrl or ⌘, go there" : null,
         onclick: terms ? (e) => { if (!(e.metaKey || e.ctrlKey || e.shiftKey) && peek(values(), n)) e.preventDefault(); } : null }, source.label(i)) : source.label(i),
       ro ? null : h("button", { type: "button", "aria-label": `Remove ${source.label(i)}`, onclick: () => set(values().filter((_, m) => m !== n)) }, "×"))),
+    ...(source.explain ? values().map(source.explain).filter(Boolean) : []),
     ...((single && values().length) || (max !== null && values().length >= max) ? [] : [input]), menu);
   }
   draw();
@@ -298,15 +321,28 @@ export function picker(form, key, { single = false, ro = false, source = SOURCES
   return box;
 }
 
+/** Under a class of an ontology of others: what it is, and its way up. */
+function aboutOutside(i) {
+  if (O.items.has(i) || !O.external?.has(i)) return [];
+  const up = O.wayUp(i).map((k) => O.name(k));
+  return [O.externalMeaning(i), up.length ? `A kind of ${up.join(" → ")}` : ""].filter(Boolean);
+}
+
 export const SOURCES = {
   term: { placeholder: "Type to find a term", find: (q) => V.search(q, 12), label: (i) => V.label(i),
     sub: (i) => moduleTitle(V.terms.get(i)?.module), href: (i) => (V.terms.has(i) ? `#term=${encodeURIComponent(V.terms.get(i).id)}` : null) },
   class: { placeholder: "Type to find a class", find: (q) => O.search(q, { kinds: ["class"], limit: 12 }), label: (i) => O.name(i),
-    sub: (i) => (O.items.has(i) ? moduleTitle(O.items.get(i).module) : O.externalTitle(i)), href: (i) => itemHref(i), expand: (t) => O.expand(t) },
+    sub: (i) => (O.items.has(i) ? moduleTitle(O.items.get(i).module) : O.externalTitle(i)), about: aboutOutside, href: (i) => itemHref(i), expand: (t) => O.expand(t) },
   property: { placeholder: "Type to find a property", find: (q) => O.search(q, { kinds: ["object", "datatype", "annotation", "property"], limit: 12 }),
     label: (i) => O.name(i), sub: (i) => (O.items.has(i) ? KIND_NAMES[O.items.get(i).kind] : O.externalTitle(i)), href: (i) => itemHref(i), expand: (t) => O.expand(t) },
-  individual: { placeholder: "Type to find an individual", find: (q) => O.search(q, { kinds: ["individual"], limit: 12, external: false }), label: (i) => O.name(i),
-    sub: (i) => (O.items.has(i) ? O.items.get(i).types.map((t) => O.name(t)).join(", ") : ""), href: (i) => itemHref(i), expand: (t) => O.expand(t) },
+  // An individual, or a term that is a value of a class (values.js).
+  individual: { placeholder: "Type to find an individual or a value", label: (i) => O.name(i),
+    find: (q) => {
+      const values = new Set(O.values());
+      return [...O.search(q, { kinds: ["individual"], limit: 12, external: false }), ...(values.size ? V.search(q, 200).filter((v) => values.has(v)) : [])].slice(0, 12);
+    },
+    sub: (i) => (O.items.has(i) ? O.items.get(i).types : classesOfValue(O.g, i)).map((t) => O.name(t)).join(", "),
+    href: (i) => itemHref(i) || SOURCES.term.href(i), expand: (t) => O.expand(t) },
   // What a table or column can mean: a term, or a class or property.
   meaning: { placeholder: "Type to find a term, class or property", label: (i) => (V.terms.has(i) ? V.label(i) : O.name(i)),
     find: (q) => { // the names with these words first, of either kind; then what is only spelled like them

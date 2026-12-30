@@ -1,25 +1,25 @@
 // The actions on a term, and changes to many terms at once, each planned first and shown before it is saved (bulk.js):
 // merge, deprecate, change the identifier, move a branch, replace words, add to a group; and deleting a term.
 
-import { ConflictError } from "./backends.js?v=743f851c5c";
-import { branchOf, deprecatePlan, mergePlan, moveBranchPlan, renamePlan, replacePlan } from "./bulk.js?v=743f851c5c";
-import { dataVerdict } from "./checking.js?v=743f851c5c";
-import { usedBy, usesOf } from "./datause.js?v=743f851c5c";
-import { FIELDS } from "./fields.js?v=743f851c5c";
-import { changeMembers } from "./groups.js?v=743f851c5c";
-import { go } from "./nav.js?v=743f851c5c";
-import { busy, closeButton, copyLink, dialog, listOf, plural } from "./parts.js?v=743f851c5c";
-import { essentials, fullOnly } from "./prefs.js?v=743f851c5c";
-import { commitAll, refreshChanges, saveFirst } from "./saving.js?v=743f851c5c";
-import { nosText, readNos } from "./guideanswers.js?v=743f851c5c";
-import { B, canWrite, dataUse, editor, guideFiles, moduleTitle, O, S, setState, snapshotFiles, V, views, what } from "./state.js?v=743f851c5c";
-import { $, failed, h, toast } from "./ui.js?v=743f851c5c";
-import { picker, SOURCES } from "./widgets.js?v=743f851c5c";
+import { ConflictError } from "./backends.js?v=97a96f13b1";
+import { branchOf, deprecatePlan, mergePlan, moveBranchPlan, renamePlan, replacePlan } from "./bulk.js?v=97a96f13b1";
+import { dataVerdict } from "./checking.js?v=97a96f13b1";
+import { usedBy, usesOf } from "./datause.js?v=97a96f13b1";
+import { FIELDS } from "./fields.js?v=97a96f13b1";
+import { changeMembers } from "./groups.js?v=97a96f13b1";
+import { go } from "./nav.js?v=97a96f13b1";
+import { busy, closeButton, copyLink, dialog, listOf, plural } from "./parts.js?v=97a96f13b1";
+import { essentials, fullOnly } from "./prefs.js?v=97a96f13b1";
+import { commitAll, refreshChanges, saveFirst } from "./saving.js?v=97a96f13b1";
+import { nosText, readNos } from "./guideanswers.js?v=97a96f13b1";
+import { B, canWrite, dataUse, editor, guideFiles, isDirty, moduleTitle, O, S, setState, snapshotFiles, V, views, what } from "./state.js?v=97a96f13b1";
+import { $, failed, h, toast } from "./ui.js?v=97a96f13b1";
+import { picker, SOURCES } from "./widgets.js?v=97a96f13b1";
 
 /** Merge the open term into another: it is deprecated, and everything that pointed to it points to the other. */
 export function askMerge() {
   if (!editor || editor.form.isNew) return;
-  if (editor.dirty) return saveFirst();
+  if (isDirty()) return saveFirst();
   const from = editor.form.iri;
   const name = V.label(from);
   const choice = { into: "" };
@@ -97,7 +97,7 @@ function dataLines(from, into) {
 /** Deprecate or withdraw the open term: why, what replaces it, and what happens to what points to it. */
 export function askDeprecate() {
   if (!editor || editor.form.isNew) return;
-  if (editor.dirty) return saveFirst();
+  if (isDirty()) return saveFirst();
   const from = editor.form.iri;
   const name = V.label(from);
   const choice = { into: "", status: "deprecated" };
@@ -150,7 +150,7 @@ export function askDeprecate() {
  * the new IRI and file, and the old IRI stays as a tombstone that says where it went. */
 export function askRename() {
   if (!editor || editor.form.isNew) return;
-  if (editor.dirty) return saveFirst();
+  if (isDirty()) return saveFirst();
   const from = editor.form.iri;
   const isTerm = V.terms.has(from);
   const entity = isTerm ? V.terms.get(from) : O.items.get(from);
@@ -207,7 +207,7 @@ export function askRename() {
 /** Move the open term and its narrower terms to another module. */
 export function askMoveBranch() {
   if (!editor || editor.form.isNew) return;
-  if (editor.dirty) return saveFirst();
+  if (isDirty()) return saveFirst();
   const top = editor.form.iri;
   const name = V.label(top);
   const branch = branchOf(V, top);
@@ -300,7 +300,7 @@ export function termActions(v, wrap) {
 
 export async function askDelete() {
   if (!editor || editor.form.isNew) return;
-  if (editor.dirty) return saveFirst();
+  if (isDirty()) return saveFirst();
   const t = V.terms.get(editor.form.iri);
   const name = V.label(t.iri);
   const dlg = $("#ed-dialog");

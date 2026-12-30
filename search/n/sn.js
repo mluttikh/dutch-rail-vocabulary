@@ -1,1 +1,1 @@
-TermloomShard("n/sn",[[8,"NMBS","NMBS","Belgian Railways","SNCB","NMBS"],[10,"Snow","Sneeuw","de sneeuw"],[133,"Fast train station","Sneltreinstation","sneltreinstation"],[140,"Fast train junction","Sneltreinknooppunt","knooppunt sneltreinstation","knooppuntSneltreinstation"]]);
+TermloomShard("n/sn",[[5,"NMBS","NMBS","Belgian Railways","SNCB","NMBS"],[6,"Snow","Sneeuw","de sneeuw"],[110,"Fast train station","Sneltreinstation","sneltreinstation"],[117,"Fast train junction","Sneltreinknooppunt","knooppunt sneltreinstation","knooppuntSneltreinstation"]]);

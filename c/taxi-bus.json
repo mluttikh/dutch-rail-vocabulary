@@ -38,6 +38,8 @@
    "https://mluttikh.github.io/dutch-rail-vocabulary/def/vehicle"
   ]
  ],
+ "things": [],
+ "thingTypes": {},
  "broader": [
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/vehicle"
  ],
@@ -51,6 +53,7 @@
  ],
  "mappings": [],
  "classes": [],
+ "valueOf": [],
  "notConfusedWith": [],
  "mentionedIn": [],
  "memberOf": [],

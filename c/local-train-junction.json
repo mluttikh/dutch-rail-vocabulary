@@ -50,6 +50,8 @@
    "https://mluttikh.github.io/dutch-rail-vocabulary/def/station-type"
   ]
  ],
+ "things": [],
+ "thingTypes": {},
  "broader": [
   "https://mluttikh.github.io/dutch-rail-vocabulary/def/station-type"
  ],
@@ -63,6 +65,7 @@
  ],
  "mappings": [],
  "classes": [],
+ "valueOf": [],
  "notConfusedWith": [],
  "mentionedIn": [],
  "memberOf": [],

@@ -1,12 +1,14 @@
 // The table: a module's terms in rows to edit, and the round trip through a spreadsheet (sheet.js).
 
-import { Vocabulary } from "./model.js?v=743f851c5c";
-import { moduleHead } from "./modulehead.js?v=743f851c5c";
-import { facetHash, renderTree } from "./nav.js?v=743f851c5c";
-import { NOTHING_TO_SAVE, refreshChanges } from "./saving.js?v=743f851c5c";
-import { sheetSection } from "./sheetview.js?v=743f851c5c";
-import { B, canWrite, S, setState, V } from "./state.js?v=743f851c5c";
-import { $, clone, h } from "./ui.js?v=743f851c5c";
+import { blobSha } from "./backends.js?v=97a96f13b1";
+import { followTerms } from "./follow.js?v=97a96f13b1";
+import { Vocabulary } from "./model.js?v=97a96f13b1";
+import { moduleHead } from "./modulehead.js?v=97a96f13b1";
+import { facetHash, renderTree } from "./nav.js?v=97a96f13b1";
+import { NOTHING_TO_SAVE, refreshChanges } from "./saving.js?v=97a96f13b1";
+import { sheetSection } from "./sheetview.js?v=97a96f13b1";
+import { B, canWrite, S, setState, V } from "./state.js?v=97a96f13b1";
+import { $, clone, h } from "./ui.js?v=97a96f13b1";
 
 // -- the table ---------------------------------------------------------------------------------------
 
@@ -113,8 +115,10 @@ export function renderTable(moduleId) {
         if (errors.length) throw new Error(errors.map((p) => p.message).join(" "));
         const text = V.write(V.applyForm(parsed.triples, form), parsed.prefixes);
         if (text !== file) {
-          await B.write(r.t.path, text, live ? live.sha : null, `Change ${Vocabulary.describe(before, form) || "details"} of "${form.labels[lang]}"`);
-          V.setFile(r.t.path, text);
+          const changes = await Promise.all(followTerms(V, [{ path: r.t.path, text, sha: live ? live.sha : null }])
+            .map(async (c) => (c.sha !== undefined ? c : { ...c, sha: await blobSha(V.files.get(c.path).text) })));
+          await B.commit(changes, `Change ${Vocabulary.describe(before, form) || "details"} of "${form.labels[lang]}"`);
+          for (const c of changes) V.setFile(c.path, c.text);
         }
         r.dirty = false;
         r.start = { ...r.values };

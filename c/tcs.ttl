@@ -13,3 +13,6 @@ rail:tcs
     skos:inScheme rail:trains ;
     adms:status admsstatus:UnderDevelopment ;
     skos:notation "TCS"^^rail:operator-codes .
+
+# Built: the thing itself (its own file has the link to this term)
+<https://mluttikh.github.io/dutch-rail-vocabulary/def/tcs> <http://xmlns.com/foaf/0.1/focus> <https://mluttikh.github.io/dutch-rail-vocabulary/id/tcs> .

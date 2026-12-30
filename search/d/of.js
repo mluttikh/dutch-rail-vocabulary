@@ -1,1 +1,1 @@
-TermloomShard("d/of",{"off":[41,43],"offers":[66,68,95],"often":[66,68]});
+TermloomShard("d/of",{"off":[27],"offers":[48,75],"often":[48]});
